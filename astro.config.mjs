@@ -1,0 +1,38 @@
+import { defineConfig } from 'astro/config';
+import react from '@astrojs/react';
+import mdx from '@astrojs/mdx';
+import sitemap from '@astrojs/sitemap';
+import { unified } from '@astrojs/markdown-remark';
+import tailwindcss from '@tailwindcss/vite';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
+
+import remarkReadingTime from './src/plugins/remark-reading-time.mjs';
+import remarkCallouts from './src/plugins/remark-callouts.mjs';
+import remarkMermaid from './src/plugins/remark-mermaid.mjs';
+
+export default defineConfig({
+  site: 'https://laolarou.dev',
+  integrations: [react(), mdx(), sitemap()],
+  vite: {
+    plugins: [tailwindcss()],
+  },
+  markdown: {
+    processor: unified({
+      remarkPlugins: [remarkReadingTime, remarkCallouts, remarkMermaid, remarkMath],
+      rehypePlugins: [rehypeKatex],
+    }),
+    syntaxHighlight: {
+      type: 'shiki',
+      excludeLangs: ['math', 'mermaid'],
+    },
+    shikiConfig: {
+      themes: {
+        light: 'github-light',
+        dark: 'github-dark',
+      },
+      defaultColor: false,
+      wrap: false,
+    },
+  },
+});

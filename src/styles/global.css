@@ -1,0 +1,684 @@
+@import 'tailwindcss';
+@import 'katex/dist/katex.min.css';
+@import './theme.css';
+
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Tailwind CSS v4 Theme Mapping — Material 3 Expressive + shadcn/ui
+   ========================================================================== */
+
+@theme inline {
+  /* ── Typography ────────────────────────────────────────────────────────── */
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* ── shadcn/ui Semantic Colors ─────────────────────────────────────────── */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* ── Material 3 Expressive Color Roles (Ergonomic & Prefixed Aliases) ──── */
+  --color-surface: var(--md-sys-color-surface);
+  --color-on-surface: var(--md-sys-color-on-surface);
+  --color-surface-variant: var(--md-sys-color-surface-variant);
+  --color-on-surface-variant: var(--md-sys-color-on-surface-variant);
+  --color-surface-dim: var(--md-sys-color-surface-dim);
+  --color-surface-bright: var(--md-sys-color-surface-bright);
+  --color-surface-container-lowest: var(--md-sys-color-surface-container-lowest);
+  --color-surface-container-low: var(--md-sys-color-surface-container-low);
+  --color-surface-container: var(--md-sys-color-surface-container);
+  --color-surface-container-high: var(--md-sys-color-surface-container-high);
+  --color-surface-container-highest: var(--md-sys-color-surface-container-highest);
+
+  --color-on-primary: var(--md-sys-color-on-primary);
+  --color-primary-container: var(--md-sys-color-primary-container);
+  --color-on-primary-container: var(--md-sys-color-on-primary-container);
+  --color-secondary-role: var(--md-sys-color-secondary);
+  --color-on-secondary: var(--md-sys-color-on-secondary);
+  --color-secondary-container: var(--md-sys-color-secondary-container);
+  --color-on-secondary-container: var(--md-sys-color-on-secondary-container);
+  --color-tertiary: var(--md-sys-color-tertiary);
+  --color-on-tertiary: var(--md-sys-color-on-tertiary);
+  --color-tertiary-container: var(--md-sys-color-tertiary-container);
+  --color-on-tertiary-container: var(--md-sys-color-on-tertiary-container);
+  --color-error: var(--md-sys-color-error);
+  --color-on-error: var(--md-sys-color-on-error);
+  --color-error-container: var(--md-sys-color-error-container);
+  --color-on-error-container: var(--md-sys-color-on-error-container);
+  --color-outline: var(--md-sys-color-outline);
+  --color-outline-variant: var(--md-sys-color-outline-variant);
+  --color-inverse-surface: var(--md-sys-color-inverse-surface);
+  --color-inverse-on-surface: var(--md-sys-color-inverse-on-surface);
+  --color-inverse-primary: var(--md-sys-color-inverse-primary);
+
+  --color-md-primary: var(--md-sys-color-primary);
+  --color-md-on-primary: var(--md-sys-color-on-primary);
+  --color-md-primary-container: var(--md-sys-color-primary-container);
+  --color-md-on-primary-container: var(--md-sys-color-on-primary-container);
+  --color-md-secondary: var(--md-sys-color-secondary);
+  --color-md-on-secondary: var(--md-sys-color-on-secondary);
+  --color-md-secondary-container: var(--md-sys-color-secondary-container);
+  --color-md-on-secondary-container: var(--md-sys-color-on-secondary-container);
+  --color-md-tertiary: var(--md-sys-color-tertiary);
+  --color-md-on-tertiary: var(--md-sys-color-on-tertiary);
+  --color-md-tertiary-container: var(--md-sys-color-tertiary-container);
+  --color-md-on-tertiary-container: var(--md-sys-color-on-tertiary-container);
+  --color-md-error: var(--md-sys-color-error);
+  --color-md-on-error: var(--md-sys-color-on-error);
+  --color-md-error-container: var(--md-sys-color-error-container);
+  --color-md-on-error-container: var(--md-sys-color-on-error-container);
+  --color-md-surface: var(--md-sys-color-surface);
+  --color-md-on-surface: var(--md-sys-color-on-surface);
+  --color-md-surface-variant: var(--md-sys-color-surface-variant);
+  --color-md-on-surface-variant: var(--md-sys-color-on-surface-variant);
+  --color-md-surface-dim: var(--md-sys-color-surface-dim);
+  --color-md-surface-bright: var(--md-sys-color-surface-bright);
+  --color-md-surface-container-lowest: var(--md-sys-color-surface-container-lowest);
+  --color-md-surface-container-low: var(--md-sys-color-surface-container-low);
+  --color-md-surface-container: var(--md-sys-color-surface-container);
+  --color-md-surface-container-high: var(--md-sys-color-surface-container-high);
+  --color-md-surface-container-highest: var(--md-sys-color-surface-container-highest);
+  --color-md-outline: var(--md-sys-color-outline);
+  --color-md-outline-variant: var(--md-sys-color-outline-variant);
+  --color-md-inverse-surface: var(--md-sys-color-inverse-surface);
+  --color-md-inverse-on-surface: var(--md-sys-color-inverse-on-surface);
+  --color-md-inverse-primary: var(--md-sys-color-inverse-primary);
+
+  /* ── Material 3 Expressive Shape Scale ─────────────────────────────────── */
+  --radius-xs: var(--md-sys-shape-xs);
+  --radius-sm: var(--md-sys-shape-sm);
+  --radius-md: var(--md-sys-shape-md);
+  --radius-lg: var(--md-sys-shape-lg);
+  --radius-xl: var(--md-sys-shape-xl);
+  --radius-2xl: var(--md-sys-shape-2xl);
+  --radius-m3-xs: var(--md-sys-shape-xs);
+  --radius-m3-sm: var(--md-sys-shape-sm);
+  --radius-m3-md: var(--md-sys-shape-md);
+  --radius-m3-lg: var(--md-sys-shape-lg);
+  --radius-m3-xl: var(--md-sys-shape-xl);
+  --radius-m3-2xl: var(--md-sys-shape-2xl);
+  --radius-m3-full: var(--md-sys-shape-full);
+
+  /* ── Material 3 Elevation Shadows ──────────────────────────────────────── */
+  --shadow-m3-1: var(--md-sys-elevation-1);
+  --shadow-m3-2: var(--md-sys-elevation-2);
+  --shadow-m3-3: var(--md-sys-elevation-3);
+  --shadow-m3-4: var(--md-sys-elevation-4);
+  --shadow-m3-5: var(--md-sys-elevation-5);
+}
+
+/* ==========================================================================
+   Base Document Defaults
+   ========================================================================== */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: var(--md-sys-color-outline-variant);
+  }
+
+  html {
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--md-sys-color-primary);
+    outline-offset: 2px;
+    border-radius: var(--md-sys-shape-xs);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* ==========================================================================
+   Dual-Theme Shiki Code Highlighting & Code Block Wrappers
+   ========================================================================== */
+
+.astro-code {
+  background-color: var(--shiki-light-bg) !important;
+  color: var(--shiki-light) !important;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  padding: 1.125rem 1.25rem;
+  border-radius: var(--md-sys-shape-lg);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  overflow-x: auto;
+  tab-size: 2;
+  margin-block: 1.5rem;
+}
+
+.astro-code span {
+  color: var(--shiki-light);
+  font-style: var(--shiki-light-font-style);
+  font-weight: var(--shiki-light-font-weight);
+  text-decoration: var(--shiki-light-text-decoration);
+}
+
+html.dark .astro-code {
+  background-color: var(--shiki-dark-bg) !important;
+  color: var(--shiki-dark) !important;
+}
+
+html.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
+.astro-code code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  background: transparent !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* Enhanced code block wrapper (header bar + language pill + copy button) */
+.code-block-wrapper {
+  position: relative;
+  margin-block: 1.75rem;
+  border-radius: var(--md-sys-shape-xl);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background-color: var(--md-sys-color-surface-container-low);
+  overflow: hidden;
+  box-shadow: var(--md-sys-elevation-1);
+}
+
+.code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 1rem;
+  background-color: var(--md-sys-color-surface-container);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.code-block-wrapper .astro-code {
+  margin-block: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+/* ==========================================================================
+   Bilingual Material 3 Expressive Article Typography (`.prose-m3`)
+   ========================================================================== */
+
+.prose-m3 {
+  --tw-prose-body: var(--md-sys-color-on-surface);
+  --tw-prose-headings: var(--md-sys-color-on-surface);
+  --tw-prose-lead: var(--md-sys-color-on-surface-variant);
+  --tw-prose-links: var(--md-sys-color-primary);
+  --tw-prose-bold: var(--md-sys-color-on-surface);
+  --tw-prose-counters: var(--md-sys-color-primary);
+  --tw-prose-bullets: var(--md-sys-color-primary);
+  --tw-prose-hr: var(--md-sys-color-outline-variant);
+  --tw-prose-quotes: var(--md-sys-color-on-surface);
+  --tw-prose-quote-borders: var(--md-sys-color-primary);
+  --tw-prose-captions: var(--md-sys-color-on-surface-variant);
+  --tw-prose-code: var(--md-sys-color-primary);
+  --tw-prose-pre-code: var(--md-sys-color-on-surface);
+  --tw-prose-pre-bg: var(--md-sys-color-surface-container-low);
+  --tw-prose-th-borders: var(--md-sys-color-outline-variant);
+  --tw-prose-td-borders: var(--md-sys-color-outline-variant);
+
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  max-width: 72ch;
+}
+
+.prose-m3 :where(p):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-top: 1.25em;
+  margin-bottom: 1.25em;
+  line-height: 1.85;
+}
+
+.prose-m3 :where(h1, h2, h3, h4, h5, h6):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  font-family: var(--font-display);
+  color: var(--md-sys-color-on-surface);
+  scroll-margin-top: 6rem;
+  font-weight: 700;
+}
+
+.prose-m3 :where(h1):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  font-size: clamp(1.875rem, 3vw, 2.35rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-top: 2.25rem;
+  margin-bottom: 1rem;
+}
+
+.prose-m3 :where(h2):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  font-size: clamp(1.5rem, 2.2vw, 1.8rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  margin-top: 2.75rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.prose-m3 :where(h3):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  font-size: 1.3rem;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  margin-top: 2rem;
+  margin-bottom: 0.65rem;
+}
+
+.prose-m3 :where(h4):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  font-size: 1.1rem;
+  line-height: 1.45;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose-m3 :where(a):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  color: var(--md-sys-color-primary);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--md-sys-color-primary) 42%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition:
+    color 160ms ease,
+    text-decoration-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.prose-m3 :where(a):hover:not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  text-decoration-color: var(--md-sys-color-primary);
+}
+
+.prose-m3 :where(strong):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  color: var(--md-sys-color-on-surface);
+  font-weight: 700;
+}
+
+/* Inline code pill (never affects fenced code blocks) */
+.prose-m3 :where(:not(pre) > code):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  font-weight: 500;
+  color: var(--md-sys-color-on-primary-container);
+  background-color: color-mix(
+    in srgb,
+    var(--md-sys-color-primary-container) 55%,
+    var(--md-sys-color-surface-container-high)
+  );
+  padding: 0.16em 0.45em;
+  border-radius: var(--md-sys-shape-sm);
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 65%, transparent);
+}
+
+.prose-m3 :where(:not(pre) > code)::before,
+.prose-m3 :where(:not(pre) > code)::after {
+  content: none;
+}
+
+/* M3 Expressive Blockquote */
+.prose-m3 :where(blockquote):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-block: 1.75rem;
+  padding: 1rem 1.25rem 1rem 1.5rem;
+  border-left: 4px solid var(--md-sys-color-primary);
+  border-radius: var(--md-sys-shape-xs) var(--md-sys-shape-lg) var(--md-sys-shape-lg)
+    var(--md-sys-shape-xs);
+  background-color: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface-variant);
+  font-style: normal;
+}
+
+.prose-m3 :where(blockquote p:first-of-type)::before,
+.prose-m3 :where(blockquote p:last-of-type)::after {
+  content: none;
+}
+
+.prose-m3 :where(blockquote > :first-child) {
+  margin-top: 0;
+}
+
+.prose-m3 :where(blockquote > :last-child) {
+  margin-bottom: 0;
+}
+
+/* M3 Expressive Lists */
+.prose-m3 :where(ul, ol):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-block: 1.15em;
+  padding-left: 1.5em;
+}
+
+.prose-m3 :where(li):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-block: 0.4em;
+  line-height: 1.8;
+}
+
+.prose-m3 :where(li)::marker {
+  color: var(--md-sys-color-primary);
+  font-weight: 600;
+}
+
+/* M3 Expressive Tables */
+.prose-m3 :where(table):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  width: 100%;
+  margin-block: 1.75rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-lg);
+  overflow: hidden;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  display: block;
+  overflow-x: auto;
+}
+
+.prose-m3 :where(thead):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  background-color: var(--md-sys-color-surface-container);
+}
+
+.prose-m3 :where(th):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.prose-m3 :where(td):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  padding: 0.7rem 1rem;
+  color: var(--md-sys-color-on-surface);
+  border-bottom: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 65%, transparent);
+}
+
+.prose-m3 :where(tbody tr:last-child td):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  border-bottom: 0;
+}
+
+.prose-m3 :where(tbody tr:hover):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  background-color: var(--md-sys-color-surface-container-low);
+}
+
+/* Images, Figures, and Horizontal Rules */
+.prose-m3 :where(img):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  border-radius: var(--md-sys-shape-xl);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  margin-block: 1.75rem;
+  box-shadow: var(--md-sys-elevation-1);
+}
+
+.prose-m3 :where(figcaption):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--md-sys-color-on-surface-variant);
+  margin-top: -1rem;
+  margin-bottom: 1.75rem;
+}
+
+.prose-m3 :where(hr):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-block: 2.5rem;
+  border: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--md-sys-color-outline-variant) 15%,
+    var(--md-sys-color-outline-variant) 85%,
+    transparent 100%
+  );
+}
+
+/* ==========================================================================
+   KaTeX LaTeX Math Styling (Inline & Display Equations)
+   ========================================================================== */
+
+.katex {
+  font-size: 1.05em;
+  color: var(--md-sys-color-on-surface);
+}
+
+.katex-display {
+  margin-block: 1.75rem !important;
+  padding: 1.15rem 1.35rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-radius: var(--md-sys-shape-lg);
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.katex-display > .katex {
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Mermaid Diagram Container & Fallback Styling
+   ========================================================================== */
+
+.mermaid-diagram {
+  margin-block: 1.75rem;
+  padding: 1.5rem;
+  border-radius: var(--md-sys-shape-xl);
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  box-shadow: var(--md-sys-elevation-1);
+  overflow-x: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 4rem;
+}
+
+.mermaid-diagram svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.mermaid-diagram .mermaid-fallback {
+  width: 100%;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--md-sys-shape-md);
+  background-color: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+.mermaid-diagram .mermaid-fallback code {
+  background: transparent;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font-family: inherit;
+}
+
+/* ==========================================================================
+   Material 3 Expressive Tonal Callouts (`.md-callout`)
+   Generated by `src/plugins/remark-callouts.mjs` in both `.md` and `.mdx`
+   ========================================================================== */
+
+.md-callout {
+  --callout-bg: var(--md-sys-color-primary-container);
+  --callout-fg: var(--md-sys-color-on-primary-container);
+  --callout-accent: var(--md-sys-color-primary);
+
+  margin-block: 1.75rem;
+  padding: 1.125rem 1.35rem;
+  border-radius: var(--md-sys-shape-xl);
+  background-color: color-mix(
+    in srgb,
+    var(--callout-bg) 52%,
+    var(--md-sys-color-surface-container-low)
+  );
+  border: 1px solid
+    color-mix(in srgb, var(--callout-accent) 28%, var(--md-sys-color-outline-variant));
+  border-left: 4px solid var(--callout-accent);
+  color: var(--md-sys-color-on-surface);
+}
+
+.md-callout-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  letter-spacing: 0.01em;
+  color: var(--callout-fg);
+  margin-bottom: 0.45rem;
+}
+
+.md-callout-icon {
+  display: inline-block;
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  background-color: var(--callout-accent);
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+
+.md-callout-body {
+  font-size: 0.96875rem;
+  line-height: 1.78;
+}
+
+.md-callout-body > :first-child {
+  margin-top: 0;
+}
+
+.md-callout-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* Callout Variants + Crisp Inline SVG Mask Icons */
+.md-callout-note {
+  --callout-bg: var(--md-sys-color-primary-container);
+  --callout-fg: var(--md-sys-color-on-primary-container);
+  --callout-accent: var(--md-sys-color-primary);
+}
+
+.md-callout-note .md-callout-icon {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E");
+}
+
+.md-callout-tip {
+  --callout-bg: var(--md-callout-tip-bg);
+  --callout-fg: var(--md-callout-tip-fg);
+  --callout-accent: var(--md-callout-tip-accent);
+}
+
+.md-callout-tip .md-callout-icon {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/%3E%3Cpath d='M9 18h6'/%3E%3Cpath d='M10 22h4'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/%3E%3Cpath d='M9 18h6'/%3E%3Cpath d='M10 22h4'/%3E%3C/svg%3E");
+}
+
+.md-callout-important {
+  --callout-bg: var(--md-sys-color-tertiary-container);
+  --callout-fg: var(--md-sys-color-on-tertiary-container);
+  --callout-accent: var(--md-sys-color-tertiary);
+}
+
+.md-callout-important .md-callout-icon {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3Cpath d='M12 7v2'/%3E%3Cpath d='M12 13h.01'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3Cpath d='M12 7v2'/%3E%3Cpath d='M12 13h.01'/%3E%3C/svg%3E");
+}
+
+.md-callout-warning {
+  --callout-bg: var(--md-callout-warning-bg);
+  --callout-fg: var(--md-callout-warning-fg);
+  --callout-accent: var(--md-callout-warning-accent);
+}
+
+.md-callout-warning .md-callout-icon {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+}
+
+.md-callout-caution {
+  --callout-bg: var(--md-sys-color-error-container);
+  --callout-fg: var(--md-sys-color-on-error-container);
+  --callout-accent: var(--md-sys-color-error);
+}
+
+.md-callout-caution .md-callout-icon {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2'/%3E%3Cline x1='12' x2='12' y1='8' y2='12'/%3E%3Cline x1='12' x2='12.01' y1='16' y2='16'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2'/%3E%3Cline x1='12' x2='12' y1='8' y2='12'/%3E%3Cline x1='12' x2='12.01' y1='16' y2='16'/%3E%3C/svg%3E");
+}
