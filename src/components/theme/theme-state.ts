@@ -1,27 +1,26 @@
 import { useCallback, useSyncExternalStore } from 'react';
-import { useReducedMotion } from 'motion/react';
 import {
-  isValidPaletteId,
+  resolvePaletteId,
   themeConfig,
   type ColorMode,
-  type M3PaletteId,
+  type FluentPaletteId,
 } from '@/theme/theme.config';
 
-export const MOTION_STORAGE_KEY = 'laolarou-theme-motion';
-export const M3_THEME_CHANGE_EVENT = 'm3-theme-change';
+export const MOTION_STORAGE_KEY = themeConfig.storageKeys.motion;
+export const FLUENT_THEME_CHANGE_EVENT = 'fluent-theme-change';
 
-export interface M3ThemeChangeDetail {
+export interface FluentThemeChangeDetail {
   mode: ColorMode;
   isDark: boolean;
-  palette: M3PaletteId;
+  palette: FluentPaletteId;
   motionPaused: boolean;
 }
 
-export interface M3ThemeSnapshot extends M3ThemeChangeDetail {
+export interface FluentThemeSnapshot extends FluentThemeChangeDetail {
   mounted: boolean;
 }
 
-const SERVER_SNAPSHOT: M3ThemeSnapshot = {
+const SERVER_SNAPSHOT: FluentThemeSnapshot = {
   mode: themeConfig.defaultMode,
   isDark: false,
   palette: themeConfig.defaultPalette,
@@ -29,7 +28,7 @@ const SERVER_SNAPSHOT: M3ThemeSnapshot = {
   mounted: false,
 };
 
-let cachedSnapshot: M3ThemeSnapshot | null = null;
+let cachedSnapshot: FluentThemeSnapshot | null = null;
 
 export function isValidColorMode(value: unknown): value is ColorMode {
   return value === 'system' || value === 'light' || value === 'dark';
@@ -77,7 +76,7 @@ function readStoredColorMode(): ColorMode {
   return themeConfig.defaultMode;
 }
 
-function readDomTheme(): M3ThemeChangeDetail {
+function readDomTheme(): FluentThemeChangeDetail {
   if (typeof document === 'undefined') {
     return {
       mode: themeConfig.defaultMode,
@@ -89,13 +88,12 @@ function readDomTheme(): M3ThemeChangeDetail {
   const root = document.documentElement;
   const mode = readStoredColorMode();
   const isDark = root.classList.contains('dark');
-  const rawPalette = root.dataset.palette;
-  const palette = isValidPaletteId(rawPalette) ? rawPalette : themeConfig.defaultPalette;
+  const palette = resolvePaletteId(root.dataset.palette);
   const motionPaused = root.dataset.motion === 'reduced';
   return { mode, isDark, palette, motionPaused };
 }
 
-function getClientSnapshot(): M3ThemeSnapshot {
+function getClientSnapshot(): FluentThemeSnapshot {
   const current = readDomTheme();
   if (
     cachedSnapshot &&
@@ -116,16 +114,18 @@ function getClientSnapshot(): M3ThemeSnapshot {
   return cachedSnapshot;
 }
 
-function getServerSnapshot(): M3ThemeSnapshot {
+function getServerSnapshot(): FluentThemeSnapshot {
   return SERVER_SNAPSHOT;
 }
 
-function dispatchThemeChange(detail: M3ThemeChangeDetail): void {
+function dispatchThemeChange(detail: FluentThemeChangeDetail): void {
   if (typeof window === 'undefined') return;
-  window.dispatchEvent(new CustomEvent<M3ThemeChangeDetail>(M3_THEME_CHANGE_EVENT, { detail }));
+  window.dispatchEvent(
+    new CustomEvent<FluentThemeChangeDetail>(FLUENT_THEME_CHANGE_EVENT, { detail }),
+  );
 }
 
-export function applyM3ColorMode(mode: ColorMode): M3ThemeChangeDetail {
+export function applyFluentColorMode(mode: ColorMode): FluentThemeChangeDetail {
   const root = document.documentElement;
   const isDark = resolveIsDarkForMode(mode);
   root.dataset.colorMode = mode;
@@ -142,16 +142,17 @@ export function applyM3ColorMode(mode: ColorMode): M3ThemeChangeDetail {
   return next;
 }
 
-export function applyM3DarkMode(isDark: boolean): M3ThemeChangeDetail {
-  return applyM3ColorMode(isDark ? 'dark' : 'light');
+export function applyFluentDarkMode(isDark: boolean): FluentThemeChangeDetail {
+  return applyFluentColorMode(isDark ? 'dark' : 'light');
 }
 
-export function applyM3Palette(palette: M3PaletteId): M3ThemeChangeDetail {
+export function applyFluentPalette(palette: FluentPaletteId): FluentThemeChangeDetail {
   const root = document.documentElement;
-  root.dataset.palette = palette;
+  const resolved = resolvePaletteId(palette);
+  root.dataset.palette = resolved;
 
   try {
-    localStorage.setItem(themeConfig.storageKeys.palette, palette);
+    localStorage.setItem(themeConfig.storageKeys.palette, resolved);
   } catch {
     // Ignore storage access errors in restricted privacy contexts
   }
@@ -161,7 +162,7 @@ export function applyM3Palette(palette: M3PaletteId): M3ThemeChangeDetail {
   return next;
 }
 
-export function applyM3MotionPaused(paused: boolean): M3ThemeChangeDetail {
+export function applyFluentMotionPaused(paused: boolean): FluentThemeChangeDetail {
   const root = document.documentElement;
   if (paused) {
     root.dataset.motion = 'reduced';
@@ -205,8 +206,8 @@ function subscribeTheme(onStoreChange: () => void): () => void {
       document.documentElement.classList.toggle('dark', isDark);
     }
 
-    if (event.key === themeConfig.storageKeys.palette && isValidPaletteId(event.newValue)) {
-      document.documentElement.dataset.palette = event.newValue;
+    if (event.key === themeConfig.storageKeys.palette) {
+      document.documentElement.dataset.palette = resolvePaletteId(event.newValue);
     }
 
     if (event.key === MOTION_STORAGE_KEY) {
@@ -246,49 +247,49 @@ function subscribeTheme(onStoreChange: () => void): () => void {
     onStoreChange();
   };
 
-  window.addEventListener(M3_THEME_CHANGE_EVENT, handleThemeChange);
+  window.addEventListener(FLUENT_THEME_CHANGE_EVENT, handleThemeChange);
   window.addEventListener('storage', handleStorage);
   mediaQuery.addEventListener('change', handleMediaChange);
 
   return () => {
-    window.removeEventListener(M3_THEME_CHANGE_EVENT, handleThemeChange);
+    window.removeEventListener(FLUENT_THEME_CHANGE_EVENT, handleThemeChange);
     window.removeEventListener('storage', handleStorage);
     mediaQuery.removeEventListener('change', handleMediaChange);
   };
 }
 
-export function useM3Theme() {
+export function useFluentTheme() {
   const snapshot = useSyncExternalStore(subscribeTheme, getClientSnapshot, getServerSnapshot);
 
   const setColorMode = useCallback((mode: ColorMode) => {
-    applyM3ColorMode(mode);
+    applyFluentColorMode(mode);
   }, []);
 
   const cycleColorMode = useCallback(() => {
     const current = readDomTheme();
-    applyM3ColorMode(getNextColorMode(current.mode));
+    applyFluentColorMode(getNextColorMode(current.mode));
   }, []);
 
   const setDarkMode = useCallback((isDark: boolean) => {
-    applyM3DarkMode(isDark);
+    applyFluentDarkMode(isDark);
   }, []);
 
   const toggleDarkMode = useCallback(() => {
     const current = readDomTheme();
-    applyM3DarkMode(!current.isDark);
+    applyFluentDarkMode(!current.isDark);
   }, []);
 
-  const setPalette = useCallback((palette: M3PaletteId) => {
-    applyM3Palette(palette);
+  const setPalette = useCallback((palette: FluentPaletteId) => {
+    applyFluentPalette(palette);
   }, []);
 
   const setMotionPaused = useCallback((paused: boolean) => {
-    applyM3MotionPaused(paused);
+    applyFluentMotionPaused(paused);
   }, []);
 
   const toggleMotionPaused = useCallback(() => {
     const current = readDomTheme();
-    applyM3MotionPaused(!current.motionPaused);
+    applyFluentMotionPaused(!current.motionPaused);
   }, []);
 
   return {
@@ -307,12 +308,38 @@ export function useM3Theme() {
   };
 }
 
+function subscribeOsReducedMotion(onChange: () => void): () => void {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return () => {};
+  }
+  const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  mq.addEventListener('change', onChange);
+  return () => {
+    mq.removeEventListener('change', onChange);
+  };
+}
+
+function getOsReducedMotionSnapshot(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return false;
+  }
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function getOsReducedMotionServerSnapshot(): boolean {
+  return false;
+}
+
 /**
  * Combines the OS `prefers-reduced-motion` media preference with the user's
- * Material 3 Expressive Rail Pause/Play Animations toggle (`data-motion="reduced"`).
+ * Fluent 2 Navigation Rail Pause/Play Animations toggle (`data-motion="reduced"`).
  */
-export function useM3ReducedMotion(): boolean {
-  const osReduced = useReducedMotion();
-  const { motionPaused } = useM3Theme();
-  return Boolean(osReduced) || motionPaused;
+export function useFluentReducedMotion(): boolean {
+  const osReduced = useSyncExternalStore(
+    subscribeOsReducedMotion,
+    getOsReducedMotionSnapshot,
+    getOsReducedMotionServerSnapshot,
+  );
+  const { motionPaused } = useFluentTheme();
+  return osReduced || motionPaused;
 }

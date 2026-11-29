@@ -1,0 +1,34 @@
+---
+import {
+  getAllTags,
+  getPostsByTag,
+  getPublishedPosts,
+  type BlogPost,
+  type TagSummary,
+} from '@/lib/posts';
+import TagDetailView from '@/views/TagDetailView.astro';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  const allTags = getAllTags(posts);
+
+  return allTags.map((tagSummary) => ({
+    params: { tag: tagSummary.slug },
+    props: {
+      tagSummary,
+      posts: getPostsByTag(posts, tagSummary.slug),
+      allTags,
+    },
+  }));
+}
+
+interface Props {
+  tagSummary: TagSummary;
+  posts: BlogPost[];
+  allTags: TagSummary[];
+}
+
+const { tagSummary, posts, allTags } = Astro.props;
+---
+
+<TagDetailView locale="zh" tagSummary={tagSummary} posts={posts} allTags={allTags} />

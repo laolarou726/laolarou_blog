@@ -1,10 +1,6 @@
 ---
-import { render } from 'astro:content';
-
-import { TableOfContents } from '@/components/blog/TableOfContents';
-import PostLayout from '@/layouts/PostLayout.astro';
-import { extractFrontmatterMeta } from '@/lib/post-cards';
 import { getAdjacentPosts, getPublishedPosts, type BlogPost } from '@/lib/posts';
+import PostDetailView from '@/views/PostDetailView.astro';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -25,19 +21,6 @@ interface Props {
 }
 
 const { post, prevPost, nextPost } = Astro.props;
-const { Content, headings, remarkPluginFrontmatter } = await render(post);
-const { readingTime, wordCount } = extractFrontmatterMeta(remarkPluginFrontmatter);
 ---
 
-<PostLayout
-  post={post}
-  headings={headings}
-  readingTime={readingTime}
-  wordCount={wordCount}
-  prevPost={prevPost}
-  nextPost={nextPost}
->
-  <TableOfContents slot="toc" client:idle headings={headings} variant="sidebar" className="static" />
-  <TableOfContents slot="toc-mobile" client:idle headings={headings} variant="mobile" />
-  <Content />
-</PostLayout>
+<PostDetailView locale="en" post={post} prevPost={prevPost} nextPost={nextPost} />

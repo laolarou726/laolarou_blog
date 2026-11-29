@@ -1,6 +1,6 @@
 ---
 title: 'Technical Writing with Pure Markdown: LaTeX Math, Mermaid Diagrams & Callouts'
-description: 'A practical showcase of KaTeX equations, three dynamic theme-aware Mermaid diagrams, all five GitHub-style callouts, tables, and syntax-highlighted TypeScript & Python code — authored entirely in pure .md.'
+description: 'A practical showcase of KaTeX equations, three dynamic theme-aware Mermaid diagrams, all five GitHub-style Fluent 2 MessageBar callouts, tables, and syntax-highlighted TypeScript & Python code — authored entirely in pure .md.'
 pubDate: 2026-11-22
 tags: ['LaTeX', 'Mermaid', 'Markdown', 'Algorithms']
 category: 'Engineering'
@@ -49,7 +49,7 @@ $$
 
 ### Damped Harmonic Oscillator ODE
 
-The physics behind our Material 3 Expressive springs obeys the classic linear second-order damped harmonic oscillator differential equation with mass $m$, damping coefficient $c$, and stiffness $k$:
+Classical mechanical animation and physical simulations model elastic motion using the linear second-order damped harmonic oscillator differential equation with mass $m$, damping coefficient $c$, and stiffness $k$:
 
 $$
 m\frac{d^2 x}{dt^2} + c\frac{dx}{dt} + kx = 0
@@ -72,7 +72,7 @@ $$
 
 ## Dynamic Theme-Aware Mermaid Diagrams
 
-Every fenced `mermaid` code block is transformed at build time into a clean container that bypasses Shiki syntax highlighting. On the client, Mermaid loads lazily only on pages containing diagrams, reads the active `--md-sys-color-*` CSS custom properties, and re-renders automatically whenever you toggle Light/Dark mode or switch palettes.
+Every fenced `mermaid` code block is transformed at build time into a clean container that bypasses Shiki syntax highlighting. On the client, Mermaid loads lazily only on pages containing diagrams, reads the active `--fluent-*` CSS custom properties, and re-renders automatically whenever you toggle Light/Dark mode or switch Fluent 2 brand palettes.
 
 ### 1. Content Build Pipeline (`flowchart LR`)
 
@@ -96,11 +96,11 @@ sequenceDiagram
   participant Root as HTML Document Root
   participant Mermaid as Mermaid Client Runtime
 
-  Reader->>Controls: Switch Light/Dark or M3 Palette
+  Reader->>Controls: Switch Light/Dark or Fluent 2 Palette
   Controls->>Root: Update .dark class & data-palette attribute
   Controls->>Root: Persist choice in localStorage
-  Controls-->>Mermaid: Dispatch m3-theme-change event
-  Mermaid->>Root: Read computed --md-sys-color-* CSS variables
+  Controls-->>Mermaid: Dispatch fluent-theme-change event
+  Mermaid->>Root: Read computed --fluent-* CSS variables
   Mermaid->>Mermaid: Re-initialize themeVariables & render SVG
   Mermaid-->>Reader: Crisp, palette-matched vector diagram
 ```
@@ -120,9 +120,9 @@ stateDiagram-v2
   Published --> [*]
 ```
 
-## Five Material 3 Tonal Callouts
+## Five Fluent Design 2 MessageBar Callouts
 
-Our custom `remark-callouts` plugin recognizes standard GitHub alert blockquotes in both `.md` and `.mdx`, mapping each severity level to accessible Material 3 Expressive container colors that stay legible across all four palettes and dark mode.
+Our custom `remark-callouts` plugin recognizes standard GitHub alert blockquotes in both `.md` and `.mdx`, mapping each severity level to authentic **Fluent Design 2 MessageBar** status surfaces (with `1px` status borders and `3px` left accent bars) that stay legible across all five brand presets and dark mode.
 
 > [!NOTE]
 > Use `NOTE` callouts for helpful background context, architectural rationales, or side remarks that enrich a section without interrupting the main narrative flow.
@@ -145,7 +145,7 @@ Our custom `remark-callouts` plugin recognizes standard GitHub alert blockquotes
 | --- | --- | --- | --- |
 | LaTeX Math (KaTeX) | Full support | Full support | Identical `remark-math` + `rehype-katex` pipeline |
 | Mermaid Diagrams | Full support | Full support | Dynamic theme-aware SVG rendering via `remark-mermaid` |
-| GitHub-Style Callouts | Full support | Full support | All 5 types plus custom titles via `remark-callouts` |
+| GitHub-Style Callouts | Full support | Full support | All 5 MessageBar types plus custom titles via `remark-callouts` |
 | Syntax Highlighting | Shiki dual-theme | Shiki dual-theme | Zero runtime JS, automatic Light/Dark token colors |
 | Embedded React Islands | Not needed | Supported (`client:*`) | Best reserved for interactive labs and live playgrounds |
 | Editor Portability | Universal | MDX-aware tooling | Prefer `.md` unless interactive JSX adds clear value |

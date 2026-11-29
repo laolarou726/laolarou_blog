@@ -1,0 +1,11 @@
+---
+export interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<div data-scroll-reveal class:list={['fluent-scroll-reveal', className]}>
+  <slot />
+</div>

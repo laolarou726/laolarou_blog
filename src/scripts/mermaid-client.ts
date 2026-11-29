@@ -1,16 +1,19 @@
 type MermaidApi = (typeof import('mermaid'))['default'];
 
 let mermaidApi: MermaidApi | null = null;
+let mermaidImportPromise: Promise<MermaidApi> | null = null;
 let listenersBound = false;
 let renderCounter = 0;
 let renderEpoch = 0;
 let lastThemeSignature = '';
 let pendingTimer: number | null = null;
+let diagramObserver: IntersectionObserver | null = null;
+let initializedSignature = '';
 
 function getThemeSignature(): string {
   const root = document.documentElement;
   const isDark = root.classList.contains('dark') ? 'dark' : 'light';
-  const palette = root.dataset.palette ?? 'expressive-indigo';
+  const palette = root.dataset.palette ?? 'fluent-blue';
   return `${isDark}|${palette}`;
 }
 
@@ -23,110 +26,86 @@ function buildMermaidThemeVariables() {
   const styles = getComputedStyle(document.documentElement);
   const isDark = document.documentElement.classList.contains('dark');
 
-  const primary = readVar(styles, '--md-sys-color-primary', isDark ? '#c3bfff' : '#4f46c5');
-  const primaryContainer = readVar(
+  const brandBg2 = readVar(styles, '--fluent-brand-bg-2', isDark ? '#0f2942' : '#ebf3fc');
+  const brandFg2 = readVar(styles, '--fluent-brand-fg-2', isDark ? '#77b7f7' : '#115ea3');
+  const brandStroke1 = readVar(styles, '--fluent-brand-stroke-1', isDark ? '#479ef5' : '#0f6cbd');
+  const bg1 = readVar(styles, '--fluent-bg-1', isDark ? '#292929' : '#ffffff');
+  const bg2 = readVar(styles, '--fluent-bg-2', isDark ? '#1f1f1f' : '#fafafa');
+  const bg3 = readVar(styles, '--fluent-bg-3', isDark ? '#141414' : '#f5f5f5');
+  const fg1 = readVar(styles, '--fluent-fg-1', isDark ? '#ffffff' : '#242424');
+  const fg2 = readVar(styles, '--fluent-fg-2', isDark ? '#d6d6d6' : '#424242');
+  const stroke1 = readVar(styles, '--fluent-stroke-1', isDark ? '#666666' : '#d1d1d1');
+  const stroke2 = readVar(styles, '--fluent-stroke-2', isDark ? '#525252' : '#e0e0e0');
+  const strokeAccessible = readVar(
     styles,
-    '--md-sys-color-primary-container',
-    isDark ? '#362ca9' : '#e3dfff',
+    '--fluent-stroke-accessible',
+    isDark ? '#adadad' : '#616161',
   );
-  const onPrimaryContainer = readVar(
+  const importantBg = readVar(
     styles,
-    '--md-sys-color-on-primary-container',
-    isDark ? '#e3dfff' : '#140866',
+    '--fluent-status-important-bg',
+    isDark ? '#231438' : '#f5f1fc',
   );
-  const secondaryContainer = readVar(
+  const importantFg = readVar(
     styles,
-    '--md-sys-color-secondary-container',
-    isDark ? '#46405a' : '#e3dbfa',
+    '--fluent-status-important-fg',
+    isDark ? '#d5c2f2' : '#5c2e91',
   );
-  const onSecondaryContainer = readVar(
+  const importantBorder = readVar(
     styles,
-    '--md-sys-color-on-secondary-container',
-    isDark ? '#e3dbfa' : '#1a152d',
+    '--fluent-status-important-border',
+    isDark ? '#7719aa' : '#cfc0ec',
   );
-  const tertiaryContainer = readVar(
-    styles,
-    '--md-sys-color-tertiary-container',
-    isDark ? '#792348' : '#ffd9e5',
-  );
-  const onTertiaryContainer = readVar(
-    styles,
-    '--md-sys-color-on-tertiary-container',
-    isDark ? '#ffd9e5' : '#3d031e',
-  );
-  const surface = readVar(styles, '--md-sys-color-surface', isDark ? '#13121a' : '#fcf8ff');
-  const surfaceContainer = readVar(
-    styles,
-    '--md-sys-color-surface-container',
-    isDark ? '#201e28' : '#f0ecf5',
-  );
-  const surfaceContainerLow = readVar(
-    styles,
-    '--md-sys-color-surface-container-low',
-    isDark ? '#1b1a23' : '#f6f2fa',
-  );
-  const onSurface = readVar(styles, '--md-sys-color-on-surface', isDark ? '#e6e1ed' : '#1b1b23');
-  const onSurfaceVariant = readVar(
-    styles,
-    '--md-sys-color-on-surface-variant',
-    isDark ? '#c8c4d4' : '#474554',
-  );
-  const outline = readVar(styles, '--md-sys-color-outline', isDark ? '#928e9e' : '#787585');
-  const outlineVariant = readVar(
-    styles,
-    '--md-sys-color-outline-variant',
-    isDark ? '#474554' : '#c8c4d4',
-  );
-  const fontFamily = readVar(styles, '--font-sans', 'system-ui, sans-serif');
+  const fontFamily = readVar(styles, '--font-sans', 'Segoe UI, system-ui, sans-serif');
 
   return {
     darkMode: isDark,
     fontFamily,
     fontSize: '14px',
     background: 'transparent',
-    primaryColor: primaryContainer,
-    primaryTextColor: onPrimaryContainer,
-    primaryBorderColor: primary,
-    secondaryColor: secondaryContainer,
-    secondaryTextColor: onSecondaryContainer,
-    secondaryBorderColor: outline,
-    tertiaryColor: tertiaryContainer,
-    tertiaryTextColor: onTertiaryContainer,
-    tertiaryBorderColor: outlineVariant,
-    mainBkg: primaryContainer,
-    nodeBkg: primaryContainer,
-    nodeBorder: primary,
-    nodeTextColor: onPrimaryContainer,
-    clusterBkg: surfaceContainer,
-    clusterBorder: outlineVariant,
-    defaultLinkColor: outline,
-    lineColor: outline,
-    textColor: onSurface,
-    titleColor: onSurface,
-    edgeLabelBackground: surfaceContainerLow,
-    actorBkg: primaryContainer,
-    actorBorder: primary,
-    actorTextColor: onPrimaryContainer,
-    actorLineColor: outline,
-    signalColor: onSurface,
-    signalTextColor: onSurface,
-    labelBoxBkgColor: secondaryContainer,
-    labelBoxBorderColor: outline,
-    labelTextColor: onSecondaryContainer,
-    loopTextColor: onSurfaceVariant,
-    noteBkgColor: tertiaryContainer,
-    noteTextColor: onTertiaryContainer,
-    noteBorderColor: outlineVariant,
-    activationBkgColor: secondaryContainer,
-    activationBorderColor: primary,
-    stateBkg: primaryContainer,
-    stateLabelColor: onPrimaryContainer,
-    transitionColor: outline,
-    transitionLabelColor: onSurface,
-    cScale0: primaryContainer,
-    cScale1: secondaryContainer,
-    cScale2: tertiaryContainer,
-    cScale3: surface,
+    primaryColor: brandBg2,
+    primaryTextColor: brandFg2,
+    primaryBorderColor: brandStroke1,
+    secondaryColor: bg2,
+    secondaryTextColor: fg1,
+    secondaryBorderColor: stroke1,
+    tertiaryColor: importantBg,
+    tertiaryTextColor: importantFg,
+    tertiaryBorderColor: importantBorder,
+    mainBkg: brandBg2,
+    nodeBkg: brandBg2,
+    nodeBorder: brandStroke1,
+    nodeTextColor: brandFg2,
+    clusterBkg: bg2,
+    clusterBorder: stroke2,
+    defaultLinkColor: strokeAccessible,
+    lineColor: strokeAccessible,
+    textColor: fg1,
+    titleColor: fg1,
+    edgeLabelBackground: bg1,
+    actorBkg: brandBg2,
+    actorBorder: brandStroke1,
+    actorTextColor: brandFg2,
+    actorLineColor: strokeAccessible,
+    signalColor: fg1,
+    signalTextColor: fg1,
+    labelBoxBkgColor: bg3,
+    labelBoxBorderColor: stroke1,
+    labelTextColor: fg1,
+    loopTextColor: fg2,
+    noteBkgColor: importantBg,
+    noteTextColor: importantFg,
+    noteBorderColor: importantBorder,
+    activationBkgColor: bg3,
+    activationBorderColor: brandStroke1,
+    stateBkg: brandBg2,
+    stateLabelColor: brandFg2,
+    transitionColor: strokeAccessible,
+    transitionLabelColor: fg1,
+    cScale0: brandBg2,
+    cScale1: bg3,
+    cScale2: importantBg,
+    cScale3: bg1,
   };
 }
 
@@ -136,21 +115,28 @@ const COPY_ICON_SVG =
 const CHECK_ICON_SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 
+const REST_COPY_CLASSES = ['border-fluent-stroke-1', 'bg-fluent-bg-1', 'text-fluent-fg-2'];
+const COPIED_CLASSES = [
+  'border-fluent-brand-stroke-2',
+  'bg-fluent-brand-bg-2',
+  'text-fluent-brand-fg-2',
+];
+
 function createMermaidHeader(source: string): HTMLDivElement {
   const header = document.createElement('div');
   header.className =
-    'mermaid-diagram-header mb-4 flex w-full items-center justify-between gap-3 border-b border-outline-variant/60 pb-3';
+    'mermaid-diagram-header mb-4 flex w-full items-center justify-between gap-3 border-b border-fluent-stroke-2 pb-3';
 
   const badge = document.createElement('span');
   badge.className =
-    'inline-flex items-center gap-1.5 rounded-full bg-secondary-container px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-wide text-on-secondary-container';
+    'inline-flex items-center gap-1.5 rounded-fluent-md border border-fluent-brand-stroke-2 bg-fluent-brand-bg-2 px-2 py-0.5 font-mono text-[11px] font-semibold tracking-wide text-fluent-brand-fg-2';
   badge.textContent = 'Mermaid';
 
   const copyButton = document.createElement('button');
   copyButton.type = 'button';
-  copyButton.setAttribute('aria-label', 'Copy Mermaid source');
+  copyButton.setAttribute('aria-label', 'Copy Source (Mermaid)');
   copyButton.className =
-    'inline-flex items-center gap-1.5 rounded-full border border-outline-variant/70 bg-surface-container px-2.5 py-1 font-mono text-[11px] font-medium text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface cursor-pointer';
+    'inline-flex items-center gap-1.5 rounded-fluent-md border border-fluent-stroke-1 bg-fluent-bg-1 px-2.5 py-1 font-mono text-[11px] font-medium text-fluent-fg-2 shadow-fluent-2 transition-colors hover:border-fluent-stroke-1-hover hover:bg-fluent-bg-1-hover hover:text-fluent-fg-1 active:bg-fluent-bg-1-pressed cursor-pointer';
 
   const iconHolder = document.createElement('span');
   iconHolder.className = 'inline-flex items-center';
@@ -168,11 +154,8 @@ function createMermaidHeader(source: string): HTMLDivElement {
         await navigator.clipboard.writeText(source);
         iconHolder.innerHTML = CHECK_ICON_SVG;
         labelHolder.textContent = 'Copied';
-        copyButton.classList.add(
-          'bg-primary-container',
-          'text-on-primary-container',
-          'border-primary/40',
-        );
+        copyButton.classList.remove(...REST_COPY_CLASSES);
+        copyButton.classList.add(...COPIED_CLASSES);
 
         if (resetTimer !== null) {
           window.clearTimeout(resetTimer);
@@ -180,11 +163,8 @@ function createMermaidHeader(source: string): HTMLDivElement {
         resetTimer = window.setTimeout(() => {
           iconHolder.innerHTML = COPY_ICON_SVG;
           labelHolder.textContent = 'Copy Source';
-          copyButton.classList.remove(
-            'bg-primary-container',
-            'text-on-primary-container',
-            'border-primary/40',
-          );
+          copyButton.classList.remove(...COPIED_CLASSES);
+          copyButton.classList.add(...REST_COPY_CLASSES);
           resetTimer = null;
         }, 1800);
       } catch {
@@ -207,25 +187,36 @@ function decodeMermaidSource(element: HTMLElement): string {
   }
 }
 
-async function renderAllMermaidDiagrams(force = false): Promise<void> {
-  const containers = Array.from(
-    document.querySelectorAll<HTMLElement>('.mermaid-diagram[data-mermaid]'),
-  );
-  if (containers.length === 0) return;
+async function loadMermaid(): Promise<MermaidApi> {
+  if (mermaidApi) return mermaidApi;
+  if (!mermaidImportPromise) {
+    mermaidImportPromise = import('mermaid').then((mod) => {
+      mermaidApi = mod.default;
+      return mermaidApi;
+    });
+  }
+  return mermaidImportPromise;
+}
+
+function yieldToMain(): Promise<void> {
+  return new Promise((resolve) => {
+    window.setTimeout(resolve, 0);
+  });
+}
+
+async function renderMermaidDiagrams(targets: HTMLElement[], force = false): Promise<void> {
+  if (targets.length === 0) return;
 
   const signature = getThemeSignature();
   const themeChanged = signature !== lastThemeSignature;
-  const targets =
+  const toRender =
     force || themeChanged
-      ? containers
-      : containers.filter((el) => el.dataset.mermaidRendered !== signature);
+      ? targets
+      : targets.filter((el) => el.dataset.mermaidRendered !== signature);
 
-  if (targets.length === 0) return;
+  if (toRender.length === 0) return;
 
-  if (!mermaidApi) {
-    const mod = await import('mermaid');
-    mermaidApi = mod.default;
-  }
+  const api = await loadMermaid();
 
   // Wait briefly for webfonts so Mermaid measures node label widths accurately
   if (typeof document !== 'undefined' && 'fonts' in document) {
@@ -240,30 +231,33 @@ async function renderAllMermaidDiagrams(force = false): Promise<void> {
   }
 
   const currentEpoch = ++renderEpoch;
-  const themeVariables = buildMermaidThemeVariables();
+  if (signature !== initializedSignature) {
+    const themeVariables = buildMermaidThemeVariables();
+    api.initialize({
+      startOnLoad: false,
+      securityLevel: 'loose',
+      theme: 'base',
+      themeVariables,
+      flowchart: {
+        htmlLabels: true,
+        padding: 14,
+      },
+    });
+    initializedSignature = signature;
+  }
 
-  mermaidApi.initialize({
-    startOnLoad: false,
-    securityLevel: 'loose',
-    theme: 'base',
-    themeVariables,
-    flowchart: {
-      htmlLabels: true,
-      padding: 14,
-    },
-  });
-
-  for (const container of targets) {
-    if (currentEpoch !== renderEpoch) return;
+  for (let idx = 0; idx < toRender.length; idx += 1) {
+    const container = toRender[idx];
+    if (!container || currentEpoch !== renderEpoch) return;
 
     container.classList.add('not-prose');
     const source = decodeMermaidSource(container).trim();
     if (!source) continue;
 
-    const diagramId = `m3-mermaid-${++renderCounter}`;
+    const diagramId = `fluent-mermaid-${++renderCounter}`;
 
     try {
-      const { svg, bindFunctions } = await mermaidApi.render(diagramId, source);
+      const { svg, bindFunctions } = await api.render(diagramId, source);
       if (currentEpoch !== renderEpoch) return;
 
       container.replaceChildren();
@@ -290,6 +284,10 @@ async function renderAllMermaidDiagrams(force = false): Promise<void> {
       pre.append(code);
       container.append(pre);
     }
+
+    if (idx < toRender.length - 1) {
+      await yieldToMain();
+    }
   }
 
   if (currentEpoch === renderEpoch) {
@@ -304,12 +302,21 @@ function scheduleRerender(): void {
   pendingTimer = window.setTimeout(() => {
     pendingTimer = null;
     const signature = getThemeSignature();
-    const hasUnrendered = Array.from(
-      document.querySelectorAll<HTMLElement>('.mermaid-diagram[data-mermaid]'),
-    ).some((el) => el.dataset.mermaidRendered !== signature);
+    if (signature === lastThemeSignature) return;
 
-    if (signature !== lastThemeSignature || hasUnrendered) {
-      void renderAllMermaidDiagrams(signature !== lastThemeSignature);
+    // Only re-render diagrams that were already rendered; offscreen diagrams
+    // will pick up the active theme when scrolled into view.
+    const renderedTargets = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        '.mermaid-diagram[data-mermaid][data-mermaid-rendered]',
+      ),
+    ).filter((el) => el.dataset.mermaidRendered !== signature);
+
+    if (renderedTargets.length > 0) {
+      void renderMermaidDiagrams(renderedTargets, true);
+    } else {
+      lastThemeSignature = signature;
+      initializedSignature = '';
     }
   }, 45);
 }
@@ -318,7 +325,7 @@ function bindThemeListenersOnce(): void {
   if (listenersBound) return;
   listenersBound = true;
 
-  window.addEventListener('m3-theme-change', scheduleRerender);
+  window.addEventListener('fluent-theme-change', scheduleRerender);
 
   const observer = new MutationObserver((mutations) => {
     for (const mutation of mutations) {
@@ -340,9 +347,60 @@ function bindThemeListenersOnce(): void {
 
 export async function initMermaidDiagrams(): Promise<void> {
   if (typeof document === 'undefined') return;
-  const containers = document.querySelectorAll<HTMLElement>('.mermaid-diagram[data-mermaid]');
+  const containers = Array.from(
+    document.querySelectorAll<HTMLElement>('.mermaid-diagram[data-mermaid]'),
+  );
   if (containers.length === 0) return;
 
   bindThemeListenersOnce();
-  await renderAllMermaidDiagrams(false);
+  lastThemeSignature = getThemeSignature();
+
+  diagramObserver?.disconnect();
+  diagramObserver = null;
+
+  if (typeof IntersectionObserver === 'undefined') {
+    await renderMermaidDiagrams(containers, false);
+    return;
+  }
+
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  const immediate: HTMLElement[] = [];
+  const deferred: HTMLElement[] = [];
+
+  for (const el of containers) {
+    const rect = el.getBoundingClientRect();
+    if (rect.top <= vh + 250 && rect.bottom >= -250) {
+      immediate.push(el);
+    } else {
+      deferred.push(el);
+    }
+  }
+
+  if (immediate.length > 0) {
+    void renderMermaidDiagrams(immediate, false);
+  }
+
+  if (deferred.length > 0) {
+    diagramObserver = new IntersectionObserver(
+      (entries, obs) => {
+        const visible: HTMLElement[] = [];
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const target = entry.target;
+          if (target instanceof HTMLElement) {
+            visible.push(target);
+          }
+          obs.unobserve(entry.target);
+        }
+        if (visible.length > 0) {
+          void renderMermaidDiagrams(visible, false);
+        }
+      },
+      { rootMargin: '250px 0px', threshold: 0.01 },
+    );
+
+    for (const el of deferred) {
+      diagramObserver.observe(el);
+    }
+  }
 }

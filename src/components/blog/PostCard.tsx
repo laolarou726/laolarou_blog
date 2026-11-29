@@ -1,89 +1,89 @@
-import { ArrowUpRight, Calendar, Clock, Sparkles } from 'lucide-react';
-import { motion } from 'motion/react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
-import { Clover4, Scallop12 } from '@/components/motion/M3Shapes';
-import { useM3ReducedMotion } from '@/components/theme/theme-state';
+import {
+  DEFAULT_LOCALE,
+  formatDate,
+  formatReadingTime,
+  getMessages,
+  localizePath,
+  parseReadingTimeMinutes,
+  type Locale,
+  type Messages,
+} from '@/i18n';
 import { cn } from '@/lib/utils';
-import { getM3Spring } from '@/theme/motion';
 
 import { slugifyTag } from './slugify';
 import type { PostCardItem, PostLang } from './types';
 
 export interface PostCardProps {
-  post: PostCardItem;
+  post: PostCardItem & { coverImage?: string | undefined };
   variant?: 'default' | 'featured' | 'compact';
+  locale?: Locale;
   className?: string;
 }
 
-function getLangBadge(lang: PostLang): { label: string; className: string } {
-  switch (lang) {
-    case 'zh':
-      return {
-        label: '中文',
-        className: 'bg-secondary-container text-on-secondary-container',
-      };
-    case 'bilingual':
-      return {
-        label: 'EN·中',
-        className: 'bg-tertiary-container text-on-tertiary-container',
-      };
-    default:
-      return {
-        label: 'EN',
-        className: 'bg-secondary-container text-on-secondary-container',
-      };
-  }
+function getQuietLangLabel(lang: PostLang, locale: Locale, messages: Messages): string | null {
+  if (lang === 'bilingual') return messages.posts.langBilingual;
+  if (locale === 'en' && lang === 'zh') return messages.posts.langZh;
+  if (locale === 'zh' && lang === 'en') return messages.posts.langEn;
+  return null;
 }
 
-export function PostCard({ post, variant = 'default', className }: PostCardProps) {
-  const reduced = useM3ReducedMotion();
-  const langBadge = getLangBadge(post.lang);
-  const springTransition = reduced ? { duration: 0 } : getM3Spring('fastSpatial');
+export function PostCard({
+  post,
+  variant = 'default',
+  locale = DEFAULT_LOCALE,
+  className,
+}: PostCardProps) {
+  const messages = getMessages(locale);
+  const quietLang = getQuietLangLabel(post.lang, locale, messages);
+  const postHref = localizePath(post.slug ? `/posts/${post.slug}` : post.url, locale);
+  const localizedDate = formatDate(post.pubDate, locale);
+  const localizedReadingTime = formatReadingTime(
+    post.readingTimeMinutes ?? parseReadingTimeMinutes(post.readingTime),
+    locale,
+  );
+  const coverImage =
+    typeof post.coverImage === 'string' && post.coverImage.trim().length > 0
+      ? post.coverImage.trim()
+      : undefined;
 
   if (variant === 'compact') {
     return (
-      <motion.article
-        whileHover={reduced ? undefined : { y: -2, scale: 1.004, borderRadius: '18px' }}
-        whileTap={reduced ? undefined : { y: 0, scale: 0.99, borderRadius: '14px' }}
-        transition={springTransition}
+      <article
+        data-fluent-reveal=""
         className={cn(
-          'group relative flex items-center justify-between gap-4 rounded-[24px] border border-outline-variant/65 bg-surface-container-low px-5 py-4 shadow-m3-1 transition-colors duration-200 hover:border-primary/40 hover:bg-surface-container hover:shadow-m3-2 focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 focus-within:ring-offset-surface sm:px-6',
+          'fluent-acrylic-card fluent-card-lift fluent-card-lift-subtle fluent-reveal group relative flex items-center justify-between gap-4 overflow-hidden rounded-fluent-xl px-5 py-4 focus-within:ring-2 focus-within:ring-fluent-brand-stroke-1 sm:px-6',
           className,
         )}
       >
         <div className="min-w-0 flex-1 space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-on-surface-variant">
-            <span
-              className={cn(
-                'inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold tracking-wide',
-                langBadge.className,
-              )}
-            >
-              {langBadge.label}
-            </span>
-            <time dateTime={post.pubDate} className="inline-flex items-center gap-1 font-medium">
-              <Calendar className="h-3 w-3 opacity-75" aria-hidden="true" />
-              {post.formattedDate}
-            </time>
-            <span aria-hidden="true" className="opacity-45">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-fluent-fg-3">
+            <time dateTime={post.pubDate}>{localizedDate}</time>
+            <span aria-hidden="true" className="text-fluent-stroke-1">
               ·
             </span>
-            <span className="inline-flex items-center gap-1 font-medium">
-              <Clock className="h-3 w-3 opacity-75" aria-hidden="true" />
-              {post.readingTime}
-            </span>
+            <span>{localizedReadingTime}</span>
+            {quietLang ? (
+              <>
+                <span aria-hidden="true" className="text-fluent-stroke-1">
+                  ·
+                </span>
+                <span className="text-fluent-fg-4">{quietLang}</span>
+              </>
+            ) : null}
           </div>
 
-          <h3 className="font-display text-base font-bold tracking-tight text-on-surface transition-colors group-hover:text-primary sm:text-lg">
+          <h3 className="font-display text-base font-semibold tracking-tight text-fluent-fg-1 transition-colors duration-150 group-hover:text-fluent-brand-fg-1 sm:text-lg">
             <a
-              href={post.url}
+              href={postHref}
               className="after:absolute after:inset-0 after:z-0 after:content-[''] focus-visible:outline-none"
             >
               {post.title}
             </a>
           </h3>
 
-          <p className="line-clamp-1 text-sm text-on-surface-variant">{post.description}</p>
+          <p className="line-clamp-1 text-sm text-fluent-fg-2">{post.description}</p>
 
           {post.tags.length > 0 ? (
             <div className="flex flex-wrap items-center gap-1.5 pt-1">
@@ -92,8 +92,8 @@ export function PostCard({ post, variant = 'default', className }: PostCardProps
                 return (
                   <a
                     key={tag}
-                    href={`/tags/${slug}`}
-                    className="relative z-10 inline-flex items-center rounded-full bg-surface-container-highest/80 px-2.5 py-0.5 text-[11px] font-medium text-on-surface-variant transition-colors hover:bg-primary-container hover:text-on-primary-container"
+                    href={localizePath(`/tags/${slug}`, locale)}
+                    className="fluent-acrylic-thin relative z-10 inline-flex items-center rounded-fluent-md px-2 py-0.5 text-[11px] font-medium text-fluent-fg-3 transition-colors duration-150 hover:border-fluent-brand-stroke-2 hover:text-fluent-brand-fg-1"
                   >
                     #{tag}
                   </a>
@@ -103,200 +103,197 @@ export function PostCard({ post, variant = 'default', className }: PostCardProps
           ) : null}
         </div>
 
-        <span
+        <ArrowUpRight
           aria-hidden="true"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-container-highest text-on-surface-variant transition-all duration-200 group-hover:bg-primary group-hover:text-on-primary"
-        >
-          <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </span>
-      </motion.article>
+          className="h-4 w-4 shrink-0 text-fluent-fg-3 transition-[color,transform] duration-150 ease-fluent-easy-ease group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fluent-brand-fg-1"
+        />
+      </article>
     );
   }
 
   if (variant === 'featured') {
     return (
-      <motion.article
-        whileHover={reduced ? undefined : { y: -4, scale: 1.005, borderRadius: '24px' }}
-        whileTap={reduced ? undefined : { y: 0, scale: 0.992, borderRadius: '20px' }}
-        transition={springTransition}
+      <article
+        data-fluent-reveal=""
         className={cn(
-          'group relative overflow-hidden rounded-[28px] border border-outline-variant/65 bg-surface-container-low p-7 shadow-m3-2 transition-colors duration-200 hover:border-primary/45 hover:bg-surface-container hover:shadow-m3-3 focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 focus-within:ring-offset-surface sm:p-9 lg:rounded-[34px] lg:p-11',
+          'fluent-acrylic-card fluent-card-lift fluent-reveal group relative overflow-hidden rounded-fluent-2xl focus-within:ring-2 focus-within:ring-fluent-brand-stroke-1',
           className,
         )}
       >
-        {/* Expressive M3 ambient glow & decorative shape motifs */}
+        {/* Subtle top compound-brand hairline accent */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[2px] bg-gradient-to-r from-fluent-compound-brand via-fluent-brand-fg-1/70 to-transparent opacity-85"
+        />
+
+        {/* Split Editorial Layout when coverImage exists; clean single-column card otherwise */}
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-primary-container/50 opacity-70 blur-3xl transition-opacity duration-300 group-hover:opacity-100 dark:bg-primary-container/25"
-        />
-        <Scallop12
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-8 right-12 hidden size-44 text-primary-container/55 transition-transform duration-500 group-hover:rotate-12 dark:text-primary-container/22 lg:block"
-        />
-        <Clover4
-          aria-hidden="true"
-          className="pointer-events-none absolute right-4 bottom-4 hidden size-24 text-tertiary-container/65 transition-transform duration-500 group-hover:-rotate-12 dark:text-tertiary-container/28 xl:block"
-        />
-
-        <div className="relative flex flex-col gap-5">
-          {/* Top badges & metadata */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-container px-3.5 py-1 text-xs font-bold text-on-primary-container">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                Featured
-              </span>
-              <span
-                className={cn(
-                  'inline-flex items-center rounded-full px-3 py-1 text-xs font-bold tracking-wide',
-                  langBadge.className,
-                )}
-              >
-                {langBadge.label}
-              </span>
-              {post.category ? (
-                <span className="inline-flex items-center rounded-full border border-outline-variant/80 bg-surface-container-lowest/70 px-3 py-0.5 text-xs font-medium text-on-surface-variant">
-                  {post.category}
+          className={cn(
+            coverImage
+              ? 'grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_minmax(18rem,0.85fr)]'
+              : '',
+          )}
+        >
+          {/* Editorial Content */}
+          <div className="flex flex-col justify-between gap-6 p-6 sm:p-8 lg:p-10">
+            <div className="space-y-4">
+              {/* Single Concise Meta Row */}
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-fluent-fg-3">
+                <span className="font-semibold text-fluent-brand-fg-1">
+                  {messages.posts.featured}
                 </span>
-              ) : null}
-            </div>
+                <span aria-hidden="true" className="text-fluent-stroke-1">
+                  ·
+                </span>
+                <time dateTime={post.pubDate}>{localizedDate}</time>
+                <span aria-hidden="true" className="text-fluent-stroke-1">
+                  ·
+                </span>
+                <span>{localizedReadingTime}</span>
+                {quietLang ? (
+                  <>
+                    <span aria-hidden="true" className="text-fluent-stroke-1">
+                      ·
+                    </span>
+                    <span className="text-fluent-fg-4">{quietLang}</span>
+                  </>
+                ) : null}
+              </div>
 
-            <div className="flex items-center gap-3 text-xs font-medium text-on-surface-variant sm:text-sm">
-              <time dateTime={post.pubDate} className="inline-flex items-center gap-1.5">
-                <Calendar className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />
-                {post.formattedDate}
-              </time>
-              <span aria-hidden="true" className="opacity-45">
-                ·
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />
-                {post.readingTime}
-              </span>
-            </div>
-          </div>
-
-          {/* Title & Description */}
-          <div className="space-y-3">
-            <h3 className="max-w-4xl font-display text-2xl leading-[1.15] font-extrabold tracking-tight text-on-surface transition-colors group-hover:text-primary sm:text-3xl lg:text-[2.15rem]">
-              <a
-                href={post.url}
-                className="after:absolute after:inset-0 after:z-0 after:content-[''] focus-visible:outline-none"
-              >
-                {post.title}
-              </a>
-            </h3>
-
-            <p className="line-clamp-3 max-w-3xl text-base leading-relaxed text-on-surface-variant sm:text-lg">
-              {post.description}
-            </p>
-          </div>
-
-          {/* Tags & Read CTA */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-outline-variant/60 pt-5">
-            <div className="flex flex-wrap items-center gap-2">
-              {post.tags.slice(0, 5).map((tag) => {
-                const slug = slugifyTag(tag);
-                return (
+              {/* Crisp Title & Excerpt */}
+              <div className="space-y-3">
+                <h3
+                  className={cn(
+                    'font-display text-2xl leading-[1.2] font-semibold tracking-tight text-fluent-fg-1 transition-colors duration-150 group-hover:text-fluent-brand-fg-1 sm:text-3xl',
+                    !coverImage && 'max-w-4xl',
+                  )}
+                >
                   <a
-                    key={tag}
-                    href={`/tags/${slug}`}
-                    className="relative z-10 inline-flex items-center rounded-full bg-surface-container-highest px-3.5 py-1 text-xs font-medium text-on-surface-variant transition-colors hover:bg-primary-container hover:text-on-primary-container"
+                    href={postHref}
+                    className="after:absolute after:inset-0 after:z-0 after:content-[''] focus-visible:outline-none"
                   >
-                    #{tag}
+                    {post.title}
                   </a>
-                );
-              })}
+                </h3>
+
+                <p
+                  className={cn(
+                    'line-clamp-3 text-sm leading-relaxed text-fluent-fg-2 sm:text-base',
+                    coverImage ? 'max-w-2xl' : 'max-w-3xl',
+                  )}
+                >
+                  {post.description}
+                </p>
+              </div>
             </div>
 
-            <span
-              aria-hidden="true"
-              className="inline-flex items-center gap-2 rounded-full bg-primary-container/90 px-5 py-2.5 text-xs font-bold text-on-primary-container transition-all duration-200 group-hover:bg-primary group-hover:text-on-primary"
-            >
-              <span>Read article</span>
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </span>
+            {/* Footer: Understated Tag Chips + Clean Read Cue */}
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-fluent-stroke-2/50 pt-5">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {post.tags.slice(0, 3).map((tag) => {
+                  const slug = slugifyTag(tag);
+                  return (
+                    <a
+                      key={tag}
+                      href={localizePath(`/tags/${slug}`, locale)}
+                      className="fluent-acrylic-thin relative z-20 inline-flex items-center rounded-fluent-md px-2.5 py-0.5 text-xs font-medium text-fluent-fg-3 transition-colors duration-150 hover:border-fluent-brand-stroke-2 hover:text-fluent-brand-fg-1"
+                    >
+                      #{tag}
+                    </a>
+                  );
+                })}
+              </div>
+
+              <span
+                aria-hidden="true"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-fluent-brand-fg-1 transition-colors duration-150 group-hover:text-fluent-brand-fg-2"
+              >
+                <span>{messages.posts.readArticle}</span>
+                <ArrowRight className="h-4 w-4 transition-transform duration-150 ease-fluent-easy-ease group-hover:translate-x-0.5" />
+              </span>
+            </div>
           </div>
+
+          {/* Optional Cover Image Pane (only rendered when post.coverImage exists) */}
+          {coverImage ? (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none relative min-h-[13rem] overflow-hidden border-t border-fluent-stroke-2/45 select-none lg:min-h-full lg:border-t-0 lg:border-l"
+            >
+              <img
+                src={coverImage}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-fluent-decelerate-max group-hover:scale-[1.03]"
+              />
+            </div>
+          ) : null}
         </div>
-      </motion.article>
+      </article>
     );
   }
 
-  // Default variant with authentic M3 Expressive corner-radius morphing
+  // Default Fluent Design 2 Acrylic Glass Article Card
   return (
-    <motion.article
-      whileHover={reduced ? undefined : { y: -4, scale: 1.008, borderRadius: '22px' }}
-      whileTap={reduced ? undefined : { y: 0, scale: 0.986, borderRadius: '18px' }}
-      transition={springTransition}
+    <article
+      data-fluent-reveal=""
       className={cn(
-        'group relative flex h-full flex-col justify-between rounded-[28px] border border-outline-variant/65 bg-surface-container-low p-6 shadow-m3-1 transition-colors duration-200 hover:border-primary/40 hover:bg-surface-container hover:shadow-m3-3 focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 focus-within:ring-offset-surface sm:p-7',
+        'fluent-acrylic-card fluent-card-lift fluent-reveal group relative flex h-full flex-col justify-between overflow-hidden rounded-fluent-xl p-5 focus-within:ring-2 focus-within:ring-fluent-brand-stroke-1 sm:p-6',
         className,
       )}
     >
-      <div className="space-y-3.5">
-        {/* Top Metadata */}
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span
-              className={cn(
-                'inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold tracking-wide',
-                langBadge.className,
-              )}
-            >
-              {langBadge.label}
-            </span>
-            {post.featured ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-primary-container px-2.5 py-0.5 text-[11px] font-semibold text-on-primary-container">
-                <Sparkles className="h-3 w-3" aria-hidden="true" />
-                Featured
-              </span>
-            ) : null}
-            {post.category ? (
-              <span className="inline-flex items-center rounded-full border border-outline-variant/70 bg-surface-container-lowest/60 px-2.5 py-0.5 text-[11px] font-medium text-on-surface-variant">
-                {post.category}
-              </span>
-            ) : null}
-          </div>
+      {/* Subtle Top Luminous Accent Shimmer on Hover */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-fluent-compound-brand to-transparent opacity-0 transition-opacity duration-200 ease-fluent-decelerate-max group-hover:opacity-100"
+      />
 
-          <div className="flex items-center gap-2 text-xs font-medium text-on-surface-variant">
-            <time dateTime={post.pubDate}>{post.formattedDate}</time>
-            <span aria-hidden="true" className="opacity-45">
-              ·
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <Clock className="h-3 w-3 opacity-75" aria-hidden="true" />
-              {post.readingTime}
-            </span>
-          </div>
+      <div className="space-y-3">
+        {/* Single Concise Meta Line */}
+        <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-fluent-fg-3">
+          <time dateTime={post.pubDate}>{localizedDate}</time>
+          <span aria-hidden="true" className="text-fluent-stroke-1">
+            ·
+          </span>
+          <span>{localizedReadingTime}</span>
+          {quietLang ? (
+            <>
+              <span aria-hidden="true" className="text-fluent-stroke-1">
+                ·
+              </span>
+              <span className="text-fluent-fg-4">{quietLang}</span>
+            </>
+          ) : null}
         </div>
 
-        {/* Title & Description */}
+        {/* Crisp Title & Readable Excerpt */}
         <div className="space-y-2">
-          <h3 className="font-display text-xl leading-snug font-bold tracking-tight text-on-surface transition-colors group-hover:text-primary">
+          <h3 className="font-display text-lg leading-snug font-semibold tracking-tight text-fluent-fg-1 transition-colors duration-150 group-hover:text-fluent-brand-fg-1 sm:text-xl">
             <a
-              href={post.url}
+              href={postHref}
               className="after:absolute after:inset-0 after:z-0 after:content-[''] focus-visible:outline-none"
             >
               {post.title}
             </a>
           </h3>
 
-          <p className="line-clamp-3 text-sm leading-relaxed text-on-surface-variant">
+          <p className="line-clamp-3 text-sm leading-relaxed text-fluent-fg-2">
             {post.description}
           </p>
         </div>
       </div>
 
-      {/* Footer: Tag Pills + Arrow Affordance */}
-      <div className="mt-6 flex items-end justify-between gap-3 border-t border-outline-variant/55 pt-4">
+      {/* Footer: Up to 3 Quiet Tag Chips + Minimal Arrow Cue */}
+      <div className="mt-5 flex items-center justify-between gap-3 border-t border-fluent-stroke-2/45 pt-4">
         <div className="flex flex-wrap items-center gap-1.5">
-          {post.tags.slice(0, 4).map((tag) => {
+          {post.tags.slice(0, 3).map((tag) => {
             const slug = slugifyTag(tag);
             return (
               <a
                 key={tag}
-                href={`/tags/${slug}`}
-                className="relative z-10 inline-flex items-center rounded-full bg-surface-container-highest/85 px-2.5 py-1 text-xs font-medium text-on-surface-variant transition-colors hover:bg-primary-container hover:text-on-primary-container"
+                href={localizePath(`/tags/${slug}`, locale)}
+                className="fluent-acrylic-thin relative z-10 inline-flex items-center rounded-fluent-md px-2 py-0.5 text-xs font-medium text-fluent-fg-3 transition-colors duration-150 hover:border-fluent-brand-stroke-2 hover:text-fluent-brand-fg-1"
               >
                 #{tag}
               </a>
@@ -304,13 +301,11 @@ export function PostCard({ post, variant = 'default', className }: PostCardProps
           })}
         </div>
 
-        <span
+        <ArrowUpRight
           aria-hidden="true"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-container-highest text-on-surface-variant transition-all duration-200 group-hover:bg-primary group-hover:text-on-primary"
-        >
-          <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </span>
+          className="h-4 w-4 shrink-0 text-fluent-fg-3 transition-[color,transform] duration-150 ease-fluent-easy-ease group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fluent-brand-fg-1"
+        />
       </div>
-    </motion.article>
+    </article>
   );
 }

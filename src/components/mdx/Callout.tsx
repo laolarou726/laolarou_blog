@@ -1,6 +1,7 @@
 import type { ComponentType, ReactNode } from 'react';
 import { Info, Lightbulb, MessageSquareWarning, OctagonAlert, TriangleAlert } from 'lucide-react';
 
+import { getDocumentLocale, getMessages, type Locale } from '@/i18n';
 import { cn } from '@/lib/utils';
 
 export type CalloutType = 'note' | 'tip' | 'important' | 'warning' | 'caution';
@@ -8,84 +9,86 @@ export type CalloutType = 'note' | 'tip' | 'important' | 'warning' | 'caution';
 export interface CalloutProps {
   type?: CalloutType;
   title?: string;
+  locale?: Locale;
   children: ReactNode;
   className?: string;
 }
 
 interface CalloutVariantMeta {
-  defaultTitle: string;
   icon: ComponentType<{ className?: string; 'aria-hidden'?: boolean }>;
   containerClass: string;
-  badgeClass: string;
+  iconClass: string;
   titleClass: string;
 }
 
 const CALLOUT_META: Record<CalloutType, CalloutVariantMeta> = {
   note: {
-    defaultTitle: 'Note',
     icon: Info,
-    containerClass: 'md-callout md-callout-note',
-    badgeClass: 'bg-primary/14 text-primary',
-    titleClass: 'text-on-primary-container',
+    containerClass:
+      'bg-fluent-info-bg/70 dark:bg-fluent-info-bg/55 border-fluent-info-border/75 border-l-fluent-info-accent',
+    iconClass: 'text-fluent-info-accent',
+    titleClass: 'text-fluent-info-fg',
   },
   tip: {
-    defaultTitle: 'Tip',
     icon: Lightbulb,
-    containerClass: 'md-callout md-callout-tip',
-    badgeClass:
-      'bg-[color-mix(in_srgb,var(--callout-accent)_16%,transparent)] text-[var(--callout-accent)]',
-    titleClass: 'text-[var(--callout-fg)]',
+    containerClass:
+      'bg-fluent-success-bg/70 dark:bg-fluent-success-bg/55 border-fluent-success-border/75 border-l-fluent-success-accent',
+    iconClass: 'text-fluent-success-accent',
+    titleClass: 'text-fluent-success-fg',
   },
   important: {
-    defaultTitle: 'Important',
     icon: MessageSquareWarning,
-    containerClass: 'md-callout md-callout-important',
-    badgeClass: 'bg-tertiary/14 text-tertiary',
-    titleClass: 'text-on-tertiary-container',
+    containerClass:
+      'bg-fluent-important-bg/70 dark:bg-fluent-important-bg/55 border-fluent-important-border/75 border-l-fluent-important-accent',
+    iconClass: 'text-fluent-important-accent',
+    titleClass: 'text-fluent-important-fg',
   },
   warning: {
-    defaultTitle: 'Warning',
     icon: TriangleAlert,
-    containerClass: 'md-callout md-callout-warning',
-    badgeClass:
-      'bg-[color-mix(in_srgb,var(--callout-accent)_18%,transparent)] text-[var(--callout-accent)]',
-    titleClass: 'text-[var(--callout-fg)]',
+    containerClass:
+      'bg-fluent-warning-bg/70 dark:bg-fluent-warning-bg/55 border-fluent-warning-border/75 border-l-fluent-warning-accent',
+    iconClass: 'text-fluent-warning-accent',
+    titleClass: 'text-fluent-warning-fg',
   },
   caution: {
-    defaultTitle: 'Caution',
     icon: OctagonAlert,
-    containerClass: 'md-callout md-callout-caution',
-    badgeClass: 'bg-error/14 text-error',
-    titleClass: 'text-on-error-container',
+    containerClass:
+      'bg-fluent-danger-bg/70 dark:bg-fluent-danger-bg/55 border-fluent-danger-border/75 border-l-fluent-danger-accent',
+    iconClass: 'text-fluent-danger-accent',
+    titleClass: 'text-fluent-danger-fg',
   },
 };
 
-export function Callout({ type = 'note', title, children, className }: CalloutProps) {
+export function Callout({ type = 'note', title, locale, children, className }: CalloutProps) {
   const meta = CALLOUT_META[type];
   const Icon = meta.icon;
-  const resolvedTitle = title ?? meta.defaultTitle;
+  const resolvedLocale = locale ?? getDocumentLocale();
+  const messages = getMessages(resolvedLocale);
+  const resolvedTitle = title ?? messages.callout[type];
 
   return (
     <aside
       data-callout={type}
       role="note"
       aria-label={resolvedTitle}
-      className={cn('rounded-m3-xl shadow-m3-1', meta.containerClass, className)}
+      className={cn(
+        'my-6 rounded-fluent-xl border border-l-[3px] px-4 py-3.5 text-fluent-fg-1 shadow-[inset_0_1px_0_var(--fluent-acrylic-highlight-soft)] backdrop-blur-md',
+        meta.containerClass,
+        className,
+      )}
     >
-      <div className="not-prose mb-2 flex items-center gap-2.5">
+      <div className="not-prose mb-1.5 flex items-center gap-2">
+        <Icon className={cn('size-[1.05rem] shrink-0', meta.iconClass)} aria-hidden={true} />
         <span
           className={cn(
-            'inline-flex size-6 shrink-0 items-center justify-center rounded-m3-full',
-            meta.badgeClass,
+            'font-display text-[0.9375rem] font-semibold tracking-[0.005em]',
+            meta.titleClass,
           )}
         >
-          <Icon className="size-3.5" aria-hidden={true} />
-        </span>
-        <span className={cn('font-display text-sm font-bold tracking-wide', meta.titleClass)}>
           {resolvedTitle}
         </span>
       </div>
-      <div className="md-callout-body text-on-surface [&>:first-child]:mt-0 [&>:last-child]:mb-0">
+      <div className="fluent-callout-body md-callout-body text-fluent-fg-1 [&>:first-child]:mt-0 [&>:last-child]:mb-0">
         {children}
       </div>
     </aside>

@@ -1,6 +1,6 @@
 ---
-title: '双语技术博客的排版与架构思考：从 Markdown 到 Material 3 Expressive'
-description: '探讨中英混排技术博客在字体阶梯、行高与行宽节奏、CJK 标签路由与阅读时长估算上的工程实践，以及如何借助 Material 3 Expressive 色彩角色平衡表现力与长文阅读舒适度。'
+title: '双语技术博客的排版与架构思考：从 Markdown 到 Fluent Design 2'
+description: '探讨中英混排技术博客在字体阶梯、行高与行宽节奏、CJK 标签路由与阅读时长估算上的工程实践，以及如何借助 Microsoft Fluent Design 2 材质层级平衡清晰度与长文阅读舒适度。'
 pubDate: 2026-11-15
 tags: ['中文排版', 'Astro', '设计系统', 'Typography']
 category: '随笔'
@@ -12,7 +12,7 @@ toc: true
 
 写技术博客这件事，本质上是在为自己的思考搭建一座长期可维护的阅读空间。当你同时用中文和英文写作时，许多在纯英文模板里被忽略的细节会迅速浮现出来：中文字形密度远高于拉丁字母、内联代码与正文基线容易错位、中文标签放进 URL 后可能变成一串难以阅读的乱码，甚至连“预计阅读时间”都会因为空格分词假设而严重失真。
 
-这篇文章记录了我们在构建 **Laolarou's Blog** 时，围绕**中英双语排版**、**内容管线工程**与 **Material 3 Expressive 视觉系统**做出的一系列克制但关键的设计决策。
+这篇文章记录了我们在构建 **Laolarou's Blog** 时，围绕**中英双语排版**、**内容管线工程**与 **Microsoft Fluent Design 2 视觉系统**做出的一系列克制但关键的设计决策。
 
 ## 中英混排的视觉节奏与字体阶梯
 
@@ -20,28 +20,29 @@ toc: true
 
 ### 行高、行宽与字距的黄金平衡
 
-在 `.prose-m3` 正文样式中，我们将基准字号设定在 `1.0625rem`（约 `17px`），并将行高调整为 $L = 1.85\text{em}$、轻微字距 `0.01em` 与 `max-width: 72ch` 的栏宽上限：
+在 `.prose-fluent` 正文样式中，我们将基准字号设定在 `1.03125rem`（约 `16.5px`），并将行高调整为 $L = 1.82\text{em}$、轻微字距 `0.005em` 与 `max-width: 72ch` 的栏宽上限：
 
-- **宽裕的行间呼吸感**：$1.85$ 倍行高为中文字符和行内公式（例如 $E = mc^2$ 或 $\mathcal{O}(n)$）留出充足的纵向缓冲区，避免上下行标点与公式上下标“打架”。
+- **宽裕的行间呼吸感**：$1.82$ 倍行高为中文字符和行内公式（例如 $E = mc^2$ 或 $\mathcal{O}(n)$）留出充足的纵向缓冲区，避免上下行标点与公式上下标“打架”。
 - **舒适的扫视行宽**：`72ch` 在英文下约 65–75 个字符，在中文下约 36–42 个汉字，恰好落在眼球单次扫视最省力的区间。
-- **标题与正文的字体分工**：展示标题使用几何感更强的 `Outfit` 搭配 `Noto Sans SC`，正文采用字怀开放的 `Plus Jakarta Sans` 搭配 `Noto Sans SC` / `PingFang SC`，代码统一由 `JetBrains Mono` 承接。
+- **标题与正文的字体分工**：标题遵循 Fluent Design 2 规范使用 `Segoe UI Variable Display` 的 Semibold（`600`）字重并搭配 `PingFang SC` / `Microsoft YaHei UI` / `Noto Sans SC`，正文采用 `Segoe UI Variable` 承接中英混排，代码统一由 `Cascadia Code` 与 `JetBrains Mono` 呈现。
 
 > [!NOTE] 排版细节
-> 在中英混排正文里，适当为内联代码（如 `astro.config.mjs` 或 `--md-sys-color-primary`）添加轻微的色调胶囊背景与 `0.86em` 字号缩放，能让等宽拉丁字符与汉字的视觉重心自然对齐，不需要刻意在每个反引号两侧手动塞入额外空格也能保持清晰边界。
+> 在中英混排正文里，适当为内联代码（如 `astro.config.mjs` 或 `--fluent-brand-fg-1`）添加柔和的 `4px` 圆角灰底边框芯片（`--fluent-bg-3` 与 `--fluent-stroke-2`）以及 `0.855em` 字号缩放，能让等宽拉丁字符与汉字的视觉重心自然对齐，不需要刻意在每个反引号两侧手动塞入额外空格也能保持清晰边界。
 
 ### 字体栈的工程定义
 
-我们把三套字体家族集中在 `src/styles/theme.css` 中，确保在网络字体尚未加载完成时也能平滑回退到 macOS / Windows 的原生高质量黑体：
+我们把三套字体家族集中在 `src/styles/theme.css` 中，确保在 Windows、macOS 与 Linux 上都能优先命中本地高品质可变字体，并平滑回退到 `Noto Sans SC` 与 `JetBrains Mono`：
 
 ```css
 :root {
   --font-display:
-    'Outfit', 'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', system-ui,
-    -apple-system, sans-serif;
+    'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', -apple-system, BlinkMacSystemFont,
+    'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans SC', sans-serif;
   --font-sans:
-    'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
-    system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    'Segoe UI Variable', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'Microsoft YaHei UI', 'Noto Sans SC', sans-serif;
+  --font-mono:
+    'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 ```
 
@@ -56,7 +57,7 @@ flowchart TD
   MD --> Render["KaTeX 公式 + Shiki 双主题代码 + Mermaid 图表"]
   Stats --> Meta["文章元信息栏与摘要卡片"]
   Slug --> Tags["标签聚合页（如 /tags/中文排版）"]
-  Render --> Prose["Material 3 阶梯表面与 .prose-m3 排版容器"]
+  Render --> Prose["Fluent 2 材质层级与 .prose-fluent 排版容器"]
   Meta --> Prose
   Tags --> Prose
 ```
@@ -90,18 +91,18 @@ export function slugifyTag(tag: string): string {
 
 这样一来，`中文排版` 就会稳定映射为 `/tags/中文排版`，而 `Design Systems` 则自然生成 `/tags/design-systems`，两种语言在归档、筛选与搜索体验里完全平等。
 
-## Material 3 Expressive 与长文专注力
+## Fluent Design 2 与长文专注力
 
-提起“表现力（Expressive）”，人们常常担心鲜明色彩和大圆角会干扰严肃技术文章的阅读。但 Material 3 Expressive 的精妙之处恰恰在于**克制的层级分工**：
+谈到现代设计系统，人们常常担心半透明材质或强调色会干扰严肃技术文章的阅读。但 **Microsoft Fluent Design 2** 的精妙之处恰恰在于**克制的材质与层级分工**：
 
-### 色彩角色的功能边界
+### 材质与色彩角色的功能边界
 
-1. **正文画布保持低饱和度**：`surface` 与 `surface-container-low` 仅携带极微弱的主题色倾向，确保文字对比度稳定达到 WCAG AA/AAA 级，长时间阅读不易视觉疲劳。
-2. **容器角色承担结构提示**：提示框、目录高亮、标签胶囊与代码块顶栏使用 `primary-container` 与 `secondary-container`，以柔和的色调层级替代生硬的 1px 黑色边框。
-3. **高饱和主色只给行动点**：真正鲜明的 `primary` 与 `tertiary` 只出现在导航激活态、核心按钮与交互演示组件上，让页面既有辨识度，又不喧宾夺主。
+1. **Mica 画布承托静谧底色**：页面基底 `--fluent-canvas`（Mica）与导航栏 `--fluent-mica-alt`（Mica Alt）仅混入 `6%–8%` 的微弱主题色倾向，让整个视口保持沉静统一，而文章主体落在纯净的 `--fluent-bg-1` 卡片表面上，确保正文对比度在浅色与深色模式下始终达到 WCAG AA/AAA 级。
+2. **1px 细描边与克制圆角建立秩序**：卡片、代码块、Mermaid 容器与悬浮目录统一采用 `1px solid var(--fluent-stroke-2)` 细描边与 `6px–8px` 的规整圆角，即便在深色模式（`webDarkTheme`）下，每一个信息平面也依然边界清晰、层次分明。
+3. **Acrylic 与品牌色只给关键交互**：毛玻璃（`.fluent-acrylic`）克制地用于主题弹窗、搜索对话框与粘性目录等浮层；鲜明的 `--fluent-brand-bg` 与 `--fluent-compound-brand` 只落在导航激活条、主要行动按钮与链接高亮上，让页面既有辨识度，又绝不喧宾夺主。
 
 > [!TIP] 写作习惯
-> 善用二级标题（`##`）与三级标题（`###`）组织文章脉络。右侧的悬浮目录（Table of Contents）会自动提取这两级标题，并在滚动时通过弹簧指示条实时反馈当前阅读位置，对中长篇技术随笔尤其友好。
+> 善用二级标题（`##`）与三级标题（`###`）组织文章脉络。右侧的 Acrylic 悬浮目录（Table of Contents）会自动提取这两级标题，并在滚动时通过 Fluent 标志性的 `3px` 左侧品牌指示条与平滑贝塞尔过渡实时反馈当前阅读位置，对中长篇技术随笔尤其友好。
 
 ## 结语
 

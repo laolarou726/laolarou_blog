@@ -16,7 +16,7 @@ function Separator({
       decorative={decorative}
       orientation={orientation}
       className={cn(
-        'shrink-0 bg-outline-variant/75',
+        'shrink-0 bg-fluent-stroke-2',
         orientation === 'horizontal' ? 'h-px w-full' : 'h-full w-px',
         className,
       )}

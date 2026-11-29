@@ -1,0 +1,537 @@
+@import 'katex/dist/katex.min.css';
+
+/* ==========================================================================
+   Dual-Theme Shiki Code Highlighting & Fluent 2 Code Block Wrappers
+   ========================================================================== */
+
+.astro-code {
+  background-color: var(--shiki-light-bg) !important;
+  color: var(--shiki-light) !important;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.68;
+  padding: 1rem 1.25rem;
+  border-radius: var(--fluent-radius-xl);
+  border: 1px solid var(--fluent-stroke-2);
+  overflow-x: auto;
+  tab-size: 2;
+  margin-block: 1.5rem;
+}
+
+.astro-code span {
+  color: var(--shiki-light);
+  font-style: var(--shiki-light-font-style);
+  font-weight: var(--shiki-light-font-weight);
+  text-decoration: var(--shiki-light-text-decoration);
+}
+
+html.dark .astro-code {
+  background-color: var(--shiki-dark-bg) !important;
+  color: var(--shiki-dark) !important;
+}
+
+html.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
+/* Raise dark-mode Shiki comment contrast on #24292E from 3.04:1 to >= 4.5:1 (WCAG AA) */
+html.dark .astro-code span[style*='--shiki-dark:#6A737D'] {
+  color: #9aa5b1 !important;
+}
+
+.astro-code code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  background: transparent !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* Enhanced Fluent 2 code block wrapper (header bar + language badge + copy button) */
+.code-block-wrapper {
+  position: relative;
+  margin-block: 1.75rem;
+  border-radius: var(--fluent-radius-xl);
+  border: 1px solid var(--fluent-stroke-2);
+  background-color: var(--fluent-bg-1);
+  overflow: hidden;
+  box-shadow: var(--fluent-shadow-2);
+}
+
+.code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.875rem;
+  background-color: var(--fluent-bg-3);
+  border-bottom: 1px solid var(--fluent-stroke-2);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--fluent-fg-3);
+}
+
+.code-block-wrapper .astro-code {
+  margin-block: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+/* ==========================================================================
+   Bilingual Fluent Design 2 Article Typography (`.prose-fluent`)
+   ========================================================================== */
+
+.prose-fluent {
+  --tw-prose-body: var(--fluent-fg-1);
+  --tw-prose-headings: var(--fluent-fg-1);
+  --tw-prose-lead: var(--fluent-fg-2);
+  --tw-prose-links: var(--fluent-brand-fg-1);
+  --tw-prose-bold: var(--fluent-fg-1);
+  --tw-prose-counters: var(--fluent-brand-fg-1);
+  --tw-prose-bullets: var(--fluent-brand-fg-1);
+  --tw-prose-hr: var(--fluent-stroke-2);
+  --tw-prose-quotes: var(--fluent-fg-2);
+  --tw-prose-quote-borders: var(--fluent-compound-brand);
+  --tw-prose-captions: var(--fluent-fg-3);
+  --tw-prose-code: var(--fluent-brand-fg-2);
+  --tw-prose-pre-code: var(--fluent-fg-1);
+  --tw-prose-pre-bg: var(--fluent-bg-2);
+  --tw-prose-th-borders: var(--fluent-stroke-2);
+  --tw-prose-td-borders: var(--fluent-stroke-3);
+
+  color: var(--fluent-fg-1);
+  font-family: var(--font-sans);
+  font-size: 1.03125rem;
+  line-height: 1.82;
+  letter-spacing: 0.005em;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  max-width: none;
+}
+
+.prose-fluent :where(p):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-top: 1.2em;
+  margin-bottom: 1.2em;
+  line-height: 1.82;
+}
+
+/* Comfortable bilingual editorial reading measure (~74ch) for body prose while
+   code blocks, tables, math, Mermaid diagrams & callouts span the full widened card */
+.prose-fluent
+  :where(p, ul, ol, blockquote):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  max-width: 74ch;
+}
+
+.prose-fluent
+  :where(h1, h2, h3, h4, h5, h6):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  font-family: var(--font-display);
+  color: var(--fluent-fg-1);
+  scroll-margin-top: 5.5rem;
+  font-weight: 600;
+}
+
+.prose-fluent :where(h1):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  margin-top: 2.25rem;
+  margin-bottom: 1rem;
+}
+
+.prose-fluent :where(h2):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  font-size: clamp(1.4rem, 2vw, 1.7rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  margin-top: 2.5rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--fluent-stroke-2);
+}
+
+.prose-fluent :where(h3):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  font-size: 1.25rem;
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+  margin-top: 1.9rem;
+  margin-bottom: 0.6rem;
+}
+
+.prose-fluent :where(h4):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  font-size: 1.0625rem;
+  line-height: 1.42;
+  margin-top: 1.45rem;
+  margin-bottom: 0.45rem;
+}
+
+.prose-fluent :where(a):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  color: var(--fluent-brand-fg-1);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--fluent-brand-fg-1) 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition:
+    color var(--fluent-duration-fast) var(--fluent-curve-easy-ease),
+    text-decoration-color var(--fluent-duration-fast) var(--fluent-curve-easy-ease);
+}
+
+.prose-fluent :where(a):hover:not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  color: var(--fluent-brand-fg-2);
+  text-decoration-color: var(--fluent-brand-fg-2);
+}
+
+.prose-fluent :where(strong):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  color: var(--fluent-fg-1);
+  font-weight: 600;
+}
+
+/* Inline code chip (never affects fenced code blocks) */
+.prose-fluent :where(:not(pre) > code):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  font-family: var(--font-mono);
+  font-size: 0.855em;
+  font-weight: 500;
+  color: var(--fluent-brand-fg-2);
+  background-color: var(--fluent-bg-3);
+  padding: 0.14em 0.4em;
+  border-radius: var(--fluent-radius-md);
+  border: 1px solid var(--fluent-stroke-2);
+}
+
+.prose-fluent :where(:not(pre) > code)::before,
+.prose-fluent :where(:not(pre) > code)::after {
+  content: none;
+}
+
+/* Fluent 2 Blockquote */
+.prose-fluent :where(blockquote):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-block: 1.65rem;
+  padding: 0.9rem 1.25rem;
+  border: 1px solid var(--fluent-stroke-2);
+  border-left: 3px solid var(--fluent-compound-brand);
+  border-radius: var(--fluent-radius-lg);
+  background-color: var(--fluent-bg-2);
+  color: var(--fluent-fg-2);
+  font-style: normal;
+}
+
+.prose-fluent :where(blockquote p:first-of-type)::before,
+.prose-fluent :where(blockquote p:last-of-type)::after {
+  content: none;
+}
+
+.prose-fluent :where(blockquote > :first-child) {
+  margin-top: 0;
+}
+
+.prose-fluent :where(blockquote > :last-child) {
+  margin-bottom: 0;
+}
+
+/* Fluent 2 Lists */
+.prose-fluent :where(ul, ol):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-block: 1.1em;
+  padding-left: 1.5em;
+}
+
+.prose-fluent :where(li):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-block: 0.35em;
+  line-height: 1.78;
+}
+
+.prose-fluent :where(li)::marker {
+  color: var(--fluent-brand-fg-1);
+  font-weight: 600;
+}
+
+/* Fluent 2 Data Tables */
+.prose-fluent :where(table):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  width: 100%;
+  margin-block: 1.65rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--fluent-stroke-2);
+  border-radius: var(--fluent-radius-xl);
+  background-color: var(--fluent-bg-1);
+  overflow: hidden;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  display: block;
+  overflow-x: auto;
+}
+
+.prose-fluent :where(thead):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  background-color: var(--fluent-bg-3);
+}
+
+.prose-fluent :where(th):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  padding: 0.7rem 0.95rem;
+  text-align: left;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--fluent-fg-1);
+  border-bottom: 1px solid var(--fluent-stroke-2);
+}
+
+.prose-fluent :where(td):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  padding: 0.65rem 0.95rem;
+  color: var(--fluent-fg-1);
+  border-bottom: 1px solid var(--fluent-stroke-3);
+}
+
+.prose-fluent
+  :where(tbody tr:last-child td):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  border-bottom: 0;
+}
+
+.prose-fluent :where(tbody tr:hover):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  background-color: var(--fluent-bg-subtle-hover);
+}
+
+/* Images, Figures, and Horizontal Rules */
+.prose-fluent :where(img):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  border-radius: var(--fluent-radius-xl);
+  border: 1px solid var(--fluent-stroke-2);
+  margin-block: 1.65rem;
+  box-shadow: var(--fluent-shadow-4);
+}
+
+.prose-fluent :where(figcaption):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--fluent-fg-3);
+  margin-top: -1rem;
+  margin-bottom: 1.65rem;
+}
+
+.prose-fluent :where(hr):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-block: 2.25rem;
+  border: 0;
+  height: 1px;
+  background-color: var(--fluent-stroke-2);
+}
+
+/* ==========================================================================
+   KaTeX LaTeX Math Styling (Inline & Display Equations)
+   ========================================================================== */
+
+.katex {
+  font-size: 1.04em;
+  color: var(--fluent-fg-1);
+}
+
+.katex-display {
+  margin-block: 1.65rem !important;
+  padding: 1.05rem 1.25rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-radius: var(--fluent-radius-lg);
+  background-color: var(--fluent-bg-2);
+  border: 1px solid var(--fluent-stroke-2);
+}
+
+.katex-display > .katex {
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Mermaid Diagram Container & Fallback Styling
+   ========================================================================== */
+
+.mermaid-diagram {
+  margin-block: 1.75rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--fluent-radius-xl);
+  background-color: var(--fluent-bg-1);
+  border: 1px solid var(--fluent-stroke-2);
+  box-shadow: var(--fluent-shadow-2);
+  overflow-x: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 4rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  letter-spacing: normal;
+}
+
+.mermaid-diagram svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.mermaid-diagram foreignObject,
+.mermaid-diagram foreignObject div,
+.mermaid-diagram foreignObject span,
+.mermaid-diagram foreignObject p {
+  margin: 0 !important;
+  line-height: 1.45 !important;
+  letter-spacing: normal !important;
+}
+
+.mermaid-diagram .mermaid-fallback {
+  width: 100%;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--fluent-radius-md);
+  background-color: var(--fluent-bg-3);
+  border: 1px solid var(--fluent-stroke-2);
+  color: var(--fluent-fg-2);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+.mermaid-diagram .mermaid-fallback code {
+  background: transparent;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font-family: inherit;
+}
+
+/* ==========================================================================
+   Fluent Design 2 MessageBar Callouts (`.fluent-callout` & `.md-callout`)
+   Generated by `src/plugins/remark-callouts.mjs` in both `.md` and `.mdx`
+   ========================================================================== */
+
+.fluent-callout,
+.md-callout {
+  --callout-bg: var(--fluent-status-info-bg);
+  --callout-fg: var(--fluent-status-info-fg);
+  --callout-border: var(--fluent-status-info-border);
+  --callout-accent: var(--fluent-status-info-accent);
+
+  margin-block: 1.65rem;
+  padding: 0.95rem 1.2rem;
+  border-radius: var(--fluent-radius-lg);
+  background-color: var(--callout-bg);
+  border: 1px solid var(--callout-border);
+  border-left: 3px solid var(--callout-accent);
+  color: var(--fluent-fg-1);
+}
+
+.fluent-callout-title,
+.md-callout-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: 0.005em;
+  color: var(--callout-fg);
+  margin-bottom: 0.35rem;
+}
+
+.fluent-callout-icon,
+.md-callout-icon {
+  display: inline-block;
+  width: 1.05rem;
+  height: 1.05rem;
+  flex-shrink: 0;
+  background-color: var(--callout-accent);
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+
+.fluent-callout-body,
+.md-callout-body {
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: var(--fluent-fg-1);
+}
+
+.fluent-callout-body > :first-child,
+.md-callout-body > :first-child {
+  margin-top: 0;
+}
+
+.fluent-callout-body > :last-child,
+.md-callout-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* MessageBar Semantic Variants + Crisp Inline SVG Mask Icons */
+.fluent-callout-note,
+.md-callout-note {
+  --callout-bg: var(--fluent-status-info-bg);
+  --callout-fg: var(--fluent-status-info-fg);
+  --callout-border: var(--fluent-status-info-border);
+  --callout-accent: var(--fluent-status-info-accent);
+}
+
+.fluent-callout-note .fluent-callout-icon,
+.md-callout-note .md-callout-icon {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E");
+}
+
+.fluent-callout-tip,
+.md-callout-tip {
+  --callout-bg: var(--fluent-status-success-bg);
+  --callout-fg: var(--fluent-status-success-fg);
+  --callout-border: var(--fluent-status-success-border);
+  --callout-accent: var(--fluent-status-success-accent);
+}
+
+.fluent-callout-tip .fluent-callout-icon,
+.md-callout-tip .md-callout-icon {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/%3E%3Cpath d='M9 18h6'/%3E%3Cpath d='M10 22h4'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/%3E%3Cpath d='M9 18h6'/%3E%3Cpath d='M10 22h4'/%3E%3C/svg%3E");
+}
+
+.fluent-callout-important,
+.md-callout-important {
+  --callout-bg: var(--fluent-status-important-bg);
+  --callout-fg: var(--fluent-status-important-fg);
+  --callout-border: var(--fluent-status-important-border);
+  --callout-accent: var(--fluent-status-important-accent);
+}
+
+.fluent-callout-important .fluent-callout-icon,
+.md-callout-important .md-callout-icon {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3Cpath d='M12 7v2'/%3E%3Cpath d='M12 13h.01'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3Cpath d='M12 7v2'/%3E%3Cpath d='M12 13h.01'/%3E%3C/svg%3E");
+}
+
+.fluent-callout-warning,
+.md-callout-warning {
+  --callout-bg: var(--fluent-status-warning-bg);
+  --callout-fg: var(--fluent-status-warning-fg);
+  --callout-border: var(--fluent-status-warning-border);
+  --callout-accent: var(--fluent-status-warning-accent);
+}
+
+.fluent-callout-warning .fluent-callout-icon,
+.md-callout-warning .md-callout-icon {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+}
+
+.fluent-callout-caution,
+.md-callout-caution {
+  --callout-bg: var(--fluent-status-danger-bg);
+  --callout-fg: var(--fluent-status-danger-fg);
+  --callout-border: var(--fluent-status-danger-border);
+  --callout-accent: var(--fluent-status-danger-accent);
+}
+
+.fluent-callout-caution .fluent-callout-icon,
+.md-callout-caution .md-callout-icon {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2'/%3E%3Cline x1='12' x2='12' y1='8' y2='12'/%3E%3Cline x1='12' x2='12.01' y1='16' y2='16'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2'/%3E%3Cline x1='12' x2='12' y1='8' y2='12'/%3E%3Cline x1='12' x2='12.01' y1='16' y2='16'/%3E%3C/svg%3E");
+}

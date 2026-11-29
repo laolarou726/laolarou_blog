@@ -1,669 +1,797 @@
 /* ==========================================================================
-   2026 Google Material 3 Expressive — Theme Token Engine
-   4 Expressive Palettes × Light & Dark Modes (WCAG AA/AAA Verified)
-   + Shape, Typography, Elevation, Callout Semantics, and shadcn/ui Mapping
+   Microsoft Fluent Design 2 — Theme Token Engine
+   Official webLightTheme & webDarkTheme Neutrals + 5 Curated Brand Presets
+   + Mica / Acrylic Materials, Shadow Ramp, Corner Radii, Type Ramp, Motion,
+   Semantic Status Colors, and shadcn/ui Semantic Bridge
    ========================================================================== */
 
 :root {
-  /* ── M3 Expressive Shape Scale ─────────────────────────────────────────── */
-  --md-sys-shape-none: 0px;
-  --md-sys-shape-xs: 4px;
-  --md-sys-shape-sm: 8px;
-  --md-sys-shape-md: 12px;
-  --md-sys-shape-lg: 16px;
-  --md-sys-shape-lg-increased: 20px;
-  --md-sys-shape-xl: 28px;
-  --md-sys-shape-xl-increased: 32px;
-  --md-sys-shape-2xl: 48px;
-  --md-sys-shape-full: 9999px;
+  /* ── Fluent 2 Corner Radius Scale ──────────────────────────────────────── */
+  --fluent-radius-none: 0px;
+  --fluent-radius-sm: 2px;
+  --fluent-radius-md: 4px;
+  --fluent-radius-lg: 6px;
+  --fluent-radius-xl: 8px;
+  --fluent-radius-2xl: 12px;
+  --fluent-radius-circular: 9999px;
 
-  /* ── Bilingual Typography Families (English + CJK) ─────────────────────── */
+  /* ── Bilingual Fluent 2 Typography Families (English + CJK) ────────────── */
   --font-display:
-    'Outfit', 'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', system-ui,
-    -apple-system, sans-serif;
+    'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system,
+    BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Noto Sans CJK SC',
+    'Noto Sans SC', sans-serif;
   --font-sans:
-    'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
-    system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei UI', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif;
+  --font-mono:
+    'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
 
-  --md-sys-typescale-display-font: var(--font-display);
-  --md-sys-typescale-body-font: var(--font-sans);
-  --md-sys-typescale-mono-font: var(--font-mono);
+  /* ── Fluent 2 Type Ramp Sizes & Line Heights ───────────────────────────── */
+  --fluent-font-size-100: 0.625rem; /* 10px — Caption 2 */
+  --fluent-font-size-200: 0.75rem; /* 12px — Caption 1 */
+  --fluent-font-size-300: 0.875rem; /* 14px — Body 1 */
+  --fluent-font-size-400: 1rem; /* 16px — Body 2 / Subtitle 2 */
+  --fluent-font-size-500: 1.25rem; /* 20px — Subtitle 1 */
+  --fluent-font-size-600: 1.5rem; /* 24px — Title 3 */
+  --fluent-font-size-700: 1.75rem; /* 28px — Title 2 */
+  --fluent-font-size-800: 2rem; /* 32px — Title 1 */
+  --fluent-font-size-900: 2.5rem; /* 40px — Large Title */
+  --fluent-font-size-1000: 4.25rem; /* 68px — Display */
 
-  /* ── M3 Tonal Elevation Shadows ────────────────────────────────────────── */
-  --md-sys-elevation-0: none;
-  --md-sys-elevation-1: 0 1px 2px 0 rgb(0 0 0 / 0.06), 0 1px 3px 1px rgb(0 0 0 / 0.04);
-  --md-sys-elevation-2: 0 1px 2px 0 rgb(0 0 0 / 0.08), 0 2px 6px 2px rgb(0 0 0 / 0.05);
-  --md-sys-elevation-3: 0 2px 6px 0 rgb(0 0 0 / 0.09), 0 4px 12px 3px rgb(0 0 0 / 0.06);
-  --md-sys-elevation-4: 0 4px 10px 0 rgb(0 0 0 / 0.1), 0 8px 20px 4px rgb(0 0 0 / 0.07);
-  --md-sys-elevation-5: 0 6px 14px 0 rgb(0 0 0 / 0.12), 0 12px 28px 6px rgb(0 0 0 / 0.08);
+  --fluent-line-height-100: 0.875rem; /* 14px */
+  --fluent-line-height-200: 1rem; /* 16px */
+  --fluent-line-height-300: 1.25rem; /* 20px */
+  --fluent-line-height-400: 1.375rem; /* 22px */
+  --fluent-line-height-500: 1.75rem; /* 28px */
+  --fluent-line-height-600: 2rem; /* 32px */
+  --fluent-line-height-700: 2.25rem; /* 36px */
+  --fluent-line-height-800: 2.5rem; /* 40px */
+  --fluent-line-height-900: 3.25rem; /* 52px */
+  --fluent-line-height-1000: 5.75rem; /* 92px */
 
-  /* ── Shared Callout Semantic Accents (Light) ───────────────────────────── */
-  --md-callout-tip-bg: #e1f5ec;
-  --md-callout-tip-fg: #0d4b35;
-  --md-callout-tip-accent: #1b7a57;
-  --md-callout-warning-bg: #fff1d6;
-  --md-callout-warning-fg: #5c3800;
-  --md-callout-warning-accent: #b86e00;
+  /* ── Fluent 2 Motion Curves & Durations (@fluentui/tokens) ─────────────── */
+  --fluent-curve-accelerate-max: cubic-bezier(0.9, 0.1, 1, 0.2);
+  --fluent-curve-accelerate-mid: cubic-bezier(1, 0, 1, 1);
+  --fluent-curve-accelerate-min: cubic-bezier(0.8, 0, 0.78, 1);
+  --fluent-curve-decelerate-max: cubic-bezier(0.1, 0.9, 0.2, 1);
+  --fluent-curve-decelerate-mid: cubic-bezier(0, 0, 0, 1);
+  --fluent-curve-decelerate-min: cubic-bezier(0.33, 0, 0.1, 1);
+  --fluent-curve-easy-ease-max: cubic-bezier(0.8, 0, 0.2, 1);
+  --fluent-curve-easy-ease: cubic-bezier(0.33, 0, 0.67, 1);
+  --fluent-curve-linear: cubic-bezier(0, 0, 1, 1);
 
-  /* ── Default Palette: Expressive Indigo (Light) ────────────────────────── */
-  --md-sys-color-primary: #4f46c5;
-  --md-sys-color-on-primary: #ffffff;
-  --md-sys-color-primary-container: #e3dfff;
-  --md-sys-color-on-primary-container: #140866;
-  --md-sys-color-primary-fixed: #e3dfff;
-  --md-sys-color-on-primary-fixed: #140866;
-  --md-sys-color-primary-fixed-dim: #c3bfff;
-  --md-sys-color-on-primary-fixed-variant: #362ca9;
+  --fluent-duration-ultra-fast: 50ms;
+  --fluent-duration-faster: 100ms;
+  --fluent-duration-fast: 150ms;
+  --fluent-duration-normal: 200ms;
+  --fluent-duration-gentle: 250ms;
+  --fluent-duration-slow: 300ms;
+  --fluent-duration-slower: 400ms;
+  --fluent-duration-ultra-slow: 500ms;
 
-  --md-sys-color-secondary: #5d5773;
-  --md-sys-color-on-secondary: #ffffff;
-  --md-sys-color-secondary-container: #e3dbfa;
-  --md-sys-color-on-secondary-container: #1a152d;
-  --md-sys-color-secondary-fixed: #e3dbfa;
-  --md-sys-color-on-secondary-fixed: #1a152d;
-  --md-sys-color-secondary-fixed-dim: #c7bfdd;
-  --md-sys-color-on-secondary-fixed-variant: #46405a;
+  /* ── Fluent 2 Shadow Ramp (Light — Ambient + Key Dual Shadows) ─────────── */
+  --fluent-shadow-2: 0 0 2px rgb(0 0 0 / 0.12), 0 1px 2px rgb(0 0 0 / 0.14);
+  --fluent-shadow-4: 0 0 2px rgb(0 0 0 / 0.12), 0 2px 4px rgb(0 0 0 / 0.14);
+  --fluent-shadow-8: 0 0 2px rgb(0 0 0 / 0.12), 0 4px 8px rgb(0 0 0 / 0.14);
+  --fluent-shadow-16: 0 0 2px rgb(0 0 0 / 0.12), 0 8px 16px rgb(0 0 0 / 0.14);
+  --fluent-shadow-28: 0 0 8px rgb(0 0 0 / 0.12), 0 14px 28px rgb(0 0 0 / 0.14);
+  --fluent-shadow-64: 0 0 8px rgb(0 0 0 / 0.12), 0 32px 64px rgb(0 0 0 / 0.14);
 
-  --md-sys-color-tertiary: #963b60;
-  --md-sys-color-on-tertiary: #ffffff;
-  --md-sys-color-tertiary-container: #ffd9e5;
-  --md-sys-color-on-tertiary-container: #3d031e;
-  --md-sys-color-tertiary-fixed: #ffd9e5;
-  --md-sys-color-on-tertiary-fixed: #3d031e;
-  --md-sys-color-tertiary-fixed-dim: #ffb0cb;
-  --md-sys-color-on-tertiary-fixed-variant: #792348;
+  /* ── Fluent 2 Neutral Backgrounds (webLightTheme) ──────────────────────── */
+  --fluent-bg-1: #ffffff;
+  --fluent-bg-1-hover: #f5f5f5;
+  --fluent-bg-1-pressed: #e0e0e0;
+  --fluent-bg-1-selected: #ebebeb;
+  --fluent-bg-2: #fafafa;
+  --fluent-bg-2-hover: #f0f0f0;
+  --fluent-bg-2-pressed: #dbdbdb;
+  --fluent-bg-2-selected: #e6e6e6;
+  --fluent-bg-3: #f5f5f5;
+  --fluent-bg-4: #f0f0f0;
+  --fluent-bg-5: #ebebeb;
+  --fluent-bg-6: #e6e6e6;
+  --fluent-bg-subtle: transparent;
+  --fluent-bg-subtle-hover: #f5f5f5;
+  --fluent-bg-subtle-pressed: #e0e0e0;
+  --fluent-bg-subtle-selected: #ebebeb;
+  --fluent-bg-inverted: #292929;
+  --fluent-stencil-1: #e6e6e6;
+  --fluent-stencil-2: #fafafa;
+  --fluent-smoke: rgb(0 0 0 / 0.4);
 
-  --md-sys-color-error: #ba1a1a;
-  --md-sys-color-on-error: #ffffff;
-  --md-sys-color-error-container: #ffdad6;
-  --md-sys-color-on-error-container: #410002;
+  /* ── Fluent 2 Neutral Foregrounds (webLightTheme) ──────────────────────── */
+  --fluent-fg-1: #242424;
+  --fluent-fg-2: #424242;
+  --fluent-fg-3: #616161;
+  --fluent-fg-4: #707070;
+  --fluent-fg-disabled: #bdbdbd;
+  --fluent-fg-on-brand: #ffffff;
+  --fluent-fg-inverted: #ffffff;
 
-  --md-sys-color-background: #fcf8ff;
-  --md-sys-color-on-background: #1b1b23;
-  --md-sys-color-surface: #fcf8ff;
-  --md-sys-color-on-surface: #1b1b23;
-  --md-sys-color-surface-variant: #e5e0ee;
-  --md-sys-color-on-surface-variant: #474554;
-  --md-sys-color-surface-dim: #ddd8e4;
-  --md-sys-color-surface-bright: #fcf8ff;
-  --md-sys-color-surface-container-lowest: #ffffff;
-  --md-sys-color-surface-container-low: #f6f2fa;
-  --md-sys-color-surface-container: #f0ecf5;
-  --md-sys-color-surface-container-high: #eae6f0;
-  --md-sys-color-surface-container-highest: #e4e0ea;
+  /* ── Fluent 2 Neutral Strokes & Focus Rings (webLightTheme) ────────────── */
+  --fluent-stroke-1: #d1d1d1;
+  --fluent-stroke-1-hover: #c7c7c7;
+  --fluent-stroke-1-pressed: #b3b3b3;
+  --fluent-stroke-2: #e0e0e0;
+  --fluent-stroke-3: #f0f0f0;
+  --fluent-stroke-accessible: #616161;
+  --fluent-stroke-accessible-hover: #575757;
+  --fluent-stroke-subtle: #e0e0e0;
+  --fluent-stroke-focus-1: #ffffff;
+  --fluent-stroke-focus-2: #000000;
 
-  --md-sys-color-outline: #787585;
-  --md-sys-color-outline-variant: #c8c4d4;
-  --md-sys-color-shadow: #000000;
-  --md-sys-color-scrim: #000000;
-  --md-sys-color-inverse-surface: #302f38;
-  --md-sys-color-inverse-on-surface: #f3eff9;
-  --md-sys-color-inverse-primary: #c3bfff;
+  /* ── Fluent 2 Semantic Status Colors (Light) ───────────────────────────── */
+  --fluent-status-success-bg: #f1faf1;
+  --fluent-status-success-fg: #0e700e;
+  --fluent-status-success-border: #9fd89f;
+  --fluent-status-success-accent: #107c10;
+
+  --fluent-status-important-bg: #f5f1fc;
+  --fluent-status-important-fg: #5c2e91;
+  --fluent-status-important-border: #cfc0ec;
+  --fluent-status-important-accent: #7719aa;
+
+  --fluent-status-warning-bg: #fff9f5;
+  --fluent-status-warning-fg: #8a3707;
+  --fluent-status-warning-border: #fdcfb4;
+  --fluent-status-warning-accent: #bc4b09;
+
+  --fluent-status-danger-bg: #fdf3f4;
+  --fluent-status-danger-fg: #b10e1c;
+  --fluent-status-danger-border: #eeacb2;
+  --fluent-status-danger-accent: #c50f1f;
+
+  /* ── Default Brand Preset: Fluent Blue (Light) ─────────────────────────── */
+  --fluent-brand-bg: #0f6cbd;
+  --fluent-brand-bg-hover: #115ea3;
+  --fluent-brand-bg-pressed: #0c3b5e;
+  --fluent-brand-bg-2: #ebf3fc;
+  --fluent-brand-bg-2-hover: #cfe4fa;
+  --fluent-brand-fg-1: #0f6cbd;
+  --fluent-brand-fg-2: #115ea3;
+  --fluent-brand-stroke-1: #0f6cbd;
+  --fluent-brand-stroke-2: #b4d6fa;
+  --fluent-compound-brand: #0f6cbd;
+  --fluent-bloom-secondary: #38bdf8;
+  --fluent-bloom-tertiary: #8b7cf6;
+
+  /* ── Material Rim Highlights, Acrylic, Mica & Reveal Tokens (Light) ────── */
+  --fluent-acrylic-highlight: rgb(255 255 255 / 0.88);
+  --fluent-acrylic-highlight-soft: rgb(255 255 255 / 0.48);
+  --fluent-acrylic-inner-shadow: rgb(15 23 42 / 0.04);
+  --fluent-mica-base: #f4f6fa;
+  --fluent-mica-alt-base: #f9fafd;
+  --fluent-mica-alt-tint: 8%;
+  --fluent-acrylic-base: rgb(255 255 255 / 0.6);
+  --fluent-acrylic-thin-base: rgb(255 255 255 / 0.44);
+  --fluent-acrylic-thick-base: rgb(252 253 255 / 0.75);
+  --fluent-acrylic-card-base: rgb(255 255 255 / 0.6);
+  --fluent-acrylic-card-hover-base: rgb(255 255 255 / 0.76);
+  --fluent-acrylic-accent-mix: 16%;
+  --fluent-acrylic-solid-base: #fcfcfc;
+  --fluent-mica-card-base: rgb(249 250 253 / 0.72);
+  --fluent-mica-card-hover-base: rgb(255 255 255 / 0.84);
+  --fluent-acrylic-border: rgb(255 255 255 / 0.72);
+  --fluent-acrylic-border-outer: rgb(15 23 42 / 0.09);
+  --fluent-acrylic-border-hover: rgb(15 23 42 / 0.16);
+  --fluent-acrylic-shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 10px 28px -6px rgb(15 23 42 / 0.09);
+  --fluent-acrylic-shadow-thin:
+    0 1px 2px rgb(15 23 42 / 0.04), 0 4px 12px -4px rgb(15 23 42 / 0.07);
+  --fluent-acrylic-shadow-hover:
+    0 2px 6px rgb(15 23 42 / 0.07), 0 18px 40px -8px rgb(15 23 42 / 0.14);
+  --fluent-acrylic-shadow-thick:
+    0 4px 12px rgb(15 23 42 / 0.08), 0 24px 52px -10px rgb(15 23 42 / 0.16);
+  --fluent-smoke-blur-bg: rgb(15 23 42 / 0.28);
+  --fluent-reveal-spot: rgb(255 255 255 / 0.22);
+  --fluent-reveal-surface-tint: 6.5%;
+  --fluent-reveal-border-alpha: 20%;
+  --fluent-reveal-border-mid-alpha: 8%;
+  --fluent-bloom-opacity-1: 24%;
+  --fluent-bloom-opacity-2: 20%;
+  --fluent-bloom-opacity-3: 17%;
+  --fluent-bloom-grid-color: rgb(15 23 42 / 0.032);
+  --fluent-ascii-backdrop:
+    radial-gradient(
+      68% 42% at 50% -4%,
+      rgb(246 253 255 / 0.9) 0%,
+      rgb(162 226 255 / 0.52) 38%,
+      rgb(96 164 244 / 0.24) 68%,
+      transparent 100%
+    ),
+    linear-gradient(180deg, rgb(204 224 252 / 0.38) 0%, rgb(243 246 251) 76%);
 
   color-scheme: light;
 }
 
 .dark {
-  --md-sys-elevation-1: 0 1px 3px 0 rgb(0 0 0 / 0.32), 0 1px 2px 1px rgb(0 0 0 / 0.22);
-  --md-sys-elevation-2: 0 2px 6px 0 rgb(0 0 0 / 0.36), 0 2px 4px 1px rgb(0 0 0 / 0.26);
-  --md-sys-elevation-3: 0 4px 12px 0 rgb(0 0 0 / 0.42), 0 2px 6px 2px rgb(0 0 0 / 0.3);
-  --md-sys-elevation-4: 0 8px 20px 0 rgb(0 0 0 / 0.48), 0 4px 8px 2px rgb(0 0 0 / 0.34);
-  --md-sys-elevation-5: 0 12px 28px 0 rgb(0 0 0 / 0.54), 0 6px 12px 3px rgb(0 0 0 / 0.38);
+  /* ── Fluent 2 Shadow Ramp (Dark — Ambient + Key Dual Shadows) ──────────── */
+  --fluent-shadow-2: 0 0 2px rgb(0 0 0 / 0.24), 0 1px 2px rgb(0 0 0 / 0.28);
+  --fluent-shadow-4: 0 0 2px rgb(0 0 0 / 0.24), 0 2px 4px rgb(0 0 0 / 0.28);
+  --fluent-shadow-8: 0 0 2px rgb(0 0 0 / 0.24), 0 4px 8px rgb(0 0 0 / 0.28);
+  --fluent-shadow-16: 0 0 2px rgb(0 0 0 / 0.24), 0 8px 16px rgb(0 0 0 / 0.28);
+  --fluent-shadow-28: 0 0 8px rgb(0 0 0 / 0.24), 0 14px 28px rgb(0 0 0 / 0.28);
+  --fluent-shadow-64: 0 0 8px rgb(0 0 0 / 0.24), 0 32px 64px rgb(0 0 0 / 0.28);
 
-  /* ── Shared Callout Semantic Accents (Dark) ────────────────────────────── */
-  --md-callout-tip-bg: #12382a;
-  --md-callout-tip-fg: #c5f5df;
-  --md-callout-tip-accent: #67dba8;
-  --md-callout-warning-bg: #3c2808;
-  --md-callout-warning-fg: #ffdfaa;
-  --md-callout-warning-accent: #f4b950;
+  /* ── Fluent 2 Neutral Backgrounds (webDarkTheme) ───────────────────────── */
+  --fluent-bg-1: #292929;
+  --fluent-bg-1-hover: #3d3d3d;
+  --fluent-bg-1-pressed: #1f1f1f;
+  --fluent-bg-1-selected: #383838;
+  --fluent-bg-2: #1f1f1f;
+  --fluent-bg-2-hover: #333333;
+  --fluent-bg-2-pressed: #141414;
+  --fluent-bg-2-selected: #2e2e2e;
+  --fluent-bg-3: #141414;
+  --fluent-bg-4: #0a0a0a;
+  --fluent-bg-5: #000000;
+  --fluent-bg-6: #333333;
+  --fluent-bg-subtle: transparent;
+  --fluent-bg-subtle-hover: #383838;
+  --fluent-bg-subtle-pressed: #2e2e2e;
+  --fluent-bg-subtle-selected: #383838;
+  --fluent-bg-inverted: #ffffff;
+  --fluent-stencil-1: #575757;
+  --fluent-stencil-2: #333333;
+  --fluent-smoke: rgb(0 0 0 / 0.56);
 
-  /* ── Default Palette: Expressive Indigo (Dark) ─────────────────────────── */
-  --md-sys-color-primary: #c3bfff;
-  --md-sys-color-on-primary: #201285;
-  --md-sys-color-primary-container: #362ca9;
-  --md-sys-color-on-primary-container: #e3dfff;
-  --md-sys-color-primary-fixed: #e3dfff;
-  --md-sys-color-on-primary-fixed: #140866;
-  --md-sys-color-primary-fixed-dim: #c3bfff;
-  --md-sys-color-on-primary-fixed-variant: #362ca9;
+  /* ── Fluent 2 Neutral Foregrounds (webDarkTheme) ───────────────────────── */
+  --fluent-fg-1: #ffffff;
+  --fluent-fg-2: #d6d6d6;
+  --fluent-fg-3: #adadad;
+  --fluent-fg-4: #999999;
+  --fluent-fg-disabled: #5c5c5c;
+  --fluent-fg-on-brand: #ffffff;
+  --fluent-fg-inverted: #242424;
 
-  --md-sys-color-secondary: #c7bfdd;
-  --md-sys-color-on-secondary: #2f2a43;
-  --md-sys-color-secondary-container: #46405a;
-  --md-sys-color-on-secondary-container: #e3dbfa;
-  --md-sys-color-secondary-fixed: #e3dbfa;
-  --md-sys-color-on-secondary-fixed: #1a152d;
-  --md-sys-color-secondary-fixed-dim: #c7bfdd;
-  --md-sys-color-on-secondary-fixed-variant: #46405a;
+  /* ── Fluent 2 Neutral Strokes & Focus Rings (webDarkTheme) ─────────────── */
+  --fluent-stroke-1: #666666;
+  --fluent-stroke-1-hover: #757575;
+  --fluent-stroke-1-pressed: #6b6b6b;
+  --fluent-stroke-2: #525252;
+  --fluent-stroke-3: #3d3d3d;
+  --fluent-stroke-accessible: #adadad;
+  --fluent-stroke-accessible-hover: #bdbdbd;
+  --fluent-stroke-subtle: #0a0a0a;
+  --fluent-stroke-focus-1: #000000;
+  --fluent-stroke-focus-2: #ffffff;
 
-  --md-sys-color-tertiary: #ffb0cb;
-  --md-sys-color-on-tertiary: #5b0b31;
-  --md-sys-color-tertiary-container: #792348;
-  --md-sys-color-on-tertiary-container: #ffd9e5;
-  --md-sys-color-tertiary-fixed: #ffd9e5;
-  --md-sys-color-on-tertiary-fixed: #3d031e;
-  --md-sys-color-tertiary-fixed-dim: #ffb0cb;
-  --md-sys-color-on-tertiary-fixed-variant: #792348;
+  /* ── Fluent 2 Semantic Status Colors (Dark) ────────────────────────────── */
+  --fluent-status-success-bg: #052505;
+  --fluent-status-success-fg: #9fd89f;
+  --fluent-status-success-border: #107c10;
+  --fluent-status-success-accent: #54b054;
 
-  --md-sys-color-error: #ffb4ab;
-  --md-sys-color-on-error: #690005;
-  --md-sys-color-error-container: #93000a;
-  --md-sys-color-on-error-container: #ffdad6;
+  --fluent-status-important-bg: #231438;
+  --fluent-status-important-fg: #d5c2f2;
+  --fluent-status-important-border: #7719aa;
+  --fluent-status-important-accent: #b47cf0;
 
-  --md-sys-color-background: #13121a;
-  --md-sys-color-on-background: #e6e1ed;
-  --md-sys-color-surface: #13121a;
-  --md-sys-color-on-surface: #e6e1ed;
-  --md-sys-color-surface-variant: #474554;
-  --md-sys-color-on-surface-variant: #c8c4d4;
-  --md-sys-color-surface-dim: #13121a;
-  --md-sys-color-surface-bright: #393842;
-  --md-sys-color-surface-container-lowest: #0e0d15;
-  --md-sys-color-surface-container-low: #1b1a23;
-  --md-sys-color-surface-container: #201e28;
-  --md-sys-color-surface-container-high: #2a2933;
-  --md-sys-color-surface-container-highest: #35333e;
+  --fluent-status-warning-bg: #3d1803;
+  --fluent-status-warning-fg: #fdcfb4;
+  --fluent-status-warning-border: #bc4b09;
+  --fluent-status-warning-accent: #faa06b;
 
-  --md-sys-color-outline: #928e9e;
-  --md-sys-color-outline-variant: #474554;
-  --md-sys-color-shadow: #000000;
-  --md-sys-color-scrim: #000000;
-  --md-sys-color-inverse-surface: #e6e1ed;
-  --md-sys-color-inverse-on-surface: #302f38;
-  --md-sys-color-inverse-primary: #4f46c5;
+  --fluent-status-danger-bg: #3b0d11;
+  --fluent-status-danger-fg: #f4b9bf;
+  --fluent-status-danger-border: #c50f1f;
+  --fluent-status-danger-accent: #dc626d;
+
+  /* ── Default Brand Preset: Fluent Blue (Dark) ──────────────────────────── */
+  --fluent-brand-bg: #115ea3;
+  --fluent-brand-bg-hover: #0f6cbd;
+  --fluent-brand-bg-pressed: #0c3b5e;
+  --fluent-brand-bg-2: #0f2942;
+  --fluent-brand-bg-2-hover: #143656;
+  --fluent-brand-fg-1: #479ef5;
+  --fluent-brand-fg-2: #77b7f7;
+  --fluent-brand-stroke-1: #479ef5;
+  --fluent-brand-stroke-2: #1a4e82;
+  --fluent-compound-brand: #479ef5;
+  --fluent-bloom-secondary: #0ea5e9;
+  --fluent-bloom-tertiary: #7c3aed;
+
+  /* ── Material Rim Highlights, Acrylic, Mica & Reveal Tokens (Dark) ─────── */
+  --fluent-acrylic-highlight: rgb(255 255 255 / 0.18);
+  --fluent-acrylic-highlight-soft: rgb(255 255 255 / 0.08);
+  --fluent-acrylic-inner-shadow: rgb(0 0 0 / 0.28);
+  --fluent-mica-base: #0d1018;
+  --fluent-mica-alt-base: #111520;
+  --fluent-mica-alt-tint: 7%;
+  --fluent-acrylic-base: rgb(18 22 32 / 0.68);
+  --fluent-acrylic-thin-base: rgb(18 22 32 / 0.56);
+  --fluent-acrylic-thick-base: rgb(14 18 28 / 0.78);
+  --fluent-acrylic-card-base: rgb(18 22 32 / 0.64);
+  --fluent-acrylic-card-hover-base: rgb(26 32 46 / 0.76);
+  --fluent-acrylic-accent-mix: 22%;
+  --fluent-acrylic-solid-base: #191e2b;
+  --fluent-mica-card-base: rgb(18 22 32 / 0.72);
+  --fluent-mica-card-hover-base: rgb(26 32 46 / 0.82);
+  --fluent-acrylic-border: rgb(255 255 255 / 0.14);
+  --fluent-acrylic-border-outer: rgb(255 255 255 / 0.11);
+  --fluent-acrylic-border-hover: rgb(255 255 255 / 0.22);
+  --fluent-acrylic-shadow: 0 2px 6px rgb(0 0 0 / 0.3), 0 12px 30px -6px rgb(0 0 0 / 0.44);
+  --fluent-acrylic-shadow-thin: 0 1px 3px rgb(0 0 0 / 0.26), 0 6px 14px -4px rgb(0 0 0 / 0.34);
+  --fluent-acrylic-shadow-hover: 0 4px 12px rgb(0 0 0 / 0.36), 0 22px 48px -8px rgb(0 0 0 / 0.54);
+  --fluent-acrylic-shadow-thick: 0 8px 20px rgb(0 0 0 / 0.44), 0 32px 64px -10px rgb(0 0 0 / 0.62);
+  --fluent-smoke-blur-bg: rgb(4 6 10 / 0.56);
+  --fluent-reveal-spot: rgb(255 255 255 / 0.08);
+  --fluent-reveal-surface-tint: 5.5%;
+  --fluent-reveal-border-alpha: 24%;
+  --fluent-reveal-border-mid-alpha: 9%;
+  --fluent-bloom-opacity-1: 34%;
+  --fluent-bloom-opacity-2: 26%;
+  --fluent-bloom-opacity-3: 22%;
+  --fluent-bloom-grid-color: rgb(255 255 255 / 0.032);
+  --fluent-ascii-backdrop:
+    radial-gradient(
+      64% 38% at 50% -4%,
+      rgb(222 248 255 / 0.82) 0%,
+      rgb(38 184 242 / 0.72) 34%,
+      rgb(26 72 216 / 0.52) 64%,
+      transparent 100%
+    ),
+    radial-gradient(
+      96% 62% at 50% 8%,
+      rgb(26 72 216 / 0.56) 0%,
+      rgb(16 34 118 / 0.42) 58%,
+      rgb(9 11 20) 100%
+    );
 
   color-scheme: dark;
 }
 
 /* ==========================================================================
-   Palette 1: Expressive Indigo (Scoped Attribute Support)
+   Brand Preset 1: Fluent Blue (Default — Scoped Attribute Support)
    ========================================================================== */
 
-[data-palette='expressive-indigo'] {
-  --md-sys-color-primary: #4f46c5;
-  --md-sys-color-on-primary: #ffffff;
-  --md-sys-color-primary-container: #e3dfff;
-  --md-sys-color-on-primary-container: #140866;
-  --md-sys-color-primary-fixed: #e3dfff;
-  --md-sys-color-on-primary-fixed: #140866;
-  --md-sys-color-primary-fixed-dim: #c3bfff;
-  --md-sys-color-on-primary-fixed-variant: #362ca9;
-
-  --md-sys-color-secondary: #5d5773;
-  --md-sys-color-on-secondary: #ffffff;
-  --md-sys-color-secondary-container: #e3dbfa;
-  --md-sys-color-on-secondary-container: #1a152d;
-  --md-sys-color-secondary-fixed: #e3dbfa;
-  --md-sys-color-on-secondary-fixed: #1a152d;
-  --md-sys-color-secondary-fixed-dim: #c7bfdd;
-  --md-sys-color-on-secondary-fixed-variant: #46405a;
-
-  --md-sys-color-tertiary: #963b60;
-  --md-sys-color-on-tertiary: #ffffff;
-  --md-sys-color-tertiary-container: #ffd9e5;
-  --md-sys-color-on-tertiary-container: #3d031e;
-  --md-sys-color-tertiary-fixed: #ffd9e5;
-  --md-sys-color-on-tertiary-fixed: #3d031e;
-  --md-sys-color-tertiary-fixed-dim: #ffb0cb;
-  --md-sys-color-on-tertiary-fixed-variant: #792348;
-
-  --md-sys-color-error: #ba1a1a;
-  --md-sys-color-on-error: #ffffff;
-  --md-sys-color-error-container: #ffdad6;
-  --md-sys-color-on-error-container: #410002;
-
-  --md-sys-color-background: #fcf8ff;
-  --md-sys-color-on-background: #1b1b23;
-  --md-sys-color-surface: #fcf8ff;
-  --md-sys-color-on-surface: #1b1b23;
-  --md-sys-color-surface-variant: #e5e0ee;
-  --md-sys-color-on-surface-variant: #474554;
-  --md-sys-color-surface-dim: #ddd8e4;
-  --md-sys-color-surface-bright: #fcf8ff;
-  --md-sys-color-surface-container-lowest: #ffffff;
-  --md-sys-color-surface-container-low: #f6f2fa;
-  --md-sys-color-surface-container: #f0ecf5;
-  --md-sys-color-surface-container-high: #eae6f0;
-  --md-sys-color-surface-container-highest: #e4e0ea;
-
-  --md-sys-color-outline: #787585;
-  --md-sys-color-outline-variant: #c8c4d4;
-  --md-sys-color-inverse-surface: #302f38;
-  --md-sys-color-inverse-on-surface: #f3eff9;
-  --md-sys-color-inverse-primary: #c3bfff;
+[data-palette='fluent-blue'] {
+  --fluent-brand-bg: #0f6cbd;
+  --fluent-brand-bg-hover: #115ea3;
+  --fluent-brand-bg-pressed: #0c3b5e;
+  --fluent-brand-bg-2: #ebf3fc;
+  --fluent-brand-bg-2-hover: #cfe4fa;
+  --fluent-brand-fg-1: #0f6cbd;
+  --fluent-brand-fg-2: #115ea3;
+  --fluent-brand-stroke-1: #0f6cbd;
+  --fluent-brand-stroke-2: #b4d6fa;
+  --fluent-compound-brand: #0f6cbd;
+  --fluent-bloom-secondary: #38bdf8;
+  --fluent-bloom-tertiary: #8b7cf6;
+  --fluent-ascii-backdrop:
+    radial-gradient(
+      68% 42% at 50% -4%,
+      rgb(246 253 255 / 0.9) 0%,
+      rgb(162 226 255 / 0.52) 38%,
+      rgb(96 164 244 / 0.24) 68%,
+      transparent 100%
+    ),
+    linear-gradient(180deg, rgb(204 224 252 / 0.38) 0%, rgb(243 246 251) 76%);
 }
 
-.dark[data-palette='expressive-indigo'],
-.dark [data-palette='expressive-indigo'] {
-  --md-sys-color-primary: #c3bfff;
-  --md-sys-color-on-primary: #201285;
-  --md-sys-color-primary-container: #362ca9;
-  --md-sys-color-on-primary-container: #e3dfff;
-  --md-sys-color-primary-fixed: #e3dfff;
-  --md-sys-color-on-primary-fixed: #140866;
-  --md-sys-color-primary-fixed-dim: #c3bfff;
-  --md-sys-color-on-primary-fixed-variant: #362ca9;
-
-  --md-sys-color-secondary: #c7bfdd;
-  --md-sys-color-on-secondary: #2f2a43;
-  --md-sys-color-secondary-container: #46405a;
-  --md-sys-color-on-secondary-container: #e3dbfa;
-  --md-sys-color-secondary-fixed: #e3dbfa;
-  --md-sys-color-on-secondary-fixed: #1a152d;
-  --md-sys-color-secondary-fixed-dim: #c7bfdd;
-  --md-sys-color-on-secondary-fixed-variant: #46405a;
-
-  --md-sys-color-tertiary: #ffb0cb;
-  --md-sys-color-on-tertiary: #5b0b31;
-  --md-sys-color-tertiary-container: #792348;
-  --md-sys-color-on-tertiary-container: #ffd9e5;
-  --md-sys-color-tertiary-fixed: #ffd9e5;
-  --md-sys-color-on-tertiary-fixed: #3d031e;
-  --md-sys-color-tertiary-fixed-dim: #ffb0cb;
-  --md-sys-color-on-tertiary-fixed-variant: #792348;
-
-  --md-sys-color-error: #ffb4ab;
-  --md-sys-color-on-error: #690005;
-  --md-sys-color-error-container: #93000a;
-  --md-sys-color-on-error-container: #ffdad6;
-
-  --md-sys-color-background: #13121a;
-  --md-sys-color-on-background: #e6e1ed;
-  --md-sys-color-surface: #13121a;
-  --md-sys-color-on-surface: #e6e1ed;
-  --md-sys-color-surface-variant: #474554;
-  --md-sys-color-on-surface-variant: #c8c4d4;
-  --md-sys-color-surface-dim: #13121a;
-  --md-sys-color-surface-bright: #393842;
-  --md-sys-color-surface-container-lowest: #0e0d15;
-  --md-sys-color-surface-container-low: #1b1a23;
-  --md-sys-color-surface-container: #201e28;
-  --md-sys-color-surface-container-high: #2a2933;
-  --md-sys-color-surface-container-highest: #35333e;
-
-  --md-sys-color-outline: #928e9e;
-  --md-sys-color-outline-variant: #474554;
-  --md-sys-color-inverse-surface: #e6e1ed;
-  --md-sys-color-inverse-on-surface: #302f38;
-  --md-sys-color-inverse-primary: #4f46c5;
+.dark[data-palette='fluent-blue'],
+.dark [data-palette='fluent-blue'] {
+  --fluent-brand-bg: #115ea3;
+  --fluent-brand-bg-hover: #0f6cbd;
+  --fluent-brand-bg-pressed: #0c3b5e;
+  --fluent-brand-bg-2: #0f2942;
+  --fluent-brand-bg-2-hover: #143656;
+  --fluent-brand-fg-1: #479ef5;
+  --fluent-brand-fg-2: #77b7f7;
+  --fluent-brand-stroke-1: #479ef5;
+  --fluent-brand-stroke-2: #1a4e82;
+  --fluent-compound-brand: #479ef5;
+  --fluent-bloom-secondary: #0ea5e9;
+  --fluent-bloom-tertiary: #7c3aed;
+  --fluent-ascii-backdrop:
+    radial-gradient(
+      64% 38% at 50% -4%,
+      rgb(222 248 255 / 0.82) 0%,
+      rgb(38 184 242 / 0.72) 34%,
+      rgb(26 72 216 / 0.52) 64%,
+      transparent 100%
+    ),
+    radial-gradient(
+      96% 62% at 50% 8%,
+      rgb(26 72 216 / 0.56) 0%,
+      rgb(16 34 118 / 0.42) 58%,
+      rgb(9 11 20) 100%
+    );
 }
 
 /* ==========================================================================
-   Palette 2: Botanical Sage
+   Brand Preset 2: Teal (Fluent Shared Color)
    ========================================================================== */
 
-[data-palette='botanical-sage'] {
-  --md-sys-color-primary: #246a4b;
-  --md-sys-color-on-primary: #ffffff;
-  --md-sys-color-primary-container: #b5f1ce;
-  --md-sys-color-on-primary-container: #002113;
-  --md-sys-color-primary-fixed: #b5f1ce;
-  --md-sys-color-on-primary-fixed: #002113;
-  --md-sys-color-primary-fixed-dim: #97d5b3;
-  --md-sys-color-on-primary-fixed-variant: #065236;
-
-  --md-sys-color-secondary: #4d6356;
-  --md-sys-color-on-secondary: #ffffff;
-  --md-sys-color-secondary-container: #d0e8d7;
-  --md-sys-color-on-secondary-container: #0b1f15;
-  --md-sys-color-secondary-fixed: #d0e8d7;
-  --md-sys-color-on-secondary-fixed: #0b1f15;
-  --md-sys-color-secondary-fixed-dim: #b4ccbc;
-  --md-sys-color-on-secondary-fixed-variant: #364b3f;
-
-  --md-sys-color-tertiary: #98482b;
-  --md-sys-color-on-tertiary: #ffffff;
-  --md-sys-color-tertiary-container: #ffdbd0;
-  --md-sys-color-on-tertiary-container: #3a0b00;
-  --md-sys-color-tertiary-fixed: #ffdbd0;
-  --md-sys-color-on-tertiary-fixed: #3a0b00;
-  --md-sys-color-tertiary-fixed-dim: #ffb59e;
-  --md-sys-color-on-tertiary-fixed-variant: #7a3117;
-
-  --md-sys-color-error: #ba1a1a;
-  --md-sys-color-on-error: #ffffff;
-  --md-sys-color-error-container: #ffdad6;
-  --md-sys-color-on-error-container: #410002;
-
-  --md-sys-color-background: #f6fbf5;
-  --md-sys-color-on-background: #171d19;
-  --md-sys-color-surface: #f6fbf5;
-  --md-sys-color-on-surface: #171d19;
-  --md-sys-color-surface-variant: #dce5dd;
-  --md-sys-color-on-surface-variant: #404943;
-  --md-sys-color-surface-dim: #d6dcd6;
-  --md-sys-color-surface-bright: #f6fbf5;
-  --md-sys-color-surface-container-lowest: #ffffff;
-  --md-sys-color-surface-container-low: #f0f5ef;
-  --md-sys-color-surface-container: #eaefea;
-  --md-sys-color-surface-container-high: #e4eae4;
-  --md-sys-color-surface-container-highest: #dfe4de;
-
-  --md-sys-color-outline: #707972;
-  --md-sys-color-outline-variant: #c0c9c1;
-  --md-sys-color-inverse-surface: #2c322e;
-  --md-sys-color-inverse-on-surface: #edf2ec;
-  --md-sys-color-inverse-primary: #97d5b3;
+[data-palette='fluent-teal'] {
+  --fluent-brand-bg: #03787c;
+  --fluent-brand-bg-hover: #026367;
+  --fluent-brand-bg-pressed: #02494c;
+  --fluent-brand-bg-2: #e6f6f6;
+  --fluent-brand-bg-2-hover: #c9ecec;
+  --fluent-brand-fg-1: #03787c;
+  --fluent-brand-fg-2: #025b5e;
+  --fluent-brand-stroke-1: #038387;
+  --fluent-brand-stroke-2: #9bd6d8;
+  --fluent-compound-brand: #038387;
+  --fluent-bloom-secondary: #14b8a6;
+  --fluent-bloom-tertiary: #38bdf8;
+  --fluent-ascii-backdrop:
+    radial-gradient(
+      68% 42% at 50% -4%,
+      rgb(246 255 254 / 0.9) 0%,
+      rgb(158 238 232 / 0.52) 38%,
+      rgb(84 198 200 / 0.24) 68%,
+      transparent 100%
+    ),
+    linear-gradient(180deg, rgb(198 236 236 / 0.38) 0%, rgb(243 247 248) 76%);
 }
 
-.dark[data-palette='botanical-sage'],
-.dark [data-palette='botanical-sage'] {
-  --md-sys-color-primary: #97d5b3;
-  --md-sys-color-on-primary: #003824;
-  --md-sys-color-primary-container: #065236;
-  --md-sys-color-on-primary-container: #b5f1ce;
-  --md-sys-color-primary-fixed: #b5f1ce;
-  --md-sys-color-on-primary-fixed: #002113;
-  --md-sys-color-primary-fixed-dim: #97d5b3;
-  --md-sys-color-on-primary-fixed-variant: #065236;
-
-  --md-sys-color-secondary: #b4ccbc;
-  --md-sys-color-on-secondary: #203529;
-  --md-sys-color-secondary-container: #364b3f;
-  --md-sys-color-on-secondary-container: #d0e8d7;
-  --md-sys-color-secondary-fixed: #d0e8d7;
-  --md-sys-color-on-secondary-fixed: #0b1f15;
-  --md-sys-color-secondary-fixed-dim: #b4ccbc;
-  --md-sys-color-on-secondary-fixed-variant: #364b3f;
-
-  --md-sys-color-tertiary: #ffb59e;
-  --md-sys-color-on-tertiary: #5b1b05;
-  --md-sys-color-tertiary-container: #7a3117;
-  --md-sys-color-on-tertiary-container: #ffdbd0;
-  --md-sys-color-tertiary-fixed: #ffdbd0;
-  --md-sys-color-on-tertiary-fixed: #3a0b00;
-  --md-sys-color-tertiary-fixed-dim: #ffb59e;
-  --md-sys-color-on-tertiary-fixed-variant: #7a3117;
-
-  --md-sys-color-error: #ffb4ab;
-  --md-sys-color-on-error: #690005;
-  --md-sys-color-error-container: #93000a;
-  --md-sys-color-on-error-container: #ffdad6;
-
-  --md-sys-color-background: #0f1511;
-  --md-sys-color-on-background: #dfe4de;
-  --md-sys-color-surface: #0f1511;
-  --md-sys-color-on-surface: #dfe4de;
-  --md-sys-color-surface-variant: #404943;
-  --md-sys-color-on-surface-variant: #c0c9c1;
-  --md-sys-color-surface-dim: #0f1511;
-  --md-sys-color-surface-bright: #353b36;
-  --md-sys-color-surface-container-lowest: #0a100c;
-  --md-sys-color-surface-container-low: #171d19;
-  --md-sys-color-surface-container: #1b211d;
-  --md-sys-color-surface-container-high: #252b27;
-  --md-sys-color-surface-container-highest: #303632;
-
-  --md-sys-color-outline: #8a938c;
-  --md-sys-color-outline-variant: #404943;
-  --md-sys-color-inverse-surface: #dfe4de;
-  --md-sys-color-inverse-on-surface: #2c322e;
-  --md-sys-color-inverse-primary: #246a4b;
+.dark[data-palette='fluent-teal'],
+.dark [data-palette='fluent-teal'] {
+  --fluent-brand-bg: #026b6f;
+  --fluent-brand-bg-hover: #038387;
+  --fluent-brand-bg-pressed: #02494c;
+  --fluent-brand-bg-2: #08292b;
+  --fluent-brand-bg-2-hover: #0e3b3e;
+  --fluent-brand-fg-1: #4cbfc3;
+  --fluent-brand-fg-2: #7dd5d8;
+  --fluent-brand-stroke-1: #4cbfc3;
+  --fluent-brand-stroke-2: #0f5b5e;
+  --fluent-compound-brand: #4cbfc3;
+  --fluent-bloom-secondary: #0ea5e9;
+  --fluent-bloom-tertiary: #2dd4bf;
+  --fluent-ascii-backdrop:
+    radial-gradient(
+      64% 38% at 50% -4%,
+      rgb(216 255 250 / 0.82) 0%,
+      rgb(26 212 200 / 0.72) 34%,
+      rgb(10 114 146 / 0.52) 64%,
+      transparent 100%
+    ),
+    radial-gradient(
+      96% 62% at 50% 8%,
+      rgb(10 114 146 / 0.56) 0%,
+      rgb(7 42 66 / 0.42) 58%,
+      rgb(8 13 18) 100%
+    );
 }
 
 /* ==========================================================================
-   Palette 3: Coastal Cobalt
+   Brand Preset 3: Lavender (Fluent Shared Color / Teams Indigo)
    ========================================================================== */
 
-[data-palette='coastal-cobalt'] {
-  --md-sys-color-primary: #0b5ea8;
-  --md-sys-color-on-primary: #ffffff;
-  --md-sys-color-primary-container: #d4e4ff;
-  --md-sys-color-on-primary-container: #001c39;
-  --md-sys-color-primary-fixed: #d4e4ff;
-  --md-sys-color-on-primary-fixed: #001c39;
-  --md-sys-color-primary-fixed-dim: #a5c9ff;
-  --md-sys-color-on-primary-fixed-variant: #004785;
-
-  --md-sys-color-secondary: #516070;
-  --md-sys-color-on-secondary: #ffffff;
-  --md-sys-color-secondary-container: #d5e4f7;
-  --md-sys-color-on-secondary-container: #0e1d2a;
-  --md-sys-color-secondary-fixed: #d5e4f7;
-  --md-sys-color-on-secondary-fixed: #0e1d2a;
-  --md-sys-color-secondary-fixed-dim: #b9c8da;
-  --md-sys-color-on-secondary-fixed-variant: #3a4857;
-
-  --md-sys-color-tertiary: #8a5100;
-  --md-sys-color-on-tertiary: #ffffff;
-  --md-sys-color-tertiary-container: #ffdcbc;
-  --md-sys-color-on-tertiary-container: #2c1600;
-  --md-sys-color-tertiary-fixed: #ffdcbc;
-  --md-sys-color-on-tertiary-fixed: #2c1600;
-  --md-sys-color-tertiary-fixed-dim: #ffb86c;
-  --md-sys-color-on-tertiary-fixed-variant: #693c00;
-
-  --md-sys-color-error: #ba1a1a;
-  --md-sys-color-on-error: #ffffff;
-  --md-sys-color-error-container: #ffdad6;
-  --md-sys-color-on-error-container: #410002;
-
-  --md-sys-color-background: #f7f9ff;
-  --md-sys-color-on-background: #181c22;
-  --md-sys-color-surface: #f7f9ff;
-  --md-sys-color-on-surface: #181c22;
-  --md-sys-color-surface-variant: #dfe2ec;
-  --md-sys-color-on-surface-variant: #434750;
-  --md-sys-color-surface-dim: #d8dae2;
-  --md-sys-color-surface-bright: #f7f9ff;
-  --md-sys-color-surface-container-lowest: #ffffff;
-  --md-sys-color-surface-container-low: #f1f4fa;
-  --md-sys-color-surface-container: #ebeef5;
-  --md-sys-color-surface-container-high: #e5e8ef;
-  --md-sys-color-surface-container-highest: #dfe2e9;
-
-  --md-sys-color-outline: #737781;
-  --md-sys-color-outline-variant: #c3c6d0;
-  --md-sys-color-inverse-surface: #2d3137;
-  --md-sys-color-inverse-on-surface: #eef1f8;
-  --md-sys-color-inverse-primary: #a5c9ff;
+[data-palette='fluent-lavender'] {
+  --fluent-brand-bg: #5b5fc7;
+  --fluent-brand-bg-hover: #4f52b2;
+  --fluent-brand-bg-pressed: #383966;
+  --fluent-brand-bg-2: #eeeff9;
+  --fluent-brand-bg-2-hover: #dce0fa;
+  --fluent-brand-fg-1: #5b5fc7;
+  --fluent-brand-fg-2: #444791;
+  --fluent-brand-stroke-1: #5b5fc7;
+  --fluent-brand-stroke-2: #bfc4f2;
+  --fluent-compound-brand: #5b5fc7;
+  --fluent-bloom-secondary: #8b5cf6;
+  --fluent-bloom-tertiary: #38bdf8;
+  --fluent-ascii-backdrop:
+    radial-gradient(
+      68% 42% at 50% -4%,
+      rgb(250 249 255 / 0.9) 0%,
+      rgb(192 188 252 / 0.52) 38%,
+      rgb(134 132 232 / 0.24) 68%,
+      transparent 100%
+    ),
+    linear-gradient(180deg, rgb(216 214 248 / 0.38) 0%, rgb(245 245 251) 76%);
 }
 
-.dark[data-palette='coastal-cobalt'],
-.dark [data-palette='coastal-cobalt'] {
-  --md-sys-color-primary: #a5c9ff;
-  --md-sys-color-on-primary: #00315d;
-  --md-sys-color-primary-container: #004785;
-  --md-sys-color-on-primary-container: #d4e4ff;
-  --md-sys-color-primary-fixed: #d4e4ff;
-  --md-sys-color-on-primary-fixed: #001c39;
-  --md-sys-color-primary-fixed-dim: #a5c9ff;
-  --md-sys-color-on-primary-fixed-variant: #004785;
-
-  --md-sys-color-secondary: #b9c8da;
-  --md-sys-color-on-secondary: #233240;
-  --md-sys-color-secondary-container: #3a4857;
-  --md-sys-color-on-secondary-container: #d5e4f7;
-  --md-sys-color-secondary-fixed: #d5e4f7;
-  --md-sys-color-on-secondary-fixed: #0e1d2a;
-  --md-sys-color-secondary-fixed-dim: #b9c8da;
-  --md-sys-color-on-secondary-fixed-variant: #3a4857;
-
-  --md-sys-color-tertiary: #ffb86c;
-  --md-sys-color-on-tertiary: #492900;
-  --md-sys-color-tertiary-container: #693c00;
-  --md-sys-color-on-tertiary-container: #ffdcbc;
-  --md-sys-color-tertiary-fixed: #ffdcbc;
-  --md-sys-color-on-tertiary-fixed: #2c1600;
-  --md-sys-color-tertiary-fixed-dim: #ffb86c;
-  --md-sys-color-on-tertiary-fixed-variant: #693c00;
-
-  --md-sys-color-error: #ffb4ab;
-  --md-sys-color-on-error: #690005;
-  --md-sys-color-error-container: #93000a;
-  --md-sys-color-on-error-container: #ffdad6;
-
-  --md-sys-color-background: #10141a;
-  --md-sys-color-on-background: #e0e3eb;
-  --md-sys-color-surface: #10141a;
-  --md-sys-color-on-surface: #e0e3eb;
-  --md-sys-color-surface-variant: #434750;
-  --md-sys-color-on-surface-variant: #c3c6d0;
-  --md-sys-color-surface-dim: #10141a;
-  --md-sys-color-surface-bright: #363940;
-  --md-sys-color-surface-container-lowest: #0b0f14;
-  --md-sys-color-surface-container-low: #181c22;
-  --md-sys-color-surface-container: #1c2026;
-  --md-sys-color-surface-container-high: #262a31;
-  --md-sys-color-surface-container-highest: #31353c;
-
-  --md-sys-color-outline: #8d919a;
-  --md-sys-color-outline-variant: #434750;
-  --md-sys-color-inverse-surface: #e0e3eb;
-  --md-sys-color-inverse-on-surface: #2d3137;
-  --md-sys-color-inverse-primary: #0b5ea8;
+.dark[data-palette='fluent-lavender'],
+.dark [data-palette='fluent-lavender'] {
+  --fluent-brand-bg: #4f52b2;
+  --fluent-brand-bg-hover: #5b5fc7;
+  --fluent-brand-bg-pressed: #383966;
+  --fluent-brand-bg-2: #1e1f3d;
+  --fluent-brand-bg-2-hover: #2a2c54;
+  --fluent-brand-fg-1: #9299f7;
+  --fluent-brand-fg-2: #b6bcfa;
+  --fluent-brand-stroke-1: #9299f7;
+  --fluent-brand-stroke-2: #3d4085;
+  --fluent-compound-brand: #9299f7;
+  --fluent-bloom-secondary: #7c3aed;
+  --fluent-bloom-tertiary: #ec4899;
+  --fluent-ascii-backdrop:
+    radial-gradient(
+      64% 38% at 50% -4%,
+      rgb(236 232 255 / 0.82) 0%,
+      rgb(142 136 255 / 0.72) 34%,
+      rgb(78 66 214 / 0.52) 64%,
+      transparent 100%
+    ),
+    radial-gradient(
+      96% 62% at 50% 8%,
+      rgb(78 66 214 / 0.56) 0%,
+      rgb(28 22 92 / 0.42) 58%,
+      rgb(10 10 20) 100%
+    );
 }
 
 /* ==========================================================================
-   Palette 4: Berry Coral
+   Brand Preset 4: Forest (Fluent Shared Color)
    ========================================================================== */
 
-[data-palette='berry-coral'] {
-  --md-sys-color-primary: #b02e56;
-  --md-sys-color-on-primary: #ffffff;
-  --md-sys-color-primary-container: #ffd9e2;
-  --md-sys-color-on-primary-container: #3e0018;
-  --md-sys-color-primary-fixed: #ffd9e2;
-  --md-sys-color-on-primary-fixed: #3e0018;
-  --md-sys-color-primary-fixed-dim: #ffb1c4;
-  --md-sys-color-on-primary-fixed-variant: #881139;
-
-  --md-sys-color-secondary: #74565e;
-  --md-sys-color-on-secondary: #ffffff;
-  --md-sys-color-secondary-container: #ffd9e1;
-  --md-sys-color-on-secondary-container: #2b151b;
-  --md-sys-color-secondary-fixed: #ffd9e1;
-  --md-sys-color-on-secondary-fixed: #2b151b;
-  --md-sys-color-secondary-fixed-dim: #e3bdc6;
-  --md-sys-color-on-secondary-fixed-variant: #5b3f46;
-
-  --md-sys-color-tertiary: #875223;
-  --md-sys-color-on-tertiary: #ffffff;
-  --md-sys-color-tertiary-container: #ffdcc2;
-  --md-sys-color-on-tertiary-container: #2e1500;
-  --md-sys-color-tertiary-fixed: #ffdcc2;
-  --md-sys-color-on-tertiary-fixed: #2e1500;
-  --md-sys-color-tertiary-fixed-dim: #fbb982;
-  --md-sys-color-on-tertiary-fixed-variant: #6b3b0f;
-
-  --md-sys-color-error: #ba1a1a;
-  --md-sys-color-on-error: #ffffff;
-  --md-sys-color-error-container: #ffdad6;
-  --md-sys-color-on-error-container: #410002;
-
-  --md-sys-color-background: #fff8f8;
-  --md-sys-color-on-background: #22191c;
-  --md-sys-color-surface: #fff8f8;
-  --md-sys-color-on-surface: #22191c;
-  --md-sys-color-surface-variant: #f2dde2;
-  --md-sys-color-on-surface-variant: #514347;
-  --md-sys-color-surface-dim: #e7d6d9;
-  --md-sys-color-surface-bright: #fff8f8;
-  --md-sys-color-surface-container-lowest: #ffffff;
-  --md-sys-color-surface-container-low: #fff0f2;
-  --md-sys-color-surface-container: #fbeaec;
-  --md-sys-color-surface-container-high: #f5e4e7;
-  --md-sys-color-surface-container-highest: #efdee1;
-
-  --md-sys-color-outline: #837377;
-  --md-sys-color-outline-variant: #d5c2c6;
-  --md-sys-color-inverse-surface: #382e30;
-  --md-sys-color-inverse-on-surface: #feecf0;
-  --md-sys-color-inverse-primary: #ffb1c4;
+[data-palette='fluent-forest'] {
+  --fluent-brand-bg: #107c10;
+  --fluent-brand-bg-hover: #0e6b0e;
+  --fluent-brand-bg-pressed: #094509;
+  --fluent-brand-bg-2: #eaf6ea;
+  --fluent-brand-bg-2-hover: #cfeccf;
+  --fluent-brand-fg-1: #0e700e;
+  --fluent-brand-fg-2: #0a540a;
+  --fluent-brand-stroke-1: #107c10;
+  --fluent-brand-stroke-2: #9fd89f;
+  --fluent-compound-brand: #107c10;
+  --fluent-bloom-secondary: #10b981;
+  --fluent-bloom-tertiary: #06b6d4;
+  --fluent-ascii-backdrop:
+    radial-gradient(
+      68% 42% at 50% -4%,
+      rgb(246 255 249 / 0.9) 0%,
+      rgb(160 238 192 / 0.52) 38%,
+      rgb(78 188 126 / 0.24) 68%,
+      transparent 100%
+    ),
+    linear-gradient(180deg, rgb(204 238 216 / 0.38) 0%, rgb(243 248 245) 76%);
 }
 
-.dark[data-palette='berry-coral'],
-.dark [data-palette='berry-coral'] {
-  --md-sys-color-primary: #ffb1c4;
-  --md-sys-color-on-primary: #660029;
-  --md-sys-color-primary-container: #881139;
-  --md-sys-color-on-primary-container: #ffd9e2;
-  --md-sys-color-primary-fixed: #ffd9e2;
-  --md-sys-color-on-primary-fixed: #3e0018;
-  --md-sys-color-primary-fixed-dim: #ffb1c4;
-  --md-sys-color-on-primary-fixed-variant: #881139;
-
-  --md-sys-color-secondary: #e3bdc6;
-  --md-sys-color-on-secondary: #432930;
-  --md-sys-color-secondary-container: #5b3f46;
-  --md-sys-color-on-secondary-container: #ffd9e1;
-  --md-sys-color-secondary-fixed: #ffd9e1;
-  --md-sys-color-on-secondary-fixed: #2b151b;
-  --md-sys-color-secondary-fixed-dim: #e3bdc6;
-  --md-sys-color-on-secondary-fixed-variant: #5b3f46;
-
-  --md-sys-color-tertiary: #fbb982;
-  --md-sys-color-on-tertiary: #4c2600;
-  --md-sys-color-tertiary-container: #6b3b0f;
-  --md-sys-color-on-tertiary-container: #ffdcc2;
-  --md-sys-color-tertiary-fixed: #ffdcc2;
-  --md-sys-color-on-tertiary-fixed: #2e1500;
-  --md-sys-color-tertiary-fixed-dim: #fbb982;
-  --md-sys-color-on-tertiary-fixed-variant: #6b3b0f;
-
-  --md-sys-color-error: #ffb4ab;
-  --md-sys-color-on-error: #690005;
-  --md-sys-color-error-container: #93000a;
-  --md-sys-color-on-error-container: #ffdad6;
-
-  --md-sys-color-background: #191114;
-  --md-sys-color-on-background: #efdee1;
-  --md-sys-color-surface: #191114;
-  --md-sys-color-on-surface: #efdee1;
-  --md-sys-color-surface-variant: #514347;
-  --md-sys-color-on-surface-variant: #d5c2c6;
-  --md-sys-color-surface-dim: #191114;
-  --md-sys-color-surface-bright: #413739;
-  --md-sys-color-surface-container-lowest: #140c0e;
-  --md-sys-color-surface-container-low: #22191c;
-  --md-sys-color-surface-container: #261d20;
-  --md-sys-color-surface-container-high: #31282a;
-  --md-sys-color-surface-container-highest: #3c3235;
-
-  --md-sys-color-outline: #9d8c90;
-  --md-sys-color-outline-variant: #514347;
-  --md-sys-color-inverse-surface: #efdee1;
-  --md-sys-color-inverse-on-surface: #382e30;
-  --md-sys-color-inverse-primary: #b02e56;
+.dark[data-palette='fluent-forest'],
+.dark [data-palette='fluent-forest'] {
+  --fluent-brand-bg: #0e6b0e;
+  --fluent-brand-bg-hover: #107c10;
+  --fluent-brand-bg-pressed: #094509;
+  --fluent-brand-bg-2: #0b260b;
+  --fluent-brand-bg-2-hover: #123812;
+  --fluent-brand-fg-1: #54b054;
+  --fluent-brand-fg-2: #82c982;
+  --fluent-brand-stroke-1: #54b054;
+  --fluent-brand-stroke-2: #185718;
+  --fluent-compound-brand: #54b054;
+  --fluent-bloom-secondary: #059669;
+  --fluent-bloom-tertiary: #0284c7;
+  --fluent-ascii-backdrop:
+    radial-gradient(
+      64% 38% at 50% -4%,
+      rgb(220 255 234 / 0.82) 0%,
+      rgb(46 212 132 / 0.72) 34%,
+      rgb(16 124 78 / 0.52) 64%,
+      transparent 100%
+    ),
+    radial-gradient(
+      96% 62% at 50% 8%,
+      rgb(16 124 78 / 0.56) 0%,
+      rgb(9 48 36 / 0.42) 58%,
+      rgb(8 14 12) 100%
+    );
 }
 
 /* ==========================================================================
-   Semantic Mapping to shadcn/ui Tokens
-   (Re-applied on `[data-palette]` so scoped preview containers work seamlessly)
+   Brand Preset 5: Berry (Fluent Shared Color)
+   ========================================================================== */
+
+[data-palette='fluent-berry'] {
+  --fluent-brand-bg: #b11e67;
+  --fluent-brand-bg-hover: #961857;
+  --fluent-brand-bg-pressed: #6b103d;
+  --fluent-brand-bg-2: #fcebf4;
+  --fluent-brand-bg-2-hover: #f7d1e5;
+  --fluent-brand-fg-1: #a61b60;
+  --fluent-brand-fg-2: #83144b;
+  --fluent-brand-stroke-1: #b11e67;
+  --fluent-brand-stroke-2: #e8a6c7;
+  --fluent-compound-brand: #b11e67;
+  --fluent-bloom-secondary: #ec4899;
+  --fluent-bloom-tertiary: #8b5cf6;
+  --fluent-ascii-backdrop:
+    radial-gradient(
+      68% 42% at 50% -4%,
+      rgb(255 246 251 / 0.9) 0%,
+      rgb(250 178 216 / 0.52) 38%,
+      rgb(218 98 162 / 0.24) 68%,
+      transparent 100%
+    ),
+    linear-gradient(180deg, rgb(244 208 228 / 0.38) 0%, rgb(249 244 247) 76%);
+}
+
+.dark[data-palette='fluent-berry'],
+.dark [data-palette='fluent-berry'] {
+  --fluent-brand-bg: #961857;
+  --fluent-brand-bg-hover: #b11e67;
+  --fluent-brand-bg-pressed: #6b103d;
+  --fluent-brand-bg-2: #361024;
+  --fluent-brand-bg-2-hover: #4a1631;
+  --fluent-brand-fg-1: #f07cb4;
+  --fluent-brand-fg-2: #f7a8cf;
+  --fluent-brand-stroke-1: #f07cb4;
+  --fluent-brand-stroke-2: #751847;
+  --fluent-compound-brand: #f07cb4;
+  --fluent-bloom-secondary: #db2777;
+  --fluent-bloom-tertiary: #7c3aed;
+  --fluent-ascii-backdrop:
+    radial-gradient(
+      64% 38% at 50% -4%,
+      rgb(255 226 244 / 0.82) 0%,
+      rgb(242 96 174 / 0.72) 34%,
+      rgb(166 30 118 / 0.52) 64%,
+      transparent 100%
+    ),
+    radial-gradient(
+      96% 62% at 50% 8%,
+      rgb(166 30 118 / 0.56) 0%,
+      rgb(64 14 62 / 0.42) 58%,
+      rgb(14 8 16) 100%
+    );
+}
+
+/* ==========================================================================
+   Derived Mica / Acrylic Materials, Bloom Mesh, Brand Info & shadcn/ui Bridge
+   Re-applied on `[data-palette]` so scoped preview containers tint accurately
    ========================================================================== */
 
 :root,
 .dark,
-[data-palette] {
-  --background: var(--md-sys-color-surface);
-  --foreground: var(--md-sys-color-on-surface);
+[data-palette],
+.dark[data-palette],
+.dark [data-palette] {
+  /* ── Mica & Acrylic Tinted Surfaces ────────────────────────────────────── */
+  --fluent-canvas: color-mix(in srgb, var(--fluent-mica-base) 93%, var(--fluent-brand-bg) 7%);
+  --fluent-mica-alt: color-mix(
+    in srgb,
+    var(--fluent-mica-alt-base),
+    var(--fluent-brand-bg) var(--fluent-mica-alt-tint)
+  );
+  --fluent-acrylic-bg: color-mix(
+    in srgb,
+    var(--fluent-acrylic-base) 90%,
+    var(--fluent-brand-bg-2) 10%
+  );
+  --fluent-acrylic-thin-bg: color-mix(
+    in srgb,
+    var(--fluent-acrylic-thin-base) 88%,
+    var(--fluent-brand-bg-2) 12%
+  );
+  --fluent-acrylic-thick-bg: color-mix(
+    in srgb,
+    var(--fluent-acrylic-thick-base) 92%,
+    var(--fluent-brand-bg-2) 8%
+  );
+  --fluent-acrylic-card-bg: color-mix(
+    in srgb,
+    var(--fluent-acrylic-card-base) 91%,
+    var(--fluent-brand-bg-2) 9%
+  );
+  --fluent-acrylic-card-hover-bg: color-mix(
+    in srgb,
+    var(--fluent-acrylic-card-hover-base) 89%,
+    var(--fluent-brand-bg-2) 11%
+  );
+  --fluent-acrylic-accent-bg: color-mix(
+    in srgb,
+    var(--fluent-acrylic-card-base),
+    var(--fluent-brand-bg) var(--fluent-acrylic-accent-mix)
+  );
+  --fluent-acrylic-accent-hover-bg: color-mix(
+    in srgb,
+    var(--fluent-acrylic-card-hover-base),
+    var(--fluent-brand-bg) calc(var(--fluent-acrylic-accent-mix) + 4%)
+  );
+  --fluent-acrylic-accent-border: color-mix(
+    in srgb,
+    var(--fluent-brand-stroke-1) 42%,
+    var(--fluent-acrylic-border-outer)
+  );
+  --fluent-acrylic-accent-highlight: color-mix(
+    in srgb,
+    var(--fluent-compound-brand) 26%,
+    var(--fluent-acrylic-highlight)
+  );
+  --fluent-acrylic-fallback: color-mix(
+    in srgb,
+    var(--fluent-acrylic-solid-base) 94%,
+    var(--fluent-brand-bg-2) 6%
+  );
+  --fluent-acrylic-accent-fallback: color-mix(
+    in srgb,
+    var(--fluent-acrylic-solid-base) 84%,
+    var(--fluent-brand-bg-2) 16%
+  );
+  --fluent-mica-card-bg: color-mix(
+    in srgb,
+    var(--fluent-mica-card-base) 92%,
+    var(--fluent-brand-bg-2) 8%
+  );
+  --fluent-mica-card-hover-bg: color-mix(
+    in srgb,
+    var(--fluent-mica-card-hover-base) 90%,
+    var(--fluent-brand-bg-2) 10%
+  );
 
-  --card: var(--md-sys-color-surface-container-low);
-  --card-foreground: var(--md-sys-color-on-surface);
+  /* ── Specular Glass Borders & Reveal Lighting ──────────────────────────── */
+  --fluent-glass-border: color-mix(
+    in srgb,
+    var(--fluent-acrylic-border-outer) 84%,
+    var(--fluent-brand-stroke-1) 16%
+  );
+  --fluent-glass-border-hover: color-mix(
+    in srgb,
+    var(--fluent-acrylic-border-hover) 65%,
+    var(--fluent-compound-brand) 35%
+  );
+  --fluent-reveal-brand: color-mix(
+    in srgb,
+    var(--fluent-compound-brand) 72%,
+    var(--fluent-brand-fg-1)
+  );
+  --fluent-reveal-border-tint: color-mix(
+    in srgb,
+    var(--fluent-compound-brand) 64%,
+    var(--fluent-fg-1) 36%
+  );
 
-  --popover: var(--md-sys-color-surface-container-high);
-  --popover-foreground: var(--md-sys-color-on-surface);
+  /* ── Windows 11 Bloom Ambient Gradient Mesh Colors ─────────────────────── */
+  --fluent-bloom-1: color-mix(
+    in srgb,
+    var(--fluent-brand-bg) var(--fluent-bloom-opacity-1),
+    transparent
+  );
+  --fluent-bloom-2: color-mix(
+    in srgb,
+    var(--fluent-bloom-secondary) var(--fluent-bloom-opacity-2),
+    transparent
+  );
+  --fluent-bloom-3: color-mix(
+    in srgb,
+    var(--fluent-bloom-tertiary) var(--fluent-bloom-opacity-3),
+    transparent
+  );
+  --fluent-bloom-4: color-mix(
+    in srgb,
+    var(--fluent-compound-brand) var(--fluent-bloom-opacity-2),
+    transparent
+  );
 
-  --primary: var(--md-sys-color-primary);
-  --primary-foreground: var(--md-sys-color-on-primary);
+  /* ── Info Status (Follows Active Brand Accent) ─────────────────────────── */
+  --fluent-status-info-bg: var(--fluent-brand-bg-2);
+  --fluent-status-info-fg: var(--fluent-brand-fg-2);
+  --fluent-status-info-border: var(--fluent-brand-stroke-2);
+  --fluent-status-info-accent: var(--fluent-brand-stroke-1);
 
-  --secondary: var(--md-sys-color-secondary-container);
-  --secondary-foreground: var(--md-sys-color-on-secondary-container);
+  /* ── shadcn/ui Semantic Bridge ─────────────────────────────────────────── */
+  --background: var(--fluent-canvas);
+  --foreground: var(--fluent-fg-1);
 
-  --muted: var(--md-sys-color-surface-container);
-  --muted-foreground: var(--md-sys-color-on-surface-variant);
+  --card: var(--fluent-bg-1);
+  --card-foreground: var(--fluent-fg-1);
 
-  --accent: var(--md-sys-color-tertiary-container);
-  --accent-foreground: var(--md-sys-color-on-tertiary-container);
+  --popover: var(--fluent-bg-1);
+  --popover-foreground: var(--fluent-fg-1);
 
-  --destructive: var(--md-sys-color-error);
-  --destructive-foreground: var(--md-sys-color-on-error);
+  --primary: var(--fluent-brand-bg);
+  --primary-foreground: var(--fluent-fg-on-brand);
 
-  --border: var(--md-sys-color-outline-variant);
-  --input: var(--md-sys-color-outline);
-  --ring: var(--md-sys-color-primary);
+  --secondary: var(--fluent-bg-3);
+  --secondary-foreground: var(--fluent-fg-1);
 
-  --radius: var(--md-sys-shape-lg);
+  --muted: var(--fluent-bg-3);
+  --muted-foreground: var(--fluent-fg-3);
+
+  --accent: var(--fluent-brand-bg-2);
+  --accent-foreground: var(--fluent-brand-fg-2);
+
+  --destructive: var(--fluent-status-danger-accent);
+  --destructive-foreground: #ffffff;
+
+  --border: var(--fluent-stroke-2);
+  --input: var(--fluent-stroke-1);
+  --ring: var(--fluent-brand-stroke-1);
+
+  --radius: var(--fluent-radius-md);
 }

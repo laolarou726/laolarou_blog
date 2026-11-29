@@ -1,8 +1,17 @@
+import { getDocumentLocale, getMessages } from '@/i18n';
+
 const COPY_ICON_SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
 
 const CHECK_ICON_SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+
+const REST_COPY_CLASSES = ['border-fluent-stroke-1', 'bg-fluent-bg-1', 'text-fluent-fg-2'];
+const COPIED_CLASSES = [
+  'border-fluent-brand-stroke-2',
+  'bg-fluent-brand-bg-2',
+  'text-fluent-brand-fg-2',
+];
 
 const LANGUAGE_LABELS: Record<string, string> = {
   ts: 'TypeScript',
@@ -60,7 +69,7 @@ function detectLanguage(pre: HTMLPreElement): string {
 export function enhanceCodeBlocks(): void {
   if (typeof document === 'undefined') return;
 
-  const codeBlocks = document.querySelectorAll<HTMLPreElement>('.prose-m3 pre.astro-code');
+  const codeBlocks = document.querySelectorAll<HTMLPreElement>('.prose-fluent pre.astro-code');
 
   for (const pre of codeBlocks) {
     if (
@@ -83,58 +92,55 @@ export function enhanceCodeBlocks(): void {
     const header = document.createElement('div');
     header.className = 'code-block-header';
 
-    const langPill = document.createElement('span');
-    langPill.className =
-      'inline-flex items-center gap-1.5 rounded-full bg-surface-container-highest/90 px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-wide text-on-surface-variant';
+    const langBadge = document.createElement('span');
+    langBadge.className =
+      'inline-flex items-center gap-1.5 rounded-fluent-md border border-fluent-stroke-2 bg-fluent-bg-1 px-2 py-0.5 font-mono text-[11px] font-semibold tracking-wide text-fluent-fg-2';
 
     const dot = document.createElement('span');
-    dot.className = 'size-1.5 rounded-full bg-primary';
+    dot.className = 'size-1.5 rounded-full bg-fluent-compound-brand';
     dot.setAttribute('aria-hidden', 'true');
 
     const langText = document.createElement('span');
     langText.textContent = detectLanguage(pre);
-    langPill.append(dot, langText);
+    langBadge.append(dot, langText);
+
+    const messages = getMessages(getDocumentLocale());
 
     const copyButton = document.createElement('button');
     copyButton.type = 'button';
-    copyButton.setAttribute('aria-label', 'Copy code to clipboard');
+    copyButton.setAttribute('aria-label', messages.code.copyCode);
     copyButton.className =
-      'inline-flex items-center gap-1.5 rounded-full border border-outline-variant/65 bg-surface-container-low px-2.5 py-1 font-mono text-[11px] font-medium text-on-surface-variant transition-colors hover:bg-surface-container-highest hover:text-on-surface cursor-pointer';
+      'inline-flex items-center gap-1.5 rounded-fluent-md border border-fluent-stroke-1 bg-fluent-bg-1 px-2.5 py-1 font-mono text-[11px] font-medium text-fluent-fg-2 shadow-fluent-2 transition-colors hover:border-fluent-stroke-1-hover hover:bg-fluent-bg-1-hover hover:text-fluent-fg-1 active:bg-fluent-bg-1-pressed cursor-pointer';
 
     const iconSpan = document.createElement('span');
     iconSpan.className = 'inline-flex items-center';
     iconSpan.innerHTML = COPY_ICON_SVG;
 
     const textSpan = document.createElement('span');
-    textSpan.textContent = 'Copy';
+    textSpan.textContent = messages.code.copy;
 
     copyButton.append(iconSpan, textSpan);
 
     let resetTimer: number | null = null;
     copyButton.addEventListener('click', () => {
       const codeText = pre.querySelector('code')?.textContent ?? pre.textContent ?? '';
+      const activeMessages = getMessages(getDocumentLocale());
       void (async () => {
         try {
           await navigator.clipboard.writeText(codeText);
           iconSpan.innerHTML = CHECK_ICON_SVG;
-          textSpan.textContent = 'Copied';
-          copyButton.classList.add(
-            'bg-primary-container',
-            'text-on-primary-container',
-            'border-primary/40',
-          );
+          textSpan.textContent = activeMessages.code.copied;
+          copyButton.classList.remove(...REST_COPY_CLASSES);
+          copyButton.classList.add(...COPIED_CLASSES);
 
           if (resetTimer !== null) {
             window.clearTimeout(resetTimer);
           }
           resetTimer = window.setTimeout(() => {
             iconSpan.innerHTML = COPY_ICON_SVG;
-            textSpan.textContent = 'Copy';
-            copyButton.classList.remove(
-              'bg-primary-container',
-              'text-on-primary-container',
-              'border-primary/40',
-            );
+            textSpan.textContent = activeMessages.code.copy;
+            copyButton.classList.remove(...COPIED_CLASSES);
+            copyButton.classList.add(...REST_COPY_CLASSES);
             resetTimer = null;
           }, 1800);
         } catch {
@@ -143,7 +149,7 @@ export function enhanceCodeBlocks(): void {
       })();
     });
 
-    header.append(langPill, copyButton);
+    header.append(langBadge, copyButton);
     parent.insertBefore(wrapper, pre);
     wrapper.append(header, pre);
   }

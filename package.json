@@ -2,7 +2,7 @@
   "name": "laolarou-blog",
   "version": "0.1.0",
   "private": true,
-  "description": "Personal blog platform built with Astro, React, MDX, Tailwind CSS v4, shadcn/ui, Motion, KaTeX, Mermaid, and Material 3 Expressive design tokens.",
+  "description": "Personal blog platform built with Astro, React, MDX, Tailwind CSS v4, shadcn/ui, Motion, KaTeX, Mermaid, and Microsoft Fluent Design 2 tokens.",
   "type": "module",
   "scripts": {
     "dev": "astro dev",

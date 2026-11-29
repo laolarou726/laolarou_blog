@@ -1,0 +1,105 @@
+---
+import { getLocaleFromPath, getMessages, type Locale } from '@/i18n';
+
+export interface Props {
+  locale?: Locale;
+}
+
+const resolvedLocale = Astro.props.locale ?? getLocaleFromPath(Astro.url.pathname);
+const messages = getMessages(resolvedLocale);
+---
+
+<div class="pointer-events-none fixed inset-x-0 bottom-[6.5rem] z-40 sm:bottom-[5.25rem] lg:pl-[88px]">
+  <div class="mx-auto flex w-full max-w-[1160px] justify-end px-3 sm:px-5 lg:px-6 xl:px-8">
+    <button
+      id="fluent-back-to-top"
+      type="button"
+      data-fluent-reveal
+      data-visible="false"
+      aria-label={messages.common.backToTop}
+      title={messages.common.backToTop}
+      aria-hidden="true"
+      tabindex="-1"
+      class="fluent-acrylic fluent-reveal fluent-focus-ring group flex h-11 w-11 cursor-pointer items-center justify-center overflow-hidden rounded-fluent-xl text-fluent-fg-2 shadow-fluent-8 transition-[opacity,transform,color] duration-200 ease-fluent-decelerate-max hover:text-fluent-fg-1 motion-reduce:transition-none data-[visible=false]:pointer-events-none data-[visible=false]:translate-y-2 data-[visible=false]:scale-95 data-[visible=false]:opacity-0 data-[visible=true]:pointer-events-auto data-[visible=true]:translate-y-0 data-[visible=true]:scale-100 data-[visible=true]:opacity-100"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        class="transition-transform duration-150 ease-fluent-easy-ease group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
+      >
+        <path d="m5 12 7-7 7 7"></path>
+        <path d="M12 19V5"></path>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  const SHOW_THRESHOLD_PX = 320;
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let controller: AbortController | null = null;
+  let rafId = 0;
+
+  function isMotionReduced(): boolean {
+    return reducedMotionQuery.matches || document.documentElement.dataset.motion === 'reduced';
+  }
+
+  function scrollToTop() {
+    window.scrollTo({
+      top: 0,
+      behavior: isMotionReduced() ? 'auto' : 'smooth',
+    });
+  }
+
+  function bindBackToTop() {
+    if (controller) {
+      controller.abort();
+      controller = null;
+    }
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+
+    const button = document.getElementById('fluent-back-to-top');
+    if (!(button instanceof HTMLButtonElement)) return;
+
+    const nextController = new AbortController();
+    controller = nextController;
+
+    const syncVisibility = () => {
+      rafId = 0;
+      const shouldShow = window.scrollY >= SHOW_THRESHOLD_PX;
+      const nextValue = shouldShow ? 'true' : 'false';
+      if (button.dataset.visible === nextValue) return;
+      button.dataset.visible = nextValue;
+      button.setAttribute('aria-hidden', shouldShow ? 'false' : 'true');
+      button.tabIndex = shouldShow ? 0 : -1;
+    };
+
+    const handleScroll = () => {
+      if (rafId !== 0) return;
+      rafId = requestAnimationFrame(syncVisibility);
+    };
+
+    syncVisibility();
+    window.addEventListener('scroll', handleScroll, { passive: true, signal: nextController.signal });
+    button.addEventListener('click', scrollToTop, { signal: nextController.signal });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindBackToTop, { once: true });
+  } else {
+    bindBackToTop();
+  }
+
+  document.addEventListener('astro:page-load', bindBackToTop);
+</script>

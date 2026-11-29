@@ -18,8 +18,8 @@ function DialogOverlay({
       ref={ref}
       data-slot="dialog-overlay"
       className={cn(
-        'fixed inset-0 z-50 bg-on-surface/35 dark:bg-black/60 backdrop-blur-sm',
-        'transition-opacity duration-200',
+        'fluent-smoke-blur fixed inset-0 z-50',
+        'transition-opacity duration-200 ease-fluent-decelerate-max',
         'data-[state=open]:opacity-100 data-[state=closed]:opacity-0',
         className,
       )}
@@ -46,11 +46,11 @@ function DialogContent({
         ref={ref}
         data-slot="dialog-content"
         className={cn(
-          'fixed top-1/2 left-1/2 z-50 grid w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4',
-          'rounded-m3-xl border border-outline-variant/70 bg-surface-container-high p-6 text-on-surface shadow-m3-4',
-          'transition-all duration-200 focus:outline-none',
+          'fluent-acrylic-thick fixed top-1/2 left-1/2 z-50 grid w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4',
+          'overflow-hidden rounded-fluent-2xl p-6 text-fluent-fg-1 shadow-fluent-28',
+          'transition-[opacity,transform] duration-200 ease-fluent-decelerate-max focus:outline-none',
           'data-[state=open]:scale-100 data-[state=open]:opacity-100',
-          'data-[state=closed]:scale-95 data-[state=closed]:opacity-0',
+          'data-[state=closed]:scale-[0.98] data-[state=closed]:opacity-0',
           className,
         )}
         {...props}
@@ -60,11 +60,11 @@ function DialogContent({
           <DialogPrimitive.Close
             type="button"
             aria-label="Close dialog"
+            data-fluent-reveal=""
             className={cn(
-              'absolute top-4 right-4 inline-flex size-9 items-center justify-center rounded-full',
-              'text-on-surface-variant transition-colors cursor-pointer',
-              'hover:bg-surface-container-highest hover:text-on-surface',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+              'fluent-focus-ring fluent-reveal absolute top-4 right-4 inline-flex size-8 items-center justify-center rounded-fluent-md',
+              'cursor-pointer text-fluent-fg-3 transition-colors duration-150 ease-fluent-easy-ease',
+              'hover:bg-fluent-subtle-hover/80 hover:text-fluent-fg-1 active:bg-fluent-subtle-pressed',
             )}
           >
             <X className="size-4" />
@@ -105,7 +105,10 @@ function DialogTitle({
     <DialogPrimitive.Title
       ref={ref}
       data-slot="dialog-title"
-      className={cn('font-display text-xl font-bold tracking-tight text-on-surface', className)}
+      className={cn(
+        'font-display text-xl font-semibold tracking-tight text-fluent-fg-1',
+        className,
+      )}
       {...props}
     />
   );
@@ -120,7 +123,7 @@ function DialogDescription({
     <DialogPrimitive.Description
       ref={ref}
       data-slot="dialog-description"
-      className={cn('text-sm leading-relaxed text-on-surface-variant', className)}
+      className={cn('text-sm leading-relaxed text-fluent-fg-3', className)}
       {...props}
     />
   );

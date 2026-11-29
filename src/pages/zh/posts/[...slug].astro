@@ -1,0 +1,26 @@
+---
+import { getAdjacentPosts, getPublishedPosts, type BlogPost } from '@/lib/posts';
+import PostDetailView from '@/views/PostDetailView.astro';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+
+  return posts.map((post) => {
+    const { prev, next } = getAdjacentPosts(posts, post.id);
+    return {
+      params: { slug: post.id },
+      props: { post, prevPost: prev, nextPost: next },
+    };
+  });
+}
+
+interface Props {
+  post: BlogPost;
+  prevPost: BlogPost | null;
+  nextPost: BlogPost | null;
+}
+
+const { post, prevPost, nextPost } = Astro.props;
+---
+
+<PostDetailView locale="zh" post={post} prevPost={prevPost} nextPost={nextPost} />

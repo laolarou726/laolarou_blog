@@ -1,19 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="m3-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#6156DE" />
-      <stop offset="100%" stop-color="#3A31B0" />
+    <linearGradient id="fluent-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F6CBD" />
+      <stop offset="100%" stop-color="#115EA3" />
     </linearGradient>
-    <linearGradient id="m3-sheen" x1="12" y1="6" x2="50" y2="42" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22" />
+    <linearGradient id="fluent-sheen" x1="12" y1="4" x2="50" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.2" />
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
     </linearGradient>
   </defs>
-  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#m3-bg)" />
-  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#m3-sheen)" />
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="url(#fluent-bg)" />
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="url(#fluent-sheen)" />
+  <rect
+    x="2.5"
+    y="2.5"
+    width="59"
+    height="59"
+    rx="11.5"
+    stroke="#479EF5"
+    stroke-opacity="0.35"
+    stroke-width="1"
+  />
   <path
     d="M21 17.5C21 15.8431 22.3431 14.5 24 14.5H27.5C29.1569 14.5 30.5 15.8431 30.5 17.5V40.5H42C43.6569 40.5 45 41.8431 45 43.5V46.5C45 48.1569 43.6569 49.5 42 49.5H24C22.3431 49.5 21 48.1569 21 46.5V17.5Z"
     fill="#FFFFFF"
   />
-  <circle cx="44" cy="22" r="5" fill="#FFB0CB" />
+  <circle cx="44" cy="22" r="5" fill="#479EF5" />
 </svg>

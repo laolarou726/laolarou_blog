@@ -4,6 +4,7 @@ export {
   SearchModal,
   type SearchModalProps,
 } from './SearchModal';
+export { SearchModalLauncher, type SearchModalLauncherProps } from './SearchModalLauncher';
 export {
   getPopularTags,
   searchDocuments,

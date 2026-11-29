@@ -1,8 +1,4 @@
 ---
-import { PostCard } from '@/components/blog/PostCard';
-import { SoftBurst } from '@/components/motion/M3Shapes';
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import { toPostCardItems } from '@/lib/post-cards';
 import {
   getAllTags,
   getPostsByTag,
@@ -10,6 +6,7 @@ import {
   type BlogPost,
   type TagSummary,
 } from '@/lib/posts';
+import TagDetailView from '@/views/TagDetailView.astro';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -32,119 +29,6 @@ interface Props {
 }
 
 const { tagSummary, posts, allTags } = Astro.props;
-const postItems = await toPostCardItems(posts);
-const otherTags = allTags.filter((tag) => tag.slug !== tagSummary.slug);
 ---
 
-<BaseLayout
-  title={`#${tagSummary.name}`}
-  description={`Articles tagged with #${tagSummary.name} (${tagSummary.count} ${tagSummary.count === 1 ? 'post' : 'posts'}).`}
->
-  <div class="flex w-full flex-col gap-6 px-3 pt-4 pb-8 sm:px-5 lg:px-6 xl:px-8">
-    <!-- Back Link -->
-    <div>
-      <a
-        href="/tags"
-        class="inline-flex items-center gap-2 rounded-full border border-outline-variant/70 bg-surface-container-low px-4 py-1.5 text-xs font-semibold text-on-surface-variant transition-colors hover:border-primary/40 hover:bg-surface-container hover:text-on-surface"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="m12 19-7-7 7-7"></path>
-          <path d="M19 12H5"></path>
-        </svg>
-        All Tags · 全部标签
-      </a>
-    </div>
-
-    <!-- Full-Width Tag Hero Header -->
-    <header
-      class="relative overflow-hidden rounded-[28px] border border-outline-variant/60 bg-surface-container-low p-7 shadow-m3-1 sm:p-10 lg:rounded-[36px] lg:p-12"
-    >
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute -top-20 -right-20 size-64 rounded-full bg-primary-container/55 blur-3xl dark:bg-primary-container/25"
-      >
-      </div>
-      <SoftBurst
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-8 -bottom-10 hidden size-52 text-primary-container/45 dark:text-primary-container/20 lg:block"
-      />
-
-      <div class="relative space-y-3.5">
-        <div class="flex flex-wrap items-center gap-2">
-          <span
-            class="inline-flex items-center rounded-full bg-primary-container px-3.5 py-1 text-xs font-bold text-on-primary-container"
-          >
-            Topic · 标签
-          </span>
-          <span
-            class="inline-flex items-center rounded-full bg-secondary-container px-3 py-1 text-xs font-semibold text-on-secondary-container"
-          >
-            {postItems.length} {postItems.length === 1 ? 'Article' : 'Articles'}
-          </span>
-        </div>
-
-        <h1
-          class="font-display text-[clamp(2.25rem,4vw,3.75rem)] leading-[1.08] font-extrabold tracking-tight text-on-surface"
-        >
-          <span class="text-primary">#</span>{tagSummary.name}
-        </h1>
-
-        <p class="max-w-2xl text-base leading-relaxed text-on-surface-variant sm:text-lg">
-          Showing all published posts filed under <strong class="font-semibold text-on-surface">
-            #{tagSummary.name}
-          </strong>.
-        </p>
-      </div>
-    </header>
-
-    <!-- Full-Width Filtered Posts Bento Grid -->
-    <section
-      aria-label={`Posts tagged ${tagSummary.name}`}
-      class="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3"
-    >
-      {
-        postItems.map((post) => (
-          <PostCard client:visible post={post} variant="default" />
-        ))
-      }
-    </section>
-
-    <!-- Full-Width Other Tags Strip -->
-    {
-      otherTags.length > 0 && (
-        <section
-          aria-label="Explore other topics"
-          class="space-y-4 rounded-[28px] border border-outline-variant/60 bg-surface-container-low p-6 shadow-m3-1 sm:p-7"
-        >
-          <h2 class="font-display text-sm font-bold tracking-wider text-on-surface-variant uppercase">
-            Explore Other Topics · 其他标签
-          </h2>
-          <div class="flex flex-wrap items-center gap-2">
-            {otherTags.map((tag) => (
-              <a
-                href={`/tags/${tag.slug}`}
-                class="inline-flex items-center gap-1.5 rounded-full border border-outline-variant/75 bg-surface px-3.5 py-1.5 text-xs font-semibold text-on-surface-variant transition-colors hover:border-primary/45 hover:bg-primary-container hover:text-on-primary-container"
-              >
-                <span>#{tag.name}</span>
-                <span class="rounded-full bg-surface-container-highest px-1.5 py-0.5 text-[10px] font-bold">
-                  {tag.count}
-                </span>
-              </a>
-            ))}
-          </div>
-        </section>
-      )
-    }
-  </div>
-</BaseLayout>
+<TagDetailView locale="en" tagSummary={tagSummary} posts={posts} allTags={allTags} />

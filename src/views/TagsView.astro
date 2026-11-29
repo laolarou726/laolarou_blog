@@ -1,0 +1,131 @@
+---
+import { ExpressiveReveal } from '@/components/motion/ExpressiveReveal';
+import { getMessages, interpolate, localizePath, type Locale } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getAllTags, getPostsByTag, getPublishedPosts } from '@/lib/posts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getMessages(locale);
+
+const posts = await getPublishedPosts();
+const allTags = getAllTags(posts);
+
+const tagEntries = allTags.map((tag) => {
+  const matchingPosts = getPostsByTag(posts, tag.slug);
+  return {
+    ...tag,
+    latestTitle: matchingPosts[0]?.data.title ?? null,
+  };
+});
+
+const topicsLabel = interpolate(t.posts.topicsCount, { count: allTags.length });
+const articlesLabel =
+  posts.length === 1 && locale === 'en'
+    ? t.tags.postCountSingular
+    : interpolate(t.posts.articlesCount, { count: posts.length });
+---
+
+<BaseLayout title={t.tags.title} description={t.tags.metaDescription} locale={locale}>
+  <div class="flex w-full flex-col gap-7 px-3 pt-4 pb-10 sm:px-5 lg:gap-8 lg:px-6 xl:px-8">
+    <header
+      class="fluent-acrylic relative overflow-hidden rounded-fluent-2xl p-6 shadow-fluent-16 sm:p-8 lg:px-10 lg:py-9"
+    >
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-10 top-0 h-px rounded-full opacity-70"
+        style="background: linear-gradient(90deg, transparent 0%, var(--fluent-compound-brand) 30%, var(--fluent-brand-fg-2) 70%, transparent 100%);"
+      ></span>
+
+      <div class="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-2xl space-y-2.5">
+          <p class="font-mono text-xs font-medium text-fluent-fg-3">
+            {topicsLabel} · {articlesLabel}
+          </p>
+
+          <h1
+            class="font-display text-[clamp(2rem,3.6vw,3rem)] leading-[1.1] font-semibold tracking-tight text-fluent-fg-1"
+          >
+            {t.tags.heading}
+          </h1>
+
+          <p class="text-sm leading-relaxed text-fluent-fg-2 sm:text-base">
+            {t.tags.description}
+          </p>
+        </div>
+
+        <a
+          href={localizePath('/posts', locale)}
+          data-fluent-reveal
+          class="fluent-acrylic-thin fluent-reveal inline-flex w-fit items-center gap-1.5 rounded-fluent-circular px-3.5 py-1.5 text-xs font-medium text-fluent-fg-1 shadow-fluent-2 transition-colors hover:text-fluent-brand-fg-1"
+        >
+          <span aria-hidden="true">←</span>
+          <span>{t.home.allPosts}</span>
+        </a>
+      </div>
+    </header>
+
+    {
+      tagEntries.length > 0 ? (
+        <ExpressiveReveal client:visible>
+          <section
+            aria-label={t.tags.heading}
+            class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+          >
+            {tagEntries.map((tag) => {
+              const countLabel =
+                tag.count === 1
+                  ? t.tags.postCountSingular
+                  : interpolate(t.tags.postCount, { count: tag.count });
+
+              return (
+                <a
+                  href={localizePath(`/tags/${tag.slug}`, locale)}
+                  data-fluent-reveal
+                  class="fluent-acrylic-card fluent-reveal group flex flex-col justify-between gap-4 rounded-fluent-xl p-5 shadow-fluent-4 transition-all duration-150 hover:-translate-y-0.5 hover:shadow-fluent-8"
+                >
+                  <div class="space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <h2 class="font-display text-lg font-semibold tracking-tight text-fluent-fg-1 transition-colors duration-150 group-hover:text-fluent-brand-fg-1">
+                        <span class="mr-0.5 text-fluent-brand-fg-1 opacity-80" aria-hidden="true">
+                          #
+                        </span>
+                        {tag.name}
+                      </h2>
+                      <span class="font-mono text-xs font-medium text-fluent-fg-3 tabular-nums">
+                        {tag.count}
+                      </span>
+                    </div>
+
+                    {tag.latestTitle && (
+                      <p class="line-clamp-2 text-xs leading-relaxed text-fluent-fg-2">
+                        {tag.latestTitle}
+                      </p>
+                    )}
+                  </div>
+
+                  <div class="flex items-center justify-between border-t border-fluent-stroke-2/50 pt-3 text-xs font-medium text-fluent-fg-3 transition-colors group-hover:text-fluent-brand-fg-1">
+                    <span>{countLabel}</span>
+                    <span
+                      aria-hidden="true"
+                      class="transition-transform duration-150 ease-fluent-easy-ease group-hover:translate-x-0.5"
+                    >
+                      →
+                    </span>
+                  </div>
+                </a>
+              );
+            })}
+          </section>
+        </ExpressiveReveal>
+      ) : (
+        <div class="fluent-mica-card rounded-fluent-xl p-8 text-center text-sm text-fluent-fg-2">
+          {t.tags.empty}
+        </div>
+      )
+    }
+  </div>
+</BaseLayout>

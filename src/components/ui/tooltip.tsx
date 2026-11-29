@@ -25,8 +25,8 @@ function TooltipContent({
         data-slot="tooltip-content"
         sideOffset={sideOffset}
         className={cn(
-          'z-50 max-w-xs overflow-hidden rounded-m3-md bg-inverse-surface px-3 py-1.5 text-xs font-medium text-inverse-on-surface shadow-m3-2',
-          'transition-opacity duration-150',
+          'z-50 max-w-xs overflow-hidden rounded-fluent-lg bg-fluent-bg-inverted px-3 py-1.5 text-xs font-medium text-fluent-fg-inverted shadow-fluent-8',
+          'transition-opacity duration-150 ease-fluent-decelerate-max',
           className,
         )}
         {...props}

@@ -1,15 +1,27 @@
-export type M3PaletteId = 'expressive-indigo' | 'botanical-sage' | 'coastal-cobalt' | 'berry-coral';
+export type FluentPaletteId =
+  | 'fluent-blue'
+  | 'fluent-teal'
+  | 'fluent-lavender'
+  | 'fluent-forest'
+  | 'fluent-berry';
 
 export type ColorMode = 'light' | 'dark' | 'system';
 
-export interface M3PaletteDefinition {
-  id: M3PaletteId;
+export type FluentSurfaceMaterial = 'mica' | 'solid';
+
+export type FluentMotionMode = 'fluent' | 'reduced';
+
+export interface FluentPaletteDefinition {
+  id: FluentPaletteId;
   name: string;
   labelZh: string;
   description: string;
+  /** Light-mode brand accent seed (brand[80]) */
   seedHex: string;
-  /** Preview swatches: [primary, secondary, tertiary] */
-  preview: [string, string, string];
+  /** Dark-mode luminous accent foreground/stroke (brand[100]) */
+  darkAccentHex: string;
+  /** Preview swatches: [brandLight, brandDarkLuminous, tintSurface] */
+  preview: readonly [string, string, string];
 }
 
 export interface NavItem {
@@ -35,12 +47,14 @@ export interface SiteConfig {
 }
 
 export interface ThemeConfig {
-  defaultPalette: M3PaletteId;
+  defaultPalette: FluentPaletteId;
   defaultMode: ColorMode;
-  defaultMotionScheme: 'expressive' | 'standard';
+  defaultMaterial: FluentSurfaceMaterial;
+  defaultMotionMode: FluentMotionMode;
   storageKeys: {
     mode: string;
     palette: string;
+    motion: string;
   };
   fonts: {
     display: string;
@@ -49,46 +63,62 @@ export interface ThemeConfig {
   };
 }
 
-export const M3_PALETTES: readonly M3PaletteDefinition[] = [
+export const FLUENT_PALETTES: readonly FluentPaletteDefinition[] = [
   {
-    id: 'expressive-indigo',
-    name: 'Expressive Indigo',
-    labelZh: '靛蓝表现',
+    id: 'fluent-blue',
+    name: 'Fluent Blue',
+    labelZh: '微软流光蓝',
     description:
-      'Signature Material 3 Expressive electric indigo paired with soft orchid and warm rose accents.',
-    seedHex: '#5B50D6',
-    preview: ['#4F46C5', '#615B78', '#984061'],
+      'Signature Microsoft Fluent Design 2 communication blue with calm Mica neutrality and crisp dark-mode luminance.',
+    seedHex: '#0F6CBD',
+    darkAccentHex: '#479EF5',
+    preview: ['#0F6CBD', '#479EF5', '#EBF3FC'],
   },
   {
-    id: 'botanical-sage',
-    name: 'Botanical Sage',
-    labelZh: '植萃鼠尾草',
+    id: 'fluent-teal',
+    name: 'Teal',
+    labelZh: '青碧苍翠',
     description:
-      'Organic forest emerald and mineral sage surfaces balanced with warm terracotta earth.',
-    seedHex: '#2E6B4E',
-    preview: ['#246A4B', '#4F6356', '#9C4D30'],
+      'Balanced Fluent 2 shared teal pairing mineral cyan clarity with restful neutral canvas surfaces.',
+    seedHex: '#038387',
+    darkAccentHex: '#4CBFC3',
+    preview: ['#03787C', '#4CBFC3', '#E6F6F6'],
   },
   {
-    id: 'coastal-cobalt',
-    name: 'Coastal Cobalt',
-    labelZh: '海岸钴蓝',
+    id: 'fluent-lavender',
+    name: 'Lavender',
+    labelZh: '丁香紫韵',
     description:
-      'Crisp Mediterranean cobalt paired with slate tide neutrals and vibrant golden amber highlights.',
-    seedHex: '#0061A4',
-    preview: ['#0B5EA8', '#51606F', '#9A5B00'],
+      'Refined Fluent 2 collaborative indigo-lavender inspired by Microsoft Teams with luminous dark highlights.',
+    seedHex: '#5B5FC7',
+    darkAccentHex: '#9299F7',
+    preview: ['#5B5FC7', '#9299F7', '#EEEFF9'],
   },
   {
-    id: 'berry-coral',
-    name: 'Berry Coral',
-    labelZh: '浆果珊瑚',
+    id: 'fluent-forest',
+    name: 'Forest',
+    labelZh: '森林松绿',
     description:
-      'Bold expressive berry rose and warm coral clay grounded by plum neutral containers.',
-    seedHex: '#B8335A',
-    preview: ['#B02E56', '#76565F', '#8C5425'],
+      'Grounded Fluent 2 pine green engineered for high legibility and calm, focused long-form reading.',
+    seedHex: '#107C10',
+    darkAccentHex: '#54B054',
+    preview: ['#107C10', '#54B054', '#EAF6EA'],
+  },
+  {
+    id: 'fluent-berry',
+    name: 'Berry',
+    labelZh: '浆果赤陶',
+    description:
+      'Expressive Fluent 2 magenta-berry accent balanced against quiet neutral strokes and Acrylic translucency.',
+    seedHex: '#B11E67',
+    darkAccentHex: '#F07CB4',
+    preview: ['#B11E67', '#F07CB4', '#FCEBF4'],
   },
 ] as const;
 
-export const M3_PALETTE_IDS: readonly M3PaletteId[] = M3_PALETTES.map((palette) => palette.id);
+export const FLUENT_PALETTE_IDS: readonly FluentPaletteId[] = FLUENT_PALETTES.map(
+  (palette) => palette.id,
+);
 
 export const siteConfig: SiteConfig = {
   title: "Laolarou's Blog",
@@ -108,31 +138,41 @@ export const siteConfig: SiteConfig = {
     { label: 'Posts', labelZh: '文章', href: '/posts' },
     { label: 'Archive', labelZh: '归档', href: '/archive' },
     { label: 'Tags', labelZh: '标签', href: '/tags' },
-    { label: 'Theme', labelZh: '主题', href: '/theme' },
     { label: 'About', labelZh: '关于', href: '/about' },
   ],
 };
 
 export const themeConfig: ThemeConfig = {
-  defaultPalette: 'expressive-indigo',
+  defaultPalette: 'fluent-blue',
   defaultMode: 'system',
-  defaultMotionScheme: 'expressive',
+  defaultMaterial: 'mica',
+  defaultMotionMode: 'fluent',
   storageKeys: {
     mode: 'laolarou-theme-mode',
-    palette: 'laolarou-theme-palette',
+    palette: 'laolarou-fluent-palette',
+    motion: 'laolarou-theme-motion',
   },
   fonts: {
     display:
-      "'Outfit', 'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif",
-    body: "'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif",
-    mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+      "'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif",
+    body: "'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif",
+    mono: "'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
   },
 };
 
-export function isValidPaletteId(value: unknown): value is M3PaletteId {
-  return typeof value === 'string' && (M3_PALETTE_IDS as readonly string[]).includes(value);
+export function isValidPaletteId(value: unknown): value is FluentPaletteId {
+  return typeof value === 'string' && (FLUENT_PALETTE_IDS as readonly string[]).includes(value);
 }
 
-export function getPaletteById(id: M3PaletteId): M3PaletteDefinition {
-  return M3_PALETTES.find((palette) => palette.id === id) ?? M3_PALETTES[0];
+/**
+ * Safely resolves a stored or external palette identifier to a valid Fluent 2 preset,
+ * falling back cleanly to `fluent-blue` for legacy or unknown values.
+ */
+export function resolvePaletteId(value: unknown): FluentPaletteId {
+  return isValidPaletteId(value) ? value : themeConfig.defaultPalette;
+}
+
+export function getPaletteById(id: FluentPaletteId): FluentPaletteDefinition {
+  const resolved = resolvePaletteId(id);
+  return FLUENT_PALETTES.find((palette) => palette.id === resolved) ?? FLUENT_PALETTES[0];
 }

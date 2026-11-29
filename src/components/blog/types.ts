@@ -2,16 +2,19 @@ export type PostLang = 'en' | 'zh' | 'bilingual';
 
 export interface PostCardItem {
   id: string;
+  slug?: string | undefined;
   url: string;
   title: string;
   description: string;
   pubDate: string;
   formattedDate: string;
   tags: string[];
-  category?: string;
+  category?: string | undefined;
   lang: PostLang;
   featured: boolean;
   readingTime: string;
+  readingTimeMinutes?: number | undefined;
+  coverImage?: string | undefined;
 }
 
 export interface TagFilterItem {

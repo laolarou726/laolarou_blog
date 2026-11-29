@@ -1,0 +1,199 @@
+---
+import { PostFilterGrid } from '@/components/blog/PostFilterGrid';
+import { getMessages, localizePath, type Locale } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { toPostCardItems } from '@/lib/post-cards';
+import { getAllTags, getPublishedPosts } from '@/lib/posts';
+import { siteConfig } from '@/theme/theme.config';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getMessages(locale);
+
+const posts = await getPublishedPosts();
+const allTags = getAllTags(posts);
+const postItems = await toPostCardItems(posts, locale);
+---
+
+<BaseLayout title={t.site.title} description={t.site.description} locale={locale}>
+  <div class="flex w-full flex-col gap-7 px-3 pt-4 pb-10 sm:px-5 lg:gap-9 lg:px-6 xl:px-8">
+    <!-- Hero -->
+    <section aria-labelledby="hero-heading" class="w-full">
+      <div
+        class="fluent-acrylic relative overflow-hidden rounded-fluent-2xl p-6 shadow-fluent-16 sm:p-8 lg:px-10 lg:py-9"
+      >
+        <span
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-x-10 top-0 h-px rounded-full opacity-70"
+          style="background: linear-gradient(90deg, transparent 0%, var(--fluent-compound-brand) 30%, var(--fluent-brand-fg-2) 70%, transparent 100%);"
+        ></span>
+
+        <div class="relative flex max-w-3xl flex-col gap-4">
+          <p class="font-mono text-xs font-medium tracking-wide text-fluent-fg-3">
+            {siteConfig.author.handle}
+          </p>
+
+          <div class="space-y-2.5">
+            <h1
+              id="hero-heading"
+              class="font-display text-[clamp(2.15rem,4.2vw,3.5rem)] leading-[1.08] font-semibold tracking-tight text-fluent-fg-1"
+            >
+              <span class="hero-title-accent">{t.hero.title}</span>
+            </h1>
+            <p class="font-display text-base font-medium text-fluent-fg-1 sm:text-lg">
+              {t.hero.subtitle}
+            </p>
+            <p class="max-w-2xl text-sm leading-relaxed text-fluent-fg-2 sm:text-base">
+              {t.hero.bio}
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-2">
+            <a
+              href={localizePath('/posts', locale)}
+              data-fluent-reveal
+              class="fluent-reveal inline-flex h-10 items-center gap-2 rounded-fluent-md bg-fluent-brand-bg px-5 text-sm font-semibold text-fluent-fg-on-brand shadow-fluent-4 transition-[background-color,box-shadow,transform] duration-150 ease-fluent-easy-ease hover:-translate-y-px hover:bg-fluent-brand-bg-hover hover:shadow-fluent-8 active:translate-y-0 active:bg-fluent-brand-bg-pressed"
+            >
+              <span>{t.hero.browsePosts}</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+
+            <button
+              type="button"
+              data-open-search
+              data-fluent-reveal
+              class="fluent-acrylic-thin fluent-reveal inline-flex h-10 cursor-pointer items-center gap-2 rounded-fluent-md px-4 text-sm font-semibold text-fluent-fg-1 shadow-fluent-2 transition-all duration-150 ease-fluent-easy-ease hover:-translate-y-px hover:border-fluent-brand-stroke-2 hover:shadow-fluent-4 active:translate-y-0"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="text-fluent-brand-fg-1"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <span>{t.hero.search}</span>
+              <kbd
+                class="rounded-fluent-sm border border-fluent-stroke-2/60 bg-fluent-bg-1/55 px-1.5 py-0.5 font-mono text-[11px] font-medium text-fluent-fg-2"
+              >
+                ⌘K
+              </kbd>
+            </button>
+
+            <a
+              href={localizePath('/about', locale)}
+              class="inline-flex h-10 items-center rounded-fluent-md px-3 text-sm font-semibold text-fluent-fg-2 transition-colors duration-150 hover:text-fluent-brand-fg-1"
+            >
+              {t.hero.about} →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest -->
+    <section aria-labelledby="recent-heading" class="space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <div class="fluent-acrylic-thin inline-flex items-center gap-2.5 rounded-fluent-circular px-3.5 py-1.5 shadow-fluent-2">
+          <span
+            aria-hidden="true"
+            class="h-4 w-0.5 shrink-0 rounded-fluent-circular bg-fluent-compound-brand"
+          ></span>
+          <h2
+            id="recent-heading"
+            class="font-display text-base leading-none font-semibold tracking-tight text-fluent-fg-1 sm:text-lg"
+          >
+            {t.home.latest}
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <a
+            href={localizePath('/archive', locale)}
+            class="fluent-acrylic-thin inline-flex items-center rounded-fluent-circular px-3 py-1 text-xs font-medium text-fluent-fg-2 transition-colors hover:text-fluent-brand-fg-1"
+          >
+            {t.home.archive}
+          </a>
+          <a
+            href={localizePath('/tags', locale)}
+            class="fluent-acrylic-thin inline-flex items-center rounded-fluent-circular px-3 py-1 text-xs font-medium text-fluent-fg-2 transition-colors hover:text-fluent-brand-fg-1"
+          >
+            {t.nav.tags}
+          </a>
+        </div>
+      </div>
+
+      {
+        postItems.length > 0 ? (
+          <PostFilterGrid client:load posts={postItems} allTags={allTags} locale={locale} />
+        ) : (
+          <div class="fluent-mica-card rounded-fluent-xl p-8 text-center">
+            <p class="font-display text-base font-semibold text-fluent-fg-1">{t.home.emptyTitle}</p>
+            <p class="mt-1 text-sm text-fluent-fg-2">{t.home.emptyDescription}</p>
+          </div>
+        )
+      }
+    </section>
+  </div>
+
+  <script>
+    function bindHomeSearchButtons() {
+      document.querySelectorAll<HTMLButtonElement>('[data-open-search]').forEach((button) => {
+        if (button.dataset.searchBound === 'true') return;
+        button.dataset.searchBound = 'true';
+        button.addEventListener('click', () => {
+          window.dispatchEvent(new CustomEvent('open-search-modal'));
+        });
+      });
+    }
+
+    bindHomeSearchButtons();
+    document.addEventListener('astro:page-load', bindHomeSearchButtons);
+  </script>
+</BaseLayout>
+
+<style>
+  .hero-title-accent {
+    background-image: linear-gradient(
+      115deg,
+      var(--fluent-fg-1) 0%,
+      var(--fluent-fg-1) 58%,
+      var(--fluent-brand-fg-1) 100%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  @supports not (-webkit-background-clip: text) {
+    .hero-title-accent {
+      background-image: none;
+      color: var(--fluent-fg-1);
+    }
+  }
+</style>

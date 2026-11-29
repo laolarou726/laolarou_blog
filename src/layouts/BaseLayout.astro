@@ -1,50 +1,65 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import '@/styles/global.css';
+import GradientAsciiBackground from '@/components/background/GradientAsciiBackground.astro';
+import BackToTop from '@/components/layout/BackToTop.astro';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
-import { ReadingProgress } from '@/components/motion/ReadingProgress';
-import { SearchModal } from '@/components/search/SearchModal';
+import ReadingProgress from '@/components/motion/ReadingProgress.astro';
+import { SearchModalLauncher } from '@/components/search/SearchModalLauncher';
 import { MOTION_STORAGE_KEY } from '@/components/theme/theme-state';
-import { M3_PALETTE_IDS, siteConfig, themeConfig } from '@/theme/theme.config';
+import {
+  getHtmlLang,
+  getLocaleFromPath,
+  getMessages,
+  switchLocalePath,
+  type Locale,
+} from '@/i18n';
+import { FLUENT_PALETTE_IDS, themeConfig } from '@/theme/theme.config';
 
 export interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
   showReadingProgress?: boolean;
+  locale?: Locale;
   lang?: string;
 }
 
+const resolvedLocale = Astro.props.locale ?? getLocaleFromPath(Astro.url.pathname);
+const messages = getMessages(resolvedLocale);
+
 const {
   title,
-  description = siteConfig.description,
+  description = messages.site.description,
   ogImage,
   showReadingProgress = false,
-  lang = 'en',
+  lang = getHtmlLang(resolvedLocale),
 } = Astro.props;
 
-const pageTitle =
-  title && title !== siteConfig.title ? `${title} · ${siteConfig.title}` : siteConfig.title;
-const canonicalUrl = Astro.site
-  ? new URL(Astro.url.pathname, Astro.site).toString()
-  : Astro.url.href;
-const resolvedOgImage = ogImage
-  ? Astro.site
-    ? new URL(ogImage, Astro.site).toString()
-    : ogImage
-  : undefined;
+const siteTitle = messages.site.title;
+const pageTitle = title && title !== siteTitle ? `${title} · ${siteTitle}` : siteTitle;
+const baseOrigin = Astro.site ?? new URL(Astro.url.origin);
+const canonicalUrl = new URL(Astro.url.pathname, baseOrigin).toString();
+const enAlternateUrl = new URL(switchLocalePath(Astro.url.pathname, 'en'), baseOrigin).toString();
+const zhAlternateUrl = new URL(switchLocalePath(Astro.url.pathname, 'zh'), baseOrigin).toString();
+const resolvedOgImage = ogImage ? new URL(ogImage, baseOrigin).toString() : undefined;
 
 const modeStorageKey = themeConfig.storageKeys.mode;
 const paletteStorageKey = themeConfig.storageKeys.palette;
 const motionStorageKey = MOTION_STORAGE_KEY;
 const defaultMode = themeConfig.defaultMode;
 const defaultPalette = themeConfig.defaultPalette;
-const validPalettes = M3_PALETTE_IDS;
+const validPalettes = FLUENT_PALETTE_IDS;
 ---
 
 <!doctype html>
-<html lang={lang} data-palette={defaultPalette} data-color-mode={defaultMode}>
+<html
+  lang={lang}
+  data-locale={resolvedLocale}
+  data-palette={defaultPalette}
+  data-color-mode={defaultMode}
+>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -52,11 +67,14 @@ const validPalettes = M3_PALETTE_IDS;
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={enAlternateUrl} />
+    <link rel="alternate" hreflang="zh-CN" href={zhAlternateUrl} />
+    <link rel="alternate" hreflang="x-default" href={enAlternateUrl} />
 
-    <!-- Astro ClientRouter for Material 3 Expressive spring page transitions -->
+    <!-- Astro ClientRouter for calm Fluent Design 2 page transitions -->
     <ClientRouter />
 
-    <!-- Zero-FOUC Material 3 Expressive theme, palette & motion initializer (+ ClientRouter swap preservation) -->
+    <!-- Zero-FOUC Fluent Design 2 theme, palette & motion initializer (+ ClientRouter swap preservation) -->
     <script
       is:inline
       define:vars={{
@@ -105,11 +123,15 @@ const validPalettes = M3_PALETTE_IDS;
 
         applyStoredTheme(document);
 
-        if (!window.m3SwapThemeBound) {
-          window.m3SwapThemeBound = true;
+        if (!window.fluentSwapThemeBound) {
+          window.fluentSwapThemeBound = true;
           document.addEventListener('astro:before-swap', (event) => {
             if (event && event.newDocument) {
+              const incomingLocale = event.newDocument.documentElement.dataset.locale;
               applyStoredTheme(event.newDocument);
+              if (incomingLocale) {
+                event.newDocument.documentElement.dataset.locale = incomingLocale;
+              }
             }
           });
         }
@@ -118,25 +140,12 @@ const validPalettes = M3_PALETTE_IDS;
 
     <!-- Favicon & Feeds -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link
-      rel="alternate"
-      type="application/rss+xml"
-      title={siteConfig.title}
-      href="/rss.xml"
-    />
+    <link rel="alternate" type="application/rss+xml" title={siteTitle} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-
-    <!-- Bilingual Google Fonts (Outfit, Plus Jakarta Sans, Noto Sans SC, JetBrains Mono) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
-      rel="stylesheet"
-    />
 
     <!-- OpenGraph & Twitter Metadata -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={siteConfig.title} />
+    <meta property="og:site_name" content={siteTitle} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
@@ -147,55 +156,238 @@ const validPalettes = M3_PALETTE_IDS;
     {resolvedOgImage && <meta name="twitter:image" content={resolvedOgImage} />}
   </head>
 
-  <body class="relative min-h-dvh bg-surface text-on-surface antialiased">
-    <!-- Subtle M3 Expressive atmospheric mesh gradient -->
-    <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <div
-        class="absolute -top-40 left-1/2 h-[32rem] w-[62rem] -translate-x-1/2 rounded-full bg-primary-container/28 blur-3xl dark:bg-primary-container/16"
-      >
-      </div>
-      <div
-        class="absolute top-1/3 -right-32 h-[26rem] w-[26rem] rounded-full bg-tertiary-container/24 blur-3xl dark:bg-tertiary-container/14"
-      >
-      </div>
-    </div>
+  <body class="relative min-h-dvh text-fluent-fg-1 antialiased">
+    <!-- Persistent interactive Gradient ASCII background (palette & theme reactive) -->
+    <GradientAsciiBackground />
 
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-primary focus:shadow-m3-3 lg:focus:left-26"
+      class="fluent-focus-ring sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-fluent-md focus:bg-fluent-brand-bg focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-fluent-fg-on-brand focus:shadow-fluent-8 lg:focus:left-[104px]"
     >
-      Skip to content
+      {messages.site.skipToContent}
     </a>
 
-    {showReadingProgress && <ReadingProgress client:idle />}
+    {showReadingProgress && <ReadingProgress />}
 
-    <!-- Persistent 88px Desktop M3 Navigation Rail + Mobile Sticky Bar -->
+    <!-- Persistent 88px Desktop Fluent 2 Navigation Rail + Mobile Acrylic Sticky Bar -->
     <SiteHeader
-      client:load
+      client:idle
       currentPath={Astro.url.pathname}
-      transition:persist="m3-nav-rail"
+      locale={resolvedLocale}
+      transition:persist="fluent-nav-rail"
     />
 
-    <!-- Full-Width Fluid Canvas Shell beside the 88px Left Navigation Rail -->
+    <!-- Centered Editorial Fluent Canvas Shell beside the 88px Left Navigation Rail -->
     <div class="flex min-h-dvh w-full flex-col lg:pl-[88px]">
-      <main id="main-content" class="w-full flex-1" transition:name="m3-page">
-        <slot />
-      </main>
+      <div class="mx-auto flex w-full max-w-[1160px] flex-1 flex-col">
+        <main id="main-content" class="w-full flex-1">
+          <slot />
+        </main>
 
-      <SiteFooter />
+        <SiteFooter locale={resolvedLocale} />
+      </div>
     </div>
 
-    <SearchModal client:idle transition:persist="m3-search-modal" />
+    <BackToTop locale={resolvedLocale} />
+    <SearchModalLauncher client:idle transition:persist="fluent-search-modal" />
     <slot name="portal" />
 
     <script>
-      import { enhanceCodeBlocks } from '@/scripts/code-enhance';
-      import { initMermaidDiagrams } from '@/scripts/mermaid-client';
+      const REVEAL_SELECTOR = '[data-fluent-reveal], .fluent-reveal';
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let revealController: AbortController | null = null;
+      let scrollRevealObserver: IntersectionObserver | null = null;
+      let pendingRaf = 0;
+      let asciiScheduled = false;
+
+      function isMotionReduced(): boolean {
+        return (
+          reducedMotionQuery.matches ||
+          document.documentElement.dataset.motion === 'reduced'
+        );
+      }
+
+      function setMainTransitionName(doc: Document, name: string) {
+        const main = doc.getElementById('main-content');
+        if (main instanceof HTMLElement) {
+          main.style.viewTransitionName = name;
+        }
+      }
+
+      function mountAscii() {
+        void import('@/scripts/ascii-background').then((mod) => mod.mountAsciiBackground());
+      }
+
+      function scheduleAsciiBackground() {
+        if (asciiScheduled) return;
+        const wrapper = document.getElementById('fluent-ascii-bg');
+        if (!wrapper || wrapper.dataset.asciiMounted === 'true') return;
+        asciiScheduled = true;
+
+        if (typeof window.requestIdleCallback === 'function') {
+          window.requestIdleCallback(mountAscii, { timeout: 1500 });
+        } else {
+          window.setTimeout(mountAscii, 250);
+        }
+      }
+
+      function bindScrollReveals() {
+        scrollRevealObserver?.disconnect();
+        scrollRevealObserver = null;
+
+        const targets = document.querySelectorAll<HTMLElement>('[data-scroll-reveal]');
+        if (targets.length === 0) return;
+
+        if (isMotionReduced() || typeof IntersectionObserver === 'undefined') {
+          for (const el of targets) {
+            delete el.dataset.revealPending;
+            el.dataset.revealed = 'true';
+          }
+          return;
+        }
+
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        const pending: HTMLElement[] = [];
+
+        for (const el of targets) {
+          if (el.dataset.revealed === 'true') continue;
+          const rect = el.getBoundingClientRect();
+          // Reveal elements already inside or above the initial viewport immediately (zero LCP delay)
+          if (rect.top < vh * 0.96) {
+            delete el.dataset.revealPending;
+            el.dataset.revealed = 'true';
+          } else {
+            el.dataset.revealPending = 'true';
+            pending.push(el);
+          }
+        }
+
+        if (pending.length === 0) return;
+
+        scrollRevealObserver = new IntersectionObserver(
+          (entries, obs) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              const target = entry.target;
+              if (target instanceof HTMLElement) {
+                delete target.dataset.revealPending;
+                target.dataset.revealed = 'true';
+              }
+              obs.unobserve(entry.target);
+            }
+          },
+          {
+            rootMargin: '0px 0px -40px 0px',
+            threshold: 0.01,
+          },
+        );
+
+        for (const el of pending) {
+          scrollRevealObserver.observe(el);
+        }
+      }
+
+      function bindFluentReveal() {
+        if (revealController) {
+          revealController.abort();
+          revealController = null;
+        }
+        if (pendingRaf) {
+          cancelAnimationFrame(pendingRaf);
+          pendingRaf = 0;
+        }
+
+        const controller = new AbortController();
+        revealController = controller;
+
+        let lastEvent: PointerEvent | null = null;
+        let cachedNodes: HTMLElement[] = [];
+        let cachedRects: DOMRect[] = [];
+        let cachedTarget: Element | null = null;
+
+        const invalidateRectCache = () => {
+          cachedTarget = null;
+          cachedNodes = [];
+          cachedRects = [];
+        };
+
+        const flushPointer = () => {
+          pendingRaf = 0;
+          const event = lastEvent;
+          lastEvent = null;
+          if (!event || isMotionReduced()) return;
+
+          const startNode = event.target instanceof Element ? event.target : null;
+          if (!startNode) return;
+
+          if (startNode !== cachedTarget) {
+            cachedTarget = startNode;
+            cachedNodes = [];
+            let node = startNode.closest(REVEAL_SELECTOR);
+            while (node instanceof HTMLElement && cachedNodes.length < 2) {
+              cachedNodes.push(node);
+              const parent = node.parentElement;
+              node = parent ? parent.closest(REVEAL_SELECTOR) : null;
+            }
+            // Batch all DOM geometry reads before any style writes
+            cachedRects = cachedNodes.map((el) => el.getBoundingClientRect());
+          }
+
+          for (let i = 0; i < cachedNodes.length; i += 1) {
+            const el = cachedNodes[i];
+            const rect = cachedRects[i];
+            if (!el || !rect) continue;
+            el.style.setProperty('--fluent-reveal-x', `${(event.clientX - rect.left).toFixed(1)}px`);
+            el.style.setProperty('--fluent-reveal-y', `${(event.clientY - rect.top).toFixed(1)}px`);
+          }
+        };
+
+        document.addEventListener(
+          'pointermove',
+          (event: PointerEvent) => {
+            if (event.pointerType === 'touch' || isMotionReduced()) return;
+            lastEvent = event;
+            if (!pendingRaf) {
+              pendingRaf = requestAnimationFrame(flushPointer);
+            }
+          },
+          { passive: true, signal: controller.signal },
+        );
+
+        window.addEventListener('scroll', invalidateRectCache, {
+          passive: true,
+          signal: controller.signal,
+        });
+        window.addEventListener('resize', invalidateRectCache, {
+          passive: true,
+          signal: controller.signal,
+        });
+      }
 
       function runEnhancers() {
-        enhanceCodeBlocks();
-        void initMermaidDiagrams();
+        setMainTransitionName(document, '');
+        if (document.querySelector('.prose-fluent pre.astro-code')) {
+          void import('@/scripts/code-enhance').then((mod) => mod.enhanceCodeBlocks());
+        }
+        if (document.querySelector('.mermaid-diagram[data-mermaid]')) {
+          void import('@/scripts/mermaid-client').then((mod) => mod.initMermaidDiagrams());
+        }
+        bindScrollReveals();
+        bindFluentReveal();
+        scheduleAsciiBackground();
       }
+
+      document.addEventListener('astro:before-preparation', () => {
+        if (!isMotionReduced()) {
+          setMainTransitionName(document, 'fluent-page');
+        }
+      });
+
+      document.addEventListener('astro:before-swap', (event) => {
+        if (!isMotionReduced() && 'newDocument' in event && event.newDocument instanceof Document) {
+          setMainTransitionName(event.newDocument, 'fluent-page');
+        }
+      });
 
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', runEnhancers, { once: true });

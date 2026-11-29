@@ -1,7 +1,16 @@
 ---
-import { Cookie7 } from '@/components/motion/M3Shapes';
+import '@/styles/prose.css';
+import {
+  formatDate,
+  formatReadingTime,
+  getLocaleFromPath,
+  getMessages,
+  localizePath,
+  parseReadingTimeMinutes,
+  type Locale,
+} from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { formatDate, slugifyTag, type BlogPost } from '@/lib/posts';
+import { slugifyTag, type BlogPost } from '@/lib/posts';
 
 export interface PostHeading {
   depth: number;
@@ -16,33 +25,35 @@ export interface Props {
   wordCount?: number;
   prevPost?: BlogPost | null;
   nextPost?: BlogPost | null;
+  locale?: Locale;
 }
 
 const {
   post,
   headings = [],
   readingTime,
-  wordCount,
   prevPost = null,
   nextPost = null,
+  locale,
 } = Astro.props;
 
-const { title, description, pubDate, updatedDate, tags, category, featured, lang, heroImage, toc } =
-  post.data;
+const resolvedLocale = locale ?? getLocaleFromPath(Astro.url.pathname);
+const messages = getMessages(resolvedLocale);
 
-const dateLocale = lang === 'zh' ? 'zh' : 'en';
-const formattedPubDate = formatDate(pubDate, dateLocale);
-const formattedUpdatedDate = updatedDate ? formatDate(updatedDate, dateLocale) : null;
-const langLabel = lang === 'zh' ? '中文' : lang === 'bilingual' ? 'EN · 中' : 'EN';
-const htmlLang = lang === 'zh' ? 'zh-CN' : 'en';
+const { title, description, pubDate, updatedDate, tags, category, heroImage, toc } = post.data;
+
+const formattedPubDate = formatDate(pubDate, resolvedLocale);
+const formattedUpdatedDate = updatedDate ? formatDate(updatedDate, resolvedLocale) : null;
+const localizedReadingTime = readingTime
+  ? formatReadingTime(parseReadingTimeMinutes(readingTime), resolvedLocale)
+  : null;
 
 const hasTocSlot = Astro.slots.has('toc');
 const hasMobileTocSlot = Astro.slots.has('toc-mobile');
 const showToc = Boolean(toc && headings.length > 0 && hasTocSlot);
-const formattedWordCount =
-  typeof wordCount === 'number' && wordCount > 0
-    ? `${wordCount.toLocaleString('en-US')} ${lang === 'zh' ? '字' : 'words'}`
-    : null;
+const hasBothNeighbors = Boolean(prevPost && nextPost);
+const soloNeighbor = !hasBothNeighbors ? (prevPost ?? nextPost) : null;
+const soloDirection = prevPost && !nextPost ? 'prev' : 'next';
 ---
 
 <BaseLayout
@@ -50,14 +61,15 @@ const formattedWordCount =
   description={description}
   ogImage={heroImage}
   showReadingProgress={true}
-  lang={htmlLang}
+  locale={resolvedLocale}
 >
-  <article class="w-full px-3 pt-4 sm:px-5 lg:px-6 xl:px-8">
-    <!-- Breadcrumb back link -->
+  <article class="w-full px-3 pt-4 pb-6 sm:px-5 lg:px-6 xl:px-8">
+    <!-- Quiet Frosted Back Link -->
     <div class="mb-4">
       <a
-        href="/posts"
-        class="inline-flex items-center gap-2 rounded-full border border-outline-variant/65 bg-surface-container-low px-4 py-1.5 text-xs font-semibold text-on-surface-variant transition-colors hover:border-outline hover:bg-surface-container hover:text-on-surface"
+        href={localizePath('/posts', resolvedLocale)}
+        data-fluent-reveal
+        class="fluent-acrylic-thin fluent-reveal fluent-focus-ring inline-flex items-center gap-2 rounded-fluent-lg px-3 py-1.5 text-xs font-medium text-fluent-fg-2 transition-colors duration-150 hover:text-fluent-fg-1"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -74,179 +86,86 @@ const formattedWordCount =
           <path d="m12 19-7-7 7-7"></path>
           <path d="M19 12H5"></path>
         </svg>
-        Back to Posts
+        {messages.post.backToPosts}
       </a>
     </div>
 
-    <!-- Full-Width Material 3 Expressive Article Hero Header -->
+    <!-- Editorial Frosted Acrylic Article Header -->
     <header
-      class="relative overflow-hidden rounded-[28px] border border-outline-variant/60 bg-surface-container-low p-6 shadow-m3-1 sm:p-10 lg:rounded-[36px] lg:p-12"
+      class="fluent-acrylic relative overflow-hidden rounded-fluent-2xl p-6 shadow-fluent-16 sm:p-9 lg:p-11"
     >
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-primary-container/50 blur-3xl dark:bg-primary-container/25"
+        class="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-fluent-compound-brand via-fluent-brand-fg-1/60 to-transparent"
       >
       </div>
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute -bottom-24 left-1/2 size-64 rounded-full bg-tertiary-container/40 blur-3xl dark:bg-tertiary-container/20"
-      >
-      </div>
-      <Cookie7
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-10 -bottom-10 hidden size-56 text-primary-container/40 dark:text-primary-container/20 lg:block"
-      />
 
-      <div class="relative space-y-5">
-        <!-- Category / Language / Featured Pills -->
-        <div class="flex flex-wrap items-center gap-2">
+      <div class="relative space-y-4">
+        <!-- Concise Editorial Meta Line -->
+        <div
+          class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-fluent-fg-3 sm:text-[13px]"
+        >
           {
             category && (
-              <span class="inline-flex items-center rounded-full bg-primary-container px-4 py-1 text-xs font-semibold text-on-primary-container">
-                {category}
-              </span>
+              <>
+                <span class="font-display font-semibold tracking-wide text-fluent-brand-fg-1">
+                  {category}
+                </span>
+                <span aria-hidden="true" class="text-fluent-fg-4">
+                  ·
+                </span>
+              </>
             )
           }
-          <span
-            class="inline-flex items-center rounded-full bg-secondary-container px-3.5 py-1 text-xs font-semibold text-on-secondary-container"
-          >
-            {langLabel}
-          </span>
+          <time datetime={pubDate.toISOString()}>{formattedPubDate}</time>
           {
-            featured && (
-              <span class="inline-flex items-center gap-1 rounded-full bg-tertiary-container px-3.5 py-1 text-xs font-semibold text-on-tertiary-container">
-                ★ Featured
-              </span>
+            localizedReadingTime && (
+              <>
+                <span aria-hidden="true" class="text-fluent-fg-4">
+                  ·
+                </span>
+                <span>{localizedReadingTime}</span>
+              </>
+            )
+          }
+          {
+            formattedUpdatedDate && updatedDate && (
+              <>
+                <span aria-hidden="true" class="text-fluent-fg-4">
+                  ·
+                </span>
+                <span>
+                  {messages.post.updated}{' '}
+                  <time datetime={updatedDate.toISOString()}>{formattedUpdatedDate}</time>
+                </span>
+              </>
             )
           }
         </div>
 
-        <!-- Emphasized M3 Expressive Display Headline -->
+        <!-- Semibold Fluent Display Headline -->
         <h1
-          class="max-w-5xl font-display text-[clamp(2.25rem,4vw,3.75rem)] leading-[1.1] font-extrabold tracking-tight text-on-surface"
+          class="max-w-5xl font-display text-[clamp(1.9rem,3.4vw,3rem)] leading-[1.14] font-semibold tracking-tight text-fluent-fg-1"
         >
           {title}
         </h1>
 
         <!-- Lead Description -->
-        <p class="max-w-4xl text-base leading-relaxed text-on-surface-variant sm:text-lg lg:text-xl">
+        <p class="max-w-3xl text-base leading-relaxed text-fluent-fg-2 sm:text-lg">
           {description}
         </p>
 
-        <!-- Meta Details Row -->
-        <div
-          class="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-outline-variant/55 pt-4 text-xs font-medium text-on-surface-variant sm:text-sm"
-        >
-          <time datetime={pubDate.toISOString()} class="inline-flex items-center gap-1.5">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="text-primary"
-              aria-hidden="true"
-            >
-              <path d="M8 2v4"></path>
-              <path d="M16 2v4"></path>
-              <rect width="18" height="18" x="3" y="4" rx="2"></rect>
-              <path d="M3 10h18"></path>
-            </svg>
-            {formattedPubDate}
-          </time>
-
-          {
-            formattedUpdatedDate && updatedDate && (
-              <span class="inline-flex items-center gap-1.5">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="text-primary"
-                  aria-hidden="true"
-                >
-                  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
-                  <path d="M21 3v5h-5" />
-                  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
-                  <path d="M8 16H3v5" />
-                </svg>
-                Updated <time datetime={updatedDate.toISOString()}>{formattedUpdatedDate}</time>
-              </span>
-            )
-          }
-
-          {
-            readingTime && (
-              <span class="inline-flex items-center gap-1.5">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="text-primary"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="12" r="10" />
-                  <polyline points="12 6 12 12 16 14" />
-                </svg>
-                {readingTime}
-              </span>
-            )
-          }
-
-          {
-            formattedWordCount && (
-              <span class="inline-flex items-center gap-1.5">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="text-primary"
-                  aria-hidden="true"
-                >
-                  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-                  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-                  <path d="M10 9H8" />
-                  <path d="M16 13H8" />
-                  <path d="M16 17H8" />
-                </svg>
-                {formattedWordCount}
-              </span>
-            )
-          }
-        </div>
-
-        <!-- Clickable Tag Chips -->
+        <!-- Subtle Frosted Tag Pills -->
         {
           tags.length > 0 && (
-            <div class="flex flex-wrap items-center gap-2 pt-1">
+            <div class="flex flex-wrap items-center gap-1.5 pt-2">
               {tags.map((tag) => (
                 <a
-                  href={`/tags/${slugifyTag(tag)}`}
-                  class="inline-flex items-center gap-1 rounded-full border border-outline-variant/65 bg-surface px-3.5 py-1 text-xs font-medium text-on-surface-variant transition-colors hover:border-primary/40 hover:bg-primary-container hover:text-on-primary-container"
+                  href={localizePath(`/tags/${slugifyTag(tag)}`, resolvedLocale)}
+                  data-fluent-reveal
+                  class="fluent-acrylic-thin fluent-reveal fluent-focus-ring inline-flex items-center gap-1 rounded-fluent-lg px-2.5 py-1 text-xs font-medium text-fluent-fg-2 transition-colors duration-150 hover:text-fluent-brand-fg-1"
                 >
-                  <span class="text-primary" aria-hidden="true">
+                  <span class="text-fluent-brand-fg-1/80" aria-hidden="true">
                     #
                   </span>
                   {tag}
@@ -261,7 +180,7 @@ const formattedWordCount =
     <!-- Optional Hero Image -->
     {
       heroImage && (
-        <figure class="mt-6 overflow-hidden rounded-[28px] border border-outline-variant/60 bg-surface-container-low shadow-m3-2">
+        <figure class="fluent-acrylic mt-6 overflow-hidden rounded-fluent-2xl shadow-fluent-8">
           <img src={heroImage} alt={title} class="h-auto w-full object-cover" loading="eager" />
         </figure>
       )
@@ -276,106 +195,164 @@ const formattedWordCount =
       )
     }
 
-    <!-- Wide 2-Column Reading Canvas + Sticky Right TOC Sidebar -->
+    <!-- Wide 2-Column Frosted Thick Acrylic Reading Canvas + Sticky Right Collapsible Acrylic TOC -->
     <div
+      data-post-layout-grid
+      data-toc-collapsed="false"
       class={showToc
-        ? 'mt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_18.5rem] lg:items-start lg:gap-8 xl:grid-cols-[minmax(0,1fr)_21rem] xl:gap-12'
+        ? 'mt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_16.5rem] lg:items-start lg:gap-6 lg:transition-[grid-template-columns,column-gap] lg:duration-300 lg:ease-fluent-decelerate-max xl:grid-cols-[minmax(0,1fr)_17.5rem] xl:gap-7 motion-reduce:transition-none data-[toc-collapsed=true]:lg:grid-cols-[minmax(0,1fr)_2.75rem] data-[toc-collapsed=true]:lg:gap-4 data-[toc-collapsed=true]:xl:grid-cols-[minmax(0,1fr)_2.75rem] data-[toc-collapsed=true]:xl:gap-5'
         : 'mt-6'}
     >
-      <div
-        class="min-w-0 rounded-[28px] border border-outline-variant/55 bg-surface-container-lowest/80 p-6 shadow-m3-1 sm:p-9 lg:p-12 dark:bg-surface-container-low/75"
-      >
-        <div class="prose-m3 min-w-0">
+      <div class="fluent-acrylic-thick min-w-0 rounded-fluent-2xl p-6 sm:p-8 lg:p-10">
+        <div class="prose-fluent min-w-0">
           <slot />
         </div>
       </div>
 
       {
         showToc && (
-          <aside
-            aria-label="Table of contents"
-            class="hidden lg:sticky lg:top-6 lg:block lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto"
-          >
+          <aside aria-label={messages.toc.ariaLabel} class="hidden min-w-0 lg:sticky lg:top-6 lg:block">
             <slot name="toc" />
           </aside>
         )
       }
     </div>
 
-    <!-- Full-Width Previous / Next Expressive Split Cards -->
+    <!-- Previous / Next Frosted Acrylic Navigation -->
     {
-      (prevPost || nextPost) && (
-        <nav
-          aria-label="Adjacent posts"
-          class="mt-8 grid gap-4 sm:grid-cols-2"
-        >
-          {prevPost ? (
-            <a
-              href={`/posts/${prevPost.id}`}
-              class="group flex flex-col justify-between gap-3 rounded-[28px] border border-outline-variant/60 bg-surface-container-low p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/45 hover:bg-surface-container hover:shadow-m3-2 sm:p-7"
+      hasBothNeighbors && prevPost && nextPost && (
+        <nav aria-label={messages.post.adjacentPosts} class="mt-8 grid gap-4 sm:grid-cols-2">
+          <a
+            href={localizePath(`/posts/${prevPost.id}`, resolvedLocale)}
+            data-fluent-reveal
+            class="fluent-acrylic-card fluent-reveal fluent-focus-ring group flex flex-col justify-between gap-2 rounded-fluent-2xl px-5 py-4 sm:px-6 sm:py-5"
+          >
+            <span class="inline-flex flex-wrap items-center gap-1.5 text-xs font-medium text-fluent-fg-3">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="transition-transform duration-150 ease-fluent-easy-ease group-hover:-translate-x-1 motion-reduce:transition-none"
+                aria-hidden="true"
+              >
+                <path d="m12 19-7-7 7-7" />
+                <path d="M19 12H5" />
+              </svg>
+              <span class="font-semibold tracking-wider uppercase">{messages.post.previous}</span>
+              <span aria-hidden="true" class="text-fluent-fg-4">
+                ·
+              </span>
+              <span>{formatDate(prevPost.data.pubDate, resolvedLocale)}</span>
+            </span>
+            <span class="font-display text-base font-semibold text-fluent-fg-1 transition-colors duration-150 group-hover:text-fluent-brand-fg-1">
+              {prevPost.data.title}
+            </span>
+          </a>
+
+          <a
+            href={localizePath(`/posts/${nextPost.id}`, resolvedLocale)}
+            data-fluent-reveal
+            class="fluent-acrylic-card fluent-reveal fluent-focus-ring group flex flex-col justify-between gap-2 rounded-fluent-2xl px-5 py-4 sm:px-6 sm:py-5 sm:text-right"
+          >
+            <span class="inline-flex flex-wrap items-center gap-1.5 text-xs font-medium text-fluent-fg-3 sm:justify-end">
+              <span>{formatDate(nextPost.data.pubDate, resolvedLocale)}</span>
+              <span aria-hidden="true" class="text-fluent-fg-4">
+                ·
+              </span>
+              <span class="font-semibold tracking-wider uppercase">{messages.post.next}</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="transition-transform duration-150 ease-fluent-easy-ease group-hover:translate-x-1 motion-reduce:transition-none"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </span>
+            <span class="font-display text-base font-semibold text-fluent-fg-1 transition-colors duration-150 group-hover:text-fluent-brand-fg-1">
+              {nextPost.data.title}
+            </span>
+          </a>
+        </nav>
+      )
+    }
+
+    {
+      soloNeighbor && (
+        <nav aria-label={messages.post.adjacentPosts} class="mt-8">
+          <a
+            href={localizePath(`/posts/${soloNeighbor.id}`, resolvedLocale)}
+            data-fluent-reveal
+            class="fluent-acrylic-card fluent-reveal fluent-focus-ring group flex items-center justify-between gap-6 rounded-fluent-2xl px-5 py-4 sm:px-6 sm:py-5"
+          >
+            <div class="min-w-0 space-y-1">
+              <span class="inline-flex flex-wrap items-center gap-1.5 text-xs font-medium text-fluent-fg-3">
+                <span class="font-semibold tracking-wider uppercase">
+                  {soloDirection === 'prev' ? messages.post.previous : messages.post.next}
+                </span>
+                <span aria-hidden="true" class="text-fluent-fg-4">
+                  ·
+                </span>
+                <span>{formatDate(soloNeighbor.data.pubDate, resolvedLocale)}</span>
+              </span>
+              <span class="block font-display text-base font-semibold text-fluent-fg-1 transition-colors duration-150 group-hover:text-fluent-brand-fg-1">
+                {soloNeighbor.data.title}
+              </span>
+            </div>
+
+            <span
+              aria-hidden="true"
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-fluent-xl text-fluent-fg-3 transition-colors duration-150 group-hover:bg-fluent-fg-1/[0.06] group-hover:text-fluent-brand-fg-1 dark:group-hover:bg-white/[0.08]"
             >
-              <span class="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-on-surface-variant uppercase">
+              {soloDirection === 'prev' ? (
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  width="14"
-                  height="14"
+                  width="18"
+                  height="18"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
                   stroke-width="2"
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                  class="transition-transform group-hover:-translate-x-1"
-                  aria-hidden="true"
+                  class="transition-transform duration-150 ease-fluent-easy-ease group-hover:-translate-x-0.5 motion-reduce:transition-none"
                 >
                   <path d="m12 19-7-7 7-7" />
                   <path d="M19 12H5" />
                 </svg>
-                Previous Post
-              </span>
-              <span class="font-display text-lg font-bold text-on-surface transition-colors group-hover:text-primary sm:text-xl">
-                {prevPost.data.title}
-              </span>
-              <span class="text-xs text-on-surface-variant">
-                {formatDate(prevPost.data.pubDate, prevPost.data.lang === 'zh' ? 'zh' : 'en')}
-              </span>
-            </a>
-          ) : (
-            <div aria-hidden="true" />
-          )}
-
-          {nextPost && (
-            <a
-              href={`/posts/${nextPost.id}`}
-              class="group flex flex-col justify-between gap-3 rounded-[28px] border border-outline-variant/60 bg-surface-container-low p-6 text-right transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/45 hover:bg-surface-container hover:shadow-m3-2 sm:p-7"
-            >
-              <span class="inline-flex items-center justify-end gap-1.5 text-xs font-semibold tracking-wider text-on-surface-variant uppercase">
-                Next Post
+              ) : (
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  width="14"
-                  height="14"
+                  width="18"
+                  height="18"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
                   stroke-width="2"
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                  class="transition-transform group-hover:translate-x-1"
-                  aria-hidden="true"
+                  class="transition-transform duration-150 ease-fluent-easy-ease group-hover:translate-x-0.5 motion-reduce:transition-none"
                 >
                   <path d="M5 12h14" />
                   <path d="m12 5 7 7-7 7" />
                 </svg>
-              </span>
-              <span class="font-display text-lg font-bold text-on-surface transition-colors group-hover:text-primary sm:text-xl">
-                {nextPost.data.title}
-              </span>
-              <span class="text-xs text-on-surface-variant">
-                {formatDate(nextPost.data.pubDate, nextPost.data.lang === 'zh' ? 'zh' : 'en')}
-              </span>
-            </a>
-          )}
+              )}
+            </span>
+          </a>
         </nav>
       )
     }

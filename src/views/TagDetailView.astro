@@ -1,0 +1,107 @@
+---
+import { PostCard } from '@/components/blog/PostCard';
+import { getMessages, interpolate, localizePath, type Locale } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { toPostCardItems } from '@/lib/post-cards';
+import type { BlogPost, TagSummary } from '@/lib/posts';
+
+interface Props {
+  locale: Locale;
+  tagSummary: TagSummary;
+  posts: BlogPost[];
+  allTags: TagSummary[];
+}
+
+const { locale, tagSummary, posts, allTags } = Astro.props;
+const t = getMessages(locale);
+
+const postItems = await toPostCardItems(posts, locale);
+const otherTags = allTags.filter((tag) => tag.slug !== tagSummary.slug);
+
+const countLabel =
+  postItems.length === 1
+    ? t.tags.postCountSingular
+    : interpolate(t.tags.postCount, { count: postItems.length });
+const taggedSummary = interpolate(t.tags.taggedWith, { tag: tagSummary.name });
+---
+
+<BaseLayout
+  title={`#${tagSummary.name}`}
+  description={`${taggedSummary} (${countLabel})`}
+  locale={locale}
+>
+  <div class="flex w-full flex-col gap-7 px-3 pt-4 pb-10 sm:px-5 lg:gap-8 lg:px-6 xl:px-8">
+    <header
+      class="fluent-acrylic relative overflow-hidden rounded-fluent-2xl p-6 shadow-fluent-16 sm:p-8 lg:px-10 lg:py-9"
+    >
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-10 top-0 h-px rounded-full opacity-70"
+        style="background: linear-gradient(90deg, transparent 0%, var(--fluent-compound-brand) 30%, var(--fluent-brand-fg-2) 70%, transparent 100%);"
+      ></span>
+
+      <div class="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-2xl space-y-2.5">
+          <p class="font-mono text-xs font-medium text-fluent-fg-3">
+            {countLabel}
+          </p>
+
+          <h1
+            class="font-display text-[clamp(2rem,3.6vw,3rem)] leading-[1.1] font-semibold tracking-tight text-fluent-fg-1"
+          >
+            <span class="text-fluent-brand-fg-1">#</span>{tagSummary.name}
+          </h1>
+
+          <p class="text-sm leading-relaxed text-fluent-fg-2 sm:text-base">
+            {taggedSummary}
+          </p>
+        </div>
+
+        <a
+          href={localizePath('/tags', locale)}
+          data-fluent-reveal
+          class="fluent-acrylic-thin fluent-reveal inline-flex w-fit items-center gap-1.5 rounded-fluent-circular px-3.5 py-1.5 text-xs font-medium text-fluent-fg-1 shadow-fluent-2 transition-colors hover:text-fluent-brand-fg-1"
+        >
+          <span aria-hidden="true">←</span>
+          <span>{t.tags.allTags}</span>
+        </a>
+      </div>
+    </header>
+
+    <section
+      aria-label={taggedSummary}
+      class="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3"
+    >
+      {
+        postItems.map((post) => (
+          <PostCard client:visible post={post} variant="default" locale={locale} />
+        ))
+      }
+    </section>
+
+    {
+      otherTags.length > 0 && (
+        <section
+          aria-label={t.tags.otherTopics}
+          class="fluent-mica-card space-y-3.5 rounded-fluent-xl p-5 shadow-fluent-4 sm:p-6"
+        >
+          <h2 class="font-display text-sm font-semibold text-fluent-fg-2">{t.tags.otherTopics}</h2>
+          <div class="flex flex-wrap items-center gap-2">
+            {otherTags.map((tag) => (
+              <a
+                href={localizePath(`/tags/${tag.slug}`, locale)}
+                data-fluent-reveal
+                class="fluent-acrylic-thin fluent-reveal inline-flex items-center gap-1.5 rounded-fluent-circular px-3 py-1 text-xs font-medium text-fluent-fg-2 transition-colors duration-150 hover:text-fluent-brand-fg-1"
+              >
+                <span>#{tag.name}</span>
+                <span class="font-mono text-[11px] text-fluent-fg-3 tabular-nums">
+                  {tag.count}
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </div>
+</BaseLayout>

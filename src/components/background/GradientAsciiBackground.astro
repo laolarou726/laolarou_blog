@@ -1,0 +1,15 @@
+---
+// Zero-React persistent Gradient ASCII backdrop shell.
+// CSS `--fluent-ascii-backdrop` paints immediately at 0ms, and the sprite-atlas
+// canvas controller (`src/scripts/ascii-background.ts`) mounts lazily on idle.
+---
+
+<div
+  id="fluent-ascii-bg"
+  data-fluent-ascii-bg
+  transition:persist="fluent-ascii-bg"
+  aria-hidden="true"
+  class="fluent-ascii-backdrop pointer-events-none fixed inset-0 -z-10 overflow-hidden select-none"
+>
+  <canvas class="block h-full w-full opacity-0 transition-opacity duration-500 ease-fluent-decelerate-max"></canvas>
+</div>

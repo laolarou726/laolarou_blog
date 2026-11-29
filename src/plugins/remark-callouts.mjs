@@ -79,8 +79,9 @@ function splitFirstParagraph(paragraphChildren, markerLength) {
 /**
  * Remark plugin converting GitHub-style alert blockquotes:
  *   > [!NOTE], > [!TIP], > [!IMPORTANT], > [!WARNING], > [!CAUTION]
- * (with optional custom title on the first line) into Material 3 tonal callouts
- * using MDAST `data.hName` / `data.hProperties` so it works cleanly in both `.md` and `.mdx`.
+ * (with optional custom title on the first line) into Microsoft Fluent Design 2
+ * MessageBar callouts using MDAST `data.hName` / `data.hProperties` so it works
+ * cleanly in both `.md` and `.mdx`.
  */
 export default function remarkCallouts() {
   return (tree) => {

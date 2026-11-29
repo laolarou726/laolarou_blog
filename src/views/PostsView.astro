@@ -1,0 +1,75 @@
+---
+import { PostFilterGrid } from '@/components/blog/PostFilterGrid';
+import { getMessages, interpolate, localizePath, type Locale } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { toPostCardItems } from '@/lib/post-cards';
+import { getAllTags, getPublishedPosts } from '@/lib/posts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getMessages(locale);
+
+const posts = await getPublishedPosts();
+const allTags = getAllTags(posts);
+const postItems = await toPostCardItems(posts, locale);
+
+const articlesLabel =
+  posts.length === 1 && locale === 'en'
+    ? t.tags.postCountSingular
+    : interpolate(t.posts.articlesCount, { count: posts.length });
+const topicsLabel = interpolate(t.posts.topicsCount, { count: allTags.length });
+---
+
+<BaseLayout title={t.posts.title} description={t.posts.metaDescription} locale={locale}>
+  <div class="flex w-full flex-col gap-7 px-3 pt-4 pb-10 sm:px-5 lg:gap-8 lg:px-6 xl:px-8">
+    <header
+      class="fluent-acrylic relative overflow-hidden rounded-fluent-2xl p-6 shadow-fluent-16 sm:p-8 lg:px-10 lg:py-9"
+    >
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-10 top-0 h-px rounded-full opacity-70"
+        style="background: linear-gradient(90deg, transparent 0%, var(--fluent-compound-brand) 30%, var(--fluent-brand-fg-2) 70%, transparent 100%);"
+      ></span>
+
+      <div class="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-2xl space-y-2.5">
+          <p class="font-mono text-xs font-medium text-fluent-fg-3">
+            {articlesLabel} · {topicsLabel}
+          </p>
+
+          <h1
+            class="font-display text-[clamp(2rem,3.6vw,3rem)] leading-[1.1] font-semibold tracking-tight text-fluent-fg-1"
+          >
+            {t.posts.heading}
+          </h1>
+
+          <p class="text-sm leading-relaxed text-fluent-fg-2 sm:text-base">
+            {t.posts.description}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href={localizePath('/archive', locale)}
+            data-fluent-reveal
+            class="fluent-acrylic-thin fluent-reveal inline-flex items-center rounded-fluent-circular px-3.5 py-1.5 text-xs font-medium text-fluent-fg-1 shadow-fluent-2 transition-colors hover:text-fluent-brand-fg-1"
+          >
+            {t.nav.archive}
+          </a>
+          <a
+            href={localizePath('/tags', locale)}
+            data-fluent-reveal
+            class="fluent-acrylic-thin fluent-reveal inline-flex items-center rounded-fluent-circular px-3.5 py-1.5 text-xs font-medium text-fluent-fg-1 shadow-fluent-2 transition-colors hover:text-fluent-brand-fg-1"
+          >
+            {t.nav.tags}
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <PostFilterGrid client:load posts={postItems} allTags={allTags} locale={locale} />
+  </div>
+</BaseLayout>

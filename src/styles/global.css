@@ -1,13 +1,10 @@
 @import 'tailwindcss';
-@import 'katex/dist/katex.min.css';
 @import './theme.css';
-
-@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ==========================================================================
-   Tailwind CSS v4 Theme Mapping — Material 3 Expressive + shadcn/ui
+   Tailwind CSS v4 Theme Mapping — Microsoft Fluent Design 2 + shadcn/ui
    ========================================================================== */
 
 @theme inline {
@@ -37,122 +34,154 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* ── Material 3 Expressive Color Roles (Ergonomic & Prefixed Aliases) ──── */
-  --color-surface: var(--md-sys-color-surface);
-  --color-on-surface: var(--md-sys-color-on-surface);
-  --color-surface-variant: var(--md-sys-color-surface-variant);
-  --color-on-surface-variant: var(--md-sys-color-on-surface-variant);
-  --color-surface-dim: var(--md-sys-color-surface-dim);
-  --color-surface-bright: var(--md-sys-color-surface-bright);
-  --color-surface-container-lowest: var(--md-sys-color-surface-container-lowest);
-  --color-surface-container-low: var(--md-sys-color-surface-container-low);
-  --color-surface-container: var(--md-sys-color-surface-container);
-  --color-surface-container-high: var(--md-sys-color-surface-container-high);
-  --color-surface-container-highest: var(--md-sys-color-surface-container-highest);
+  /* ── Fluent Design 2 Neutral Backgrounds & Materials ───────────────────── */
+  --color-fluent-canvas: var(--fluent-canvas);
+  --color-fluent-mica-alt: var(--fluent-mica-alt);
+  --color-fluent-acrylic-bg: var(--fluent-acrylic-bg);
+  --color-fluent-acrylic-highlight: var(--fluent-acrylic-highlight);
+  --color-fluent-glass-border: var(--fluent-glass-border);
+  --color-fluent-bg-1: var(--fluent-bg-1);
+  --color-fluent-bg-1-hover: var(--fluent-bg-1-hover);
+  --color-fluent-bg-1-pressed: var(--fluent-bg-1-pressed);
+  --color-fluent-bg-1-selected: var(--fluent-bg-1-selected);
+  --color-fluent-bg-2: var(--fluent-bg-2);
+  --color-fluent-bg-2-hover: var(--fluent-bg-2-hover);
+  --color-fluent-bg-2-pressed: var(--fluent-bg-2-pressed);
+  --color-fluent-bg-2-selected: var(--fluent-bg-2-selected);
+  --color-fluent-bg-3: var(--fluent-bg-3);
+  --color-fluent-bg-4: var(--fluent-bg-4);
+  --color-fluent-bg-5: var(--fluent-bg-5);
+  --color-fluent-bg-6: var(--fluent-bg-6);
+  --color-fluent-subtle: var(--fluent-bg-subtle);
+  --color-fluent-subtle-hover: var(--fluent-bg-subtle-hover);
+  --color-fluent-subtle-pressed: var(--fluent-bg-subtle-pressed);
+  --color-fluent-subtle-selected: var(--fluent-bg-subtle-selected);
+  --color-fluent-bg-inverted: var(--fluent-bg-inverted);
+  --color-fluent-stencil-1: var(--fluent-stencil-1);
+  --color-fluent-stencil-2: var(--fluent-stencil-2);
+  --color-fluent-smoke: var(--fluent-smoke);
 
-  --color-on-primary: var(--md-sys-color-on-primary);
-  --color-primary-container: var(--md-sys-color-primary-container);
-  --color-on-primary-container: var(--md-sys-color-on-primary-container);
-  --color-secondary-role: var(--md-sys-color-secondary);
-  --color-on-secondary: var(--md-sys-color-on-secondary);
-  --color-secondary-container: var(--md-sys-color-secondary-container);
-  --color-on-secondary-container: var(--md-sys-color-on-secondary-container);
-  --color-tertiary: var(--md-sys-color-tertiary);
-  --color-on-tertiary: var(--md-sys-color-on-tertiary);
-  --color-tertiary-container: var(--md-sys-color-tertiary-container);
-  --color-on-tertiary-container: var(--md-sys-color-on-tertiary-container);
-  --color-error: var(--md-sys-color-error);
-  --color-on-error: var(--md-sys-color-on-error);
-  --color-error-container: var(--md-sys-color-error-container);
-  --color-on-error-container: var(--md-sys-color-on-error-container);
-  --color-outline: var(--md-sys-color-outline);
-  --color-outline-variant: var(--md-sys-color-outline-variant);
-  --color-inverse-surface: var(--md-sys-color-inverse-surface);
-  --color-inverse-on-surface: var(--md-sys-color-inverse-on-surface);
-  --color-inverse-primary: var(--md-sys-color-inverse-primary);
+  /* ── Fluent Design 2 Neutral Foregrounds ───────────────────────────────── */
+  --color-fluent-fg-1: var(--fluent-fg-1);
+  --color-fluent-fg-2: var(--fluent-fg-2);
+  --color-fluent-fg-3: var(--fluent-fg-3);
+  --color-fluent-fg-4: var(--fluent-fg-4);
+  --color-fluent-fg-disabled: var(--fluent-fg-disabled);
+  --color-fluent-fg-on-brand: var(--fluent-fg-on-brand);
+  --color-fluent-fg-inverted: var(--fluent-fg-inverted);
 
-  --color-md-primary: var(--md-sys-color-primary);
-  --color-md-on-primary: var(--md-sys-color-on-primary);
-  --color-md-primary-container: var(--md-sys-color-primary-container);
-  --color-md-on-primary-container: var(--md-sys-color-on-primary-container);
-  --color-md-secondary: var(--md-sys-color-secondary);
-  --color-md-on-secondary: var(--md-sys-color-on-secondary);
-  --color-md-secondary-container: var(--md-sys-color-secondary-container);
-  --color-md-on-secondary-container: var(--md-sys-color-on-secondary-container);
-  --color-md-tertiary: var(--md-sys-color-tertiary);
-  --color-md-on-tertiary: var(--md-sys-color-on-tertiary);
-  --color-md-tertiary-container: var(--md-sys-color-tertiary-container);
-  --color-md-on-tertiary-container: var(--md-sys-color-on-tertiary-container);
-  --color-md-error: var(--md-sys-color-error);
-  --color-md-on-error: var(--md-sys-color-on-error);
-  --color-md-error-container: var(--md-sys-color-error-container);
-  --color-md-on-error-container: var(--md-sys-color-on-error-container);
-  --color-md-surface: var(--md-sys-color-surface);
-  --color-md-on-surface: var(--md-sys-color-on-surface);
-  --color-md-surface-variant: var(--md-sys-color-surface-variant);
-  --color-md-on-surface-variant: var(--md-sys-color-on-surface-variant);
-  --color-md-surface-dim: var(--md-sys-color-surface-dim);
-  --color-md-surface-bright: var(--md-sys-color-surface-bright);
-  --color-md-surface-container-lowest: var(--md-sys-color-surface-container-lowest);
-  --color-md-surface-container-low: var(--md-sys-color-surface-container-low);
-  --color-md-surface-container: var(--md-sys-color-surface-container);
-  --color-md-surface-container-high: var(--md-sys-color-surface-container-high);
-  --color-md-surface-container-highest: var(--md-sys-color-surface-container-highest);
-  --color-md-outline: var(--md-sys-color-outline);
-  --color-md-outline-variant: var(--md-sys-color-outline-variant);
-  --color-md-inverse-surface: var(--md-sys-color-inverse-surface);
-  --color-md-inverse-on-surface: var(--md-sys-color-inverse-on-surface);
-  --color-md-inverse-primary: var(--md-sys-color-inverse-primary);
+  /* ── Fluent Design 2 Neutral Strokes & Focus ───────────────────────────── */
+  --color-fluent-stroke-1: var(--fluent-stroke-1);
+  --color-fluent-stroke-1-hover: var(--fluent-stroke-1-hover);
+  --color-fluent-stroke-1-pressed: var(--fluent-stroke-1-pressed);
+  --color-fluent-stroke-2: var(--fluent-stroke-2);
+  --color-fluent-stroke-3: var(--fluent-stroke-3);
+  --color-fluent-stroke-accessible: var(--fluent-stroke-accessible);
+  --color-fluent-stroke-accessible-hover: var(--fluent-stroke-accessible-hover);
+  --color-fluent-stroke-subtle: var(--fluent-stroke-subtle);
+  --color-fluent-stroke-focus-1: var(--fluent-stroke-focus-1);
+  --color-fluent-stroke-focus-2: var(--fluent-stroke-focus-2);
 
-  /* ── Material 3 Expressive Shape Scale ─────────────────────────────────── */
-  --radius-xs: var(--md-sys-shape-xs);
-  --radius-sm: var(--md-sys-shape-sm);
-  --radius-md: var(--md-sys-shape-md);
-  --radius-lg: var(--md-sys-shape-lg);
-  --radius-xl: var(--md-sys-shape-xl);
-  --radius-2xl: var(--md-sys-shape-2xl);
-  --radius-m3-xs: var(--md-sys-shape-xs);
-  --radius-m3-sm: var(--md-sys-shape-sm);
-  --radius-m3-md: var(--md-sys-shape-md);
-  --radius-m3-lg: var(--md-sys-shape-lg);
-  --radius-m3-xl: var(--md-sys-shape-xl);
-  --radius-m3-2xl: var(--md-sys-shape-2xl);
-  --radius-m3-full: var(--md-sys-shape-full);
+  /* ── Fluent Design 2 Brand Accents ─────────────────────────────────────── */
+  --color-fluent-brand: var(--fluent-brand-bg);
+  --color-fluent-brand-hover: var(--fluent-brand-bg-hover);
+  --color-fluent-brand-pressed: var(--fluent-brand-bg-pressed);
+  --color-fluent-brand-bg: var(--fluent-brand-bg);
+  --color-fluent-brand-bg-hover: var(--fluent-brand-bg-hover);
+  --color-fluent-brand-bg-pressed: var(--fluent-brand-bg-pressed);
+  --color-fluent-brand-bg-2: var(--fluent-brand-bg-2);
+  --color-fluent-brand-bg-2-hover: var(--fluent-brand-bg-2-hover);
+  --color-fluent-brand-fg-1: var(--fluent-brand-fg-1);
+  --color-fluent-brand-fg-2: var(--fluent-brand-fg-2);
+  --color-fluent-brand-stroke-1: var(--fluent-brand-stroke-1);
+  --color-fluent-brand-stroke-2: var(--fluent-brand-stroke-2);
+  --color-fluent-compound-brand: var(--fluent-compound-brand);
 
-  /* ── Material 3 Elevation Shadows ──────────────────────────────────────── */
-  --shadow-m3-1: var(--md-sys-elevation-1);
-  --shadow-m3-2: var(--md-sys-elevation-2);
-  --shadow-m3-3: var(--md-sys-elevation-3);
-  --shadow-m3-4: var(--md-sys-elevation-4);
-  --shadow-m3-5: var(--md-sys-elevation-5);
+  /* ── Fluent Design 2 Semantic Status Colors ────────────────────────────── */
+  --color-fluent-info-bg: var(--fluent-status-info-bg);
+  --color-fluent-info-fg: var(--fluent-status-info-fg);
+  --color-fluent-info-border: var(--fluent-status-info-border);
+  --color-fluent-info-accent: var(--fluent-status-info-accent);
+  --color-fluent-success-bg: var(--fluent-status-success-bg);
+  --color-fluent-success-fg: var(--fluent-status-success-fg);
+  --color-fluent-success-border: var(--fluent-status-success-border);
+  --color-fluent-success-accent: var(--fluent-status-success-accent);
+  --color-fluent-important-bg: var(--fluent-status-important-bg);
+  --color-fluent-important-fg: var(--fluent-status-important-fg);
+  --color-fluent-important-border: var(--fluent-status-important-border);
+  --color-fluent-important-accent: var(--fluent-status-important-accent);
+  --color-fluent-warning-bg: var(--fluent-status-warning-bg);
+  --color-fluent-warning-fg: var(--fluent-status-warning-fg);
+  --color-fluent-warning-border: var(--fluent-status-warning-border);
+  --color-fluent-warning-accent: var(--fluent-status-warning-accent);
+  --color-fluent-danger-bg: var(--fluent-status-danger-bg);
+  --color-fluent-danger-fg: var(--fluent-status-danger-fg);
+  --color-fluent-danger-border: var(--fluent-status-danger-border);
+  --color-fluent-danger-accent: var(--fluent-status-danger-accent);
+
+  /* ── Fluent Design 2 Corner Radius Scale ───────────────────────────────── */
+  --radius-fluent-none: var(--fluent-radius-none);
+  --radius-fluent-sm: var(--fluent-radius-sm);
+  --radius-fluent-md: var(--fluent-radius-md);
+  --radius-fluent-lg: var(--fluent-radius-lg);
+  --radius-fluent-xl: var(--fluent-radius-xl);
+  --radius-fluent-2xl: var(--fluent-radius-2xl);
+  --radius-fluent-circular: var(--fluent-radius-circular);
+
+  --radius-xs: var(--fluent-radius-sm);
+  --radius-sm: var(--fluent-radius-md);
+  --radius-md: var(--fluent-radius-lg);
+  --radius-lg: var(--fluent-radius-xl);
+  --radius-xl: var(--fluent-radius-2xl);
+  --radius-2xl: var(--fluent-radius-2xl);
+
+  /* ── Fluent Design 2 Elevation Shadow Ramp ─────────────────────────────── */
+  --shadow-fluent-2: var(--fluent-shadow-2);
+  --shadow-fluent-4: var(--fluent-shadow-4);
+  --shadow-fluent-8: var(--fluent-shadow-8);
+  --shadow-fluent-16: var(--fluent-shadow-16);
+  --shadow-fluent-28: var(--fluent-shadow-28);
+  --shadow-fluent-64: var(--fluent-shadow-64);
+
+  /* ── Fluent Design 2 Easing Curves ─────────────────────────────────────── */
+  --ease-fluent-accelerate-max: var(--fluent-curve-accelerate-max);
+  --ease-fluent-accelerate-mid: var(--fluent-curve-accelerate-mid);
+  --ease-fluent-accelerate-min: var(--fluent-curve-accelerate-min);
+  --ease-fluent-decelerate-max: var(--fluent-curve-decelerate-max);
+  --ease-fluent-decelerate-mid: var(--fluent-curve-decelerate-mid);
+  --ease-fluent-decelerate-min: var(--fluent-curve-decelerate-min);
+  --ease-fluent-easy-ease-max: var(--fluent-curve-easy-ease-max);
+  --ease-fluent-easy-ease: var(--fluent-curve-easy-ease);
+  --ease-fluent-linear: var(--fluent-curve-linear);
 }
 
 /* ==========================================================================
-   Base Document Defaults
+   Base Document Defaults & Fluent 2 Scrollbars / Double-Stroke Focus
    ========================================================================== */
 
 @layer base {
   *,
   *::before,
   *::after {
-    border-color: var(--md-sys-color-outline-variant);
+    border-color: var(--fluent-stroke-2);
   }
 
   html {
-    background-color: var(--md-sys-color-surface);
-    color: var(--md-sys-color-on-surface);
+    background-color: var(--fluent-canvas);
+    color: var(--fluent-fg-1);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    scrollbar-width: thin;
+    scrollbar-color: var(--fluent-stroke-1) transparent;
   }
 
   body {
-    background-color: var(--md-sys-color-surface);
-    color: var(--md-sys-color-on-surface);
+    background-color: transparent;
+    color: var(--fluent-fg-1);
     font-family: var(--font-sans);
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     min-height: 100dvh;
     overflow-x: clip;
   }
@@ -166,14 +195,37 @@
   }
 
   ::selection {
-    background-color: var(--md-sys-color-primary-container);
-    color: var(--md-sys-color-on-primary-container);
+    background-color: var(--fluent-brand-bg-2);
+    color: var(--fluent-brand-fg-2);
   }
 
+  /* Fluent 2 Double-Stroke Focus Indicator */
   :focus-visible {
-    outline: 2px solid var(--md-sys-color-primary);
-    outline-offset: 2px;
-    border-radius: var(--md-sys-shape-xs);
+    outline: 2px solid var(--fluent-stroke-focus-2);
+    outline-offset: 1px;
+    box-shadow: 0 0 0 1px var(--fluent-stroke-focus-1);
+    border-radius: var(--fluent-radius-sm);
+  }
+
+  /* Subtle Windows 11 / Fluent 2 Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--fluent-stroke-1);
+    border: 2px solid transparent;
+    border-radius: var(--fluent-radius-circular);
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--fluent-stroke-accessible);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -188,168 +240,687 @@
 }
 
 /* ==========================================================================
-   Material 3 Expressive CSS `linear()` Spring Easings & View Transitions
-   Computed analytically from M3_SPRINGS (`mass = 1`):
-   - spatial:        k = 380,  zeta = 0.8 (550ms settle, gentle 1.5% bounce)
-   - spatial-fast:   k = 800,  zeta = 0.6 (450ms settle, expressive 9.2% bounce)
-   - effects:        k = 1600, zeta = 1.0 (250ms critically damped settle)
+   Fluent Design 2 Materials, Surfaces, Focus Ring & Type Ramp Helpers
    ========================================================================== */
 
-:root {
-  --m3-spring-spatial: linear(
-    0,
-    0.0913,
-    0.2802,
-    0.4832,
-    0.6598,
-    0.7958,
-    0.8912,
-    0.9526,
-    0.9883,
-    1.0066,
-    1.014,
-    1.0151,
-    1.0131,
-    1.0101,
-    1.0071,
-    1.0046,
-    1.0027,
-    1.0014,
-    1.0005,
-    1.0001,
-    0.9999,
-    0.9998,
-    1
-  );
-  --m3-spring-spatial-fast: linear(
-    0,
-    0.1124,
-    0.3524,
-    0.611,
-    0.8269,
-    0.9764,
-    1.0603,
-    1.0924,
-    1.0906,
-    1.0713,
-    1.0465,
-    1.024,
-    1.0072,
-    0.9968,
-    0.992,
-    0.9911,
-    0.9924,
-    0.9946,
-    0.9969,
-    0.9987,
-    1,
-    1.0006,
-    1.0008,
-    1.0008,
-    1
-  );
-  --m3-spring-effects: linear(
-    0,
-    0.1302,
-    0.3554,
-    0.5591,
-    0.7127,
-    0.8188,
-    0.8883,
-    0.9323,
-    0.9596,
-    0.9761,
-    0.986,
-    0.9919,
-    0.9953,
-    0.9973,
-    0.9985,
-    0.9991,
-    1
-  );
+@layer components {
+  /* Mica: calm accent-tinted opaque page canvas */
+  .fluent-mica {
+    background-color: var(--fluent-canvas);
+  }
+
+  /* Mica Alt: navigation rail & tabbed structural surface */
+  .fluent-mica-alt {
+    background-color: var(--fluent-mica-alt);
+    box-shadow: inset 0 1px 0 var(--fluent-acrylic-highlight-soft);
+  }
+
+  /* Acrylic (Standard): frosted translucent glass with specular rim */
+  .fluent-acrylic {
+    background-color: var(--fluent-acrylic-bg);
+    background-image: linear-gradient(
+      145deg,
+      var(--fluent-acrylic-highlight-soft) 0%,
+      transparent 46%
+    );
+    background-clip: padding-box;
+    border: 1px solid var(--fluent-glass-border);
+    box-shadow:
+      inset 0 1px 0 var(--fluent-acrylic-highlight),
+      inset 1px 0 0 var(--fluent-acrylic-highlight-soft),
+      var(--fluent-acrylic-shadow);
+    -webkit-backdrop-filter: blur(16px) saturate(165%);
+    backdrop-filter: blur(16px) saturate(165%);
+  }
+
+  /* Acrylic Thin: lighter frosted glass for pills, badges, chips & floating tags */
+  .fluent-acrylic-thin {
+    background-color: var(--fluent-acrylic-thin-bg);
+    background-image: linear-gradient(
+      160deg,
+      var(--fluent-acrylic-highlight-soft) 0%,
+      transparent 52%
+    );
+    background-clip: padding-box;
+    border: 1px solid var(--fluent-glass-border);
+    box-shadow:
+      inset 0 1px 0 var(--fluent-acrylic-highlight),
+      var(--fluent-acrylic-shadow-thin);
+    -webkit-backdrop-filter: blur(10px) saturate(150%);
+    backdrop-filter: blur(10px) saturate(150%);
+  }
+
+  /* Acrylic Thick: deep frosted glass for nav rail, modals, command palette & popovers */
+  .fluent-acrylic-thick {
+    background-color: var(--fluent-acrylic-thick-bg);
+    background-image: linear-gradient(
+      145deg,
+      var(--fluent-acrylic-highlight-soft) 0%,
+      transparent 44%
+    );
+    background-clip: padding-box;
+    border: 1px solid var(--fluent-glass-border);
+    box-shadow:
+      inset 0 1px 0 var(--fluent-acrylic-highlight),
+      inset 1px 0 0 var(--fluent-acrylic-highlight-soft),
+      var(--fluent-acrylic-shadow-thick);
+    -webkit-backdrop-filter: blur(24px) saturate(175%);
+    backdrop-filter: blur(24px) saturate(175%);
+  }
+
+  /* Acrylic Card: interactive frosted glass card with elevation & tint shift */
+  .fluent-acrylic-card {
+    background-color: var(--fluent-acrylic-card-bg);
+    background-image: linear-gradient(
+      145deg,
+      var(--fluent-acrylic-highlight-soft) 0%,
+      transparent 48%
+    );
+    background-clip: padding-box;
+    color: var(--fluent-fg-1);
+    border: 1px solid var(--fluent-glass-border);
+    border-radius: var(--fluent-radius-2xl);
+    overflow: clip;
+    box-shadow:
+      inset 0 1px 0 var(--fluent-acrylic-highlight),
+      inset 1px 0 0 var(--fluent-acrylic-highlight-soft),
+      var(--fluent-acrylic-shadow);
+    -webkit-backdrop-filter: blur(16px) saturate(165%);
+    backdrop-filter: blur(16px) saturate(165%);
+    transition:
+      background-color var(--fluent-duration-normal) var(--fluent-curve-easy-ease),
+      border-color var(--fluent-duration-normal) var(--fluent-curve-easy-ease),
+      box-shadow var(--fluent-duration-normal) var(--fluent-curve-decelerate-max),
+      transform var(--fluent-duration-normal) var(--fluent-curve-decelerate-max);
+  }
+
+  .fluent-acrylic-card:hover {
+    background-color: var(--fluent-acrylic-card-hover-bg);
+    border-color: var(--fluent-glass-border-hover);
+    box-shadow:
+      inset 0 1px 0 var(--fluent-acrylic-highlight),
+      inset 1px 0 0 var(--fluent-acrylic-highlight-soft),
+      var(--fluent-acrylic-shadow-hover);
+  }
+
+  .fluent-acrylic-card:active {
+    box-shadow:
+      inset 0 1px 0 var(--fluent-acrylic-highlight-soft),
+      var(--fluent-acrylic-shadow-thin);
+  }
+
+  /* Acrylic Accent: brand-tinted frosted glass for featured callouts & hero highlights */
+  .fluent-acrylic-accent {
+    background-color: var(--fluent-acrylic-accent-bg);
+    background-image: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--fluent-compound-brand) 16%, var(--fluent-acrylic-highlight-soft)) 0%,
+      transparent 56%
+    );
+    background-clip: padding-box;
+    color: var(--fluent-fg-1);
+    border: 1px solid var(--fluent-acrylic-accent-border);
+    border-radius: var(--fluent-radius-2xl);
+    overflow: clip;
+    box-shadow:
+      inset 0 1px 0 var(--fluent-acrylic-accent-highlight),
+      inset 1px 0 0 var(--fluent-acrylic-highlight-soft),
+      var(--fluent-acrylic-shadow);
+    -webkit-backdrop-filter: blur(18px) saturate(175%);
+    backdrop-filter: blur(18px) saturate(175%);
+    transition:
+      background-color var(--fluent-duration-normal) var(--fluent-curve-easy-ease),
+      border-color var(--fluent-duration-normal) var(--fluent-curve-easy-ease),
+      box-shadow var(--fluent-duration-normal) var(--fluent-curve-decelerate-max),
+      transform var(--fluent-duration-normal) var(--fluent-curve-decelerate-max);
+  }
+
+  .fluent-acrylic-accent:hover {
+    background-color: var(--fluent-acrylic-accent-hover-bg);
+    border-color: color-mix(
+      in srgb,
+      var(--fluent-brand-stroke-1) 58%,
+      var(--fluent-acrylic-border)
+    );
+    box-shadow:
+      inset 0 1px 0 var(--fluent-acrylic-accent-highlight),
+      inset 1px 0 0 var(--fluent-acrylic-highlight-soft),
+      var(--fluent-acrylic-shadow-hover);
+  }
+
+  /* Mica Card: soft translucent Mica surface for secondary containers & panels */
+  .fluent-mica-card {
+    background-color: var(--fluent-mica-card-bg);
+    background-image: linear-gradient(
+      180deg,
+      var(--fluent-acrylic-highlight-soft) 0%,
+      transparent 40%
+    );
+    background-clip: padding-box;
+    color: var(--fluent-fg-1);
+    border: 1px solid var(--fluent-glass-border);
+    border-radius: var(--fluent-radius-2xl);
+    overflow: clip;
+    box-shadow:
+      inset 0 1px 0 var(--fluent-acrylic-highlight),
+      var(--fluent-shadow-4);
+    -webkit-backdrop-filter: blur(12px) saturate(135%);
+    backdrop-filter: blur(12px) saturate(135%);
+    transition:
+      background-color var(--fluent-duration-fast) var(--fluent-curve-easy-ease),
+      border-color var(--fluent-duration-fast) var(--fluent-curve-easy-ease),
+      box-shadow var(--fluent-duration-normal) var(--fluent-curve-decelerate-max);
+  }
+
+  .fluent-mica-card:hover {
+    background-color: var(--fluent-mica-card-hover-bg);
+    border-color: var(--fluent-glass-border-hover);
+  }
+
+  /* Disable redundant nested backdrop-filter passes inside already-frosted containers */
+  :is(
+      .fluent-acrylic,
+      .fluent-acrylic-thick,
+      .fluent-acrylic-card,
+      .fluent-acrylic-accent,
+      .fluent-mica-card
+    )
+    :is(.fluent-acrylic, .fluent-acrylic-thin, .fluent-acrylic-accent, [class*='backdrop-blur']) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* Smoke: modal/dialog backdrop scrim */
+  .fluent-smoke {
+    background-color: var(--fluent-smoke);
+  }
+
+  /* Smoke Blur: Fluent smoke scrim combined with backdrop blur for modals & dialogs */
+  .fluent-smoke-blur {
+    background-color: var(--fluent-smoke-blur-bg);
+    -webkit-backdrop-filter: blur(10px) saturate(130%);
+    backdrop-filter: blur(10px) saturate(130%);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .fluent-acrylic,
+    .fluent-acrylic-thin,
+    .fluent-acrylic-thick,
+    .fluent-acrylic-card,
+    .fluent-mica-card {
+      background-color: var(--fluent-acrylic-fallback);
+    }
+
+    .fluent-acrylic-accent {
+      background-color: var(--fluent-acrylic-accent-fallback);
+    }
+
+    .fluent-smoke-blur {
+      background-color: var(--fluent-smoke);
+    }
+  }
+
+  /* Fluent Reveal Lighting: pointer-tracking radial surface glow + border highlight */
+  .fluent-reveal,
+  [data-fluent-reveal] {
+    --fluent-reveal-x: 50%;
+    --fluent-reveal-y: 0%;
+    --fluent-reveal-opacity: 0;
+    position: relative;
+  }
+
+  .fluent-reveal::before,
+  [data-fluent-reveal]::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--fluent-reveal-opacity, 0);
+    background: radial-gradient(
+      270px circle at var(--fluent-reveal-x, 50%) var(--fluent-reveal-y, 0%),
+      color-mix(in srgb, var(--fluent-reveal-brand) var(--fluent-reveal-surface-tint), transparent)
+        0%,
+      color-mix(in srgb, var(--fluent-reveal-spot) 30%, transparent) 24%,
+      color-mix(
+          in srgb,
+          var(--fluent-reveal-brand) calc(var(--fluent-reveal-surface-tint) * 0.45),
+          transparent
+        )
+        48%,
+      color-mix(in srgb, var(--fluent-reveal-spot) 10%, transparent) 70%,
+      transparent 96%
+    );
+    transition: opacity var(--fluent-duration-normal) var(--fluent-curve-easy-ease);
+  }
+
+  .fluent-reveal:not(.fluent-input-bevel)::after,
+  [data-fluent-reveal]:not(.fluent-input-bevel)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    opacity: var(--fluent-reveal-opacity, 0);
+    background: radial-gradient(
+      176px circle at var(--fluent-reveal-x, 50%) var(--fluent-reveal-y, 0%),
+      color-mix(
+          in srgb,
+          var(--fluent-reveal-border-tint) var(--fluent-reveal-border-alpha),
+          transparent
+        )
+        0%,
+      color-mix(
+          in srgb,
+          var(--fluent-reveal-border-tint) calc(var(--fluent-reveal-border-alpha) * 0.55),
+          transparent
+        )
+        30%,
+      color-mix(
+          in srgb,
+          var(--fluent-compound-brand) var(--fluent-reveal-border-mid-alpha),
+          transparent
+        )
+        58%,
+      transparent 92%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    transition: opacity var(--fluent-duration-normal) var(--fluent-curve-easy-ease);
+  }
+
+  .fluent-reveal:hover,
+  .fluent-reveal:focus-visible,
+  [data-fluent-reveal]:hover,
+  [data-fluent-reveal]:focus-visible {
+    --fluent-reveal-opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fluent-reveal::before,
+    .fluent-reveal::after,
+    [data-fluent-reveal]::before,
+    [data-fluent-reveal]::after {
+      transition: none;
+    }
+  }
+
+  /* Elevated Fluent 2 Card Surface (solid/Mica surface without GPU backdrop readbacks) */
+  .fluent-card {
+    background-color: var(--fluent-mica-card-bg);
+    color: var(--fluent-fg-1);
+    border: 1px solid var(--fluent-glass-border);
+    border-radius: var(--fluent-radius-xl);
+    box-shadow:
+      inset 0 1px 0 var(--fluent-acrylic-highlight-soft),
+      var(--fluent-shadow-2);
+    transition:
+      background-color var(--fluent-duration-fast) var(--fluent-curve-easy-ease),
+      border-color var(--fluent-duration-fast) var(--fluent-curve-easy-ease),
+      box-shadow var(--fluent-duration-normal) var(--fluent-curve-decelerate-max);
+  }
+
+  .fluent-card-interactive {
+    background-color: var(--fluent-mica-card-bg);
+    color: var(--fluent-fg-1);
+    border: 1px solid var(--fluent-glass-border);
+    border-radius: var(--fluent-radius-xl);
+    box-shadow:
+      inset 0 1px 0 var(--fluent-acrylic-highlight-soft),
+      var(--fluent-shadow-2);
+    transition:
+      background-color var(--fluent-duration-fast) var(--fluent-curve-easy-ease),
+      border-color var(--fluent-duration-fast) var(--fluent-curve-easy-ease),
+      box-shadow var(--fluent-duration-normal) var(--fluent-curve-decelerate-max);
+  }
+
+  .fluent-card-interactive:hover {
+    background-color: var(--fluent-mica-card-hover-bg);
+    border-color: var(--fluent-glass-border-hover);
+    box-shadow:
+      inset 0 1px 0 var(--fluent-acrylic-highlight),
+      var(--fluent-shadow-8);
+  }
+
+  .fluent-card-interactive:active {
+    background-color: var(--fluent-bg-1-pressed);
+    box-shadow: var(--fluent-shadow-2);
+  }
+
+  /* Reduced Effects / Blur-Off Mode: crisp solid Fluent surfaces with zero muddy transparency */
+  html[data-motion='reduced'] .fluent-acrylic,
+  html[data-motion='reduced'] .fluent-acrylic-thick {
+    background-color: var(--fluent-acrylic-fallback);
+    background-image: none;
+    border-color: var(--fluent-stroke-2);
+  }
+
+  html[data-motion='reduced'] .fluent-acrylic-thin,
+  html[data-motion='reduced'] .fluent-mica-card {
+    background-color: var(--fluent-bg-2);
+    background-image: none;
+    border-color: var(--fluent-stroke-2);
+  }
+
+  html[data-motion='reduced'] .fluent-mica-card:hover {
+    background-color: var(--fluent-bg-2-hover);
+    border-color: var(--fluent-stroke-1);
+  }
+
+  html[data-motion='reduced'] .fluent-acrylic-card,
+  html[data-motion='reduced'] .fluent-card,
+  html[data-motion='reduced'] .fluent-card-interactive {
+    background-color: var(--fluent-bg-1);
+    background-image: none;
+    border-color: var(--fluent-stroke-2);
+  }
+
+  html[data-motion='reduced'] .fluent-acrylic-card:hover,
+  html[data-motion='reduced'] .fluent-card-interactive:hover {
+    background-color: var(--fluent-bg-1-hover);
+    border-color: var(--fluent-stroke-1);
+  }
+
+  html[data-motion='reduced'] .fluent-acrylic-accent {
+    background-color: var(--fluent-brand-bg-2);
+    background-image: none;
+    border-color: var(--fluent-brand-stroke-2);
+  }
+
+  html[data-motion='reduced'] .fluent-acrylic-accent:hover {
+    background-color: var(--fluent-brand-bg-2-hover);
+    border-color: var(--fluent-brand-stroke-1);
+  }
+
+  html[data-motion='reduced'] .fluent-smoke-blur {
+    background-color: var(--fluent-smoke);
+  }
+
+  /* Zero-JS radiant dome backdrop painted at 0ms from CSS custom property */
+  .fluent-ascii-backdrop {
+    background-image: var(--fluent-ascii-backdrop);
+  }
+
+  /* Pure-CSS GPU-composited card hover/tap lift (replaces motion/react whileHover/whileTap) */
+  .fluent-card-lift {
+    transition:
+      background-color var(--fluent-duration-normal) var(--fluent-curve-easy-ease),
+      border-color var(--fluent-duration-normal) var(--fluent-curve-easy-ease),
+      box-shadow var(--fluent-duration-normal) var(--fluent-curve-decelerate-max),
+      transform var(--fluent-duration-fast) var(--fluent-curve-easy-ease);
+  }
+
+  .fluent-card-lift:hover {
+    transform: translate3d(0, -3px, 0);
+  }
+
+  .fluent-card-lift:active {
+    transform: translate3d(0, -1px, 0);
+  }
+
+  .fluent-card-lift-subtle:hover {
+    transform: translate3d(0, -1.5px, 0);
+  }
+
+  .fluent-card-lift-subtle:active {
+    transform: translate3d(0, 0, 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fluent-card-lift,
+    .fluent-card-lift:hover,
+    .fluent-card-lift:active,
+    .fluent-card-lift-subtle:hover,
+    .fluent-card-lift-subtle:active {
+      transform: none;
+    }
+  }
+
+  html[data-motion='reduced'] .fluent-card-lift:hover,
+  html[data-motion='reduced'] .fluent-card-lift:active,
+  html[data-motion='reduced'] .fluent-card-lift-subtle:hover,
+  html[data-motion='reduced'] .fluent-card-lift-subtle:active {
+    transform: none;
+  }
+
+  /* Pure-CSS GPU-composited scroll reveal (replaces ExpressiveReveal React island) */
+  .fluent-scroll-reveal {
+    transition:
+      opacity var(--fluent-duration-gentle) var(--fluent-curve-decelerate-max),
+      transform var(--fluent-duration-gentle) var(--fluent-curve-decelerate-max);
+  }
+
+  .fluent-scroll-reveal[data-reveal-pending='true'] {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+
+  .fluent-scroll-reveal[data-revealed='true'] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fluent-scroll-reveal,
+    .fluent-scroll-reveal[data-reveal-pending='true'] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  html[data-motion='reduced'] .fluent-scroll-reveal,
+  html[data-motion='reduced'] .fluent-scroll-reveal[data-reveal-pending='true'] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  /* Explicit Fluent 2 Double-Stroke Focus Ring utility */
+  .fluent-focus-ring:focus-visible {
+    outline: 2px solid var(--fluent-stroke-focus-2);
+    outline-offset: 1px;
+    box-shadow: 0 0 0 1px var(--fluent-stroke-focus-1);
+  }
+
+  /* Fluent 2 Bottom-Accent Focus Line Helper for Inputs */
+  .fluent-input-bevel {
+    position: relative;
+    border: 1px solid var(--fluent-stroke-1);
+    border-bottom-color: var(--fluent-stroke-accessible);
+    border-radius: var(--fluent-radius-md);
+    background-color: var(--fluent-bg-1);
+    transition:
+      border-color var(--fluent-duration-fast) var(--fluent-curve-easy-ease),
+      background-color var(--fluent-duration-fast) var(--fluent-curve-easy-ease);
+  }
+
+  .fluent-input-bevel::after {
+    content: '';
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+    left: -1px;
+    height: 2px;
+    border-radius: 0 0 var(--fluent-radius-md) var(--fluent-radius-md);
+    background-color: var(--fluent-compound-brand);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform var(--fluent-duration-normal) var(--fluent-curve-decelerate-max);
+    pointer-events: none;
+  }
+
+  .fluent-input-bevel:focus-within::after {
+    transform: scaleX(1);
+  }
+
+  /* Fluent 2 Official Type Ramp Utilities */
+  .fluent-type-caption-2 {
+    font-size: var(--fluent-font-size-100);
+    line-height: var(--fluent-line-height-100);
+    font-weight: 400;
+  }
+
+  .fluent-type-caption-1 {
+    font-size: var(--fluent-font-size-200);
+    line-height: var(--fluent-line-height-200);
+    font-weight: 400;
+  }
+
+  .fluent-type-body-1 {
+    font-size: var(--fluent-font-size-300);
+    line-height: var(--fluent-line-height-300);
+    font-weight: 400;
+  }
+
+  .fluent-type-body-2 {
+    font-size: var(--fluent-font-size-400);
+    line-height: var(--fluent-line-height-400);
+    font-weight: 400;
+  }
+
+  .fluent-type-subtitle-2 {
+    font-family: var(--font-display);
+    font-size: var(--fluent-font-size-400);
+    line-height: var(--fluent-line-height-400);
+    font-weight: 600;
+  }
+
+  .fluent-type-subtitle-1 {
+    font-family: var(--font-display);
+    font-size: var(--fluent-font-size-500);
+    line-height: var(--fluent-line-height-500);
+    font-weight: 600;
+  }
+
+  .fluent-type-title-3 {
+    font-family: var(--font-display);
+    font-size: var(--fluent-font-size-600);
+    line-height: var(--fluent-line-height-600);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .fluent-type-title-2 {
+    font-family: var(--font-display);
+    font-size: var(--fluent-font-size-700);
+    line-height: var(--fluent-line-height-700);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .fluent-type-title-1 {
+    font-family: var(--font-display);
+    font-size: var(--fluent-font-size-800);
+    line-height: var(--fluent-line-height-800);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .fluent-type-large-title {
+    font-family: var(--font-display);
+    font-size: var(--fluent-font-size-900);
+    line-height: var(--fluent-line-height-900);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  .fluent-type-display {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+    line-height: 1.12;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
 }
 
-@keyframes m3-page-out {
+/* ==========================================================================
+   Fluent Design 2 View Transitions (Calm Decelerate/Accelerate Physics)
+   ========================================================================== */
+
+@keyframes fluent-page-out {
   from {
     opacity: 1;
     transform: translateY(0);
   }
   to {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: translateY(-4px);
   }
 }
 
-@keyframes m3-page-in {
+@keyframes fluent-page-in {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.994);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
-@keyframes m3-ambient-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Keep persistent Gradient ASCII canvas, Navigation Rail & Mobile Header live without ghosting */
+::view-transition-group(fluent-ascii-bg) {
+  animation: none;
 }
 
-@keyframes m3-ambient-float {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
+::view-transition-old(fluent-ascii-bg) {
+  display: none;
 }
 
-/* Keep persistent Navigation Rail & Mobile Header live at 120fps without crossfade ghosting */
-::view-transition-group(m3-nav-rail),
-::view-transition-group(m3-mobile-bar) {
+::view-transition-new(fluent-ascii-bg) {
+  animation: none;
+}
+
+::view-transition-group(fluent-nav-rail),
+::view-transition-group(fluent-mobile-bar) {
   animation: none;
   z-index: 100;
 }
 
-::view-transition-old(m3-nav-rail),
-::view-transition-old(m3-mobile-bar) {
+::view-transition-old(fluent-nav-rail),
+::view-transition-old(fluent-mobile-bar) {
   display: none;
 }
 
-::view-transition-new(m3-nav-rail),
-::view-transition-new(m3-mobile-bar) {
+::view-transition-new(fluent-nav-rail),
+::view-transition-new(fluent-mobile-bar) {
   animation: none;
 }
 
-/* Disable redundant root crossfade so only the page canvas transitions smoothly */
+/* Disable redundant root crossfade so only the page canvas transitions cleanly */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
 }
 
-::view-transition-old(m3-page) {
-  animation: 140ms cubic-bezier(0.3, 0, 0.8, 0.15) both m3-page-out;
+::view-transition-old(fluent-page) {
+  animation: 120ms var(--fluent-curve-accelerate-mid) both fluent-page-out;
 }
 
-::view-transition-new(m3-page) {
-  animation: 360ms var(--m3-spring-spatial) 35ms both m3-page-in;
+::view-transition-new(fluent-page) {
+  animation: 220ms var(--fluent-curve-decelerate-max) 20ms both fluent-page-in;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(m3-page),
-  ::view-transition-new(m3-page) {
+  ::view-transition-old(fluent-page),
+  ::view-transition-new(fluent-page) {
     animation: none !important;
   }
 }
 
-html[data-motion='reduced']::view-transition-old(m3-page),
-html[data-motion='reduced']::view-transition-new(m3-page) {
+html[data-motion='reduced']::view-transition-old(fluent-page),
+html[data-motion='reduced']::view-transition-new(fluent-page) {
   animation: none !important;
 }
 
@@ -357,516 +928,75 @@ html[data-motion='reduced']::view-transition-new(m3-page) {
 [data-motion='reduced'] *::before,
 [data-motion='reduced'] *::after {
   animation-play-state: paused !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Disable GPU backdrop-filter blur & Reveal lighting when effects/motion are toggled off */
+html[data-motion='reduced'] .fluent-acrylic,
+html[data-motion='reduced'] .fluent-acrylic-thin,
+html[data-motion='reduced'] .fluent-acrylic-thick,
+html[data-motion='reduced'] .fluent-acrylic-card,
+html[data-motion='reduced'] .fluent-acrylic-accent,
+html[data-motion='reduced'] .fluent-mica-card,
+html[data-motion='reduced'] .fluent-card,
+html[data-motion='reduced'] .fluent-card-interactive,
+html[data-motion='reduced'] .fluent-smoke-blur,
+html[data-motion='reduced'] [class*='backdrop-blur'] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-motion='reduced'] .fluent-reveal::before,
+html[data-motion='reduced'] .fluent-reveal::after,
+html[data-motion='reduced'] [data-fluent-reveal]::before,
+html[data-motion='reduced'] [data-fluent-reveal]::after {
+  display: none !important;
+  opacity: 0 !important;
+}
+
+@keyframes fluent-popover-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes fluent-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fluent-dialog-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fluent-animate-popover,
+  .fluent-animate-fade,
+  .fluent-animate-dialog {
+    animation: none !important;
+  }
+}
+
+html[data-motion='reduced'] .fluent-animate-popover,
+html[data-motion='reduced'] .fluent-animate-fade,
+html[data-motion='reduced'] .fluent-animate-dialog {
+  animation: none !important;
 }
 
 /* ==========================================================================
-   Dual-Theme Shiki Code Highlighting & Code Block Wrappers
-   ========================================================================== */
-
-.astro-code {
-  background-color: var(--shiki-light-bg) !important;
-  color: var(--shiki-light) !important;
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  line-height: 1.7;
-  padding: 1.125rem 1.25rem;
-  border-radius: var(--md-sys-shape-lg);
-  border: 1px solid var(--md-sys-color-outline-variant);
-  overflow-x: auto;
-  tab-size: 2;
-  margin-block: 1.5rem;
-}
-
-.astro-code span {
-  color: var(--shiki-light);
-  font-style: var(--shiki-light-font-style);
-  font-weight: var(--shiki-light-font-weight);
-  text-decoration: var(--shiki-light-text-decoration);
-}
-
-html.dark .astro-code {
-  background-color: var(--shiki-dark-bg) !important;
-  color: var(--shiki-dark) !important;
-}
-
-html.dark .astro-code span {
-  color: var(--shiki-dark) !important;
-  font-style: var(--shiki-dark-font-style) !important;
-  font-weight: var(--shiki-dark-font-weight) !important;
-  text-decoration: var(--shiki-dark-text-decoration) !important;
-}
-
-.astro-code code {
-  display: block;
-  width: max-content;
-  min-width: 100%;
-  background: transparent !important;
-  padding: 0 !important;
-  border: 0 !important;
-  font-size: inherit;
-  color: inherit;
-}
-
-/* Enhanced code block wrapper (header bar + language pill + copy button) */
-.code-block-wrapper {
-  position: relative;
-  margin-block: 1.75rem;
-  border-radius: var(--md-sys-shape-xl);
-  border: 1px solid var(--md-sys-color-outline-variant);
-  background-color: var(--md-sys-color-surface-container-low);
-  overflow: hidden;
-  box-shadow: var(--md-sys-elevation-1);
-}
-
-.code-block-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.55rem 1rem;
-  background-color: var(--md-sys-color-surface-container);
-  border-bottom: 1px solid var(--md-sys-color-outline-variant);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--md-sys-color-on-surface-variant);
-}
-
-.code-block-wrapper .astro-code {
-  margin-block: 0;
-  border: 0;
-  border-radius: 0;
-}
-
-/* ==========================================================================
-   Bilingual Material 3 Expressive Article Typography (`.prose-m3`)
-   ========================================================================== */
-
-.prose-m3 {
-  --tw-prose-body: var(--md-sys-color-on-surface);
-  --tw-prose-headings: var(--md-sys-color-on-surface);
-  --tw-prose-lead: var(--md-sys-color-on-surface-variant);
-  --tw-prose-links: var(--md-sys-color-primary);
-  --tw-prose-bold: var(--md-sys-color-on-surface);
-  --tw-prose-counters: var(--md-sys-color-primary);
-  --tw-prose-bullets: var(--md-sys-color-primary);
-  --tw-prose-hr: var(--md-sys-color-outline-variant);
-  --tw-prose-quotes: var(--md-sys-color-on-surface);
-  --tw-prose-quote-borders: var(--md-sys-color-primary);
-  --tw-prose-captions: var(--md-sys-color-on-surface-variant);
-  --tw-prose-code: var(--md-sys-color-primary);
-  --tw-prose-pre-code: var(--md-sys-color-on-surface);
-  --tw-prose-pre-bg: var(--md-sys-color-surface-container-low);
-  --tw-prose-th-borders: var(--md-sys-color-outline-variant);
-  --tw-prose-td-borders: var(--md-sys-color-outline-variant);
-
-  color: var(--md-sys-color-on-surface);
-  font-family: var(--font-sans);
-  font-size: 1.0625rem;
-  line-height: 1.85;
-  letter-spacing: 0.01em;
-  text-wrap: pretty;
-  overflow-wrap: break-word;
-  max-width: none;
-}
-
-.prose-m3 :where(p):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  margin-top: 1.25em;
-  margin-bottom: 1.25em;
-  line-height: 1.85;
-}
-
-.prose-m3 :where(h1, h2, h3, h4, h5, h6):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  font-family: var(--font-display);
-  color: var(--md-sys-color-on-surface);
-  scroll-margin-top: 6rem;
-  font-weight: 700;
-}
-
-.prose-m3 :where(h1):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  font-size: clamp(1.875rem, 3vw, 2.35rem);
-  line-height: 1.2;
-  letter-spacing: -0.025em;
-  margin-top: 2.25rem;
-  margin-bottom: 1rem;
-}
-
-.prose-m3 :where(h2):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  font-size: clamp(1.5rem, 2.2vw, 1.8rem);
-  line-height: 1.3;
-  letter-spacing: -0.02em;
-  margin-top: 2.75rem;
-  margin-bottom: 0.9rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--md-sys-color-outline-variant);
-}
-
-.prose-m3 :where(h3):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  font-size: 1.3rem;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
-  margin-top: 2rem;
-  margin-bottom: 0.65rem;
-}
-
-.prose-m3 :where(h4):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  font-size: 1.1rem;
-  line-height: 1.45;
-  margin-top: 1.5rem;
-  margin-bottom: 0.5rem;
-}
-
-.prose-m3 :where(a):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  color: var(--md-sys-color-primary);
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--md-sys-color-primary) 42%, transparent);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 3px;
-  transition:
-    color 160ms ease,
-    text-decoration-color 160ms ease,
-    background-color 160ms ease;
-}
-
-.prose-m3 :where(a):hover:not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  text-decoration-color: var(--md-sys-color-primary);
-}
-
-.prose-m3 :where(strong):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  color: var(--md-sys-color-on-surface);
-  font-weight: 700;
-}
-
-/* Inline code pill (never affects fenced code blocks) */
-.prose-m3 :where(:not(pre) > code):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  font-family: var(--font-mono);
-  font-size: 0.86em;
-  font-weight: 500;
-  color: var(--md-sys-color-on-primary-container);
-  background-color: color-mix(
-    in srgb,
-    var(--md-sys-color-primary-container) 55%,
-    var(--md-sys-color-surface-container-high)
-  );
-  padding: 0.16em 0.45em;
-  border-radius: var(--md-sys-shape-sm);
-  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 65%, transparent);
-}
-
-.prose-m3 :where(:not(pre) > code)::before,
-.prose-m3 :where(:not(pre) > code)::after {
-  content: none;
-}
-
-/* M3 Expressive Blockquote */
-.prose-m3 :where(blockquote):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  margin-block: 1.75rem;
-  padding: 1rem 1.25rem 1rem 1.5rem;
-  border-left: 4px solid var(--md-sys-color-primary);
-  border-radius: var(--md-sys-shape-xs) var(--md-sys-shape-lg) var(--md-sys-shape-lg)
-    var(--md-sys-shape-xs);
-  background-color: var(--md-sys-color-surface-container-low);
-  color: var(--md-sys-color-on-surface-variant);
-  font-style: normal;
-}
-
-.prose-m3 :where(blockquote p:first-of-type)::before,
-.prose-m3 :where(blockquote p:last-of-type)::after {
-  content: none;
-}
-
-.prose-m3 :where(blockquote > :first-child) {
-  margin-top: 0;
-}
-
-.prose-m3 :where(blockquote > :last-child) {
-  margin-bottom: 0;
-}
-
-/* M3 Expressive Lists */
-.prose-m3 :where(ul, ol):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  margin-block: 1.15em;
-  padding-left: 1.5em;
-}
-
-.prose-m3 :where(li):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  margin-block: 0.4em;
-  line-height: 1.8;
-}
-
-.prose-m3 :where(li)::marker {
-  color: var(--md-sys-color-primary);
-  font-weight: 600;
-}
-
-/* M3 Expressive Tables */
-.prose-m3 :where(table):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  width: 100%;
-  margin-block: 1.75rem;
-  border-collapse: separate;
-  border-spacing: 0;
-  border: 1px solid var(--md-sys-color-outline-variant);
-  border-radius: var(--md-sys-shape-lg);
-  overflow: hidden;
-  font-size: 0.9375rem;
-  line-height: 1.65;
-  display: block;
-  overflow-x: auto;
-}
-
-.prose-m3 :where(thead):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  background-color: var(--md-sys-color-surface-container);
-}
-
-.prose-m3 :where(th):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  padding: 0.75rem 1rem;
-  text-align: left;
-  font-family: var(--font-display);
-  font-weight: 600;
-  color: var(--md-sys-color-on-surface);
-  border-bottom: 1px solid var(--md-sys-color-outline-variant);
-}
-
-.prose-m3 :where(td):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  padding: 0.7rem 1rem;
-  color: var(--md-sys-color-on-surface);
-  border-bottom: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 65%, transparent);
-}
-
-.prose-m3 :where(tbody tr:last-child td):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  border-bottom: 0;
-}
-
-.prose-m3 :where(tbody tr:hover):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  background-color: var(--md-sys-color-surface-container-low);
-}
-
-/* Images, Figures, and Horizontal Rules */
-.prose-m3 :where(img):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  border-radius: var(--md-sys-shape-xl);
-  border: 1px solid var(--md-sys-color-outline-variant);
-  margin-block: 1.75rem;
-  box-shadow: var(--md-sys-elevation-1);
-}
-
-.prose-m3 :where(figcaption):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  text-align: center;
-  font-size: 0.875rem;
-  color: var(--md-sys-color-on-surface-variant);
-  margin-top: -1rem;
-  margin-bottom: 1.75rem;
-}
-
-.prose-m3 :where(hr):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  margin-block: 2.5rem;
-  border: 0;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--md-sys-color-outline-variant) 15%,
-    var(--md-sys-color-outline-variant) 85%,
-    transparent 100%
-  );
-}
-
-/* ==========================================================================
-   KaTeX LaTeX Math Styling (Inline & Display Equations)
-   ========================================================================== */
-
-.katex {
-  font-size: 1.05em;
-  color: var(--md-sys-color-on-surface);
-}
-
-.katex-display {
-  margin-block: 1.75rem !important;
-  padding: 1.15rem 1.35rem;
-  overflow-x: auto;
-  overflow-y: hidden;
-  border-radius: var(--md-sys-shape-lg);
-  background-color: var(--md-sys-color-surface-container-low);
-  border: 1px solid var(--md-sys-color-outline-variant);
-}
-
-.katex-display > .katex {
-  text-align: center;
-  white-space: nowrap;
-}
-
-/* ==========================================================================
-   Mermaid Diagram Container & Fallback Styling
-   ========================================================================== */
-
-.mermaid-diagram {
-  margin-block: 1.75rem;
-  padding: 1.5rem;
-  border-radius: var(--md-sys-shape-xl);
-  background-color: var(--md-sys-color-surface-container-low);
-  border: 1px solid var(--md-sys-color-outline-variant);
-  box-shadow: var(--md-sys-elevation-1);
-  overflow-x: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 4rem;
-  font-size: 0.875rem;
-  line-height: 1.45;
-  letter-spacing: normal;
-}
-
-.mermaid-diagram svg {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-.mermaid-diagram foreignObject,
-.mermaid-diagram foreignObject div,
-.mermaid-diagram foreignObject span,
-.mermaid-diagram foreignObject p {
-  margin: 0 !important;
-  line-height: 1.45 !important;
-  letter-spacing: normal !important;
-}
-
-.mermaid-diagram .mermaid-fallback {
-  width: 100%;
-  margin: 0;
-  padding: 0.75rem 1rem;
-  border-radius: var(--md-sys-shape-md);
-  background-color: var(--md-sys-color-surface-container);
-  color: var(--md-sys-color-on-surface-variant);
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  line-height: 1.65;
-  overflow-x: auto;
-}
-
-.mermaid-diagram .mermaid-fallback code {
-  background: transparent;
-  padding: 0;
-  border: 0;
-  color: inherit;
-  font-family: inherit;
-}
-
-/* ==========================================================================
-   Material 3 Expressive Tonal Callouts (`.md-callout`)
-   Generated by `src/plugins/remark-callouts.mjs` in both `.md` and `.mdx`
-   ========================================================================== */
-
-.md-callout {
-  --callout-bg: var(--md-sys-color-primary-container);
-  --callout-fg: var(--md-sys-color-on-primary-container);
-  --callout-accent: var(--md-sys-color-primary);
-
-  margin-block: 1.75rem;
-  padding: 1.125rem 1.35rem;
-  border-radius: var(--md-sys-shape-xl);
-  background-color: color-mix(
-    in srgb,
-    var(--callout-bg) 52%,
-    var(--md-sys-color-surface-container-low)
-  );
-  border: 1px solid
-    color-mix(in srgb, var(--callout-accent) 28%, var(--md-sys-color-outline-variant));
-  border-left: 4px solid var(--callout-accent);
-  color: var(--md-sys-color-on-surface);
-}
-
-.md-callout-title {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.9375rem;
-  letter-spacing: 0.01em;
-  color: var(--callout-fg);
-  margin-bottom: 0.45rem;
-}
-
-.md-callout-icon {
-  display: inline-block;
-  width: 1.125rem;
-  height: 1.125rem;
-  flex-shrink: 0;
-  background-color: var(--callout-accent);
-  mask-repeat: no-repeat;
-  mask-position: center;
-  mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  -webkit-mask-size: contain;
-}
-
-.md-callout-body {
-  font-size: 0.96875rem;
-  line-height: 1.78;
-}
-
-.md-callout-body > :first-child {
-  margin-top: 0;
-}
-
-.md-callout-body > :last-child {
-  margin-bottom: 0;
-}
-
-/* Callout Variants + Crisp Inline SVG Mask Icons */
-.md-callout-note {
-  --callout-bg: var(--md-sys-color-primary-container);
-  --callout-fg: var(--md-sys-color-on-primary-container);
-  --callout-accent: var(--md-sys-color-primary);
-}
-
-.md-callout-note .md-callout-icon {
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E");
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E");
-}
-
-.md-callout-tip {
-  --callout-bg: var(--md-callout-tip-bg);
-  --callout-fg: var(--md-callout-tip-fg);
-  --callout-accent: var(--md-callout-tip-accent);
-}
-
-.md-callout-tip .md-callout-icon {
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/%3E%3Cpath d='M9 18h6'/%3E%3Cpath d='M10 22h4'/%3E%3C/svg%3E");
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/%3E%3Cpath d='M9 18h6'/%3E%3Cpath d='M10 22h4'/%3E%3C/svg%3E");
-}
-
-.md-callout-important {
-  --callout-bg: var(--md-sys-color-tertiary-container);
-  --callout-fg: var(--md-sys-color-on-tertiary-container);
-  --callout-accent: var(--md-sys-color-tertiary);
-}
-
-.md-callout-important .md-callout-icon {
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3Cpath d='M12 7v2'/%3E%3Cpath d='M12 13h.01'/%3E%3C/svg%3E");
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3Cpath d='M12 7v2'/%3E%3Cpath d='M12 13h.01'/%3E%3C/svg%3E");
-}
-
-.md-callout-warning {
-  --callout-bg: var(--md-callout-warning-bg);
-  --callout-fg: var(--md-callout-warning-fg);
-  --callout-accent: var(--md-callout-warning-accent);
-}
-
-.md-callout-warning .md-callout-icon {
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
-}
-
-.md-callout-caution {
-  --callout-bg: var(--md-sys-color-error-container);
-  --callout-fg: var(--md-sys-color-on-error-container);
-  --callout-accent: var(--md-sys-color-error);
-}
-
-.md-callout-caution .md-callout-icon {
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2'/%3E%3Cline x1='12' x2='12' y1='8' y2='12'/%3E%3Cline x1='12' x2='12.01' y1='16' y2='16'/%3E%3C/svg%3E");
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2'/%3E%3Cline x1='12' x2='12' y1='8' y2='12'/%3E%3Cline x1='12' x2='12.01' y1='16' y2='16'/%3E%3C/svg%3E");
-}

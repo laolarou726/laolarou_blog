@@ -1,0 +1,47 @@
+---
+import { render } from 'astro:content';
+
+import { TableOfContents } from '@/components/blog/TableOfContents';
+import type { Locale } from '@/i18n';
+import PostLayout from '@/layouts/PostLayout.astro';
+import { extractFrontmatterMeta } from '@/lib/post-cards';
+import type { BlogPost } from '@/lib/posts';
+
+interface Props {
+  locale: Locale;
+  post: BlogPost;
+  prevPost: BlogPost | null;
+  nextPost: BlogPost | null;
+}
+
+const { locale, post, prevPost, nextPost } = Astro.props;
+const { Content, headings, remarkPluginFrontmatter } = await render(post);
+const { readingTime, wordCount } = extractFrontmatterMeta(remarkPluginFrontmatter, locale);
+---
+
+<PostLayout
+  post={post}
+  headings={headings}
+  readingTime={readingTime}
+  wordCount={wordCount}
+  prevPost={prevPost}
+  nextPost={nextPost}
+  locale={locale}
+>
+  <TableOfContents
+    slot="toc"
+    client:media="(min-width: 1024px)"
+    headings={headings}
+    variant="sidebar"
+    className="static"
+    locale={locale}
+  />
+  <TableOfContents
+    slot="toc-mobile"
+    client:media="(max-width: 1023px)"
+    headings={headings}
+    variant="mobile"
+    locale={locale}
+  />
+  <Content />
+</PostLayout>

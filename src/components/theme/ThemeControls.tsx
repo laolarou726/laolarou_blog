@@ -1,50 +1,102 @@
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Check, Monitor, Moon, Palette, Sun } from 'lucide-react';
+import { DEFAULT_LOCALE, getLocaleFromPath, getMessages, type Locale, type Messages } from '@/i18n';
 import { cn } from '@/lib/utils';
-import { getM3Spring } from '@/theme/motion';
 import {
+  FLUENT_PALETTES,
   getPaletteById,
-  M3_PALETTES,
   type ColorMode,
-  type M3PaletteId,
+  type FluentPaletteId,
 } from '@/theme/theme.config';
-import { formatColorModeLabel, useM3ReducedMotion, useM3Theme } from './theme-state';
+import { useFluentReducedMotion, useFluentTheme } from './theme-state';
 
 export interface ThemeControlsProps {
   className?: string;
+  locale?: Locale;
 }
 
-const COLOR_MODE_OPTIONS: readonly {
+const COLOR_MODE_ICONS: readonly {
   value: ColorMode;
-  label: string;
   Icon: typeof Monitor;
 }[] = [
-  { value: 'system', label: 'System', Icon: Monitor },
-  { value: 'light', label: 'Light', Icon: Sun },
-  { value: 'dark', label: 'Dark', Icon: Moon },
+  { value: 'system', Icon: Monitor },
+  { value: 'light', Icon: Sun },
+  { value: 'dark', Icon: Moon },
 ];
 
-export function ThemeControls({ className }: ThemeControlsProps) {
-  const { mode, isDark, palette, mounted, setColorMode, cycleColorMode, setPalette } = useM3Theme();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useM3ReducedMotion();
+function formatLocalizedMode(mode: ColorMode, isDark: boolean, t: Messages): string {
+  if (mode === 'system') {
+    return `${t.controls.system} (${isDark ? t.controls.dark : t.controls.light})`;
+  }
+  return mode === 'dark' ? t.controls.dark : t.controls.light;
+}
 
+export function ThemeControls({ className, locale }: ThemeControlsProps) {
+  const { mode, isDark, palette, mounted, setColorMode, cycleColorMode, setPalette } =
+    useFluentTheme();
+  const [detectedLocale, setDetectedLocale] = useState<Locale>(
+    () =>
+      locale ??
+      (typeof window !== 'undefined'
+        ? getLocaleFromPath(window.location.pathname)
+        : DEFAULT_LOCALE),
+  );
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(null);
+  const [popoverPos, setPopoverPos] = useState<{ top: number; right: number }>({
+    top: 64,
+    right: 12,
+  });
+  const containerRef = useRef<HTMLDivElement>(null);
+  const triggerButtonRef = useRef<HTMLButtonElement>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useFluentReducedMotion();
+
+  const resolvedLocale = locale ?? detectedLocale;
+  const t = getMessages(resolvedLocale);
   const activePalette = getPaletteById(palette);
-  const fastSpring = getM3Spring('fastSpatial');
-  const modeLabel = mounted ? formatColorModeLabel(mode, isDark) : 'Theme: Follow System';
+  const activePaletteLabel = resolvedLocale === 'zh' ? activePalette.labelZh : activePalette.name;
+  const modeStatusLabel = mounted ? formatLocalizedMode(mode, isDark, t) : t.controls.system;
+  const modeSummaryLabel = `${t.controls.colorMode}: ${modeStatusLabel}`;
+  const portalTarget =
+    portalContainer ?? (mounted && typeof document !== 'undefined' ? document.body : null);
+
+  useEffect(() => {
+    const syncBody = () => {
+      setPortalContainer(document.body);
+      setDetectedLocale(getLocaleFromPath(window.location.pathname));
+      setMenuOpen(false);
+    };
+    document.addEventListener('astro:after-swap', syncBody);
+    document.addEventListener('astro:page-load', syncBody);
+    return () => {
+      document.removeEventListener('astro:after-swap', syncBody);
+      document.removeEventListener('astro:page-load', syncBody);
+    };
+  }, []);
+
+  const updatePopoverPos = useCallback(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    setPopoverPos({
+      top: Math.round(rect.bottom + 8),
+      right: Math.max(12, Math.round(window.innerWidth - rect.right)),
+    });
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
 
+    updatePopoverPos();
+
     const handlePointerDown = (event: PointerEvent) => {
       const target = event.target;
-      if (
-        containerRef.current &&
-        target instanceof Node &&
-        !containerRef.current.contains(target)
-      ) {
+      if (!(target instanceof Node)) return;
+      const insideTrigger = containerRef.current?.contains(target) ?? false;
+      const insidePopover = popoverRef.current?.contains(target) ?? false;
+      if (!insideTrigger && !insidePopover) {
         setMenuOpen(false);
       }
     };
@@ -52,44 +104,62 @@ export function ThemeControls({ className }: ThemeControlsProps) {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMenuOpen(false);
+        triggerButtonRef.current?.focus();
       }
     };
 
     document.addEventListener('pointerdown', handlePointerDown);
     document.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', updatePopoverPos);
+    window.addEventListener('scroll', updatePopoverPos, { passive: true });
     return () => {
       document.removeEventListener('pointerdown', handlePointerDown);
       document.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', updatePopoverPos);
+      window.removeEventListener('scroll', updatePopoverPos);
     };
-  }, [menuOpen]);
+  }, [menuOpen, updatePopoverPos]);
 
-  const handleSelectPalette = (id: M3PaletteId) => {
+  const handleToggleMenu = () => {
+    if (!menuOpen) {
+      updatePopoverPos();
+    }
+    setMenuOpen((prev) => !prev);
+  };
+
+  const handleSelectPalette = (id: FluentPaletteId) => {
     setPalette(id);
     setMenuOpen(false);
+  };
+
+  const getModeOptionLabel = (value: ColorMode): string => {
+    if (value === 'light') return t.controls.light;
+    if (value === 'dark') return t.controls.dark;
+    return t.controls.system;
   };
 
   return (
     <div
       ref={containerRef}
       className={cn(
-        'relative inline-flex items-center gap-1 rounded-full border border-outline-variant/65 bg-surface-container p-1 shadow-m3-1',
+        'relative inline-flex items-center gap-0.5 rounded-xl bg-fluent-fg-1/[0.05] p-0.5 ring-1 ring-inset ring-fluent-fg-1/[0.07] dark:bg-white/[0.055] dark:ring-white/[0.08]',
         className,
       )}
     >
       {/* Palette & Appearance Popover Trigger */}
       <button
+        ref={triggerButtonRef}
         type="button"
-        onClick={() => setMenuOpen((prev) => !prev)}
+        onClick={handleToggleMenu}
         aria-haspopup="menu"
         aria-expanded={menuOpen}
-        aria-label={`Switch theme palette or color mode (current: ${activePalette.name}, ${modeLabel})`}
-        title={`Palette: ${activePalette.name} · ${activePalette.labelZh}`}
+        aria-label={`${t.controls.appearance}: ${activePaletteLabel}, ${modeStatusLabel}`}
+        title={`${t.controls.accentPalette}: ${activePaletteLabel}`}
         className={cn(
-          'inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium cursor-pointer',
-          'text-on-surface-variant transition-colors duration-150',
-          'hover:bg-surface-container-highest hover:text-on-surface',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
-          menuOpen && 'bg-secondary-container text-on-secondary-container',
+          'fluent-focus-ring inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-xs font-medium',
+          'text-fluent-fg-2 transition-colors duration-150 ease-fluent-easy-ease',
+          'hover:bg-fluent-fg-1/[0.07] hover:text-fluent-fg-1 active:bg-fluent-fg-1/[0.11] dark:hover:bg-white/[0.08]',
+          menuOpen && 'bg-fluent-brand-bg-2/70 text-fluent-fg-1',
         )}
       >
         <Palette className="size-3.5 shrink-0" />
@@ -97,7 +167,7 @@ export function ThemeControls({ className }: ThemeControlsProps) {
           {activePalette.preview.map((hex, index) => (
             <span
               key={`${activePalette.id}-${index}`}
-              className="size-2.5 rounded-full ring-1 ring-surface-container"
+              className="size-2.5 rounded-full ring-1 ring-black/15 dark:ring-white/20"
               style={{ backgroundColor: hex }}
             />
           ))}
@@ -108,182 +178,148 @@ export function ThemeControls({ className }: ThemeControlsProps) {
       <button
         type="button"
         onClick={cycleColorMode}
-        aria-label={`${modeLabel} — click to cycle mode`}
-        title={`${modeLabel} (click to cycle)`}
+        aria-label={modeSummaryLabel}
+        title={modeSummaryLabel}
         className={cn(
-          'relative inline-flex size-8 items-center justify-center overflow-hidden rounded-full cursor-pointer',
-          'text-primary transition-colors duration-150',
-          'hover:bg-surface-container-highest',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+          'fluent-focus-ring relative inline-flex size-8 cursor-pointer items-center justify-center overflow-hidden rounded-lg',
+          'text-fluent-brand-fg-1 transition-colors duration-150 ease-fluent-easy-ease',
+          'hover:bg-fluent-fg-1/[0.07] active:bg-fluent-fg-1/[0.11] dark:hover:bg-white/[0.08]',
         )}
       >
-        <AnimatePresence mode="wait" initial={false}>
-          {!mounted || mode === 'system' ? (
-            <motion.span
-              key="system"
-              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.55 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.55 }}
-              transition={prefersReducedMotion ? { duration: 0.1 } : fastSpring}
-              className="inline-flex items-center justify-center"
-            >
-              <Monitor className="size-4" />
-            </motion.span>
-          ) : mode === 'dark' ? (
-            <motion.span
-              key="moon"
-              initial={
-                prefersReducedMotion ? { opacity: 0 } : { opacity: 0, rotate: -70, scale: 0.55 }
-              }
-              animate={{ opacity: 1, rotate: 0, scale: 1 }}
-              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, rotate: 70, scale: 0.55 }}
-              transition={prefersReducedMotion ? { duration: 0.1 } : fastSpring}
-              className="inline-flex items-center justify-center"
-            >
-              <Moon className="size-4" />
-            </motion.span>
-          ) : (
-            <motion.span
-              key="sun"
-              initial={
-                prefersReducedMotion ? { opacity: 0 } : { opacity: 0, rotate: 70, scale: 0.55 }
-              }
-              animate={{ opacity: 1, rotate: 0, scale: 1 }}
-              exit={
-                prefersReducedMotion ? { opacity: 0 } : { opacity: 0, rotate: -70, scale: 0.55 }
-              }
-              transition={prefersReducedMotion ? { duration: 0.1 } : fastSpring}
-              className="inline-flex items-center justify-center"
-            >
-              <Sun className="size-4" />
-            </motion.span>
-          )}
-        </AnimatePresence>
+        {!mounted || mode === 'system' ? (
+          <span className="inline-flex items-center justify-center">
+            <Monitor className="size-4" />
+          </span>
+        ) : mode === 'dark' ? (
+          <span className="inline-flex items-center justify-center">
+            <Moon className="size-4" />
+          </span>
+        ) : (
+          <span className="inline-flex items-center justify-center">
+            <Sun className="size-4" />
+          </span>
+        )}
       </button>
 
-      {/* Appearance & Palette Popover */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            role="menu"
-            aria-label="Appearance mode and Material 3 Expressive color palettes"
-            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.96 }}
-            transition={prefersReducedMotion ? { duration: 0.12 } : fastSpring}
-            className={cn(
-              'absolute top-[calc(100%+0.625rem)] right-0 z-50 w-76 origin-top-right',
-              'rounded-[24px] border border-outline-variant/75 bg-surface-container-high/96 p-2.5 text-on-surface shadow-m3-3 backdrop-blur-xl',
-            )}
-          >
-            {/* 3-Way Color Mode Segmented Control */}
-            <div className="mb-2.5 space-y-2 border-b border-outline-variant/55 pb-2.5">
-              <div className="flex items-center justify-between px-2">
-                <span className="font-display text-[11px] font-semibold tracking-wider text-on-surface-variant uppercase">
-                  Appearance · 外观
-                </span>
-                <span className="text-[11px] font-medium text-primary">
-                  {mode === 'system'
-                    ? `System (${isDark ? 'Dark' : 'Light'})`
-                    : mode === 'dark'
-                      ? 'Dark'
-                      : 'Light'}
-                </span>
-              </div>
+      {/* Fluent Acrylic Appearance & Palette Popover (Portaled outside Backdrop Roots) */}
+      {portalTarget
+        ? createPortal(
+            menuOpen ? (
+              <div
+                ref={popoverRef}
+                role="menu"
+                aria-label={`${t.controls.appearance} · ${t.controls.accentPalette}`}
+                style={{ top: popoverPos.top, right: popoverPos.right }}
+                className={cn(
+                  'fluent-acrylic-thick fixed z-50 w-76 max-w-[calc(100vw-1.5rem)] origin-top-right overflow-hidden',
+                  'rounded-2xl p-2.5 text-fluent-fg-1 shadow-fluent-16',
+                  !prefersReducedMotion &&
+                    'fluent-animate-popover animate-[fluent-popover-in_150ms_var(--fluent-curve-decelerate-max)_both]',
+                )}
+              >
+                {/* 3-Way Color Mode Segmented Control */}
+                <div className="mb-2.5 space-y-2 border-b border-fluent-stroke-2/60 pb-2.5">
+                  <div className="flex items-center justify-between px-1.5">
+                    <span className="font-display text-[11px] font-semibold tracking-wider text-fluent-fg-3 uppercase">
+                      {t.controls.appearance}
+                    </span>
+                    <span className="text-[11px] font-semibold text-fluent-brand-fg-1">
+                      {modeStatusLabel}
+                    </span>
+                  </div>
 
-              <fieldset className="m-0 border-0 p-0">
-                <legend className="sr-only">Color mode</legend>
-                <div className="grid grid-cols-3 gap-1 rounded-full border border-outline-variant/60 bg-surface-container p-1">
-                  {COLOR_MODE_OPTIONS.map(({ value, label, Icon }) => {
-                    const selected = mounted ? mode === value : value === 'system';
+                  <fieldset className="m-0 border-0 p-0">
+                    <legend className="sr-only">{t.controls.colorMode}</legend>
+                    <div className="grid grid-cols-3 gap-0.5 rounded-xl bg-fluent-fg-1/[0.05] p-0.5 ring-1 ring-inset ring-fluent-fg-1/[0.06] dark:bg-white/[0.045] dark:ring-white/[0.07]">
+                      {COLOR_MODE_ICONS.map(({ value, Icon }) => {
+                        const selected = mounted ? mode === value : value === 'system';
+                        const label = getModeOptionLabel(value);
+                        return (
+                          <button
+                            key={value}
+                            type="button"
+                            onClick={() => setColorMode(value)}
+                            aria-pressed={selected}
+                            className={cn(
+                              'fluent-focus-ring inline-flex cursor-pointer items-center justify-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold transition-colors duration-150 ease-fluent-easy-ease',
+                              selected
+                                ? 'bg-fluent-bg-1/90 text-fluent-fg-1 shadow-fluent-2 dark:bg-white/[0.12]'
+                                : 'text-fluent-fg-3 hover:text-fluent-fg-1',
+                            )}
+                          >
+                            <Icon className="size-3.5 shrink-0" />
+                            <span>{label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div className="flex items-center justify-between px-1.5 py-1">
+                  <span className="font-display text-[11px] font-semibold tracking-wider text-fluent-fg-3 uppercase">
+                    {t.controls.accentPalette}
+                  </span>
+                </div>
+
+                <div className="mt-1 flex flex-col gap-0.5">
+                  {FLUENT_PALETTES.map((item) => {
+                    const isActive = item.id === palette;
+                    const primaryName = resolvedLocale === 'zh' ? item.labelZh : item.name;
+                    const secondaryMeta =
+                      resolvedLocale === 'zh' ? `${item.name} · ${item.seedHex}` : item.seedHex;
                     return (
                       <button
-                        key={value}
+                        key={item.id}
                         type="button"
-                        onClick={() => setColorMode(value)}
-                        aria-pressed={selected}
+                        role="menuitemradio"
+                        aria-checked={isActive}
+                        onClick={() => handleSelectPalette(item.id)}
                         className={cn(
-                          'inline-flex items-center justify-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer',
-                          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
-                          selected
-                            ? 'bg-secondary-container text-on-secondary-container shadow-m3-1'
-                            : 'text-on-surface-variant hover:text-on-surface',
+                          'fluent-focus-ring relative flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition-colors duration-150 ease-fluent-easy-ease',
+                          isActive
+                            ? 'bg-fluent-brand-bg-2/55 text-fluent-fg-1'
+                            : 'text-fluent-fg-2 hover:bg-fluent-fg-1/[0.06] hover:text-fluent-fg-1 active:bg-fluent-fg-1/[0.1] dark:hover:bg-white/[0.06]',
                         )}
                       >
-                        <Icon className="size-3.5 shrink-0" />
-                        <span>{label}</span>
+                        {isActive && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute top-2 bottom-2 left-0 w-[3px] rounded-r-full bg-fluent-compound-brand"
+                          />
+                        )}
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <span
+                            className="flex shrink-0 items-center -space-x-1 rounded-fluent-md border border-fluent-stroke-2 bg-fluent-bg-1 p-1 shadow-fluent-2"
+                            aria-hidden="true"
+                          >
+                            {item.preview.map((hex, idx) => (
+                              <span
+                                key={`${item.id}-dot-${idx}`}
+                                className="size-3 rounded-full ring-1 ring-fluent-bg-1"
+                                style={{ backgroundColor: hex }}
+                              />
+                            ))}
+                          </span>
+                          <div className="min-w-0">
+                            <div className="truncate font-display text-sm font-semibold leading-tight text-fluent-fg-1">
+                              {primaryName}
+                            </div>
+                            <div className="mt-0.5 truncate text-xs text-fluent-fg-3">
+                              {secondaryMeta}
+                            </div>
+                          </div>
+                        </div>
+                        {isActive && <Check className="size-4 shrink-0 text-fluent-brand-fg-1" />}
                       </button>
                     );
                   })}
                 </div>
-              </fieldset>
-            </div>
-
-            <div className="flex items-center justify-between px-2 py-1">
-              <span className="font-display text-[11px] font-semibold tracking-wider text-on-surface-variant uppercase">
-                M3 Expressive Palettes
-              </span>
-              <a
-                href="/theme"
-                onClick={() => setMenuOpen(false)}
-                className="text-xs font-semibold text-primary hover:underline"
-              >
-                Studio →
-              </a>
-            </div>
-            <div className="mt-1 flex flex-col gap-1">
-              {M3_PALETTES.map((item) => {
-                const isActive = item.id === palette;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    role="menuitemradio"
-                    aria-checked={isActive}
-                    onClick={() => handleSelectPalette(item.id)}
-                    className={cn(
-                      'flex w-full items-center justify-between gap-3 rounded-2xl px-3 py-2.5 text-left transition-colors duration-150 cursor-pointer',
-                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
-                      isActive
-                        ? 'bg-secondary-container text-on-secondary-container'
-                        : 'text-on-surface hover:bg-surface-container-highest/80',
-                    )}
-                  >
-                    <div className="flex min-w-0 items-center gap-3">
-                      <span
-                        className="flex shrink-0 items-center -space-x-1 rounded-full bg-surface-container-lowest/85 p-1 shadow-m3-1"
-                        aria-hidden="true"
-                      >
-                        {item.preview.map((hex, idx) => (
-                          <span
-                            key={`${item.id}-dot-${idx}`}
-                            className="size-3.5 rounded-full ring-1 ring-surface-container-lowest"
-                            style={{ backgroundColor: hex }}
-                          />
-                        ))}
-                      </span>
-                      <div className="min-w-0">
-                        <div className="truncate font-display text-sm font-semibold leading-tight">
-                          {item.name}
-                        </div>
-                        <div
-                          className={cn(
-                            'mt-0.5 truncate text-xs',
-                            isActive ? 'text-on-secondary-container/80' : 'text-on-surface-variant',
-                          )}
-                        >
-                          {item.labelZh} · {item.seedHex}
-                        </div>
-                      </div>
-                    </div>
-                    {isActive && <Check className="size-4 shrink-0 text-primary" />}
-                  </button>
-                );
-              })}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              </div>
+            ) : null,
+            portalTarget,
+          )
+        : null}
     </div>
   );
 }

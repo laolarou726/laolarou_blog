@@ -1,8 +1,13 @@
 import * as React from 'react';
 import { motion, type HTMLMotionProps, type Variants } from 'motion/react';
-import { useM3ReducedMotion } from '@/components/theme/theme-state';
+import { useFluentReducedMotion } from '@/components/theme/theme-state';
 import { cn } from '@/lib/utils';
-import { getM3Spring, type M3MotionScheme } from '@/theme/motion';
+import {
+  FLUENT_TRANSITIONS,
+  getFluentTransition,
+  type FluentCurveToken,
+  type FluentDurationToken,
+} from '@/theme/motion';
 
 export interface ExpressiveRevealProps extends Omit<
   HTMLMotionProps<'div'>,
@@ -13,27 +18,35 @@ export interface ExpressiveRevealProps extends Omit<
   yOffset?: number;
   once?: boolean;
   amount?: number | 'some' | 'all';
-  scheme?: M3MotionScheme;
+  duration?: FluentDurationToken;
+  curve?: FluentCurveToken;
+  /** @deprecated Kept for call-site compatibility; Fluent 2 uses cubic-bezier curves. */
+  scheme?: 'expressive' | 'standard';
 }
 
 export function ExpressiveReveal({
   children,
   className,
   delay = 0,
-  yOffset = 22,
+  yOffset = 12,
   once = true,
   amount = 'some',
-  scheme = 'expressive',
+  duration = 'gentle',
+  curve = 'decelerateMax',
+  scheme: _scheme,
   ...props
 }: ExpressiveRevealProps) {
-  const reduced = useM3ReducedMotion();
+  const reduced = useFluentReducedMotion();
 
   return (
     <motion.div
-      initial={reduced ? false : { opacity: 0, y: yOffset, scale: 0.985 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      initial={reduced ? false : { opacity: 0, y: yOffset }}
+      animate={reduced ? { opacity: 1, y: 0 } : undefined}
+      whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once, amount }}
-      transition={reduced ? { duration: 0 } : { ...getM3Spring('defaultSpatial', scheme), delay }}
+      transition={
+        reduced ? FLUENT_TRANSITIONS.reduced : getFluentTransition(duration, curve, { delay })
+      }
       className={cn(className)}
       {...props}
     >
@@ -56,31 +69,35 @@ export interface ExpressiveStaggerProps extends Omit<
 export function ExpressiveStagger({
   children,
   className,
-  staggerDelay = 0.055,
-  delayChildren = 0.03,
+  staggerDelay = 0.04,
+  delayChildren = 0.02,
   once = true,
   amount = 'some',
   ...props
 }: ExpressiveStaggerProps) {
-  const reduced = useM3ReducedMotion();
+  const reduced = useFluentReducedMotion();
 
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: reduced
-        ? { duration: 0 }
-        : {
-            staggerChildren: staggerDelay,
-            delayChildren,
-          },
-    },
-  };
+  const containerVariants: Variants = React.useMemo(
+    () => ({
+      hidden: reduced ? { opacity: 1 } : { opacity: 0 },
+      visible: {
+        opacity: 1,
+        transition: reduced
+          ? FLUENT_TRANSITIONS.reduced
+          : {
+              staggerChildren: staggerDelay,
+              delayChildren,
+            },
+      },
+    }),
+    [delayChildren, reduced, staggerDelay],
+  );
 
   return (
     <motion.div
       initial={reduced ? false : 'hidden'}
-      whileInView="visible"
+      animate={reduced ? 'visible' : undefined}
+      whileInView={reduced ? undefined : 'visible'}
       viewport={{ once, amount }}
       variants={containerVariants}
       className={cn(className)}
@@ -94,27 +111,34 @@ export function ExpressiveStagger({
 export interface ExpressiveStaggerItemProps extends Omit<HTMLMotionProps<'div'>, 'variants'> {
   children: React.ReactNode;
   yOffset?: number;
-  scheme?: M3MotionScheme;
+  duration?: FluentDurationToken;
+  curve?: FluentCurveToken;
+  /** @deprecated Kept for call-site compatibility; Fluent 2 uses cubic-bezier curves. */
+  scheme?: 'expressive' | 'standard';
 }
 
 export function ExpressiveStaggerItem({
   children,
   className,
-  yOffset = 20,
-  scheme = 'expressive',
+  yOffset = 10,
+  duration = 'normal',
+  curve = 'decelerateMax',
+  scheme: _scheme,
   ...props
 }: ExpressiveStaggerItemProps) {
-  const reduced = useM3ReducedMotion();
+  const reduced = useFluentReducedMotion();
 
-  const itemVariants: Variants = {
-    hidden: reduced ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: yOffset, scale: 0.985 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: reduced ? { duration: 0 } : getM3Spring('defaultSpatial', scheme),
-    },
-  };
+  const itemVariants: Variants = React.useMemo(
+    () => ({
+      hidden: reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: yOffset },
+      visible: {
+        opacity: 1,
+        y: 0,
+        transition: reduced ? FLUENT_TRANSITIONS.reduced : getFluentTransition(duration, curve),
+      },
+    }),
+    [curve, duration, reduced, yOffset],
+  );
 
   return (
     <motion.div variants={itemVariants} className={cn(className)} {...props}>
@@ -122,3 +146,13 @@ export function ExpressiveStaggerItem({
     </motion.div>
   );
 }
+
+export type FluentRevealProps = ExpressiveRevealProps;
+export type FluentStaggerProps = ExpressiveStaggerProps;
+export type FluentStaggerItemProps = ExpressiveStaggerItemProps;
+
+export {
+  ExpressiveReveal as FluentReveal,
+  ExpressiveStagger as FluentStagger,
+  ExpressiveStaggerItem as FluentStaggerItem,
+};

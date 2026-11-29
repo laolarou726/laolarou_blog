@@ -10,7 +10,7 @@ function TabsList({ className, ref, ...props }: React.ComponentProps<typeof Tabs
       ref={ref}
       data-slot="tabs-list"
       className={cn(
-        'inline-flex flex-wrap items-center gap-1 rounded-full border border-outline-variant/55 bg-surface-container-high p-1 text-on-surface-variant',
+        'inline-flex w-full flex-wrap items-center gap-1 border-b border-fluent-stroke-2 bg-transparent text-fluent-fg-2',
         className,
       )}
       {...props}
@@ -28,12 +28,15 @@ function TabsTrigger({
       ref={ref}
       data-slot="tabs-trigger"
       className={cn(
-        'inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium cursor-pointer',
-        'transition-all duration-200 select-none',
-        'hover:text-on-surface',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1',
+        'relative inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-fluent-md px-3 py-2 text-sm font-normal text-fluent-fg-2 select-none',
+        'transition-[background-color,color] duration-150 ease-fluent-easy-ease',
+        'hover:bg-fluent-subtle-hover hover:text-fluent-fg-1 active:bg-fluent-subtle-pressed',
+        'fluent-focus-ring',
         'disabled:pointer-events-none disabled:opacity-45',
-        'data-[state=active]:bg-secondary-container data-[state=active]:text-on-secondary-container data-[state=active]:shadow-m3-1',
+        'data-[state=active]:font-semibold data-[state=active]:text-fluent-fg-1',
+        'after:pointer-events-none after:absolute after:right-2.5 after:-bottom-px after:left-2.5 after:h-[2.5px] after:rounded-full after:bg-fluent-stroke-1 after:opacity-0 after:scale-x-50 after:transition-[opacity,transform,background-color] after:duration-200 after:ease-fluent-easy-ease-max',
+        'hover:after:opacity-100 hover:after:scale-x-100',
+        'data-[state=active]:after:bg-fluent-compound-brand data-[state=active]:after:opacity-100 data-[state=active]:after:scale-x-100',
         className,
       )}
       {...props}
@@ -50,10 +53,7 @@ function TabsContent({
     <TabsPrimitive.Content
       ref={ref}
       data-slot="tabs-content"
-      className={cn(
-        'mt-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-m3-lg',
-        className,
-      )}
+      className={cn('fluent-focus-ring mt-4 rounded-fluent-md', className)}
       {...props}
     />
   );
