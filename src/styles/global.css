@@ -272,18 +272,18 @@
 @keyframes m3-page-out {
   from {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
   to {
     opacity: 0;
-    transform: translateY(-10px) scale(0.992);
+    transform: translateY(-6px);
   }
 }
 
 @keyframes m3-page-in {
   from {
     opacity: 0;
-    transform: translateY(18px) scale(0.988);
+    transform: translateY(14px) scale(0.994);
   }
   to {
     opacity: 1;
@@ -310,12 +310,35 @@
   }
 }
 
+/* Keep persistent Navigation Rail & Mobile Header live at 120fps without crossfade ghosting */
+::view-transition-group(m3-nav-rail),
+::view-transition-group(m3-mobile-bar) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(m3-nav-rail),
+::view-transition-old(m3-mobile-bar) {
+  display: none;
+}
+
+::view-transition-new(m3-nav-rail),
+::view-transition-new(m3-mobile-bar) {
+  animation: none;
+}
+
+/* Disable redundant root crossfade so only the page canvas transitions smoothly */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
 ::view-transition-old(m3-page) {
-  animation: 180ms var(--m3-spring-effects) both m3-page-out;
+  animation: 140ms cubic-bezier(0.3, 0, 0.8, 0.15) both m3-page-out;
 }
 
 ::view-transition-new(m3-page) {
-  animation: 520ms var(--m3-spring-spatial) both m3-page-in;
+  animation: 360ms var(--m3-spring-spatial) 35ms both m3-page-in;
 }
 
 @media (prefers-reduced-motion: reduce) {

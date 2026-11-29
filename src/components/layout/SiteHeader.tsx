@@ -71,8 +71,28 @@ function isNavItemActive(currentPath: string, href: string): boolean {
   return current === target || current.startsWith(`${target}/`);
 }
 
+const NAV_ITEM_HEIGHT = 56;
+const NAV_ITEM_GAP = 6;
+const NAV_ITEM_STRIDE = NAV_ITEM_HEIGHT + NAV_ITEM_GAP;
+
+const RAIL_PILL_SPRING = {
+  type: 'spring' as const,
+  stiffness: 420,
+  damping: 32,
+  mass: 0.85,
+};
+
+const RAIL_HOVER_SPRING = {
+  type: 'spring' as const,
+  stiffness: 560,
+  damping: 38,
+  mass: 0.7,
+};
+
 export function SiteHeader({ currentPath }: SiteHeaderProps) {
   const [activePath, setActivePath] = useState(() => normalizePath(currentPath));
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [pressedIndex, setPressedIndex] = useState<number | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const paletteMenuRef = useRef<HTMLDivElement>(null);
@@ -92,18 +112,33 @@ export function SiteHeader({ currentPath }: SiteHeaderProps) {
   const activePalette = getPaletteById(palette);
   const fastSpring = getM3Spring('fastSpatial');
   const modeLabel = mounted ? formatColorModeLabel(mode, isDark) : 'Theme: Follow System';
+  const activeNavIndex = siteConfig.nav.findIndex((item) => isNavItemActive(activePath, item.href));
 
-  // Keep active route synced across persisted Astro ClientRouter navigations
+  // Sync active route immediately on astro:before-preparation (so in-page links glide the rail
+  // pill in lockstep with the page transition!) as well as astro:page-load & popstate.
   useEffect(() => {
+    const handleBeforePreparation = (event: Event) => {
+      const targetUrl = (event as Event & { to?: URL }).to;
+      if (targetUrl?.pathname) {
+        setActivePath(normalizePath(targetUrl.pathname));
+      }
+      setMobileOpen(false);
+      setPaletteOpen(false);
+      setPressedIndex(null);
+    };
+
     const syncPath = () => {
       setActivePath(normalizePath(window.location.pathname));
       setMobileOpen(false);
       setPaletteOpen(false);
+      setPressedIndex(null);
     };
 
+    document.addEventListener('astro:before-preparation', handleBeforePreparation);
     document.addEventListener('astro:page-load', syncPath);
     window.addEventListener('popstate', syncPath);
     return () => {
+      document.removeEventListener('astro:before-preparation', handleBeforePreparation);
       document.removeEventListener('astro:page-load', syncPath);
       window.removeEventListener('popstate', syncPath);
     };
@@ -168,16 +203,22 @@ export function SiteHeader({ currentPath }: SiteHeaderProps) {
       {/* ── Desktop (lg+): Fixed 88px Material 3 Expressive Navigation Rail ── */}
       <aside
         aria-label="Primary navigation rail"
+        style={{ viewTransitionName: 'm3-nav-rail' }}
         className="fixed inset-y-0 left-0 z-40 hidden w-[88px] flex-col items-center justify-between border-r border-outline-variant/50 bg-surface-container-low/95 py-4 backdrop-blur-xl lg:flex"
       >
         {/* Top Cluster: Brand Monogram + Expressive Search FAB */}
         <div className="flex flex-col items-center gap-3.5">
           <a
             href="/"
-            onClick={() => setActivePath('/')}
+            onClick={(event) => {
+              setActivePath('/');
+              if (event.detail > 0) {
+                event.currentTarget.blur();
+              }
+            }}
             aria-label={`${siteConfig.title} — Home`}
             title={siteConfig.title}
-            className="group relative inline-flex size-11 items-center justify-center rounded-2xl bg-primary font-display text-lg font-extrabold text-on-primary shadow-m3-1 transition-[border-radius,transform,box-shadow] duration-200 ease-out hover:scale-105 hover:rounded-full hover:shadow-m3-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container-low"
+            className="group relative inline-flex size-11 items-center justify-center rounded-2xl bg-primary font-display text-lg font-extrabold text-on-primary shadow-m3-1 transition-[border-radius,transform,box-shadow] duration-200 ease-out hover:scale-105 hover:rounded-full hover:shadow-m3-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container-low"
           >
             L
             <span
@@ -194,58 +235,105 @@ export function SiteHeader({ currentPath }: SiteHeaderProps) {
             whileHover={reduced ? undefined : { scale: 1.06, borderRadius: '20px' }}
             whileTap={reduced ? undefined : { scale: 0.93, borderRadius: '14px' }}
             transition={fastSpring}
-            className="flex h-13 w-14 flex-col items-center justify-center gap-0.5 rounded-2xl bg-primary-container text-on-primary-container shadow-m3-1 transition-shadow hover:shadow-m3-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container-low"
+            className="flex h-13 w-14 flex-col items-center justify-center gap-0.5 rounded-2xl bg-primary-container text-on-primary-container shadow-m3-1 transition-shadow hover:shadow-m3-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container-low"
           >
             <Search className="size-[19px]" />
             <span className="font-mono text-[9px] font-semibold tracking-tight opacity-80">⌘K</span>
           </motion.button>
         </div>
 
-        {/* Middle Cluster: 6 Stacked Icon + Label Destinations */}
+        {/* Middle Cluster: 6 Stacked Icon + Label Destinations with Deterministic GPU Spring Track */}
         <nav
           aria-label="Primary navigation"
-          className="my-2 flex w-full flex-col items-center gap-1.5"
+          className="relative my-2 flex w-full flex-col items-center gap-[6px]"
         >
-          {siteConfig.nav.map((item) => {
-            const active = isNavItemActive(activePath, item.href);
+          {/* Smooth Magnetic Hover State-Layer Pill (GPU transform only) */}
+          <motion.div
+            aria-hidden="true"
+            initial={false}
+            animate={{
+              y:
+                hoveredIndex !== null
+                  ? hoveredIndex * NAV_ITEM_STRIDE
+                  : Math.max(activeNavIndex, 0) * NAV_ITEM_STRIDE,
+              opacity: hoveredIndex !== null && hoveredIndex !== activeNavIndex ? 1 : 0,
+              scaleX: hoveredIndex !== null && hoveredIndex !== activeNavIndex ? 1 : 0.82,
+            }}
+            transition={reduced ? { duration: 0 } : RAIL_HOVER_SPRING}
+            className="pointer-events-none absolute top-[2px] left-1/2 z-0 -ml-7 h-8 w-14 rounded-full bg-on-surface/[0.08] will-change-transform"
+          />
+
+          {/* Deterministic GPU-Accelerated Active M3 Expressive Pill */}
+          <motion.div
+            aria-hidden="true"
+            initial={false}
+            animate={{
+              y: Math.max(activeNavIndex, 0) * NAV_ITEM_STRIDE,
+              opacity: activeNavIndex >= 0 ? 1 : 0,
+              scaleX: pressedIndex !== null && pressedIndex === activeNavIndex ? 1.1 : 1,
+              scaleY: pressedIndex !== null && pressedIndex === activeNavIndex ? 0.9 : 1,
+            }}
+            transition={reduced ? { duration: 0 } : RAIL_PILL_SPRING}
+            className="pointer-events-none absolute top-[2px] left-1/2 z-0 -ml-7 h-8 w-14 rounded-full bg-secondary-container shadow-m3-1 will-change-transform"
+          />
+
+          {siteConfig.nav.map((item, index) => {
+            const active = index === activeNavIndex;
+            const hovered = index === hoveredIndex;
+            const pressed = index === pressedIndex;
             const Icon = NAV_ICON_MAP[item.href] ?? Home;
 
             return (
               <a
                 key={item.href}
                 href={item.href}
-                onClick={() => setActivePath(normalizePath(item.href))}
+                onMouseEnter={() => setHoveredIndex(index)}
+                onMouseLeave={() => {
+                  setHoveredIndex((prev) => (prev === index ? null : prev));
+                  setPressedIndex((prev) => (prev === index ? null : prev));
+                }}
+                onMouseDown={() => setPressedIndex(index)}
+                onMouseUp={() => setPressedIndex(null)}
+                onClick={(event) => {
+                  setActivePath(normalizePath(item.href));
+                  setPressedIndex(null);
+                  // Prevent mouse click from leaving a sticky browser focus outline on persisted rail
+                  if (event.detail > 0) {
+                    event.currentTarget.blur();
+                  }
+                }}
                 aria-current={active ? 'page' : undefined}
                 title={`${item.label} · ${item.labelZh}`}
-                className="group flex w-full flex-col items-center gap-1 py-0.5 text-center focus-visible:outline-none"
+                className="group relative z-10 flex h-[56px] w-full flex-col items-center justify-start pt-[2px] text-center outline-none focus:outline-none focus-visible:outline-none"
               >
-                <span
+                <motion.span
+                  animate={
+                    reduced
+                      ? undefined
+                      : {
+                          scale: pressed ? 0.88 : active ? 1.06 : hovered ? 1.04 : 1,
+                          y: active && !pressed ? -0.5 : 0,
+                        }
+                  }
+                  transition={reduced ? { duration: 0 } : RAIL_HOVER_SPRING}
                   className={cn(
-                    'relative flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-150',
-                    'group-focus-visible:ring-2 group-focus-visible:ring-primary',
-                    !active && 'group-hover:bg-surface-container-highest/80',
+                    'flex h-8 w-14 items-center justify-center rounded-full',
+                    'group-focus-visible:ring-2 group-focus-visible:ring-primary group-focus-visible:ring-offset-1 group-focus-visible:ring-offset-surface-container-low',
                   )}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="m3-rail-active-pill"
-                      transition={reduced ? { duration: 0 } : fastSpring}
-                      className="absolute inset-0 rounded-full bg-secondary-container shadow-m3-1"
-                    />
-                  )}
                   <Icon
                     className={cn(
-                      'relative z-10 size-[19px] transition-transform duration-150',
+                      'size-[19px] transition-colors duration-200',
                       active
-                        ? 'scale-105 text-on-secondary-container'
-                        : 'text-on-surface-variant group-hover:scale-105 group-hover:text-on-surface',
+                        ? 'text-on-secondary-container'
+                        : 'text-on-surface-variant group-hover:text-on-surface',
                     )}
-                    strokeWidth={active ? 2.3 : 1.9}
+                    strokeWidth={active ? 2.35 : 1.9}
                   />
-                </span>
+                </motion.span>
                 <span
                   className={cn(
-                    'font-display text-[11px] leading-tight tracking-wide transition-colors',
+                    'mt-1 font-display text-[11px] leading-tight tracking-wide transition-colors duration-200',
                     active
                       ? 'font-bold text-on-surface'
                       : 'font-medium text-on-surface-variant group-hover:text-on-surface',
@@ -503,7 +591,10 @@ export function SiteHeader({ currentPath }: SiteHeaderProps) {
       </aside>
 
       {/* ── Mobile (< lg): Sleek Sticky Top Bar + Animated Slide-In Drawer ── */}
-      <header className="sticky top-0 z-40 w-full px-3 py-2.5 lg:hidden">
+      <header
+        style={{ viewTransitionName: 'm3-mobile-bar' }}
+        className="sticky top-0 z-40 w-full px-3 py-2.5 lg:hidden"
+      >
         <div className="relative">
           <div className="flex h-14 items-center justify-between gap-2 rounded-full border border-outline-variant/65 bg-surface-container-low/92 px-2.5 shadow-m3-2 backdrop-blur-xl">
             <a

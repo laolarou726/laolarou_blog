@@ -1,7 +1,6 @@
 ---
 import { PostCard } from '@/components/blog/PostCard';
 import { PostFilterGrid } from '@/components/blog/PostFilterGrid';
-import { ExpressiveHeroStage } from '@/components/motion/ExpressiveHeroStage';
 import { ExpressiveReveal } from '@/components/motion/ExpressiveReveal';
 import { Scallop12, SoftBurst } from '@/components/motion/M3Shapes';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -25,23 +24,19 @@ const highlights = [
 
 <BaseLayout title={siteConfig.title} description={siteConfig.description}>
   <div class="flex w-full flex-col gap-6 px-3 pt-4 pb-8 sm:px-5 lg:gap-8 lg:px-6 xl:px-8">
-    <!-- Full-Width Split Material 3 Expressive Hero (m3.material.io-inspired) -->
-    <section
-      aria-labelledby="hero-heading"
-      class="grid grid-cols-1 gap-3 lg:gap-4 xl:grid-cols-[1.3fr_1fr]"
-    >
-      <!-- Left Expressive Editorial Card -->
+    <!-- Full-Width Material 3 Expressive Editorial Hero -->
+    <section aria-labelledby="hero-heading" class="w-full">
       <div
-        class="relative flex flex-col justify-between gap-8 overflow-hidden rounded-[28px] border border-outline-variant/60 bg-surface-container-low p-7 shadow-m3-1 sm:p-11 lg:rounded-[36px] lg:p-14"
+        class="relative flex flex-col justify-between gap-8 overflow-hidden rounded-[28px] border border-outline-variant/60 bg-surface-container-low p-7 shadow-m3-1 sm:p-11 lg:rounded-[36px] lg:p-14 xl:px-16 xl:py-14"
       >
         <div
           aria-hidden="true"
-          class="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-primary-container/55 blur-3xl dark:bg-primary-container/25"
+          class="pointer-events-none absolute -top-24 -right-24 size-80 rounded-full bg-primary-container/55 blur-3xl dark:bg-primary-container/25"
         >
         </div>
         <div
           aria-hidden="true"
-          class="pointer-events-none absolute -bottom-28 left-1/3 size-64 rounded-full bg-tertiary-container/40 blur-3xl dark:bg-tertiary-container/18"
+          class="pointer-events-none absolute -bottom-28 left-1/3 size-72 rounded-full bg-tertiary-container/40 blur-3xl dark:bg-tertiary-container/18"
         >
         </div>
 
@@ -62,17 +57,17 @@ const highlights = [
           </div>
 
           <!-- Emphasized Display Headline & Bilingual Tagline -->
-          <div class="space-y-4">
+          <div class="max-w-4xl space-y-4">
             <h1
               id="hero-heading"
-              class="font-display text-[clamp(2.75rem,5vw,4.75rem)] leading-[1.04] font-extrabold tracking-tight text-on-surface"
+              class="font-display text-[clamp(2.75rem,5.2vw,5rem)] leading-[1.04] font-extrabold tracking-tight text-on-surface"
             >
               {siteConfig.title}
             </h1>
             <p class="font-display text-lg font-semibold text-primary sm:text-xl lg:text-2xl">
               {siteConfig.subtitle} · 工程实践、设计系统与双语随笔
             </p>
-            <p class="max-w-2xl text-base leading-relaxed text-on-surface-variant sm:text-lg">
+            <p class="max-w-3xl text-base leading-relaxed text-on-surface-variant sm:text-lg">
               {siteConfig.author.bio}
             </p>
           </div>
@@ -213,9 +208,6 @@ const highlights = [
           </div>
         </div>
       </div>
-
-      <!-- Right Interactive M3 Expressive Shape Art Stage -->
-      <ExpressiveHeroStage client:load className="min-h-[340px] xl:min-h-full" />
     </section>
 
     <!-- Full-Width Featured Read Spotlight -->
