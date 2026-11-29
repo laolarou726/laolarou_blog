@@ -1,0 +1,84 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="404 · Page Not Found"
+  description="The page you are looking for could not be found."
+>
+  <div
+    class="mx-auto flex min-h-[70vh] w-full max-w-3xl flex-col items-center justify-center px-4 py-16 sm:px-6"
+  >
+    <section
+      aria-labelledby="not-found-heading"
+      class="relative w-full overflow-hidden rounded-m3-2xl border border-outline-variant/70 bg-surface-container-low p-8 text-center shadow-m3-2 sm:p-12"
+    >
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-20 left-1/2 size-64 -translate-x-1/2 rounded-full bg-primary-container/50 blur-3xl dark:bg-primary-container/25"
+      >
+      </div>
+
+      <div class="relative flex flex-col items-center gap-5">
+        <span
+          class="inline-flex items-center justify-center rounded-m3-xl bg-primary-container px-6 py-3 font-display text-5xl font-extrabold tracking-tight text-on-primary-container shadow-m3-1 sm:text-6xl"
+        >
+          404
+        </span>
+
+        <div class="space-y-2">
+          <h1
+            id="not-found-heading"
+            class="font-display text-2xl font-extrabold tracking-tight text-on-surface sm:text-3xl"
+          >
+            Page not found · 页面未找到
+          </h1>
+          <p class="mx-auto max-w-md text-sm leading-relaxed text-on-surface-variant sm:text-base">
+            The link may have moved or no longer exists. Jump back to the homepage, browse recent
+            articles, or press <kbd
+              class="rounded-m3-xs border border-outline-variant bg-surface-container px-1.5 py-0.5 font-mono text-xs font-semibold text-on-surface"
+            >
+              ⌘K
+            </kbd> to search.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a
+            href="/"
+            class="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-on-primary shadow-m3-1 transition-all hover:brightness-105 hover:shadow-m3-2"
+          >
+            Back Home
+          </a>
+          <a
+            href="/posts"
+            class="inline-flex h-11 items-center rounded-full bg-secondary-container px-5 text-sm font-semibold text-on-secondary-container transition-colors hover:bg-secondary-container/85"
+          >
+            Browse Posts
+          </a>
+          <a
+            href="/theme"
+            class="inline-flex h-11 items-center rounded-full border border-outline-variant bg-surface px-5 text-sm font-semibold text-on-surface transition-colors hover:border-primary/45 hover:bg-surface-container"
+          >
+            Theme Studio
+          </a>
+          <button
+            type="button"
+            data-open-search
+            class="inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-full border border-outline-variant bg-surface px-4 text-sm font-semibold text-primary transition-colors hover:border-primary/45 hover:bg-primary-container/40"
+          >
+            Search ⌘K
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-open-search]').forEach((button) => {
+      button.addEventListener('click', () => {
+        window.dispatchEvent(new CustomEvent('open-search-modal'));
+      });
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,207 @@
+---
+import { ExpressiveReveal } from '@/components/motion/ExpressiveReveal';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { toPostCardItems } from '@/lib/post-cards';
+import { getPublishedPosts, groupPostsByYear, slugifyTag } from '@/lib/posts';
+
+const posts = await getPublishedPosts();
+const yearGroups = groupPostsByYear(posts);
+const cardItems = await toPostCardItems(posts);
+const cardById = new Map(cardItems.map((item) => [item.id, item]));
+
+function getLangMeta(lang: 'en' | 'zh' | 'bilingual') {
+  if (lang === 'zh') {
+    return {
+      label: '中文',
+      badgeClass: 'bg-secondary-container text-on-secondary-container',
+    };
+  }
+  if (lang === 'bilingual') {
+    return {
+      label: 'EN·中',
+      badgeClass: 'bg-tertiary-container text-on-tertiary-container',
+    };
+  }
+  return {
+    label: 'EN',
+    badgeClass: 'bg-secondary-container text-on-secondary-container',
+  };
+}
+---
+
+<BaseLayout
+  title="Archive"
+  description="Chronological archive of all published articles grouped by year."
+>
+  <div class="mx-auto flex w-full max-w-5xl flex-col gap-10 px-4 pt-8 pb-6 sm:px-6 sm:pt-12">
+    <!-- M3 Expressive Header -->
+    <header
+      class="relative overflow-hidden rounded-m3-2xl border border-outline-variant/65 bg-surface-container-low p-7 shadow-m3-1 sm:p-10"
+    >
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-20 -right-20 size-56 rounded-full bg-secondary-container/60 blur-3xl dark:bg-secondary-container/25"
+      >
+      </div>
+
+      <div class="relative flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span
+              class="inline-flex items-center rounded-full bg-primary-container px-3.5 py-1 text-xs font-bold text-on-primary-container"
+            >
+              {posts.length} {posts.length === 1 ? 'Post' : 'Posts'}
+            </span>
+            <span
+              class="inline-flex items-center rounded-full bg-secondary-container px-3 py-1 text-xs font-semibold text-on-secondary-container"
+            >
+              {yearGroups.length} {yearGroups.length === 1 ? 'Year' : 'Years'}
+            </span>
+          </div>
+
+          <h1
+            class="font-display text-3xl font-extrabold tracking-tight text-on-surface sm:text-4xl lg:text-5xl"
+          >
+            Archive · 归档
+          </h1>
+          <p class="max-w-2xl text-base leading-relaxed text-on-surface-variant">
+            Every published article arranged chronologically by year, with reading time, language
+            indicators, and topic tags.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="/posts"
+            class="inline-flex items-center rounded-full border border-outline-variant bg-surface px-4 py-2 text-xs font-semibold text-on-surface-variant transition-colors hover:border-primary/40 hover:bg-surface-container hover:text-on-surface"
+          >
+            Filterable Grid
+          </a>
+          <a
+            href="/rss.xml"
+            class="inline-flex items-center rounded-full border border-outline-variant bg-surface px-4 py-2 text-xs font-semibold text-on-surface-variant transition-colors hover:border-primary/40 hover:bg-surface-container hover:text-on-surface"
+          >
+            RSS Feed
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Chronological Year Groups -->
+    <div class="space-y-12">
+      {
+        yearGroups.map((group) => (
+          <ExpressiveReveal client:visible>
+            <section aria-labelledby={`year-${group.year}`} class="space-y-5">
+              <div class="flex items-center gap-4">
+                <h2
+                  id={`year-${group.year}`}
+                  class="inline-flex items-center rounded-full bg-primary-container px-5 py-1.5 font-display text-xl font-extrabold tracking-tight text-on-primary-container shadow-m3-1"
+                >
+                  {group.year}
+                </h2>
+                <span class="rounded-full bg-surface-container-highest px-3 py-1 text-xs font-semibold text-on-surface-variant">
+                  {group.posts.length} {group.posts.length === 1 ? 'article' : 'articles'}
+                </span>
+                <div class="h-px flex-1 bg-outline-variant/60" aria-hidden="true" />
+              </div>
+
+              <ol class="relative ml-3 space-y-4 border-l-2 border-outline-variant/65 pl-6 sm:ml-4 sm:pl-8">
+                {group.posts.map((post) => {
+                  const item = cardById.get(post.id);
+                  if (!item) return null;
+                  const langMeta = getLangMeta(item.lang);
+
+                  return (
+                    <li class="relative">
+                      <span
+                        aria-hidden="true"
+                        class="absolute top-6 -left-[1.95rem] size-3.5 rounded-full border-2 border-primary bg-surface shadow-m3-1 sm:-left-[2.45rem]"
+                      />
+
+                      <article class="group relative rounded-m3-xl border border-outline-variant/70 bg-surface-container-low p-5 shadow-m3-1 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/45 hover:bg-surface-container hover:shadow-m3-2 focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 focus-within:ring-offset-surface sm:p-6">
+                        <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                          <div class="min-w-0 flex-1 space-y-2">
+                            <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-on-surface-variant">
+                              <time datetime={item.pubDate} class="font-mono text-xs font-semibold">
+                                {item.formattedDate}
+                              </time>
+                              <span
+                                class:list={[
+                                  'inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold tracking-wide',
+                                  langMeta.badgeClass,
+                                ]}
+                              >
+                                {langMeta.label}
+                              </span>
+                              {item.category && (
+                                <span class="inline-flex items-center rounded-full border border-outline-variant/70 bg-surface px-2.5 py-0.5 text-[11px] font-medium">
+                                  {item.category}
+                                </span>
+                              )}
+                              <span aria-hidden="true" class="opacity-45">
+                                ·
+                              </span>
+                              <span>{item.readingTime}</span>
+                            </div>
+
+                            <h3 class="font-display text-lg font-bold tracking-tight text-on-surface transition-colors group-hover:text-primary sm:text-xl">
+                              <a
+                                href={item.url}
+                                class="after:absolute after:inset-0 after:z-0 after:content-[''] focus-visible:outline-none"
+                              >
+                                {item.title}
+                              </a>
+                            </h3>
+
+                            <p class="line-clamp-2 text-sm leading-relaxed text-on-surface-variant">
+                              {item.description}
+                            </p>
+
+                            {item.tags.length > 0 && (
+                              <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                                {item.tags.map((tag) => (
+                                  <a
+                                    href={`/tags/${slugifyTag(tag)}`}
+                                    class="relative z-10 inline-flex items-center rounded-full bg-surface-container-highest/85 px-2.5 py-0.5 text-xs font-medium text-on-surface-variant transition-colors hover:bg-primary-container hover:text-on-primary-container"
+                                  >
+                                    #{tag}
+                                  </a>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+
+                          <span
+                            aria-hidden="true"
+                            class="hidden size-9 shrink-0 items-center justify-center rounded-full bg-surface-container-highest text-on-surface-variant transition-all duration-200 group-hover:bg-primary group-hover:text-on-primary sm:flex"
+                          >
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            >
+                              <path d="M7 7h10v10" />
+                              <path d="M7 17 17 7" />
+                            </svg>
+                          </span>
+                        </div>
+                      </article>
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
+          </ExpressiveReveal>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>

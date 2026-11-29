@@ -1,0 +1,130 @@
+---
+import { ExpressiveReveal } from '@/components/motion/ExpressiveReveal';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getAllTags, getPostsByTag, getPublishedPosts } from '@/lib/posts';
+
+const posts = await getPublishedPosts();
+const allTags = getAllTags(posts);
+
+const tagEntries = allTags.map((tag) => {
+  const matchingPosts = getPostsByTag(posts, tag.slug);
+  return {
+    ...tag,
+    latestTitle: matchingPosts[0]?.data.title ?? null,
+  };
+});
+---
+
+<BaseLayout
+  title="Tags"
+  description="Explore all English and Chinese article topics and tags across the blog."
+>
+  <div class="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 pt-8 pb-6 sm:px-6 sm:pt-12">
+    <!-- M3 Expressive Header -->
+    <header
+      class="relative overflow-hidden rounded-m3-2xl border border-outline-variant/65 bg-surface-container-low p-7 shadow-m3-1 sm:p-10"
+    >
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-20 -right-20 size-56 rounded-full bg-tertiary-container/55 blur-3xl dark:bg-tertiary-container/22"
+      >
+      </div>
+
+      <div class="relative flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span
+              class="inline-flex items-center rounded-full bg-primary-container px-3.5 py-1 text-xs font-bold text-on-primary-container"
+            >
+              {allTags.length} {allTags.length === 1 ? 'Tag' : 'Tags'}
+            </span>
+            <span
+              class="inline-flex items-center rounded-full bg-secondary-container px-3 py-1 text-xs font-semibold text-on-secondary-container"
+            >
+              {posts.length} {posts.length === 1 ? 'Article' : 'Articles'}
+            </span>
+          </div>
+
+          <h1
+            class="font-display text-3xl font-extrabold tracking-tight text-on-surface sm:text-4xl lg:text-5xl"
+          >
+            Tags · 标签目录
+          </h1>
+          <p class="max-w-2xl text-base leading-relaxed text-on-surface-variant">
+            Browse every topic across English and Chinese posts. Click any tag to view all matching
+            articles.
+          </p>
+        </div>
+
+        <a
+          href="/posts"
+          class="inline-flex w-fit items-center rounded-full border border-outline-variant bg-surface px-4 py-2 text-xs font-semibold text-on-surface-variant transition-colors hover:border-primary/40 hover:bg-surface-container hover:text-on-surface"
+        >
+          ← Back to All Posts
+        </a>
+      </div>
+    </header>
+
+    <!-- Expressive Pill Cloud Strip -->
+    <section aria-label="Quick tag pills" class="flex flex-wrap items-center gap-2.5">
+      {
+        allTags.map((tag) => (
+          <a
+            href={`/tags/${tag.slug}`}
+            class="inline-flex items-center gap-2 rounded-full border border-outline-variant/75 bg-surface-container-low px-4 py-2 text-sm font-semibold text-on-surface shadow-m3-1 transition-all duration-150 hover:-translate-y-0.5 hover:border-primary/45 hover:bg-primary-container hover:text-on-primary-container hover:shadow-m3-2"
+          >
+            <span class="text-primary" aria-hidden="true">
+              #
+            </span>
+            <span>{tag.name}</span>
+            <span class="rounded-full bg-surface-container-highest px-2 py-0.5 text-xs font-bold text-on-surface-variant">
+              {tag.count}
+            </span>
+          </a>
+        ))
+      }
+    </section>
+
+    <!-- Tag Directory Cards -->
+    <ExpressiveReveal client:visible>
+      <section aria-label="Tag cards directory" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          tagEntries.map((tag) => (
+            <a
+              href={`/tags/${tag.slug}`}
+              class="group flex flex-col justify-between gap-4 rounded-m3-xl border border-outline-variant/70 bg-surface-container-low p-5 shadow-m3-1 transition-all duration-200 hover:-translate-y-1 hover:border-primary/45 hover:bg-surface-container hover:shadow-m3-2"
+            >
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex size-10 items-center justify-center rounded-m3-lg bg-primary-container font-display text-lg font-extrabold text-on-primary-container">
+                    #
+                  </span>
+                  <span class="rounded-full bg-secondary-container px-3 py-1 text-xs font-bold text-on-secondary-container">
+                    {tag.count} {tag.count === 1 ? 'post' : 'posts'}
+                  </span>
+                </div>
+
+                <h2 class="font-display text-xl font-bold tracking-tight text-on-surface transition-colors group-hover:text-primary">
+                  {tag.name}
+                </h2>
+
+                {tag.latestTitle && (
+                  <p class="line-clamp-2 text-xs leading-relaxed text-on-surface-variant">
+                    Latest: {tag.latestTitle}
+                  </p>
+                )}
+              </div>
+
+              <div class="flex items-center justify-between border-t border-outline-variant/55 pt-3 text-xs font-semibold text-primary">
+                <span>View topic</span>
+                <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">
+                  →
+                </span>
+              </div>
+            </a>
+          ))
+        }
+      </section>
+    </ExpressiveReveal>
+  </div>
+</BaseLayout>

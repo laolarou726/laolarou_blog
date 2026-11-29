@@ -1,0 +1,161 @@
+---
+import '@/styles/global.css';
+import { SiteFooter } from '@/components/layout/SiteFooter';
+import { SiteHeader } from '@/components/layout/SiteHeader';
+import { ReadingProgress } from '@/components/motion/ReadingProgress';
+import { SearchModal } from '@/components/search/SearchModal';
+import { M3_PALETTE_IDS, siteConfig, themeConfig } from '@/theme/theme.config';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  showReadingProgress?: boolean;
+  lang?: string;
+}
+
+const {
+  title,
+  description = siteConfig.description,
+  ogImage,
+  showReadingProgress = false,
+  lang = 'en',
+} = Astro.props;
+
+const pageTitle =
+  title && title !== siteConfig.title ? `${title} · ${siteConfig.title}` : siteConfig.title;
+const canonicalUrl = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site).toString()
+  : Astro.url.href;
+const resolvedOgImage = ogImage
+  ? Astro.site
+    ? new URL(ogImage, Astro.site).toString()
+    : ogImage
+  : undefined;
+
+const modeStorageKey = themeConfig.storageKeys.mode;
+const paletteStorageKey = themeConfig.storageKeys.palette;
+const defaultPalette = themeConfig.defaultPalette;
+const validPalettes = M3_PALETTE_IDS;
+---
+
+<!doctype html>
+<html lang={lang} data-palette={defaultPalette}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Zero-FOUC Material 3 Expressive theme initializer -->
+    <script
+      is:inline
+      define:vars={{ modeStorageKey, paletteStorageKey, defaultPalette, validPalettes }}
+    >
+      (() => {
+        try {
+          const root = document.documentElement;
+          const storedMode = localStorage.getItem(modeStorageKey);
+          const prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const isDark =
+            storedMode === 'dark' ? true : storedMode === 'light' ? false : prefersDark;
+          root.classList.toggle('dark', isDark);
+
+          const storedPalette = localStorage.getItem(paletteStorageKey);
+          const palette =
+            storedPalette && validPalettes.includes(storedPalette)
+              ? storedPalette
+              : defaultPalette;
+          root.dataset.palette = palette;
+        } catch {
+          // Keep SSR defaults if localStorage is blocked
+        }
+      })();
+    </script>
+
+    <!-- Favicon & Feeds -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={siteConfig.title}
+      href="/rss.xml"
+    />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Bilingual Google Fonts (Outfit, Plus Jakarta Sans, Noto Sans SC, JetBrains Mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- OpenGraph & Twitter Metadata -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.title} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    {resolvedOgImage && <meta property="og:image" content={resolvedOgImage} />}
+    <meta name="twitter:card" content={resolvedOgImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    {resolvedOgImage && <meta name="twitter:image" content={resolvedOgImage} />}
+  </head>
+
+  <body class="relative flex min-h-dvh flex-col bg-surface text-on-surface antialiased">
+    <!-- Subtle M3 Expressive atmospheric mesh gradient -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div
+        class="absolute -top-40 left-1/2 h-[30rem] w-[54rem] -translate-x-1/2 rounded-full bg-primary-container/30 blur-3xl dark:bg-primary-container/18"
+      >
+      </div>
+      <div
+        class="absolute top-1/3 -right-32 h-[24rem] w-[24rem] rounded-full bg-tertiary-container/25 blur-3xl dark:bg-tertiary-container/14"
+      >
+      </div>
+    </div>
+
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-primary focus:shadow-m3-3"
+    >
+      Skip to content
+    </a>
+
+    {showReadingProgress && <ReadingProgress client:idle />}
+
+    <SiteHeader client:load currentPath={Astro.url.pathname} />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <SiteFooter />
+
+    <SearchModal client:idle />
+    <slot name="portal" />
+
+    <script>
+      import { enhanceCodeBlocks } from '@/scripts/code-enhance';
+      import { initMermaidDiagrams } from '@/scripts/mermaid-client';
+
+      function runEnhancers() {
+        enhanceCodeBlocks();
+        void initMermaidDiagrams();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', runEnhancers, { once: true });
+      } else {
+        runEnhancers();
+      }
+
+      document.addEventListener('astro:page-load', runEnhancers);
+    </script>
+  </body>
+</html>

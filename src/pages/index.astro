@@ -1,27 +1,341 @@
 ---
-import '../styles/global.css';
-import { siteConfig } from '../theme/theme.config';
+import { PostCard } from '@/components/blog/PostCard';
+import { PostFilterGrid } from '@/components/blog/PostFilterGrid';
+import { ExpressiveReveal } from '@/components/motion/ExpressiveReveal';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { toPostCardItems } from '@/lib/post-cards';
+import { getAllTags, getPublishedPosts } from '@/lib/posts';
+import { M3_PALETTES, siteConfig } from '@/theme/theme.config';
+
+const posts = await getPublishedPosts();
+const allTags = getAllTags(posts);
+const postItems = await toPostCardItems(posts);
+
+const featuredPost = postItems.find((post) => post.featured) ?? postItems[0] ?? null;
+
+const highlights = [
+  { label: 'Markdown + MDX', tone: 'primary' },
+  { label: 'LaTeX & Mermaid', tone: 'secondary' },
+  { label: 'Material 3 Expressive', tone: 'tertiary' },
+  { label: 'EN · 中文 Bilingual', tone: 'outline' },
+] as const;
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{siteConfig.title}</title>
-    <meta name="description" content={siteConfig.description} />
-  </head>
-  <body class="bg-surface text-on-surface min-h-dvh antialiased">
-    <main class="mx-auto flex max-w-3xl flex-col gap-6 px-6 py-24">
-      <span class="bg-primary-container text-on-primary-container inline-flex w-fit rounded-full px-4 py-1.5 text-sm font-semibold">
-        Material 3 Expressive Foundation
-      </span>
-      <h1 class="font-display text-4xl font-bold tracking-tight sm:text-5xl">
-        {siteConfig.title}
-      </h1>
-      <p class="text-on-surface-variant text-lg leading-relaxed">
-        {siteConfig.description}
-      </p>
-    </main>
-  </body>
-</html>
+<BaseLayout title={siteConfig.title} description={siteConfig.description}>
+  <div class="mx-auto flex w-full max-w-6xl flex-col gap-14 px-4 pt-8 pb-6 sm:px-6 sm:pt-12">
+    <!-- Material 3 Expressive Hero Section -->
+    <section
+      aria-labelledby="hero-heading"
+      class="relative overflow-hidden rounded-m3-2xl border border-outline-variant/65 bg-surface-container-low p-7 shadow-m3-1 sm:p-11 lg:p-14"
+    >
+      <!-- Expressive geometric M3 tonal accents -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-primary-container/60 blur-3xl dark:bg-primary-container/28"
+      >
+      </div>
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -bottom-28 left-1/3 size-64 rounded-full bg-tertiary-container/45 blur-3xl dark:bg-tertiary-container/20"
+      >
+      </div>
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute top-10 right-10 hidden size-36 rounded-[2rem] border border-primary/15 bg-primary-container/25 rotate-12 lg:block"
+      >
+      </div>
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute top-44 right-36 hidden size-20 rounded-full border border-tertiary/20 bg-tertiary-container/35 lg:block"
+      >
+      </div>
+
+      <div class="relative flex flex-col gap-7">
+        <!-- Eyebrow badges -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span
+            class="inline-flex items-center gap-2 rounded-full bg-primary-container px-3.5 py-1 text-xs font-bold tracking-wide text-on-primary-container"
+          >
+            <span class="size-2 rounded-full bg-primary" aria-hidden="true"></span>
+            2026 Material 3 Expressive
+          </span>
+          <span
+            class="inline-flex items-center rounded-full bg-secondary-container px-3 py-1 text-xs font-semibold text-on-secondary-container"
+          >
+            {siteConfig.author.handle} · 双语技术博客
+          </span>
+        </div>
+
+        <!-- Display Headline & Tagline -->
+        <div class="max-w-3xl space-y-4">
+          <h1
+            id="hero-heading"
+            class="font-display text-4xl leading-[1.08] font-extrabold tracking-tight text-on-surface sm:text-5xl lg:text-[3.5rem]"
+          >
+            {siteConfig.title}
+          </h1>
+          <p class="font-display text-lg font-semibold text-primary sm:text-xl">
+            {siteConfig.subtitle} · 工程实践、设计系统与双语随笔
+          </p>
+          <p class="max-w-2xl text-base leading-relaxed text-on-surface-variant sm:text-lg">
+            {siteConfig.author.bio}
+          </p>
+        </div>
+
+        <!-- Expressive Pill CTAs -->
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href="/posts"
+            class="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-on-primary shadow-m3-2 transition-[transform,box-shadow,filter,border-radius] duration-200 hover:brightness-105 hover:shadow-m3-3 active:scale-[0.97] active:rounded-m3-lg"
+          >
+            <span>Browse Posts</span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+
+          <a
+            href="/theme"
+            class="inline-flex h-12 items-center gap-2 rounded-full bg-secondary-container px-6 text-sm font-semibold text-on-secondary-container transition-[transform,background-color,box-shadow,border-radius] duration-200 hover:bg-secondary-container/85 hover:shadow-m3-1 active:scale-[0.97] active:rounded-m3-lg"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+              <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+              <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+              <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+              <path
+                d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"
+              ></path>
+            </svg>
+            <span>Explore Theme Studio</span>
+          </a>
+
+          <button
+            type="button"
+            data-open-search
+            class="inline-flex h-12 cursor-pointer items-center gap-2.5 rounded-full border border-outline-variant bg-surface-container-lowest/80 px-5 text-sm font-semibold text-on-surface shadow-m3-1 transition-[transform,background-color,border-color,border-radius] duration-200 hover:border-primary/45 hover:bg-surface-container active:scale-[0.97] active:rounded-m3-lg"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="text-primary"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <span>Search</span>
+            <kbd
+              class="rounded-m3-xs border border-outline-variant bg-surface-container px-1.5 py-0.5 font-mono text-[11px] font-medium text-on-surface-variant"
+            >
+              ⌘K
+            </kbd>
+          </button>
+
+          <a
+            href="/about"
+            class="inline-flex h-12 items-center rounded-full px-4 text-sm font-semibold text-primary transition-colors hover:bg-primary/10"
+          >
+            About {siteConfig.author.name} →
+          </a>
+        </div>
+
+        <!-- Quick Highlight Pills + Live Stats Strip -->
+        <div
+          class="flex flex-wrap items-center justify-between gap-4 border-t border-outline-variant/60 pt-5"
+        >
+          <div class="flex flex-wrap items-center gap-2">
+            {
+              highlights.map((item) => (
+                <span
+                  class:list={[
+                    'inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold',
+                    item.tone === 'primary' && 'bg-primary-container/80 text-on-primary-container',
+                    item.tone === 'secondary' &&
+                      'bg-secondary-container/80 text-on-secondary-container',
+                    item.tone === 'tertiary' &&
+                      'bg-tertiary-container/80 text-on-tertiary-container',
+                    item.tone === 'outline' &&
+                      'border border-outline-variant bg-surface text-on-surface-variant',
+                  ]}
+                >
+                  {item.label}
+                </span>
+              ))
+            }
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-on-surface-variant">
+            <span>
+              <strong class="font-display text-sm font-bold text-on-surface">{posts.length}</strong>{' '}
+              {posts.length === 1 ? 'Article' : 'Articles'}
+            </span>
+            <span aria-hidden="true" class="opacity-40">·</span>
+            <span>
+              <strong class="font-display text-sm font-bold text-on-surface">
+                {allTags.length}
+              </strong>{' '}
+              Topics
+            </span>
+            <span aria-hidden="true" class="opacity-40">·</span>
+            <span>
+              <strong class="font-display text-sm font-bold text-on-surface">
+                {M3_PALETTES.length}
+              </strong>{' '}
+              Live M3 Palettes
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Post Showcase -->
+    {
+      featuredPost && (
+        <ExpressiveReveal client:visible>
+          <section aria-labelledby="featured-heading" class="space-y-5">
+            <div class="flex flex-wrap items-end justify-between gap-3">
+              <div class="space-y-1">
+                <p class="text-xs font-bold tracking-wider text-primary uppercase">
+                  Spotlight · 精选文章
+                </p>
+                <h2
+                  id="featured-heading"
+                  class="font-display text-2xl font-extrabold tracking-tight text-on-surface sm:text-3xl"
+                >
+                  Featured Read
+                </h2>
+              </div>
+              <a
+                href="/posts"
+                class="text-sm font-semibold text-primary transition-colors hover:underline"
+              >
+                All posts →
+              </a>
+            </div>
+
+            <PostCard client:visible post={featuredPost} variant="featured" />
+          </section>
+        </ExpressiveReveal>
+      )
+    }
+
+    <!-- Recent Posts & Interactive Topic Filter -->
+    <section aria-labelledby="recent-heading" class="space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="space-y-1">
+          <p class="text-xs font-bold tracking-wider text-primary uppercase">
+            Latest Writings · 最新文章
+          </p>
+          <h2
+            id="recent-heading"
+            class="font-display text-2xl font-extrabold tracking-tight text-on-surface sm:text-3xl"
+          >
+            Explore Articles
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a
+            href="/archive"
+            class="inline-flex items-center rounded-full border border-outline-variant/80 bg-surface-container-low px-4 py-1.5 text-xs font-semibold text-on-surface-variant transition-colors hover:border-primary/40 hover:bg-surface-container hover:text-on-surface"
+          >
+            Archive · 归档
+          </a>
+          <a
+            href="/tags"
+            class="inline-flex items-center rounded-full border border-outline-variant/80 bg-surface-container-low px-4 py-1.5 text-xs font-semibold text-on-surface-variant transition-colors hover:border-primary/40 hover:bg-surface-container hover:text-on-surface"
+          >
+            Tags · 标签
+          </a>
+        </div>
+      </div>
+
+      <PostFilterGrid client:load posts={postItems} allTags={allTags} />
+    </section>
+
+    <!-- Bottom Expressive Callout Strip -->
+    <ExpressiveReveal client:visible>
+      <section
+        aria-label="Theme studio and RSS feed"
+        class="grid gap-4 sm:grid-cols-2"
+      >
+        <a
+          href="/theme"
+          class="group flex flex-col justify-between gap-4 rounded-m3-xl border border-outline-variant/65 bg-primary-container/35 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/45 hover:bg-primary-container/55 hover:shadow-m3-2"
+        >
+          <div class="space-y-1.5">
+            <span class="inline-flex rounded-full bg-primary-container px-2.5 py-0.5 text-[11px] font-bold text-on-primary-container">
+              Live Customization
+            </span>
+            <h3 class="font-display text-xl font-bold text-on-surface group-hover:text-primary">
+              Material 3 Theme Studio
+            </h3>
+            <p class="text-sm leading-relaxed text-on-surface-variant">
+              Switch between 4 expressive color palettes, test light & dark surfaces, and inspect
+              spring physics live.
+            </p>
+          </div>
+          <span class="text-sm font-semibold text-primary">Open Theme Studio →</span>
+        </a>
+
+        <a
+          href="/rss.xml"
+          class="group flex flex-col justify-between gap-4 rounded-m3-xl border border-outline-variant/65 bg-surface-container-low p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/45 hover:bg-surface-container hover:shadow-m3-2"
+        >
+          <div class="space-y-1.5">
+            <span class="inline-flex rounded-full bg-secondary-container px-2.5 py-0.5 text-[11px] font-bold text-on-secondary-container">
+              RSS 2.0 Feed
+            </span>
+            <h3 class="font-display text-xl font-bold text-on-surface group-hover:text-primary">
+              Subscribe via RSS
+            </h3>
+            <p class="text-sm leading-relaxed text-on-surface-variant">
+              Follow new bilingual engineering essays, math notes, and design system experiments in
+              your favorite feed reader.
+            </p>
+          </div>
+          <span class="text-sm font-semibold text-primary">Open /rss.xml →</span>
+        </a>
+      </section>
+    </ExpressiveReveal>
+  </div>
+
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-open-search]').forEach((button) => {
+      button.addEventListener('click', () => {
+        window.dispatchEvent(new CustomEvent('open-search-modal'));
+      });
+    });
+  </script>
+</BaseLayout>

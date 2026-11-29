@@ -21,7 +21,7 @@ export default function remarkMermaid() {
         data: {
           hName: 'div',
           hProperties: {
-            className: ['mermaid-diagram'],
+            className: ['mermaid-diagram', 'not-prose'],
             'data-mermaid': encodeURIComponent(code),
           },
           hChildren: [

@@ -535,12 +535,24 @@ html.dark .astro-code span {
   align-items: center;
   justify-content: center;
   min-height: 4rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  letter-spacing: normal;
 }
 
 .mermaid-diagram svg {
   max-width: 100%;
   height: auto;
   display: block;
+}
+
+.mermaid-diagram foreignObject,
+.mermaid-diagram foreignObject div,
+.mermaid-diagram foreignObject span,
+.mermaid-diagram foreignObject p {
+  margin: 0 !important;
+  line-height: 1.45 !important;
+  letter-spacing: normal !important;
 }
 
 .mermaid-diagram .mermaid-fallback {

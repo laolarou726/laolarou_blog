@@ -1,0 +1,175 @@
+---
+title: 'Building a Material 3 Expressive Blog with Astro, shadcn/ui & Motion'
+description: "A bilingual tour of laolarou's blog architecture — combining static Markdown authoring, 2026 Material 3 Expressive color & spring physics tokens, and selective interactive React islands."
+pubDate: 2026-11-28
+updatedDate: 2026-11-29
+tags: ['Astro', 'Material 3', 'MDX', 'shadcn', 'Motion']
+category: 'Design Systems'
+draft: false
+featured: true
+lang: 'bilingual'
+toc: true
+---
+
+import {
+  Callout,
+  CodeTabs,
+  InteractiveSpringDemo,
+  M3TokenSwatch,
+} from '@/components/mdx';
+
+Welcome to **Laolarou's Blog** — a personal digital garden built around a simple principle: **write almost everything in plain Markdown, ship near-zero JavaScript by default, and wake up interactive React islands only where interaction genuinely teaches something.**
+
+欢迎来到 **laolarou 的个人博客**。这座小站的设计初衷很克制：**日常写作回归纯粹的 Markdown，页面默认输出极简静态 HTML；只有在需要交互式演示、物理动效或实时主题预览时，才按需激活 React 交互岛（Islands）。**
+
+<Callout type="note" title="Markdown-First, Islands When Needed · 以 Markdown 为主，按需引入交互岛">
+  This post is authored as an <code>.mdx</code> file so it can embed live React components right
+  next to standard Markdown prose, KaTeX equations, Shiki code blocks, and Mermaid diagrams. For
+  day-to-day essays and notes, standard <code>.md</code> files work with zero JSX boilerplate.
+</Callout>
+
+## Why Astro + Material 3 Expressive? · 架构与视觉选型
+
+Most developer blogs fall into one of two extremes: either ultra-minimal monochrome pages that feel identical to every template on the web, or heavy single-page applications that download megabytes of hydration bundles just to render paragraphs.
+
+**Astro 7** solves the performance side with its Islands Architecture, while **2026 Google Material 3 Expressive** solves the visual side by replacing flat gray boxes with tonal surface elevation, generous pill and squircle shapes (`rounded-m3-xl`, `rounded-m3-full`), high-contrast container pairs, and spring-driven spatial motion.
+
+```mermaid
+flowchart LR
+  Author["Authoring Layer (.md / .mdx)"] --> Remark["Remark & Rehype Pipeline (Reading Time, Callouts, Mermaid, KaTeX)"]
+  Remark --> Astro["Astro 7 Content Layer & Static Build"]
+  Astro --> HTML["Static Semantic HTML + Shiki Dual-Theme Code"]
+  Astro --> Islands["Selective React 19 Islands (client:visible / client:load)"]
+  Theme["M3 Expressive Token Engine (4 Palettes x Light & Dark)"] --> HTML
+  Theme --> Islands
+```
+
+### Tonal Surfaces & Reactive Color Roles · 阶梯表面与动态色彩角色
+
+Instead of reaching for arbitrary Tailwind grays or hardcoded hex colors, every surface in this blog maps directly to semantic Material 3 CSS custom properties (`--md-sys-color-*`) bridged to Tailwind CSS v4 and shadcn/ui tokens.
+
+Try switching between **Light / Dark** or cycling through the four palettes (**Expressive Indigo**, **Botanical Sage**, **Coastal Cobalt**, **Berry Coral**) in the top navigation bar — the embedded React island below listens to live theme mutations and updates every computed hex token on the spot:
+
+<M3TokenSwatch client:visible />
+
+Notice how shadcn/ui components inherit the exact same Material 3 surface ladder without duplicating theme logic. Here is how `src/styles/theme.css` bridges Material 3 roles into shadcn/ui semantic variables:
+
+```css
+:root,
+.dark,
+[data-palette] {
+  --background: var(--md-sys-color-surface);
+  --foreground: var(--md-sys-color-on-surface);
+  --card: var(--md-sys-color-surface-container-low);
+  --primary: var(--md-sys-color-primary);
+  --primary-foreground: var(--md-sys-color-on-primary);
+  --secondary: var(--md-sys-color-secondary-container);
+  --secondary-foreground: var(--md-sys-color-on-secondary-container);
+  --accent: var(--md-sys-color-tertiary-container);
+  --accent-foreground: var(--md-sys-color-on-tertiary-container);
+  --border: var(--md-sys-color-outline-variant);
+}
+```
+
+> [!TIP]
+> Want to inspect the complete surface hierarchy, typography scale, and interactive shadcn/ui controls side by side? Visit the interactive **[Theme Studio](/theme)** — every palette preset is persisted cleanly in `localStorage` with a zero-FOUC inline boot script.
+
+## Expressive Spring Physics · 有温度的弹簧物理动效
+
+A signature shift in Material 3 Expressive is separating **spatial springs** (position, size, shape morphing) from **effects springs** (opacity, color tint). Spatial springs intentionally use an underdamped damping ratio ($\zeta \in [0.6, 0.8]$) so elements feel buoyant and physical rather than mechanically linear.
+
+在 Motion（`motion/react`）中，我们将 Material 3 官方的刚度 $k$（stiffness）与阻尼比 $\zeta$（damping ratio）通过经典二阶阻尼公式 $c = 2\zeta\sqrt{km}$ 转换为实际的阻尼系数 $c$（当单位质量 $m = 1$ 时）：
+
+- **Expressive `fastSpatial`**: $k = 800$, $\zeta = 0.6 \implies c \approx 33.9$ — energetic bounce for chips, toggles, and compact controls.
+- **Expressive `defaultSpatial`**: $k = 380$, $\zeta = 0.8 \implies c \approx 31.2$ — balanced spring for cards, drawers, and modals.
+- **Effects tokens (`*Effects`)**: $\zeta = 1.0$ — critically damped so opacity and color fades settle swiftly with zero overshoot.
+
+Click **Launch & Morph** below to compare **M3 Expressive** against **M3 Standard** across all three spatial tokens in real time:
+
+<InteractiveSpringDemo client:visible />
+
+Under the hood, every island shares one tiny, strongly typed motion module (`src/theme/motion.ts`) so hover lifts, sliding `layoutId` pills, and dialog entrances all speak the same physical language:
+
+```ts
+import { M3_SPRINGS, getM3Spring } from '@/theme/motion';
+
+// Compute exact Motion spring config for expressive spatial choreography
+const chipSpring = getM3Spring('fastSpatial', 'expressive');
+// => { type: 'spring', stiffness: 800, damping: 33.9, mass: 1 }
+
+// Inspect official damping ratio (zeta) alongside stiffness & damping
+const { stiffness, damping, dampingRatio } = M3_SPRINGS.expressive.defaultSpatial;
+console.log({ stiffness, damping, dampingRatio });
+```
+
+## Authoring in `.md` vs `.mdx` · 写作工作流对比
+
+Because our custom Remark and Rehype pipeline runs identically on both Markdown and MDX, you never need to upgrade a file to `.mdx` just to use **LaTeX equations**, **Mermaid diagrams**, **reading time estimation**, or **GitHub-style callouts**. Reach for `.mdx` only when an article benefits from a bespoke interactive widget.
+
+<CodeTabs
+  client:visible
+  title="Choosing the Right Format"
+  tabs={[
+    {
+      label: 'Pure Markdown (.md)',
+      language: 'markdown',
+      content: [
+        '---',
+        "title: 'Deep Dive into Distributed Consensus'",
+        "description: 'Zero JSX required for math, diagrams, and callouts.'",
+        'pubDate: 2026-11-22',
+        "tags: ['Systems', 'Algorithms']",
+        "lang: 'en'",
+        '---',
+        '',
+        '> [!TIP]',
+        '> Standard .md files support $O(n \\log n)$ LaTeX math,',
+        '> Mermaid flowcharts, and Shiki code blocks out of the box!',
+      ].join('\n'),
+    },
+    {
+      label: 'Interactive MDX (.mdx)',
+      language: 'mdx',
+      content: [
+        '---',
+        "title: 'Visualizing Spring Physics'",
+        "description: 'Drop interactive React islands directly into prose.'",
+        'pubDate: 2026-11-28',
+        "tags: ['Material 3', 'MDX', 'Motion']",
+        "lang: 'bilingual'",
+        '---',
+        '',
+        "import { InteractiveSpringDemo, Callout } from '@/components/mdx';",
+        '',
+        '<Callout type="important" title="Hydrate Lazily">',
+        '  Prefer client:visible so interactive demos only hydrate once scrolled into view.',
+        '</Callout>',
+        '',
+        '<InteractiveSpringDemo client:visible defaultToken="defaultSpatial" />',
+      ].join('\n'),
+    },
+    {
+      label: 'CLI Workflow (pnpm)',
+      language: 'bash',
+      content: [
+        '# Start local dev server with instant HMR',
+        'pnpm dev',
+        '',
+        '# Run TypeScript 7 (tsgo) typecheck + Oxlint type-aware lint',
+        'pnpm check',
+        '',
+        '# Format codebase with Oxfmt and produce a production build',
+        'pnpm format && pnpm build',
+      ].join('\n'),
+    },
+  ]}
+/>
+
+## What's Next · 结语与后续探索
+
+This blog is intentionally modular and easy to extend. Whether you want to read pure technical notes with heavy LaTeX & Mermaid diagrams, browse bilingual Chinese + English typography essays, or press `⌘K` to search across headings and tags in milliseconds, everything is wired to stay fast, readable, and expressive.
+
+如果你对某一部分的实现感兴趣，不妨继续阅读接下来的两篇示例文章：
+
+1. **[Technical Writing with Pure Markdown](/posts/math-and-diagrams-showcase)** — showcasing complex KaTeX formulas, three Mermaid diagram types, and all five callout styles in a pure `.md` file.
+2. **[双语技术博客的排版与架构思考](/posts/bilingual-typography-and-notes)** — diving into CJK + Latin typography rhythm, Unicode-safe tag slugs, and Chinese reading-time heuristics.

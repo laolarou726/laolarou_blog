@@ -100,7 +100,7 @@ export const siteConfig: SiteConfig = {
     name: 'laolarou',
     handle: '@laolarou',
     bio: 'Software engineer, tinkerer, and visual systems enthusiast writing in English and Chinese.',
-    github: 'https://github.com/laolarou',
+    github: 'https://github.com/laolarou726',
   },
   locale: 'en-US',
   nav: [

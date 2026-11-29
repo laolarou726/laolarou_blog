@@ -1,0 +1,43 @@
+---
+import { render } from 'astro:content';
+
+import { TableOfContents } from '@/components/blog/TableOfContents';
+import PostLayout from '@/layouts/PostLayout.astro';
+import { extractFrontmatterMeta } from '@/lib/post-cards';
+import { getAdjacentPosts, getPublishedPosts, type BlogPost } from '@/lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+
+  return posts.map((post) => {
+    const { prev, next } = getAdjacentPosts(posts, post.id);
+    return {
+      params: { slug: post.id },
+      props: { post, prevPost: prev, nextPost: next },
+    };
+  });
+}
+
+interface Props {
+  post: BlogPost;
+  prevPost: BlogPost | null;
+  nextPost: BlogPost | null;
+}
+
+const { post, prevPost, nextPost } = Astro.props;
+const { Content, headings, remarkPluginFrontmatter } = await render(post);
+const { readingTime, wordCount } = extractFrontmatterMeta(remarkPluginFrontmatter);
+---
+
+<PostLayout
+  post={post}
+  headings={headings}
+  readingTime={readingTime}
+  wordCount={wordCount}
+  prevPost={prevPost}
+  nextPost={nextPost}
+>
+  <TableOfContents slot="toc" client:idle headings={headings} variant="sidebar" className="static" />
+  <TableOfContents slot="toc-mobile" client:idle headings={headings} variant="mobile" />
+  <Content />
+</PostLayout>
