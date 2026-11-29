@@ -2,6 +2,7 @@ import { Check, Filter, FolderOpen, RotateCcw } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useMemo, useState } from 'react';
 
+import { useM3ReducedMotion } from '@/components/theme/theme-state';
 import { cn } from '@/lib/utils';
 import { getM3Spring } from '@/theme/motion';
 
@@ -24,6 +25,7 @@ function normalizeInitialTag(initialTag?: string): string | null {
 }
 
 export function PostFilterGrid({ posts, allTags, initialTag, className }: PostFilterGridProps) {
+  const reduced = useM3ReducedMotion();
   const [selectedTagSlug, setSelectedTagSlug] = useState<string | null>(() =>
     normalizeInitialTag(initialTag),
   );
@@ -40,13 +42,13 @@ export function PostFilterGrid({ posts, allTags, initialTag, className }: PostFi
     );
   }, [posts, selectedTagSlug]);
 
-  const fastSpring = getM3Spring('fastSpatial');
-  const layoutSpring = getM3Spring('defaultSpatial');
+  const fastSpring = reduced ? { duration: 0 } : getM3Spring('fastSpatial');
+  const layoutSpring = reduced ? { duration: 0 } : getM3Spring('defaultSpatial');
 
   return (
-    <div className={cn('space-y-6', className)}>
-      {/* M3 Expressive Filter Chips Bar */}
-      <div className="rounded-m3-xl border border-outline-variant/65 bg-surface-container-low p-3.5 sm:p-4">
+    <div className={cn('space-y-4', className)}>
+      {/* Full-Width M3 Expressive Filter Chips Bar */}
+      <div className="rounded-[28px] border border-outline-variant/60 bg-surface-container-low p-4 shadow-m3-1 sm:p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
           <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-on-surface-variant uppercase">
             <Filter className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
@@ -63,7 +65,7 @@ export function PostFilterGrid({ posts, allTags, initialTag, className }: PostFi
               <button
                 type="button"
                 onClick={() => setSelectedTagSlug(null)}
-                className="inline-flex items-center gap-1 rounded-m3-full bg-surface-container-highest px-2.5 py-0.5 font-semibold text-primary transition-colors hover:bg-primary-container hover:text-on-primary-container"
+                className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-surface-container-highest px-2.5 py-0.5 font-semibold text-primary transition-colors hover:bg-primary-container hover:text-on-primary-container"
               >
                 <RotateCcw className="h-3 w-3" aria-hidden="true" />
                 Reset
@@ -77,15 +79,15 @@ export function PostFilterGrid({ posts, allTags, initialTag, className }: PostFi
           {/* "All" Filter Chip */}
           <motion.button
             type="button"
-            whileTap={{ scale: 0.96 }}
+            whileTap={reduced ? undefined : { scale: 0.96 }}
             transition={fastSpring}
             aria-pressed={selectedTagSlug === null}
             onClick={() => setSelectedTagSlug(null)}
             className={cn(
-              'relative isolate inline-flex items-center gap-1.5 rounded-m3-full border px-3.5 py-1.5 text-sm font-medium transition-colors duration-150',
+              'relative isolate inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors duration-150',
               selectedTagSlug === null
                 ? 'border-transparent font-semibold text-on-primary-container'
-                : 'border-outline-variant/80 bg-surface-container-lowest/70 text-on-surface-variant hover:border-primary/40 hover:bg-surface-container hover:text-on-surface',
+                : 'border-outline-variant/80 bg-surface-container-lowest/75 text-on-surface-variant hover:border-primary/40 hover:bg-surface-container hover:text-on-surface',
             )}
           >
             {selectedTagSlug === null ? (
@@ -93,7 +95,7 @@ export function PostFilterGrid({ posts, allTags, initialTag, className }: PostFi
                 layoutId="active-tag-pill"
                 transition={fastSpring}
                 aria-hidden="true"
-                className="absolute inset-0 -z-10 rounded-m3-full bg-primary-container shadow-m3-1 ring-1 ring-primary/25"
+                className="absolute inset-0 -z-10 rounded-full bg-primary-container shadow-m3-1 ring-1 ring-primary/25"
               />
             ) : null}
             {selectedTagSlug === null ? (
@@ -102,7 +104,7 @@ export function PostFilterGrid({ posts, allTags, initialTag, className }: PostFi
             <span>All</span>
             <span
               className={cn(
-                'rounded-m3-full px-1.5 py-0.5 text-[11px] font-semibold',
+                'rounded-full px-1.5 py-0.5 text-[11px] font-semibold',
                 selectedTagSlug === null
                   ? 'bg-primary/15 text-on-primary-container'
                   : 'bg-surface-container-highest text-on-surface-variant',
@@ -119,15 +121,15 @@ export function PostFilterGrid({ posts, allTags, initialTag, className }: PostFi
               <motion.button
                 key={tag.slug}
                 type="button"
-                whileTap={{ scale: 0.96 }}
+                whileTap={reduced ? undefined : { scale: 0.96 }}
                 transition={fastSpring}
                 aria-pressed={isSelected}
                 onClick={() => setSelectedTagSlug(isSelected ? null : tag.slug)}
                 className={cn(
-                  'relative isolate inline-flex items-center gap-1.5 rounded-m3-full border px-3.5 py-1.5 text-sm font-medium transition-colors duration-150',
+                  'relative isolate inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors duration-150',
                   isSelected
                     ? 'border-transparent font-semibold text-on-primary-container'
-                    : 'border-outline-variant/80 bg-surface-container-lowest/70 text-on-surface-variant hover:border-primary/40 hover:bg-surface-container hover:text-on-surface',
+                    : 'border-outline-variant/80 bg-surface-container-lowest/75 text-on-surface-variant hover:border-primary/40 hover:bg-surface-container hover:text-on-surface',
                 )}
               >
                 {isSelected ? (
@@ -135,14 +137,14 @@ export function PostFilterGrid({ posts, allTags, initialTag, className }: PostFi
                     layoutId="active-tag-pill"
                     transition={fastSpring}
                     aria-hidden="true"
-                    className="absolute inset-0 -z-10 rounded-m3-full bg-primary-container shadow-m3-1 ring-1 ring-primary/25"
+                    className="absolute inset-0 -z-10 rounded-full bg-primary-container shadow-m3-1 ring-1 ring-primary/25"
                   />
                 ) : null}
                 {isSelected ? <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> : null}
                 <span>#{tag.name}</span>
                 <span
                   className={cn(
-                    'rounded-m3-full px-1.5 py-0.5 text-[11px] font-semibold',
+                    'rounded-full px-1.5 py-0.5 text-[11px] font-semibold',
                     isSelected
                       ? 'bg-primary/15 text-on-primary-container'
                       : 'bg-surface-container-highest text-on-surface-variant',
@@ -156,17 +158,20 @@ export function PostFilterGrid({ posts, allTags, initialTag, className }: PostFi
         </fieldset>
       </div>
 
-      {/* Filtered Posts Grid or Empty State */}
+      {/* Full-Width Responsive Bento Posts Grid or Empty State */}
       {filteredPosts.length > 0 ? (
-        <motion.div layout className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <motion.div
+          layout={!reduced}
+          className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3"
+        >
           <AnimatePresence mode="popLayout">
             {filteredPosts.map((post) => (
               <motion.div
                 key={post.id}
-                layout
-                initial={{ opacity: 0, scale: 0.96, y: 12 }}
+                layout={!reduced}
+                initial={reduced ? false : { opacity: 0, scale: 0.96, y: 12 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95, y: 8 }}
+                exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 8 }}
                 transition={layoutSpring}
               >
                 <PostCard post={post} variant="default" />
@@ -176,12 +181,12 @@ export function PostFilterGrid({ posts, allTags, initialTag, className }: PostFi
         </motion.div>
       ) : (
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={reduced ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={layoutSpring}
-          className="flex flex-col items-center gap-4 rounded-m3-xl border border-outline-variant/70 bg-surface-container-low px-6 py-14 text-center"
+          className="flex flex-col items-center gap-4 rounded-[28px] border border-outline-variant/65 bg-surface-container-low px-6 py-14 text-center"
         >
-          <span className="flex h-14 w-14 items-center justify-center rounded-m3-full bg-secondary-container text-on-secondary-container">
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-secondary-container text-on-secondary-container">
             <FolderOpen className="h-6 w-6" aria-hidden="true" />
           </span>
           <div className="space-y-1.5">
@@ -200,7 +205,7 @@ export function PostFilterGrid({ posts, allTags, initialTag, className }: PostFi
           <button
             type="button"
             onClick={() => setSelectedTagSlug(null)}
-            className="inline-flex items-center gap-2 rounded-m3-full bg-primary-container px-5 py-2.5 text-sm font-semibold text-on-primary-container shadow-m3-1 transition-colors hover:bg-primary hover:text-on-primary"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary-container px-5 py-2.5 text-sm font-semibold text-on-primary-container shadow-m3-1 transition-colors hover:bg-primary hover:text-on-primary"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
             Show all articles

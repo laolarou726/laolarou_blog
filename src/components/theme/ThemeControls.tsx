@@ -1,22 +1,39 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Check, Moon, Palette, Sun } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { Check, Monitor, Moon, Palette, Sun } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { getM3Spring } from '@/theme/motion';
-import { getPaletteById, M3_PALETTES, type M3PaletteId } from '@/theme/theme.config';
-import { useM3Theme } from './theme-state';
+import {
+  getPaletteById,
+  M3_PALETTES,
+  type ColorMode,
+  type M3PaletteId,
+} from '@/theme/theme.config';
+import { formatColorModeLabel, useM3ReducedMotion, useM3Theme } from './theme-state';
 
 export interface ThemeControlsProps {
   className?: string;
 }
 
+const COLOR_MODE_OPTIONS: readonly {
+  value: ColorMode;
+  label: string;
+  Icon: typeof Monitor;
+}[] = [
+  { value: 'system', label: 'System', Icon: Monitor },
+  { value: 'light', label: 'Light', Icon: Sun },
+  { value: 'dark', label: 'Dark', Icon: Moon },
+];
+
 export function ThemeControls({ className }: ThemeControlsProps) {
-  const { isDark, palette, mounted, toggleDarkMode, setPalette } = useM3Theme();
+  const { mode, isDark, palette, mounted, setColorMode, cycleColorMode, setPalette } = useM3Theme();
   const [menuOpen, setMenuOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useM3ReducedMotion();
 
   const activePalette = getPaletteById(palette);
+  const fastSpring = getM3Spring('fastSpatial');
+  const modeLabel = mounted ? formatColorModeLabel(mode, isDark) : 'Theme: Follow System';
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -59,13 +76,13 @@ export function ThemeControls({ className }: ThemeControlsProps) {
         className,
       )}
     >
-      {/* Palette Switcher Trigger */}
+      {/* Palette & Appearance Popover Trigger */}
       <button
         type="button"
         onClick={() => setMenuOpen((prev) => !prev)}
         aria-haspopup="menu"
         aria-expanded={menuOpen}
-        aria-label={`Switch theme palette (current: ${activePalette.name})`}
+        aria-label={`Switch theme palette or color mode (current: ${activePalette.name}, ${modeLabel})`}
         title={`Palette: ${activePalette.name} · ${activePalette.labelZh}`}
         className={cn(
           'inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium cursor-pointer',
@@ -87,22 +104,32 @@ export function ThemeControls({ className }: ThemeControlsProps) {
         </span>
       </button>
 
-      {/* Light / Dark Mode Toggle */}
+      {/* 3-Way Cycle Button: System -> Light -> Dark -> System */}
       <button
         type="button"
-        onClick={toggleDarkMode}
-        aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-        aria-pressed={mounted ? isDark : undefined}
-        title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+        onClick={cycleColorMode}
+        aria-label={`${modeLabel} — click to cycle mode`}
+        title={`${modeLabel} (click to cycle)`}
         className={cn(
           'relative inline-flex size-8 items-center justify-center overflow-hidden rounded-full cursor-pointer',
-          'text-on-surface-variant transition-colors duration-150',
-          'hover:bg-surface-container-highest hover:text-on-surface',
+          'text-primary transition-colors duration-150',
+          'hover:bg-surface-container-highest',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
         )}
       >
         <AnimatePresence mode="wait" initial={false}>
-          {mounted && isDark ? (
+          {!mounted || mode === 'system' ? (
+            <motion.span
+              key="system"
+              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.55 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.55 }}
+              transition={prefersReducedMotion ? { duration: 0.1 } : fastSpring}
+              className="inline-flex items-center justify-center"
+            >
+              <Monitor className="size-4" />
+            </motion.span>
+          ) : mode === 'dark' ? (
             <motion.span
               key="moon"
               initial={
@@ -110,8 +137,8 @@ export function ThemeControls({ className }: ThemeControlsProps) {
               }
               animate={{ opacity: 1, rotate: 0, scale: 1 }}
               exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, rotate: 70, scale: 0.55 }}
-              transition={getM3Spring('fastSpatial')}
-              className="inline-flex items-center justify-center text-primary"
+              transition={prefersReducedMotion ? { duration: 0.1 } : fastSpring}
+              className="inline-flex items-center justify-center"
             >
               <Moon className="size-4" />
             </motion.span>
@@ -125,8 +152,8 @@ export function ThemeControls({ className }: ThemeControlsProps) {
               exit={
                 prefersReducedMotion ? { opacity: 0 } : { opacity: 0, rotate: -70, scale: 0.55 }
               }
-              transition={getM3Spring('fastSpatial')}
-              className="inline-flex items-center justify-center text-primary"
+              transition={prefersReducedMotion ? { duration: 0.1 } : fastSpring}
+              className="inline-flex items-center justify-center"
             >
               <Sun className="size-4" />
             </motion.span>
@@ -134,29 +161,72 @@ export function ThemeControls({ className }: ThemeControlsProps) {
         </AnimatePresence>
       </button>
 
-      {/* Palette Popover */}
+      {/* Appearance & Palette Popover */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
             role="menu"
-            aria-label="Material 3 Expressive color palettes"
+            aria-label="Appearance mode and Material 3 Expressive color palettes"
             initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.96 }}
-            transition={getM3Spring('fastSpatial')}
+            transition={prefersReducedMotion ? { duration: 0.12 } : fastSpring}
             className={cn(
-              'absolute top-[calc(100%+0.625rem)] right-0 z-50 w-72 origin-top-right',
-              'rounded-m3-xl border border-outline-variant/75 bg-surface-container-high/95 p-2 text-on-surface shadow-m3-3 backdrop-blur-xl',
+              'absolute top-[calc(100%+0.625rem)] right-0 z-50 w-76 origin-top-right',
+              'rounded-[24px] border border-outline-variant/75 bg-surface-container-high/96 p-2.5 text-on-surface shadow-m3-3 backdrop-blur-xl',
             )}
           >
-            <div className="flex items-center justify-between px-3 py-1.5">
-              <span className="font-display text-xs font-semibold tracking-wider text-on-surface-variant uppercase">
+            {/* 3-Way Color Mode Segmented Control */}
+            <div className="mb-2.5 space-y-2 border-b border-outline-variant/55 pb-2.5">
+              <div className="flex items-center justify-between px-2">
+                <span className="font-display text-[11px] font-semibold tracking-wider text-on-surface-variant uppercase">
+                  Appearance · 外观
+                </span>
+                <span className="text-[11px] font-medium text-primary">
+                  {mode === 'system'
+                    ? `System (${isDark ? 'Dark' : 'Light'})`
+                    : mode === 'dark'
+                      ? 'Dark'
+                      : 'Light'}
+                </span>
+              </div>
+
+              <fieldset className="m-0 border-0 p-0">
+                <legend className="sr-only">Color mode</legend>
+                <div className="grid grid-cols-3 gap-1 rounded-full border border-outline-variant/60 bg-surface-container p-1">
+                  {COLOR_MODE_OPTIONS.map(({ value, label, Icon }) => {
+                    const selected = mounted ? mode === value : value === 'system';
+                    return (
+                      <button
+                        key={value}
+                        type="button"
+                        onClick={() => setColorMode(value)}
+                        aria-pressed={selected}
+                        className={cn(
+                          'inline-flex items-center justify-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer',
+                          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                          selected
+                            ? 'bg-secondary-container text-on-secondary-container shadow-m3-1'
+                            : 'text-on-surface-variant hover:text-on-surface',
+                        )}
+                      >
+                        <Icon className="size-3.5 shrink-0" />
+                        <span>{label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </fieldset>
+            </div>
+
+            <div className="flex items-center justify-between px-2 py-1">
+              <span className="font-display text-[11px] font-semibold tracking-wider text-on-surface-variant uppercase">
                 M3 Expressive Palettes
               </span>
               <a
                 href="/theme"
                 onClick={() => setMenuOpen(false)}
-                className="text-xs font-medium text-primary hover:underline"
+                className="text-xs font-semibold text-primary hover:underline"
               >
                 Studio →
               </a>
@@ -172,16 +242,16 @@ export function ThemeControls({ className }: ThemeControlsProps) {
                     aria-checked={isActive}
                     onClick={() => handleSelectPalette(item.id)}
                     className={cn(
-                      'flex w-full items-center justify-between gap-3 rounded-m3-lg px-3 py-2.5 text-left transition-colors duration-150 cursor-pointer',
+                      'flex w-full items-center justify-between gap-3 rounded-2xl px-3 py-2.5 text-left transition-colors duration-150 cursor-pointer',
                       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
                       isActive
                         ? 'bg-secondary-container text-on-secondary-container'
                         : 'text-on-surface hover:bg-surface-container-highest/80',
                     )}
                   >
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex min-w-0 items-center gap-3">
                       <span
-                        className="flex shrink-0 items-center -space-x-1 rounded-full bg-surface-container-lowest/80 p-1 shadow-m3-1"
+                        className="flex shrink-0 items-center -space-x-1 rounded-full bg-surface-container-lowest/85 p-1 shadow-m3-1"
                         aria-hidden="true"
                       >
                         {item.preview.map((hex, idx) => (
@@ -198,7 +268,7 @@ export function ThemeControls({ className }: ThemeControlsProps) {
                         </div>
                         <div
                           className={cn(
-                            'truncate text-xs mt-0.5',
+                            'mt-0.5 truncate text-xs',
                             isActive ? 'text-on-secondary-container/80' : 'text-on-surface-variant',
                           )}
                         >

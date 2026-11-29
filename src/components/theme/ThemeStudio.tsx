@@ -1,20 +1,29 @@
 import { useCallback, useEffect, useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
 import {
   Check,
   Code2,
   Copy,
   FileCode2,
   Layers,
+  Monitor,
   Moon,
   Palette,
+  Pause,
   Play,
   RotateCcw,
+  Shapes,
   Sliders,
   Sparkles,
   Sun,
   Wand2,
 } from 'lucide-react';
+import {
+  M3_SHAPE_LIST,
+  M3ShapeGlyph,
+  Scallop12,
+  type M3ShapeId,
+} from '@/components/motion/M3Shapes';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -41,8 +50,19 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 import { getM3Spring, M3_SPRINGS, type M3MotionScheme, type M3SpringToken } from '@/theme/motion';
-import { getPaletteById, M3_PALETTES } from '@/theme/theme.config';
-import { useM3Theme } from './theme-state';
+import { getPaletteById, M3_PALETTES, type ColorMode } from '@/theme/theme.config';
+import { useM3ReducedMotion, useM3Theme } from './theme-state';
+
+const STUDIO_MODE_OPTIONS: readonly {
+  value: ColorMode;
+  label: string;
+  labelZh?: string;
+  Icon: typeof Monitor;
+}[] = [
+  { value: 'system', label: 'System', labelZh: '跟随系统', Icon: Monitor },
+  { value: 'light', label: 'Light', Icon: Sun },
+  { value: 'dark', label: 'Dark', Icon: Moon },
+];
 
 interface ColorRoleSpec {
   label: string;
@@ -174,6 +194,33 @@ const ACCENT_ROLES: readonly ColorRoleSpec[] = [
   },
 ];
 
+const SHAPE_ACCENT_CLASSES: Record<M3ShapeId, { fg: string; badgeBg: string }> = {
+  'scallop-12': {
+    fg: 'text-primary',
+    badgeBg: 'bg-primary-container/60 text-on-primary-container',
+  },
+  'cookie-7': {
+    fg: 'text-tertiary',
+    badgeBg: 'bg-tertiary-container/70 text-on-tertiary-container',
+  },
+  'cookie-4': {
+    fg: 'text-secondary-role',
+    badgeBg: 'bg-secondary-container/75 text-on-secondary-container',
+  },
+  'clover-4': {
+    fg: 'text-primary',
+    badgeBg: 'bg-primary-container/60 text-on-primary-container',
+  },
+  'soft-burst': {
+    fg: 'text-tertiary',
+    badgeBg: 'bg-tertiary-container/70 text-on-tertiary-container',
+  },
+  arch: {
+    fg: 'text-secondary-role',
+    badgeBg: 'bg-secondary-container/75 text-on-secondary-container',
+  },
+};
+
 const PLAYGROUND_TOKENS: readonly {
   token: M3SpringToken;
   label: string;
@@ -226,15 +273,33 @@ const CUSTOMIZATION_FILES = [
 ] as const;
 
 export function ThemeStudio() {
-  const { isDark, palette, mounted, setDarkMode, setPalette } = useM3Theme();
-  const prefersReducedMotion = useReducedMotion();
+  const {
+    mode,
+    isDark,
+    palette,
+    motionPaused,
+    mounted,
+    setColorMode,
+    setPalette,
+    toggleMotionPaused,
+  } = useM3Theme();
+  const prefersReducedMotion = useM3ReducedMotion();
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [computedHex, setComputedHex] = useState<Record<string, string>>({});
   const [selectedToken, setSelectedToken] = useState<M3SpringToken>('fastSpatial');
   const [motionActive, setMotionActive] = useState(false);
   const [sampleInput, setSampleInput] = useState('Material 3 Expressive · 2026');
+  const [shapeSpins, setShapeSpins] = useState<Record<M3ShapeId, number>>({
+    'scallop-12': 0,
+    'cookie-7': 0,
+    'cookie-4': 0,
+    'clover-4': 0,
+    'soft-burst': 0,
+    arch: 0,
+  });
 
   const activePalette = getPaletteById(palette);
+  const fastSpring = getM3Spring('fastSpatial');
 
   const readComputedColors = useCallback((_darkMode: boolean, _paletteId: string) => {
     if (typeof window === 'undefined') return;
@@ -267,25 +332,36 @@ export function ThemeStudio() {
     }
   }, []);
 
+  const handleBumpShape = (id: M3ShapeId) => {
+    setShapeSpins((prev) => ({
+      ...prev,
+      [id]: (prev[id] ?? 0) + 1,
+    }));
+  };
+
   const expressivePhysics = M3_SPRINGS.expressive[selectedToken];
   const standardPhysics = M3_SPRINGS.standard[selectedToken];
 
   return (
     <TooltipProvider>
-      <div className="space-y-12 pb-16">
-        {/* ── Hero Banner ─────────────────────────────────────────────────── */}
-        <section className="relative overflow-hidden rounded-m3-2xl border border-outline-variant/65 bg-surface-container-low p-7 shadow-m3-2 sm:p-10">
+      <div className="space-y-12 pb-10">
+        {/* ── Full-Width Hero Banner ──────────────────────────────────────── */}
+        <section className="relative overflow-hidden rounded-[28px] border border-outline-variant/65 bg-surface-container-low p-7 shadow-m3-2 sm:p-10 lg:rounded-[36px] lg:p-12">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-primary-container/55 blur-3xl"
+            className="pointer-events-none absolute -top-24 -right-24 size-80 rounded-full bg-primary-container/55 blur-3xl"
           />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -bottom-24 left-1/3 size-64 rounded-full bg-tertiary-container/45 blur-3xl"
           />
+          <Scallop12
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-10 -bottom-10 hidden size-60 text-primary-container/40 dark:text-primary-container/20 lg:block"
+          />
 
           <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl space-y-4">
+            <div className="max-w-3xl space-y-4">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="default" className="px-3.5 py-1">
                   <Sparkles className="size-3.5" />
@@ -295,48 +371,97 @@ export function ThemeStudio() {
                   主题实验室 · Live Token Engine
                 </Badge>
               </div>
-              <h1 className="font-display text-3xl font-extrabold tracking-tight text-on-surface sm:text-4xl lg:text-5xl">
+              <h1 className="font-display text-[clamp(2.25rem,4vw,3.75rem)] leading-[1.08] font-extrabold tracking-tight text-on-surface">
                 Theme Studio
               </h1>
               <p className="text-base leading-relaxed text-on-surface-variant sm:text-lg">
                 Preview and switch all four Material 3 Expressive tonal palettes, inspect live
-                surface container roles, test shadcn/ui primitives, and feel Expressive vs Standard
-                spring physics in real time.
+                surface container roles, play with organic Expressive shapes, test shadcn/ui
+                primitives, and feel Expressive vs Standard spring physics in real time.
               </p>
             </div>
 
-            {/* Live Mode & Active Palette Status */}
+            {/* Live Mode, Motion & Active Palette Status */}
             <div className="flex flex-wrap items-center gap-3">
-              <div className="inline-flex items-center gap-1 rounded-full border border-outline-variant/70 bg-surface-container p-1 shadow-m3-1">
-                <button
-                  type="button"
-                  onClick={() => setDarkMode(false)}
-                  aria-pressed={mounted ? !isDark : undefined}
+              <fieldset className="m-0 border-0 p-0">
+                <legend className="sr-only">Color mode</legend>
+                <div className="inline-flex items-center gap-1 rounded-full border border-outline-variant/70 bg-surface-container p-1 shadow-m3-1">
+                  {STUDIO_MODE_OPTIONS.map(({ value, label, labelZh, Icon }) => {
+                    const selected = mounted ? mode === value : value === 'system';
+                    return (
+                      <button
+                        key={value}
+                        type="button"
+                        onClick={() => setColorMode(value)}
+                        aria-pressed={selected}
+                        className={cn(
+                          'relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition-colors cursor-pointer',
+                          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                          selected
+                            ? 'text-on-secondary-container'
+                            : 'text-on-surface-variant hover:text-on-surface',
+                        )}
+                      >
+                        {selected && (
+                          <motion.span
+                            layoutId="studio-color-mode-pill"
+                            transition={prefersReducedMotion ? { duration: 0 } : fastSpring}
+                            className="absolute inset-0 rounded-full bg-secondary-container shadow-m3-1"
+                          />
+                        )}
+                        <Icon className="relative z-10 size-4 shrink-0" />
+                        <span className="relative z-10">{label}</span>
+                        {labelZh && (
+                          <span className="relative z-10 hidden text-xs opacity-75 sm:inline">
+                            {labelZh}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </fieldset>
+
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-outline-variant/60 bg-surface px-3.5 py-2 text-xs font-semibold text-on-surface-variant">
+                <span
+                  aria-hidden="true"
                   className={cn(
-                    'inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-all cursor-pointer',
-                    !isDark
-                      ? 'bg-secondary-container text-on-secondary-container shadow-m3-1'
-                      : 'text-on-surface-variant hover:text-on-surface',
+                    'size-2 rounded-full',
+                    mode === 'system' ? 'bg-primary' : 'bg-tertiary',
                   )}
-                >
-                  <Sun className="size-4" />
-                  Light
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setDarkMode(true)}
-                  aria-pressed={mounted ? isDark : undefined}
-                  className={cn(
-                    'inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-all cursor-pointer',
-                    isDark
-                      ? 'bg-secondary-container text-on-secondary-container shadow-m3-1'
-                      : 'text-on-surface-variant hover:text-on-surface',
-                  )}
-                >
-                  <Moon className="size-4" />
-                  Dark
-                </button>
+                />
+                <span>
+                  {!mounted || mode === 'system'
+                    ? `Follow System · ${isDark ? 'Dark' : 'Light'}`
+                    : mode === 'dark'
+                      ? 'Dark Mode'
+                      : 'Light Mode'}
+                </span>
               </div>
+
+              <button
+                type="button"
+                onClick={toggleMotionPaused}
+                aria-pressed={mounted ? motionPaused : undefined}
+                className={cn(
+                  'inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-colors cursor-pointer',
+                  mounted && motionPaused
+                    ? 'border-tertiary/50 bg-tertiary-container text-on-tertiary-container'
+                    : 'border-outline-variant/65 bg-surface text-on-surface-variant hover:bg-surface-container hover:text-on-surface',
+                )}
+              >
+                {mounted && motionPaused ? (
+                  <>
+                    <Play className="size-3.5" />
+                    Motion Paused
+                  </>
+                ) : (
+                  <>
+                    <Pause className="size-3.5" />
+                    Motion Active
+                  </>
+                )}
+              </button>
 
               <div className="inline-flex items-center gap-2 rounded-full border border-outline-variant/60 bg-surface px-4 py-2 text-xs font-medium text-on-surface-variant">
                 <span
@@ -371,7 +496,7 @@ export function ThemeStudio() {
             </p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {M3_PALETTES.map((item) => {
               const isSelected = item.id === palette;
               return (
@@ -381,7 +506,7 @@ export function ThemeStudio() {
                   onClick={() => setPalette(item.id)}
                   aria-pressed={isSelected}
                   className={cn(
-                    'group relative flex flex-col justify-between gap-5 rounded-m3-xl border p-5 text-left transition-all duration-200 cursor-pointer',
+                    'group relative flex flex-col justify-between gap-5 rounded-[28px] border p-5 text-left transition-all duration-200 cursor-pointer',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
                     isSelected
                       ? 'border-primary bg-surface-container shadow-m3-2'
@@ -391,14 +516,14 @@ export function ThemeStudio() {
                   {isSelected && (
                     <motion.span
                       layoutId="studio-active-palette-ring"
-                      transition={getM3Spring('fastSpatial')}
+                      transition={prefersReducedMotion ? { duration: 0 } : fastSpring}
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 rounded-m3-xl ring-2 ring-primary"
+                      className="pointer-events-none absolute inset-0 rounded-[28px] ring-2 ring-primary"
                     />
                   )}
 
-                  <div className="relative flex items-start justify-between gap-4">
-                    <div className="space-y-1">
+                  <div className="relative flex items-start justify-between gap-3">
+                    <div className="space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-display text-lg font-bold text-on-surface">
                           {item.name}
@@ -427,20 +552,20 @@ export function ThemeStudio() {
                   {/* Live Scoped Mini Preview using `[data-palette]` CSS tokens */}
                   <div
                     data-palette={item.id}
-                    className="relative flex items-center justify-between gap-3 rounded-m3-lg border border-outline-variant/60 bg-surface p-3"
+                    className="relative flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-outline-variant/60 bg-surface p-3"
                   >
-                    <div className="flex items-center gap-2">
-                      <span className="inline-flex h-7 items-center rounded-full bg-primary px-3 text-xs font-semibold text-on-primary">
+                    <div className="flex items-center gap-1.5">
+                      <span className="inline-flex h-7 items-center rounded-full bg-primary px-2.5 text-[11px] font-semibold text-on-primary">
                         Primary
                       </span>
-                      <span className="inline-flex h-7 items-center rounded-full bg-secondary-container px-3 text-xs font-medium text-on-secondary-container">
+                      <span className="inline-flex h-7 items-center rounded-full bg-secondary-container px-2.5 text-[11px] font-medium text-on-secondary-container">
                         Tonal
                       </span>
-                      <span className="inline-flex h-7 items-center rounded-full bg-tertiary-container px-3 text-xs font-medium text-on-tertiary-container">
+                      <span className="inline-flex h-7 items-center rounded-full bg-tertiary-container px-2.5 text-[11px] font-medium text-on-tertiary-container">
                         Accent
                       </span>
                     </div>
-                    <span className="font-mono text-xs text-on-surface-variant">
+                    <span className="font-mono text-[11px] text-on-surface-variant">
                       {item.seedHex}
                     </span>
                   </div>
@@ -450,7 +575,99 @@ export function ThemeStudio() {
           </div>
         </section>
 
-        {/* ── 2. Color Role Swatch Matrix ─────────────────────────────────── */}
+        {/* ── 2. Material 3 Expressive Shapes Gallery ─────────────────────── */}
+        <section aria-labelledby="studio-shapes-heading" className="space-y-5">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase">
+                <Shapes className="size-4" />
+                Organic Geometry Library
+              </div>
+              <h2
+                id="studio-shapes-heading"
+                className="mt-1 font-display text-2xl font-bold tracking-tight text-on-surface"
+              >
+                Material 3 Expressive Shapes Gallery
+              </h2>
+            </div>
+            <p className="text-sm text-on-surface-variant">
+              Hover or click any shape to trigger spring morph & rotation · 悬停或点击触发弹性形变
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+            {M3_SHAPE_LIST.map((shape) => {
+              const spins = shapeSpins[shape.id] ?? 0;
+              const tone = SHAPE_ACCENT_CLASSES[shape.id];
+              const isArch = shape.id === 'arch';
+              return (
+                <motion.button
+                  key={shape.id}
+                  type="button"
+                  onClick={() => handleBumpShape(shape.id)}
+                  whileHover={prefersReducedMotion ? undefined : { y: -4, borderRadius: '22px' }}
+                  whileTap={
+                    prefersReducedMotion ? undefined : { scale: 0.97, borderRadius: '18px' }
+                  }
+                  transition={fastSpring}
+                  className="group flex flex-col items-center justify-between gap-4 rounded-[28px] border border-outline-variant/65 bg-surface-container-low p-5 text-center shadow-m3-1 transition-colors hover:border-primary/40 hover:bg-surface-container hover:shadow-m3-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <div className="flex h-28 w-full items-center justify-center rounded-2xl bg-surface/75 p-3">
+                    <motion.div
+                      animate={
+                        prefersReducedMotion
+                          ? undefined
+                          : isArch
+                            ? {
+                                scaleY: spins % 2 === 1 ? 1.12 : 1,
+                                scaleX: spins % 2 === 1 ? 0.92 : 1,
+                                y: spins % 2 === 1 ? -4 : 0,
+                              }
+                            : {
+                                rotate: spins * 60,
+                                scale: spins % 2 === 1 ? 1.08 : 1,
+                              }
+                      }
+                      whileHover={
+                        prefersReducedMotion
+                          ? undefined
+                          : isArch
+                            ? { scale: 1.12, y: -4 }
+                            : { scale: 1.14, rotate: spins * 60 + 24 }
+                      }
+                      whileTap={prefersReducedMotion ? undefined : { scale: 0.88 }}
+                      transition={fastSpring}
+                      className={cn('size-20 drop-shadow-sm', tone.fg)}
+                    >
+                      <M3ShapeGlyph shape={shape.id} className="size-full" />
+                    </motion.div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center justify-center gap-1.5">
+                      <span className="font-display text-sm font-bold text-on-surface">
+                        {shape.name}
+                      </span>
+                      <span
+                        className={cn(
+                          'rounded-full px-2 py-0.5 text-[10px] font-semibold',
+                          tone.badgeBg,
+                        )}
+                      >
+                        {shape.labelZh}
+                      </span>
+                    </div>
+                    <p className="text-xs leading-relaxed text-on-surface-variant">
+                      {shape.description}
+                    </p>
+                  </div>
+                </motion.button>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* ── 3. Color Role Swatch Matrix ─────────────────────────────────── */}
         <section aria-labelledby="studio-tokens-heading" className="space-y-6">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -475,7 +692,7 @@ export function ThemeStudio() {
             <h3 className="font-display text-sm font-semibold tracking-wide text-on-surface-variant uppercase">
               Surface Container Hierarchy
             </h3>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-8">
               {SURFACE_ROLES.map((role) => {
                 const isCopied = copiedKey === role.cssVar;
                 const hexValue = computedHex[role.cssVar];
@@ -485,7 +702,7 @@ export function ThemeStudio() {
                     type="button"
                     onClick={() => void copyText(role.cssVar, `var(${role.cssVar})`)}
                     className={cn(
-                      'group flex flex-col justify-between gap-5 rounded-m3-xl border p-4 text-left transition-all duration-150 cursor-pointer',
+                      'group flex flex-col justify-between gap-5 rounded-[24px] border p-4 text-left transition-all duration-150 cursor-pointer',
                       'hover:-translate-y-0.5 hover:shadow-m3-2',
                       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
                       role.bgClass,
@@ -497,12 +714,12 @@ export function ThemeStudio() {
                       <span className="font-display text-sm font-semibold leading-tight">
                         {role.label}
                       </span>
-                      <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-black/5 dark:bg-white/10 opacity-75 transition-opacity group-hover:opacity-100">
+                      <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-black/5 opacity-75 transition-opacity group-hover:opacity-100 dark:bg-white/10">
                         {isCopied ? <Check className="size-3.5" /> : <Copy className="size-3" />}
                       </span>
                     </div>
                     <div className="space-y-1">
-                      <div className="font-mono text-[11px] opacity-80 truncate">
+                      <div className="truncate font-mono text-[11px] opacity-80">
                         {isCopied ? 'Copied var(...)!' : role.cssVar}
                       </div>
                       {hexValue && (
@@ -532,7 +749,7 @@ export function ThemeStudio() {
                     type="button"
                     onClick={() => void copyText(role.cssVar, `var(${role.cssVar})`)}
                     className={cn(
-                      'group flex flex-col justify-between gap-5 rounded-m3-xl p-4 text-left transition-all duration-150 cursor-pointer',
+                      'group flex flex-col justify-between gap-5 rounded-[24px] p-4 text-left transition-all duration-150 cursor-pointer',
                       'hover:-translate-y-0.5 hover:shadow-m3-2',
                       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
                       role.bgClass,
@@ -548,7 +765,7 @@ export function ThemeStudio() {
                       </span>
                     </div>
                     <div className="space-y-1">
-                      <div className="font-mono text-[11px] opacity-85 truncate">
+                      <div className="truncate font-mono text-[11px] opacity-85">
                         {isCopied ? 'Copied!' : role.cssVar}
                       </div>
                       {hexValue && (
@@ -564,7 +781,7 @@ export function ThemeStudio() {
           </div>
         </section>
 
-        {/* ── 3. shadcn/ui Material 3 Expressive Component Gallery ────────── */}
+        {/* ── 4. shadcn/ui Material 3 Expressive Component Gallery ────────── */}
         <section aria-labelledby="studio-components-heading" className="space-y-6">
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase">
@@ -703,7 +920,13 @@ export function ThemeStudio() {
                             {activePalette.name} ({activePalette.labelZh})
                           </strong>{' '}
                           · Mode:{' '}
-                          <strong className="text-on-surface">{isDark ? 'Dark' : 'Light'}</strong>
+                          <strong className="text-on-surface">
+                            {mode === 'system'
+                              ? `Follow System (${isDark ? 'Dark' : 'Light'})`
+                              : isDark
+                                ? 'Dark'
+                                : 'Light'}
+                          </strong>
                         </div>
                         <DialogFooter>
                           <DialogClose asChild>
@@ -771,13 +994,13 @@ export function ThemeStudio() {
           </div>
         </section>
 
-        {/* ── 4. Material 3 Expressive Motion Spring Playground ───────────── */}
+        {/* ── 5. Material 3 Expressive Motion Spring Playground ───────────── */}
         <section aria-labelledby="studio-motion-heading" className="space-y-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase">
                 <Sliders className="size-4" />
-                Motion (motion/react) Physics
+                Motion (`motion/react`) Physics
               </div>
               <h2
                 id="studio-motion-heading"
@@ -830,7 +1053,7 @@ export function ThemeStudio() {
               <CardDescription className="pt-2">
                 {PLAYGROUND_TOKENS.find((t) => t.token === selectedToken)?.usage}
                 {prefersReducedMotion &&
-                  ' (Reduced motion preference detected in your OS — transitions are simplified.)'}
+                  ' (Reduced motion is active via OS preference or the Navigation Rail pause toggle.)'}
               </CardDescription>
             </CardHeader>
 
@@ -860,7 +1083,7 @@ export function ThemeStudio() {
                 return (
                   <div
                     key={row.scheme}
-                    className="space-y-3 rounded-m3-xl border border-outline-variant/60 bg-surface p-4 sm:p-5"
+                    className="space-y-3 rounded-[24px] border border-outline-variant/60 bg-surface p-4 sm:p-5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
@@ -948,7 +1171,7 @@ export function ThemeStudio() {
           </Card>
         </section>
 
-        {/* ── 5. Quick Customization Guide ────────────────────────────────── */}
+        {/* ── 6. Quick Customization Guide ────────────────────────────────── */}
         <section aria-labelledby="studio-guide-heading" className="space-y-5">
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-primary uppercase">

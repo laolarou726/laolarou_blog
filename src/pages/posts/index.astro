@@ -1,5 +1,6 @@
 ---
 import { PostFilterGrid } from '@/components/blog/PostFilterGrid';
+import { Cookie4 } from '@/components/motion/M3Shapes';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { toPostCardItems } from '@/lib/post-cards';
 import { getAllTags, getPublishedPosts } from '@/lib/posts';
@@ -17,19 +18,23 @@ const bilingualCount = posts.filter((p) => p.data.lang === 'bilingual').length;
   title="Posts"
   description="Browse all published articles on software engineering, design systems, LaTeX math, Mermaid diagrams, and bilingual typography."
 >
-  <div class="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 pt-8 pb-6 sm:px-6 sm:pt-12">
-    <!-- M3 Expressive Page Header -->
+  <div class="flex w-full flex-col gap-5 px-3 pt-4 pb-8 sm:px-5 lg:gap-6 lg:px-6 xl:px-8">
+    <!-- Full-Width M3 Expressive Header Card -->
     <header
-      class="relative overflow-hidden rounded-m3-2xl border border-outline-variant/65 bg-surface-container-low p-7 shadow-m3-1 sm:p-10"
+      class="relative overflow-hidden rounded-[28px] border border-outline-variant/60 bg-surface-container-low p-7 shadow-m3-1 sm:p-10 lg:rounded-[36px] lg:p-12"
     >
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute -top-20 -right-20 size-56 rounded-full bg-primary-container/50 blur-3xl dark:bg-primary-container/25"
+        class="pointer-events-none absolute -top-20 -right-20 size-64 rounded-full bg-primary-container/50 blur-3xl dark:bg-primary-container/25"
       >
       </div>
+      <Cookie4
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-10 -bottom-10 hidden size-52 text-primary-container/45 dark:text-primary-container/20 lg:block"
+      />
 
-      <div class="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <div class="max-w-2xl space-y-3">
+      <div class="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl space-y-3.5">
           <div class="flex flex-wrap items-center gap-2">
             <span
               class="inline-flex items-center rounded-full bg-primary-container px-3.5 py-1 text-xs font-bold text-on-primary-container"
@@ -51,12 +56,12 @@ const bilingualCount = posts.filter((p) => p.data.lang === 'bilingual').length;
           </div>
 
           <h1
-            class="font-display text-3xl font-extrabold tracking-tight text-on-surface sm:text-4xl lg:text-5xl"
+            class="font-display text-[clamp(2.25rem,4vw,3.75rem)] leading-[1.08] font-extrabold tracking-tight text-on-surface"
           >
-            All Posts
+            All Posts · 文章列表
           </h1>
 
-          <p class="text-base leading-relaxed text-on-surface-variant sm:text-lg">
+          <p class="max-w-2xl text-base leading-relaxed text-on-surface-variant sm:text-lg">
             Deep dives into software engineering, Material 3 Expressive design, math &amp; diagrams,
             and bilingual technical writing. / 工程技术、设计系统与双语写作笔记。
           </p>
@@ -79,7 +84,7 @@ const bilingualCount = posts.filter((p) => p.data.lang === 'bilingual').length;
       </div>
     </header>
 
-    <!-- Interactive Tag-Filterable Post Grid -->
+    <!-- Full-Width Multi-Column Interactive Tag-Filterable Post Grid -->
     <PostFilterGrid client:load posts={postItems} allTags={allTags} />
   </div>
 </BaseLayout>

@@ -1,9 +1,11 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import '@/styles/global.css';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { ReadingProgress } from '@/components/motion/ReadingProgress';
 import { SearchModal } from '@/components/search/SearchModal';
+import { MOTION_STORAGE_KEY } from '@/components/theme/theme-state';
 import { M3_PALETTE_IDS, siteConfig, themeConfig } from '@/theme/theme.config';
 
 export interface Props {
@@ -35,12 +37,14 @@ const resolvedOgImage = ogImage
 
 const modeStorageKey = themeConfig.storageKeys.mode;
 const paletteStorageKey = themeConfig.storageKeys.palette;
+const motionStorageKey = MOTION_STORAGE_KEY;
+const defaultMode = themeConfig.defaultMode;
 const defaultPalette = themeConfig.defaultPalette;
 const validPalettes = M3_PALETTE_IDS;
 ---
 
 <!doctype html>
-<html lang={lang} data-palette={defaultPalette}>
+<html lang={lang} data-palette={defaultPalette} data-color-mode={defaultMode}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -49,29 +53,65 @@ const validPalettes = M3_PALETTE_IDS;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
 
-    <!-- Zero-FOUC Material 3 Expressive theme initializer -->
+    <!-- Astro ClientRouter for Material 3 Expressive spring page transitions -->
+    <ClientRouter />
+
+    <!-- Zero-FOUC Material 3 Expressive theme, palette & motion initializer (+ ClientRouter swap preservation) -->
     <script
       is:inline
-      define:vars={{ modeStorageKey, paletteStorageKey, defaultPalette, validPalettes }}
+      define:vars={{
+        modeStorageKey,
+        paletteStorageKey,
+        motionStorageKey,
+        defaultMode,
+        defaultPalette,
+        validPalettes,
+      }}
     >
       (() => {
-        try {
-          const root = document.documentElement;
-          const storedMode = localStorage.getItem(modeStorageKey);
-          const prefersDark =
-            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          const isDark =
-            storedMode === 'dark' ? true : storedMode === 'light' ? false : prefersDark;
-          root.classList.toggle('dark', isDark);
+        function applyStoredTheme(doc) {
+          try {
+            const root = doc.documentElement;
+            const storedMode = localStorage.getItem(modeStorageKey);
+            const resolvedMode =
+              storedMode === 'light' || storedMode === 'dark' || storedMode === 'system'
+                ? storedMode
+                : defaultMode;
+            root.dataset.colorMode = resolvedMode;
 
-          const storedPalette = localStorage.getItem(paletteStorageKey);
-          const palette =
-            storedPalette && validPalettes.includes(storedPalette)
-              ? storedPalette
-              : defaultPalette;
-          root.dataset.palette = palette;
-        } catch {
-          // Keep SSR defaults if localStorage is blocked
+            const prefersDark =
+              window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const isDark =
+              resolvedMode === 'dark' ? true : resolvedMode === 'light' ? false : prefersDark;
+            root.classList.toggle('dark', isDark);
+
+            const storedPalette = localStorage.getItem(paletteStorageKey);
+            const palette =
+              storedPalette && validPalettes.includes(storedPalette)
+                ? storedPalette
+                : defaultPalette;
+            root.dataset.palette = palette;
+
+            const storedMotion = localStorage.getItem(motionStorageKey);
+            if (storedMotion === 'reduced') {
+              root.dataset.motion = 'reduced';
+            } else {
+              delete root.dataset.motion;
+            }
+          } catch {
+            // Keep SSR defaults if localStorage is blocked
+          }
+        }
+
+        applyStoredTheme(document);
+
+        if (!window.m3SwapThemeBound) {
+          window.m3SwapThemeBound = true;
+          document.addEventListener('astro:before-swap', (event) => {
+            if (event && event.newDocument) {
+              applyStoredTheme(event.newDocument);
+            }
+          });
         }
       })();
     </script>
@@ -107,37 +147,45 @@ const validPalettes = M3_PALETTE_IDS;
     {resolvedOgImage && <meta name="twitter:image" content={resolvedOgImage} />}
   </head>
 
-  <body class="relative flex min-h-dvh flex-col bg-surface text-on-surface antialiased">
+  <body class="relative min-h-dvh bg-surface text-on-surface antialiased">
     <!-- Subtle M3 Expressive atmospheric mesh gradient -->
     <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       <div
-        class="absolute -top-40 left-1/2 h-[30rem] w-[54rem] -translate-x-1/2 rounded-full bg-primary-container/30 blur-3xl dark:bg-primary-container/18"
+        class="absolute -top-40 left-1/2 h-[32rem] w-[62rem] -translate-x-1/2 rounded-full bg-primary-container/28 blur-3xl dark:bg-primary-container/16"
       >
       </div>
       <div
-        class="absolute top-1/3 -right-32 h-[24rem] w-[24rem] rounded-full bg-tertiary-container/25 blur-3xl dark:bg-tertiary-container/14"
+        class="absolute top-1/3 -right-32 h-[26rem] w-[26rem] rounded-full bg-tertiary-container/24 blur-3xl dark:bg-tertiary-container/14"
       >
       </div>
     </div>
 
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-primary focus:shadow-m3-3"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-primary focus:shadow-m3-3 lg:focus:left-26"
     >
       Skip to content
     </a>
 
     {showReadingProgress && <ReadingProgress client:idle />}
 
-    <SiteHeader client:load currentPath={Astro.url.pathname} />
+    <!-- Persistent 88px Desktop M3 Navigation Rail + Mobile Sticky Bar -->
+    <SiteHeader
+      client:load
+      currentPath={Astro.url.pathname}
+      transition:persist="m3-nav-rail"
+    />
 
-    <main id="main-content" class="flex-1">
-      <slot />
-    </main>
+    <!-- Full-Width Fluid Canvas Shell beside the 88px Left Navigation Rail -->
+    <div class="flex min-h-dvh w-full flex-col lg:pl-[88px]">
+      <main id="main-content" class="w-full flex-1" transition:name="m3-page">
+        <slot />
+      </main>
 
-    <SiteFooter />
+      <SiteFooter />
+    </div>
 
-    <SearchModal client:idle />
+    <SearchModal client:idle transition:persist="m3-search-modal" />
     <slot name="portal" />
 
     <script>

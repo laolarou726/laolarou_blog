@@ -1,4 +1,5 @@
 import { ArrowUpRight, Rss, Sparkles } from 'lucide-react';
+import { Scallop12 } from '@/components/motion/M3Shapes';
 import { siteConfig } from '@/theme/theme.config';
 
 const FOOTER_EXPLORE_LINKS = [
@@ -15,9 +16,14 @@ export function SiteFooter() {
   const year = CURRENT_YEAR;
 
   return (
-    <footer className="mx-auto mt-20 w-full max-w-6xl px-4 pb-10 sm:px-6">
-      <div className="rounded-m3-2xl border border-outline-variant/65 bg-surface-container-low px-6 py-9 shadow-m3-1 sm:px-9 sm:py-10">
-        <div className="grid gap-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
+    <footer className="mt-14 w-full px-3 pb-6 sm:px-5 lg:px-6 xl:px-8">
+      <div className="relative overflow-hidden rounded-[28px] border border-outline-variant/60 bg-surface-container-low px-6 py-9 shadow-m3-1 sm:px-10 sm:py-11">
+        <Scallop12
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-12 -bottom-14 size-52 text-primary-container/35 dark:text-primary-container/20"
+        />
+
+        <div className="relative grid gap-8 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)]">
           {/* Brand & Bilingual Subtitle */}
           <div className="space-y-3">
             <a
@@ -25,7 +31,7 @@ export function SiteFooter() {
               className="inline-flex items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <span
-                className="relative inline-flex size-9 items-center justify-center rounded-m3-md bg-primary font-display text-base font-extrabold text-on-primary shadow-m3-1"
+                className="relative inline-flex size-10 items-center justify-center rounded-2xl bg-primary font-display text-base font-extrabold text-on-primary shadow-m3-1"
                 aria-hidden="true"
               >
                 L
@@ -36,7 +42,7 @@ export function SiteFooter() {
               </span>
             </a>
 
-            <p className="max-w-md text-sm leading-relaxed text-on-surface-variant">
+            <p className="max-w-lg text-sm leading-relaxed text-on-surface-variant">
               {siteConfig.subtitle}
             </p>
             <p className="text-xs text-on-surface-variant/85">
@@ -73,7 +79,7 @@ export function SiteFooter() {
               <li>
                 <a
                   href="/rss.xml"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-secondary-container/75 px-3 py-1 text-xs font-medium text-on-secondary-container transition-colors hover:bg-secondary-container"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-secondary-container/80 px-3.5 py-1.5 text-xs font-semibold text-on-secondary-container transition-colors hover:bg-secondary-container"
                 >
                   <Rss className="size-3.5" />
                   RSS Feed
@@ -106,7 +112,7 @@ export function SiteFooter() {
         </div>
 
         {/* Bottom Copyright Row */}
-        <div className="mt-8 flex flex-col gap-3 border-t border-outline-variant/60 pt-6 text-xs text-on-surface-variant sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative mt-8 flex flex-col gap-3 border-t border-outline-variant/60 pt-6 text-xs text-on-surface-variant sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year}{' '}
             <strong className="font-semibold text-on-surface">{siteConfig.author.name}</strong>.
@@ -114,7 +120,7 @@ export function SiteFooter() {
           </p>
           <a
             href="/theme"
-            className="inline-flex w-fit items-center gap-1.5 rounded-full bg-primary-container/60 px-3 py-1 font-medium text-on-primary-container transition-colors hover:bg-primary-container"
+            className="inline-flex w-fit items-center gap-1.5 rounded-full bg-primary-container/70 px-3.5 py-1.5 font-medium text-on-primary-container transition-colors hover:bg-primary-container"
           >
             <Sparkles className="size-3" />
             Material 3 Expressive · Astro & Motion

@@ -214,10 +214,13 @@ async function renderAllMermaidDiagrams(force = false): Promise<void> {
   if (containers.length === 0) return;
 
   const signature = getThemeSignature();
-  if (!force && signature === lastThemeSignature) {
-    const allRendered = containers.every((el) => el.dataset.mermaidRendered === signature);
-    if (allRendered) return;
-  }
+  const themeChanged = signature !== lastThemeSignature;
+  const targets =
+    force || themeChanged
+      ? containers
+      : containers.filter((el) => el.dataset.mermaidRendered !== signature);
+
+  if (targets.length === 0) return;
 
   if (!mermaidApi) {
     const mod = await import('mermaid');
@@ -250,7 +253,7 @@ async function renderAllMermaidDiagrams(force = false): Promise<void> {
     },
   });
 
-  for (const container of containers) {
+  for (const container of targets) {
     if (currentEpoch !== renderEpoch) return;
 
     container.classList.add('not-prose');
@@ -275,6 +278,7 @@ async function renderAllMermaidDiagrams(force = false): Promise<void> {
       container.dataset.mermaidRendered = signature;
     } catch {
       if (currentEpoch !== renderEpoch) return;
+      document.getElementById(`d${diagramId}`)?.remove();
       container.replaceChildren();
       container.append(createMermaidHeader(source));
 
@@ -300,8 +304,12 @@ function scheduleRerender(): void {
   pendingTimer = window.setTimeout(() => {
     pendingTimer = null;
     const signature = getThemeSignature();
-    if (signature !== lastThemeSignature) {
-      void renderAllMermaidDiagrams(true);
+    const hasUnrendered = Array.from(
+      document.querySelectorAll<HTMLElement>('.mermaid-diagram[data-mermaid]'),
+    ).some((el) => el.dataset.mermaidRendered !== signature);
+
+    if (signature !== lastThemeSignature || hasUnrendered) {
+      void renderAllMermaidDiagrams(signature !== lastThemeSignature);
     }
   }, 45);
 }

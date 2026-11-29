@@ -1,4 +1,5 @@
 ---
+import { Scallop12, SoftBurst } from '@/components/motion/M3Shapes';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 ---
 
@@ -7,33 +8,41 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
   description="The page you are looking for could not be found."
 >
   <div
-    class="mx-auto flex min-h-[70vh] w-full max-w-3xl flex-col items-center justify-center px-4 py-16 sm:px-6"
+    class="flex min-h-[72vh] w-full items-center px-3 pt-4 pb-8 sm:px-5 lg:px-6 xl:px-8"
   >
     <section
       aria-labelledby="not-found-heading"
-      class="relative w-full overflow-hidden rounded-m3-2xl border border-outline-variant/70 bg-surface-container-low p-8 text-center shadow-m3-2 sm:p-12"
+      class="relative w-full overflow-hidden rounded-[28px] border border-outline-variant/65 bg-surface-container-low p-8 text-center shadow-m3-2 sm:p-14 lg:rounded-[36px] lg:p-20"
     >
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute -top-20 left-1/2 size-64 -translate-x-1/2 rounded-full bg-primary-container/50 blur-3xl dark:bg-primary-container/25"
+        class="pointer-events-none absolute -top-24 left-1/2 size-72 -translate-x-1/2 rounded-full bg-primary-container/55 blur-3xl dark:bg-primary-container/25"
       >
       </div>
+      <SoftBurst
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-10 -left-10 hidden size-56 text-primary-container/45 dark:text-primary-container/20 md:block"
+      />
+      <Scallop12
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-10 -bottom-10 hidden size-56 text-tertiary-container/55 dark:text-tertiary-container/22 md:block"
+      />
 
-      <div class="relative flex flex-col items-center gap-5">
+      <div class="relative flex flex-col items-center gap-6">
         <span
-          class="inline-flex items-center justify-center rounded-m3-xl bg-primary-container px-6 py-3 font-display text-5xl font-extrabold tracking-tight text-on-primary-container shadow-m3-1 sm:text-6xl"
+          class="inline-flex items-center justify-center rounded-[28px] bg-primary-container px-8 py-4 font-display text-6xl font-extrabold tracking-tight text-on-primary-container shadow-m3-1 sm:text-7xl"
         >
           404
         </span>
 
-        <div class="space-y-2">
+        <div class="space-y-2.5">
           <h1
             id="not-found-heading"
-            class="font-display text-2xl font-extrabold tracking-tight text-on-surface sm:text-3xl"
+            class="font-display text-3xl font-extrabold tracking-tight text-on-surface sm:text-4xl"
           >
             Page not found · 页面未找到
           </h1>
-          <p class="mx-auto max-w-md text-sm leading-relaxed text-on-surface-variant sm:text-base">
+          <p class="mx-auto max-w-lg text-sm leading-relaxed text-on-surface-variant sm:text-base">
             The link may have moved or no longer exists. Jump back to the homepage, browse recent
             articles, or press <kbd
               class="rounded-m3-xs border border-outline-variant bg-surface-container px-1.5 py-0.5 font-mono text-xs font-semibold text-on-surface"
@@ -46,26 +55,26 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
         <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
           <a
             href="/"
-            class="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-on-primary shadow-m3-1 transition-all hover:brightness-105 hover:shadow-m3-2"
+            class="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-7 text-sm font-semibold text-on-primary shadow-m3-2 transition-all hover:brightness-105 hover:shadow-m3-3 active:scale-[0.97] active:rounded-m3-lg"
           >
             Back Home
           </a>
           <a
             href="/posts"
-            class="inline-flex h-11 items-center rounded-full bg-secondary-container px-5 text-sm font-semibold text-on-secondary-container transition-colors hover:bg-secondary-container/85"
+            class="inline-flex h-12 items-center rounded-full bg-secondary-container px-6 text-sm font-semibold text-on-secondary-container transition-colors hover:bg-secondary-container/85"
           >
             Browse Posts
           </a>
           <a
             href="/theme"
-            class="inline-flex h-11 items-center rounded-full border border-outline-variant bg-surface px-5 text-sm font-semibold text-on-surface transition-colors hover:border-primary/45 hover:bg-surface-container"
+            class="inline-flex h-12 items-center rounded-full border border-outline-variant bg-surface px-6 text-sm font-semibold text-on-surface transition-colors hover:border-primary/45 hover:bg-surface-container"
           >
             Theme Studio
           </a>
           <button
             type="button"
             data-open-search
-            class="inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-full border border-outline-variant bg-surface px-4 text-sm font-semibold text-primary transition-colors hover:border-primary/45 hover:bg-primary-container/40"
+            class="inline-flex h-12 cursor-pointer items-center gap-1.5 rounded-full border border-outline-variant bg-surface px-5 text-sm font-semibold text-primary transition-colors hover:border-primary/45 hover:bg-primary-container/40"
           >
             Search ⌘K
           </button>
@@ -75,10 +84,17 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
   </div>
 
   <script>
-    document.querySelectorAll<HTMLButtonElement>('[data-open-search]').forEach((button) => {
-      button.addEventListener('click', () => {
-        window.dispatchEvent(new CustomEvent('open-search-modal'));
+    function bindNotFoundSearchButtons() {
+      document.querySelectorAll<HTMLButtonElement>('[data-open-search]').forEach((button) => {
+        if (button.dataset.searchBound === 'true') return;
+        button.dataset.searchBound = 'true';
+        button.addEventListener('click', () => {
+          window.dispatchEvent(new CustomEvent('open-search-modal'));
+        });
       });
-    });
+    }
+
+    bindNotFoundSearchButtons();
+    document.addEventListener('astro:page-load', bindNotFoundSearchButtons);
   </script>
 </BaseLayout>

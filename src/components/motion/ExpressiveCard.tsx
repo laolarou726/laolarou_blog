@@ -1,6 +1,7 @@
 import * as React from 'react';
-import { motion, useReducedMotion, type HTMLMotionProps } from 'motion/react';
+import { motion, type HTMLMotionProps } from 'motion/react';
 import type { VariantProps } from 'class-variance-authority';
+import { useM3ReducedMotion } from '@/components/theme/theme-state';
 import { cardVariants } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { getM3Spring, type M3MotionScheme } from '@/theme/motion';
@@ -20,8 +21,8 @@ export function ExpressiveCard({
   scheme = 'expressive',
   ...props
 }: ExpressiveCardProps) {
-  const prefersReducedMotion = useReducedMotion();
-  const canAnimate = interactive && !prefersReducedMotion;
+  const reduced = useM3ReducedMotion();
+  const canAnimate = interactive && !reduced;
   const spring = getM3Spring('fastSpatial', scheme);
 
   return (
@@ -30,8 +31,8 @@ export function ExpressiveCard({
         canAnimate
           ? {
               y: -4,
-              scale: 1.008,
-              borderRadius: '32px',
+              scale: 1.007,
+              borderRadius: '22px',
             }
           : undefined
       }
@@ -40,12 +41,17 @@ export function ExpressiveCard({
           ? {
               y: 0,
               scale: 0.988,
-              borderRadius: '22px',
+              borderRadius: '18px',
             }
           : undefined
       }
       transition={spring}
-      className={cn(cardVariants({ variant }), interactive && 'hover:shadow-m3-3', className)}
+      className={cn(
+        cardVariants({ variant }),
+        'rounded-[28px]',
+        interactive && 'hover:shadow-m3-3',
+        className,
+      )}
       {...props}
     >
       {children}

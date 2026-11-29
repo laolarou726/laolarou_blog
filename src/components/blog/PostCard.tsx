@@ -1,6 +1,8 @@
 import { ArrowUpRight, Calendar, Clock, Sparkles } from 'lucide-react';
 import { motion } from 'motion/react';
 
+import { Clover4, Scallop12 } from '@/components/motion/M3Shapes';
+import { useM3ReducedMotion } from '@/components/theme/theme-state';
 import { cn } from '@/lib/utils';
 import { getM3Spring } from '@/theme/motion';
 
@@ -34,17 +36,18 @@ function getLangBadge(lang: PostLang): { label: string; className: string } {
 }
 
 export function PostCard({ post, variant = 'default', className }: PostCardProps) {
+  const reduced = useM3ReducedMotion();
   const langBadge = getLangBadge(post.lang);
-  const springTransition = getM3Spring('fastSpatial');
+  const springTransition = reduced ? { duration: 0 } : getM3Spring('fastSpatial');
 
   if (variant === 'compact') {
     return (
       <motion.article
-        whileHover={{ y: -2, scale: 1.004 }}
-        whileTap={{ y: 0, scale: 0.99 }}
+        whileHover={reduced ? undefined : { y: -2, scale: 1.004, borderRadius: '18px' }}
+        whileTap={reduced ? undefined : { y: 0, scale: 0.99, borderRadius: '14px' }}
         transition={springTransition}
         className={cn(
-          'group relative flex items-center justify-between gap-4 rounded-m3-lg border border-outline-variant/70 bg-surface-container-low px-4 py-3.5 shadow-m3-1 transition-colors duration-200 hover:border-primary/40 hover:bg-surface-container hover:shadow-m3-2 focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 focus-within:ring-offset-surface sm:px-5 sm:py-4',
+          'group relative flex items-center justify-between gap-4 rounded-[24px] border border-outline-variant/65 bg-surface-container-low px-5 py-4 shadow-m3-1 transition-colors duration-200 hover:border-primary/40 hover:bg-surface-container hover:shadow-m3-2 focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 focus-within:ring-offset-surface sm:px-6',
           className,
         )}
       >
@@ -52,7 +55,7 @@ export function PostCard({ post, variant = 'default', className }: PostCardProps
           <div className="flex flex-wrap items-center gap-2 text-xs text-on-surface-variant">
             <span
               className={cn(
-                'inline-flex items-center rounded-m3-full px-2 py-0.5 text-[11px] font-bold tracking-wide',
+                'inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold tracking-wide',
                 langBadge.className,
               )}
             >
@@ -90,7 +93,7 @@ export function PostCard({ post, variant = 'default', className }: PostCardProps
                   <a
                     key={tag}
                     href={`/tags/${slug}`}
-                    className="relative z-10 inline-flex items-center rounded-m3-full bg-surface-container-highest/80 px-2.5 py-0.5 text-[11px] font-medium text-on-surface-variant transition-colors hover:bg-primary-container hover:text-on-primary-container"
+                    className="relative z-10 inline-flex items-center rounded-full bg-surface-container-highest/80 px-2.5 py-0.5 text-[11px] font-medium text-on-surface-variant transition-colors hover:bg-primary-container hover:text-on-primary-container"
                   >
                     #{tag}
                   </a>
@@ -102,7 +105,7 @@ export function PostCard({ post, variant = 'default', className }: PostCardProps
 
         <span
           aria-hidden="true"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-m3-full bg-surface-container-highest text-on-surface-variant transition-all duration-200 group-hover:bg-primary group-hover:text-on-primary"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-container-highest text-on-surface-variant transition-all duration-200 group-hover:bg-primary group-hover:text-on-primary"
         >
           <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>
@@ -113,44 +116,52 @@ export function PostCard({ post, variant = 'default', className }: PostCardProps
   if (variant === 'featured') {
     return (
       <motion.article
-        whileHover={{ y: -4, scale: 1.007 }}
-        whileTap={{ y: 0, scale: 0.99 }}
+        whileHover={reduced ? undefined : { y: -4, scale: 1.005, borderRadius: '24px' }}
+        whileTap={reduced ? undefined : { y: 0, scale: 0.992, borderRadius: '20px' }}
         transition={springTransition}
         className={cn(
-          'group relative overflow-hidden rounded-m3-xl border border-outline-variant/80 bg-surface-container-low p-6 shadow-m3-2 transition-colors duration-200 hover:border-primary/45 hover:bg-surface-container hover:shadow-m3-3 focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 focus-within:ring-offset-surface sm:p-8',
+          'group relative overflow-hidden rounded-[28px] border border-outline-variant/65 bg-surface-container-low p-7 shadow-m3-2 transition-colors duration-200 hover:border-primary/45 hover:bg-surface-container hover:shadow-m3-3 focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 focus-within:ring-offset-surface sm:p-9 lg:rounded-[34px] lg:p-11',
           className,
         )}
       >
-        {/* Expressive M3 ambient tonal accent */}
+        {/* Expressive M3 ambient glow & decorative shape motifs */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-primary-container/50 opacity-65 blur-3xl transition-opacity duration-300 group-hover:opacity-100"
+          className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-primary-container/50 opacity-70 blur-3xl transition-opacity duration-300 group-hover:opacity-100 dark:bg-primary-container/25"
+        />
+        <Scallop12
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-8 right-12 hidden size-44 text-primary-container/55 transition-transform duration-500 group-hover:rotate-12 dark:text-primary-container/22 lg:block"
+        />
+        <Clover4
+          aria-hidden="true"
+          className="pointer-events-none absolute right-4 bottom-4 hidden size-24 text-tertiary-container/65 transition-transform duration-500 group-hover:-rotate-12 dark:text-tertiary-container/28 xl:block"
         />
 
         <div className="relative flex flex-col gap-5">
           {/* Top badges & metadata */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-m3-full bg-primary-container px-3 py-1 text-xs font-bold text-on-primary-container">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-container px-3.5 py-1 text-xs font-bold text-on-primary-container">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 Featured
               </span>
               <span
                 className={cn(
-                  'inline-flex items-center rounded-m3-full px-2.5 py-1 text-xs font-bold tracking-wide',
+                  'inline-flex items-center rounded-full px-3 py-1 text-xs font-bold tracking-wide',
                   langBadge.className,
                 )}
               >
                 {langBadge.label}
               </span>
               {post.category ? (
-                <span className="inline-flex items-center rounded-m3-full border border-outline-variant/80 bg-surface-container-lowest/70 px-2.5 py-0.5 text-xs font-medium text-on-surface-variant">
+                <span className="inline-flex items-center rounded-full border border-outline-variant/80 bg-surface-container-lowest/70 px-3 py-0.5 text-xs font-medium text-on-surface-variant">
                   {post.category}
                 </span>
               ) : null}
             </div>
 
-            <div className="flex items-center gap-3 text-xs font-medium text-on-surface-variant">
+            <div className="flex items-center gap-3 text-xs font-medium text-on-surface-variant sm:text-sm">
               <time dateTime={post.pubDate} className="inline-flex items-center gap-1.5">
                 <Calendar className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />
                 {post.formattedDate}
@@ -166,8 +177,8 @@ export function PostCard({ post, variant = 'default', className }: PostCardProps
           </div>
 
           {/* Title & Description */}
-          <div className="space-y-2.5">
-            <h3 className="font-display text-2xl leading-snug font-bold tracking-tight text-on-surface transition-colors group-hover:text-primary sm:text-3xl">
+          <div className="space-y-3">
+            <h3 className="max-w-4xl font-display text-2xl leading-[1.15] font-extrabold tracking-tight text-on-surface transition-colors group-hover:text-primary sm:text-3xl lg:text-[2.15rem]">
               <a
                 href={post.url}
                 className="after:absolute after:inset-0 after:z-0 after:content-[''] focus-visible:outline-none"
@@ -176,13 +187,13 @@ export function PostCard({ post, variant = 'default', className }: PostCardProps
               </a>
             </h3>
 
-            <p className="max-w-3xl text-base leading-relaxed text-on-surface-variant line-clamp-3">
+            <p className="line-clamp-3 max-w-3xl text-base leading-relaxed text-on-surface-variant sm:text-lg">
               {post.description}
             </p>
           </div>
 
           {/* Tags & Read CTA */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-outline-variant/60 pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-outline-variant/60 pt-5">
             <div className="flex flex-wrap items-center gap-2">
               {post.tags.slice(0, 5).map((tag) => {
                 const slug = slugifyTag(tag);
@@ -190,7 +201,7 @@ export function PostCard({ post, variant = 'default', className }: PostCardProps
                   <a
                     key={tag}
                     href={`/tags/${slug}`}
-                    className="relative z-10 inline-flex items-center rounded-m3-full bg-surface-container-highest px-3 py-1 text-xs font-medium text-on-surface-variant transition-colors hover:bg-primary-container hover:text-on-primary-container"
+                    className="relative z-10 inline-flex items-center rounded-full bg-surface-container-highest px-3.5 py-1 text-xs font-medium text-on-surface-variant transition-colors hover:bg-primary-container hover:text-on-primary-container"
                   >
                     #{tag}
                   </a>
@@ -200,7 +211,7 @@ export function PostCard({ post, variant = 'default', className }: PostCardProps
 
             <span
               aria-hidden="true"
-              className="inline-flex items-center gap-2 rounded-m3-full bg-primary-container/80 px-4 py-2 text-xs font-bold text-on-primary-container transition-all duration-200 group-hover:bg-primary group-hover:text-on-primary"
+              className="inline-flex items-center gap-2 rounded-full bg-primary-container/90 px-5 py-2.5 text-xs font-bold text-on-primary-container transition-all duration-200 group-hover:bg-primary group-hover:text-on-primary"
             >
               <span>Read article</span>
               <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -211,37 +222,37 @@ export function PostCard({ post, variant = 'default', className }: PostCardProps
     );
   }
 
-  // Default variant
+  // Default variant with authentic M3 Expressive corner-radius morphing
   return (
     <motion.article
-      whileHover={{ y: -3, scale: 1.006 }}
-      whileTap={{ y: 0, scale: 0.988 }}
+      whileHover={reduced ? undefined : { y: -4, scale: 1.008, borderRadius: '22px' }}
+      whileTap={reduced ? undefined : { y: 0, scale: 0.986, borderRadius: '18px' }}
       transition={springTransition}
       className={cn(
-        'group relative flex h-full flex-col justify-between rounded-m3-xl border border-outline-variant/75 bg-surface-container-low p-5 shadow-m3-1 transition-colors duration-200 hover:border-primary/40 hover:bg-surface-container hover:shadow-m3-2 focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 focus-within:ring-offset-surface sm:p-6',
+        'group relative flex h-full flex-col justify-between rounded-[28px] border border-outline-variant/65 bg-surface-container-low p-6 shadow-m3-1 transition-colors duration-200 hover:border-primary/40 hover:bg-surface-container hover:shadow-m3-3 focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 focus-within:ring-offset-surface sm:p-7',
         className,
       )}
     >
-      <div className="space-y-3">
+      <div className="space-y-3.5">
         {/* Top Metadata */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
             <span
               className={cn(
-                'inline-flex items-center rounded-m3-full px-2.5 py-0.5 text-[11px] font-bold tracking-wide',
+                'inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold tracking-wide',
                 langBadge.className,
               )}
             >
               {langBadge.label}
             </span>
             {post.featured ? (
-              <span className="inline-flex items-center gap-1 rounded-m3-full bg-primary-container px-2 py-0.5 text-[11px] font-semibold text-on-primary-container">
+              <span className="inline-flex items-center gap-1 rounded-full bg-primary-container px-2.5 py-0.5 text-[11px] font-semibold text-on-primary-container">
                 <Sparkles className="h-3 w-3" aria-hidden="true" />
                 Featured
               </span>
             ) : null}
             {post.category ? (
-              <span className="inline-flex items-center rounded-m3-full border border-outline-variant/70 bg-surface-container-lowest/60 px-2.5 py-0.5 text-[11px] font-medium text-on-surface-variant">
+              <span className="inline-flex items-center rounded-full border border-outline-variant/70 bg-surface-container-lowest/60 px-2.5 py-0.5 text-[11px] font-medium text-on-surface-variant">
                 {post.category}
               </span>
             ) : null}
@@ -277,7 +288,7 @@ export function PostCard({ post, variant = 'default', className }: PostCardProps
       </div>
 
       {/* Footer: Tag Pills + Arrow Affordance */}
-      <div className="mt-5 flex items-end justify-between gap-3 border-t border-outline-variant/55 pt-4">
+      <div className="mt-6 flex items-end justify-between gap-3 border-t border-outline-variant/55 pt-4">
         <div className="flex flex-wrap items-center gap-1.5">
           {post.tags.slice(0, 4).map((tag) => {
             const slug = slugifyTag(tag);
@@ -285,7 +296,7 @@ export function PostCard({ post, variant = 'default', className }: PostCardProps
               <a
                 key={tag}
                 href={`/tags/${slug}`}
-                className="relative z-10 inline-flex items-center rounded-m3-full bg-surface-container-highest/85 px-2.5 py-1 text-xs font-medium text-on-surface-variant transition-colors hover:bg-primary-container hover:text-on-primary-container"
+                className="relative z-10 inline-flex items-center rounded-full bg-surface-container-highest/85 px-2.5 py-1 text-xs font-medium text-on-surface-variant transition-colors hover:bg-primary-container hover:text-on-primary-container"
               >
                 #{tag}
               </a>
@@ -295,7 +306,7 @@ export function PostCard({ post, variant = 'default', className }: PostCardProps
 
         <span
           aria-hidden="true"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-m3-full bg-surface-container-highest text-on-surface-variant transition-all duration-200 group-hover:bg-primary group-hover:text-on-primary"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-container-highest text-on-surface-variant transition-all duration-200 group-hover:bg-primary group-hover:text-on-primary"
         >
           <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>

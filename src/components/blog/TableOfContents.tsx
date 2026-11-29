@@ -10,6 +10,7 @@ import {
   type MouseEvent as ReactMouseEvent,
 } from 'react';
 
+import { useM3ReducedMotion } from '@/components/theme/theme-state';
 import { cn } from '@/lib/utils';
 import { getM3Spring } from '@/theme/motion';
 
@@ -30,6 +31,7 @@ export function TableOfContents({
   title = 'On this page',
   className,
 }: TableOfContentsProps) {
+  const reduced = useM3ReducedMotion();
   const tocHeadings = useMemo(
     () => headings.filter((heading) => heading.depth === 2 || heading.depth === 3),
     [headings],
@@ -46,23 +48,27 @@ export function TableOfContents({
     ? activeSlug
     : (tocHeadings[0]?.slug ?? '');
 
-  // IntersectionObserver + scroll-position tracking for accurate active heading detection
+  // IntersectionObserver + scroll-position tracking (ClientRouter-safe across post navigations)
   useEffect(() => {
     if (tocHeadings.length === 0) return undefined;
 
     const visibleSlugs = visibleSlugsRef.current;
-    visibleSlugs.clear();
+    let observer: IntersectionObserver | null = null;
+    let rafId = 0;
 
-    const headingElements = tocHeadings
-      .map((heading) => ({
-        slug: heading.slug,
-        element: document.getElementById(heading.slug),
-      }))
-      .filter((entry): entry is { slug: string; element: HTMLElement } => entry.element !== null);
+    const getHeadingElements = () =>
+      tocHeadings
+        .map((heading) => ({
+          slug: heading.slug,
+          element: document.getElementById(heading.slug),
+        }))
+        .filter((entry): entry is { slug: string; element: HTMLElement } => entry.element !== null);
 
-    if (headingElements.length === 0) return undefined;
+    let headingElements = getHeadingElements();
 
     const computeActiveHeading = () => {
+      if (headingElements.length === 0) return;
+
       const scrollBottom = window.innerHeight + window.scrollY;
       const docHeight = document.documentElement.scrollHeight;
       if (docHeight > window.innerHeight && scrollBottom >= docHeight - 24) {
@@ -95,30 +101,38 @@ export function TableOfContents({
       }
     };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          const id = entry.target.id;
-          if (!id) continue;
-          if (entry.isIntersecting) {
-            visibleSlugs.add(id);
-          } else {
-            visibleSlugs.delete(id);
+    const bindObserver = () => {
+      observer?.disconnect();
+      visibleSlugs.clear();
+      headingElements = getHeadingElements();
+      if (headingElements.length === 0) return;
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            const id = entry.target.id;
+            if (!id) continue;
+            if (entry.isIntersecting) {
+              visibleSlugs.add(id);
+            } else {
+              visibleSlugs.delete(id);
+            }
           }
-        }
-        computeActiveHeading();
-      },
-      {
-        rootMargin: '-96px 0px -65% 0px',
-        threshold: [0, 1],
-      },
-    );
+          computeActiveHeading();
+        },
+        {
+          rootMargin: '-96px 0px -65% 0px',
+          threshold: [0, 1],
+        },
+      );
 
-    for (const { element } of headingElements) {
-      observer.observe(element);
-    }
+      for (const { element } of headingElements) {
+        observer.observe(element);
+      }
 
-    let rafId = 0;
+      computeActiveHeading();
+    };
+
     const handleScroll = () => {
       if (rafId !== 0) return;
       rafId = window.requestAnimationFrame(() => {
@@ -127,12 +141,18 @@ export function TableOfContents({
       });
     };
 
+    const handlePageLoad = () => {
+      bindObserver();
+    };
+
+    bindObserver();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    computeActiveHeading();
+    document.addEventListener('astro:page-load', handlePageLoad);
 
     return () => {
-      observer.disconnect();
+      observer?.disconnect();
       window.removeEventListener('scroll', handleScroll);
+      document.removeEventListener('astro:page-load', handlePageLoad);
       if (rafId !== 0) {
         window.cancelAnimationFrame(rafId);
       }
@@ -147,9 +167,8 @@ export function TableOfContents({
       event.preventDefault();
       setActiveSlug(slug);
 
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       target.scrollIntoView({
-        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        behavior: reduced ? 'auto' : 'smooth',
         block: 'start',
       });
       window.history.replaceState(null, '', `#${slug}`);
@@ -158,7 +177,7 @@ export function TableOfContents({
         setMobileOpen(false);
       }
     },
-    [],
+    [reduced],
   );
 
   if (tocHeadings.length === 0) {
@@ -166,15 +185,15 @@ export function TableOfContents({
   }
 
   const activeHeading = tocHeadings.find((h) => h.slug === resolvedActiveSlug) ?? tocHeadings[0];
-  const fastSpring = getM3Spring('fastSpatial');
-  const expandSpring = getM3Spring('defaultSpatial');
+  const fastSpring = reduced ? { duration: 0 } : getM3Spring('fastSpatial');
+  const expandSpring = reduced ? { duration: 0 } : getM3Spring('defaultSpatial');
 
   if (variant === 'mobile') {
     return (
       <nav
         aria-label="Table of contents"
         className={cn(
-          'overflow-hidden rounded-m3-xl border border-outline-variant/65 bg-surface-container-low shadow-m3-1',
+          'overflow-hidden rounded-[24px] border border-outline-variant/60 bg-surface-container-low shadow-m3-1',
           className,
         )}
       >
@@ -183,10 +202,10 @@ export function TableOfContents({
           aria-expanded={mobileOpen}
           aria-controls={mobilePanelId}
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-surface-container"
+          className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-surface-container"
         >
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-m3-full bg-primary-container text-on-primary-container">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-container text-on-primary-container">
               <ListTree className="h-4 w-4" aria-hidden="true" />
             </span>
             <div className="min-w-0">
@@ -205,7 +224,7 @@ export function TableOfContents({
             animate={{ rotate: mobileOpen ? 180 : 0 }}
             transition={fastSpring}
             aria-hidden="true"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-m3-full bg-surface-container-highest text-on-surface-variant"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-container-highest text-on-surface-variant"
           >
             <ChevronDown className="h-4 w-4" />
           </motion.span>
@@ -215,9 +234,9 @@ export function TableOfContents({
           {mobileOpen ? (
             <motion.div
               id={mobilePanelId}
-              initial={{ height: 0, opacity: 0 }}
+              initial={reduced ? false : { height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
+              exit={reduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
               transition={expandSpring}
               className="overflow-hidden border-t border-outline-variant/60"
             >
@@ -253,23 +272,23 @@ export function TableOfContents({
 
   // Sidebar variant (default)
   return (
-    <nav aria-label="Table of contents" className={cn('sticky top-24', className)}>
-      <div className="rounded-m3-xl border border-outline-variant/65 bg-surface-container-low p-4 shadow-m3-1 sm:p-5">
+    <nav aria-label="Table of contents" className={cn('sticky top-6', className)}>
+      <div className="rounded-[28px] border border-outline-variant/60 bg-surface-container-low p-4 shadow-m3-1 sm:p-5">
         <div className="mb-3.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-m3-full bg-primary-container text-on-primary-container">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary-container text-on-primary-container">
               <ListTree className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
             <span className="font-display text-xs font-bold tracking-wider text-on-surface-variant uppercase">
               {title}
             </span>
           </div>
-          <span className="rounded-m3-full bg-surface-container-highest px-2 py-0.5 font-mono text-[11px] font-semibold text-on-surface-variant">
+          <span className="rounded-full bg-surface-container-highest px-2 py-0.5 font-mono text-[11px] font-semibold text-on-surface-variant">
             {tocHeadings.length}
           </span>
         </div>
 
-        <ul className="relative max-h-[calc(100vh-13rem)] space-y-0.5 overflow-y-auto border-l-2 border-outline-variant/55 pr-1">
+        <ul className="relative max-h-[calc(100vh-11rem)] space-y-0.5 overflow-y-auto border-l-2 border-outline-variant/55 pr-1">
           {tocHeadings.map((heading) => {
             const isActive = heading.slug === resolvedActiveSlug;
             return (
@@ -279,7 +298,7 @@ export function TableOfContents({
                     layoutId="toc-active-indicator"
                     transition={fastSpring}
                     aria-hidden="true"
-                    className="absolute top-1.5 bottom-1.5 -left-[2px] w-[3px] rounded-m3-full bg-primary"
+                    className="absolute top-1.5 bottom-1.5 -left-[2px] w-[3px] rounded-full bg-primary"
                   />
                 ) : null}
                 <a

@@ -21,8 +21,10 @@ import {
   useRef,
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
+  type MouseEvent as ReactMouseEvent,
 } from 'react';
 
+import { useM3ReducedMotion } from '@/components/theme/theme-state';
 import { cn } from '@/lib/utils';
 import { getM3Spring } from '@/theme/motion';
 
@@ -52,6 +54,14 @@ const RECENT_POSTS_LIMIT = 5;
 
 const cachedDocumentsByUrl = new Map<string, SearchDocument[]>();
 const inflightRequestsByUrl = new Map<string, Promise<SearchDocument[]>>();
+
+function navigateWithViewTransitions(url: string): void {
+  void import('astro:transitions/client')
+    .then(({ navigate }) => navigate(url))
+    .catch(() => {
+      window.location.assign(url);
+    });
+}
 
 function isValidSearchDocument(item: unknown): item is SearchDocument {
   if (typeof item !== 'object' || item === null) return false;
@@ -163,6 +173,7 @@ export function SearchModal({
   indexUrl = DEFAULT_INDEX_URL,
   placeholder = 'Search posts, tags, headings… / 搜索文章、标签、标题…',
 }: SearchModalProps) {
+  const reduced = useM3ReducedMotion();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [documents, setDocuments] = useState<SearchDocument[]>(
@@ -210,7 +221,8 @@ export function SearchModal({
     [loadIndex, status],
   );
 
-  // Global keyboard shortcut (Cmd+K / Ctrl+K) and custom 'open-search-modal' window event
+  // Global keyboard shortcut (Cmd+K / Ctrl+K), custom 'open-search-modal' event,
+  // and ClientRouter navigation preparation close handler (persisted across navigations).
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
@@ -223,11 +235,17 @@ export function SearchModal({
       handleOpenChange(true);
     };
 
+    const handleBeforePreparation = () => {
+      setOpen(false);
+    };
+
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener(OPEN_SEARCH_MODAL_EVENT, handleCustomOpen);
+    document.addEventListener('astro:before-preparation', handleBeforePreparation);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener(OPEN_SEARCH_MODAL_EVENT, handleCustomOpen);
+      document.removeEventListener('astro:before-preparation', handleBeforePreparation);
     };
   }, [open, handleOpenChange]);
 
@@ -256,7 +274,6 @@ export function SearchModal({
     }));
   }, [documents, hasQuery, searchMatches]);
 
-  // Clamp active index whenever result list changes
   const clampedActiveIndex =
     displayEntries.length === 0 ? 0 : Math.min(activeIndex, displayEntries.length - 1);
 
@@ -276,6 +293,16 @@ export function SearchModal({
     setQuery(tagName);
     setActiveIndex(0);
     inputRef.current?.focus();
+  };
+
+  const handleResultClick = (event: ReactMouseEvent<HTMLAnchorElement>, url: string) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      setOpen(false);
+      return;
+    }
+    event.preventDefault();
+    setOpen(false);
+    navigateWithViewTransitions(url);
   };
 
   const handleInputKeyDown = (event: ReactKeyboardEvent<HTMLInputElement>) => {
@@ -302,9 +329,12 @@ export function SearchModal({
       if (!selected) return;
       event.preventDefault();
       setOpen(false);
-      window.location.assign(selected.doc.url);
+      navigateWithViewTransitions(selected.doc.url);
     }
   };
+
+  const fastEffectsTransition = reduced ? { duration: 0 } : getM3Spring('fastEffects');
+  const fastSpatialTransition = reduced ? { duration: 0 } : getM3Spring('fastSpatial');
 
   return (
     <Dialog.Root open={open} onOpenChange={handleOpenChange}>
@@ -319,9 +349,9 @@ export function SearchModal({
             <Dialog.Overlay asChild forceMount>
               <motion.div
                 className="fixed inset-0 z-50 bg-on-surface/35 backdrop-blur-sm"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1, transition: getM3Spring('fastEffects') }}
-                exit={{ opacity: 0, transition: getM3Spring('fastEffects') }}
+                initial={reduced ? false : { opacity: 0 }}
+                animate={{ opacity: 1, transition: fastEffectsTransition }}
+                exit={{ opacity: 0, transition: fastEffectsTransition }}
               />
             </Dialog.Overlay>
 
@@ -334,20 +364,24 @@ export function SearchModal({
               }}
             >
               <motion.div
-                className="fixed inset-x-0 top-[6vh] z-50 mx-auto flex max-h-[84vh] w-[calc(100%-1.5rem)] max-w-2xl flex-col overflow-hidden rounded-m3-xl border border-outline-variant/80 bg-surface-container-high text-on-surface shadow-m3-4 outline-none sm:top-[10vh]"
-                initial={{ opacity: 0, y: -18, scale: 0.96 }}
+                className="fixed inset-x-0 top-[6vh] z-50 mx-auto flex max-h-[84vh] w-[calc(100%-1.5rem)] max-w-2xl flex-col overflow-hidden rounded-[28px] border border-outline-variant/80 bg-surface-container-high text-on-surface shadow-m3-4 outline-none sm:top-[10vh]"
+                initial={reduced ? false : { opacity: 0, y: -18, scale: 0.96 }}
                 animate={{
                   opacity: 1,
                   y: 0,
                   scale: 1,
-                  transition: getM3Spring('fastSpatial'),
+                  transition: fastSpatialTransition,
                 }}
-                exit={{
-                  opacity: 0,
-                  y: -10,
-                  scale: 0.97,
-                  transition: getM3Spring('fastEffects'),
-                }}
+                exit={
+                  reduced
+                    ? { opacity: 0, transition: { duration: 0 } }
+                    : {
+                        opacity: 0,
+                        y: -10,
+                        scale: 0.97,
+                        transition: fastEffectsTransition,
+                      }
+                }
               >
                 <Dialog.Title className="sr-only">Search Articles</Dialog.Title>
                 <Dialog.Description className="sr-only">
@@ -356,7 +390,7 @@ export function SearchModal({
 
                 {/* Top M3 Search Input Bar */}
                 <div className="flex items-center gap-3 border-b border-outline-variant/70 bg-surface-container-highest/50 px-4 py-3.5 sm:px-5">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-m3-full bg-primary-container text-on-primary-container">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-container text-on-primary-container">
                     {status === 'loading' ? (
                       <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                     ) : (
@@ -385,7 +419,7 @@ export function SearchModal({
                         inputRef.current?.focus();
                       }}
                       aria-label="Clear search query"
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-m3-full text-on-surface-variant transition-colors hover:bg-surface-container-highest hover:text-on-surface"
+                      className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-container-highest hover:text-on-surface"
                     >
                       <X className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -395,7 +429,7 @@ export function SearchModal({
                     <button
                       type="button"
                       aria-label="Close search dialog"
-                      className="hidden shrink-0 items-center rounded-m3-sm border border-outline-variant bg-surface-container px-2 py-1 font-mono text-[11px] font-medium text-on-surface-variant transition-colors hover:bg-surface-container-highest hover:text-on-surface sm:inline-flex"
+                      className="hidden shrink-0 cursor-pointer items-center rounded-m3-sm border border-outline-variant bg-surface-container px-2 py-1 font-mono text-[11px] font-medium text-on-surface-variant transition-colors hover:bg-surface-container-highest hover:text-on-surface sm:inline-flex"
                     >
                       ESC
                     </button>
@@ -412,7 +446,7 @@ export function SearchModal({
                           className="animate-pulse rounded-m3-lg bg-surface-container p-4"
                         >
                           <div className="mb-2.5 flex items-center gap-2">
-                            <div className="h-4 w-12 rounded-m3-full bg-surface-container-highest" />
+                            <div className="h-4 w-12 rounded-full bg-surface-container-highest" />
                             <div className="h-4 w-48 rounded-m3-sm bg-surface-container-highest" />
                           </div>
                           <div className="h-3.5 w-4/5 rounded-m3-sm bg-surface-container-highest/80" />
@@ -438,7 +472,7 @@ export function SearchModal({
                       <button
                         type="button"
                         onClick={loadIndex}
-                        className="inline-flex items-center gap-2 rounded-m3-full bg-primary px-4 py-2 text-sm font-semibold text-on-primary shadow-m3-1 transition-transform active:scale-95"
+                        className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-on-primary shadow-m3-1 transition-transform active:scale-95"
                       >
                         <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                         Retry
@@ -460,15 +494,15 @@ export function SearchModal({
                               <motion.button
                                 key={tag.name}
                                 type="button"
-                                whileHover={{ scale: 1.04 }}
-                                whileTap={{ scale: 0.95 }}
-                                transition={getM3Spring('fastSpatial')}
+                                whileHover={reduced ? undefined : { scale: 1.04 }}
+                                whileTap={reduced ? undefined : { scale: 0.95 }}
+                                transition={fastSpatialTransition}
                                 onClick={() => handleTagShortcutClick(tag.name)}
-                                className="inline-flex items-center gap-1.5 rounded-m3-full border border-outline-variant/70 bg-surface-container px-3 py-1.5 text-xs font-medium text-on-surface transition-colors hover:border-primary/40 hover:bg-primary-container hover:text-on-primary-container"
+                                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-outline-variant/70 bg-surface-container px-3 py-1.5 text-xs font-medium text-on-surface transition-colors hover:border-primary/40 hover:bg-primary-container hover:text-on-primary-container"
                               >
                                 <Tag className="h-3 w-3 opacity-75" aria-hidden="true" />
                                 <span>{tag.name}</span>
-                                <span className="rounded-m3-full bg-surface-container-highest/80 px-1.5 py-0.25 text-[10px] font-semibold text-on-surface-variant">
+                                <span className="rounded-full bg-surface-container-highest/80 px-1.5 py-0.25 text-[10px] font-semibold text-on-surface-variant">
                                   {tag.count}
                                 </span>
                               </motion.button>
@@ -514,7 +548,7 @@ export function SearchModal({
                                   aria-current={isActive ? 'true' : undefined}
                                   data-active={isActive ? 'true' : 'false'}
                                   onMouseEnter={() => setActiveIndex(index)}
-                                  onClick={() => setOpen(false)}
+                                  onClick={(event) => handleResultClick(event, doc.url)}
                                   className={cn(
                                     'group flex flex-col gap-1.5 rounded-m3-lg border px-3.5 py-3 transition-colors duration-150',
                                     isActive
@@ -527,7 +561,7 @@ export function SearchModal({
                                       <div className="flex flex-wrap items-center gap-2">
                                         <span
                                           className={cn(
-                                            'inline-flex shrink-0 items-center rounded-m3-full px-2 py-0.5 text-[10px] font-bold tracking-wide',
+                                            'inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-[10px] font-bold tracking-wide',
                                             doc.lang === 'bilingual'
                                               ? 'bg-tertiary-container text-on-tertiary-container'
                                               : 'bg-secondary-container text-on-secondary-container',
@@ -567,7 +601,7 @@ export function SearchModal({
 
                                     <span
                                       className={cn(
-                                        'mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-m3-full transition-colors',
+                                        'mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors',
                                         isActive
                                           ? 'bg-primary text-on-primary'
                                           : 'bg-surface-container-highest text-on-surface-variant',
@@ -588,7 +622,7 @@ export function SearchModal({
                                       {doc.tags.slice(0, 4).map((tag) => (
                                         <span
                                           key={tag}
-                                          className="rounded-m3-full bg-surface-container-highest/75 px-2 py-0.5 font-medium text-on-surface-variant"
+                                          className="rounded-full bg-surface-container-highest/75 px-2 py-0.5 font-medium text-on-surface-variant"
                                         >
                                           #<HighlightedText text={tag} terms={matchedTerms} />
                                         </span>
@@ -609,7 +643,7 @@ export function SearchModal({
                         </ul>
                       ) : hasQuery ? (
                         <div className="flex flex-col items-center gap-3 rounded-m3-lg bg-surface-container/70 px-6 py-10 text-center">
-                          <span className="flex h-12 w-12 items-center justify-center rounded-m3-full bg-secondary-container text-on-secondary-container">
+                          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary-container text-on-secondary-container">
                             <FileText className="h-5 w-5" aria-hidden="true" />
                           </span>
                           <div className="space-y-1">
@@ -627,7 +661,7 @@ export function SearchModal({
                                   key={tag.name}
                                   type="button"
                                   onClick={() => handleTagShortcutClick(tag.name)}
-                                  className="rounded-m3-full bg-secondary-container px-3 py-1 text-xs font-semibold text-on-secondary-container transition-colors hover:bg-primary-container hover:text-on-primary-container"
+                                  className="cursor-pointer rounded-full bg-secondary-container px-3 py-1 text-xs font-semibold text-on-secondary-container transition-colors hover:bg-primary-container hover:text-on-primary-container"
                                 >
                                   #{tag.name}
                                 </button>

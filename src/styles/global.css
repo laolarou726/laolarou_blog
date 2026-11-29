@@ -181,6 +181,159 @@
       scroll-behavior: auto;
     }
   }
+
+  html[data-motion='reduced'] {
+    scroll-behavior: auto;
+  }
+}
+
+/* ==========================================================================
+   Material 3 Expressive CSS `linear()` Spring Easings & View Transitions
+   Computed analytically from M3_SPRINGS (`mass = 1`):
+   - spatial:        k = 380,  zeta = 0.8 (550ms settle, gentle 1.5% bounce)
+   - spatial-fast:   k = 800,  zeta = 0.6 (450ms settle, expressive 9.2% bounce)
+   - effects:        k = 1600, zeta = 1.0 (250ms critically damped settle)
+   ========================================================================== */
+
+:root {
+  --m3-spring-spatial: linear(
+    0,
+    0.0913,
+    0.2802,
+    0.4832,
+    0.6598,
+    0.7958,
+    0.8912,
+    0.9526,
+    0.9883,
+    1.0066,
+    1.014,
+    1.0151,
+    1.0131,
+    1.0101,
+    1.0071,
+    1.0046,
+    1.0027,
+    1.0014,
+    1.0005,
+    1.0001,
+    0.9999,
+    0.9998,
+    1
+  );
+  --m3-spring-spatial-fast: linear(
+    0,
+    0.1124,
+    0.3524,
+    0.611,
+    0.8269,
+    0.9764,
+    1.0603,
+    1.0924,
+    1.0906,
+    1.0713,
+    1.0465,
+    1.024,
+    1.0072,
+    0.9968,
+    0.992,
+    0.9911,
+    0.9924,
+    0.9946,
+    0.9969,
+    0.9987,
+    1,
+    1.0006,
+    1.0008,
+    1.0008,
+    1
+  );
+  --m3-spring-effects: linear(
+    0,
+    0.1302,
+    0.3554,
+    0.5591,
+    0.7127,
+    0.8188,
+    0.8883,
+    0.9323,
+    0.9596,
+    0.9761,
+    0.986,
+    0.9919,
+    0.9953,
+    0.9973,
+    0.9985,
+    0.9991,
+    1
+  );
+}
+
+@keyframes m3-page-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.992);
+  }
+}
+
+@keyframes m3-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes m3-ambient-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes m3-ambient-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+::view-transition-old(m3-page) {
+  animation: 180ms var(--m3-spring-effects) both m3-page-out;
+}
+
+::view-transition-new(m3-page) {
+  animation: 520ms var(--m3-spring-spatial) both m3-page-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(m3-page),
+  ::view-transition-new(m3-page) {
+    animation: none !important;
+  }
+}
+
+html[data-motion='reduced']::view-transition-old(m3-page),
+html[data-motion='reduced']::view-transition-new(m3-page) {
+  animation: none !important;
+}
+
+[data-motion='reduced'] *,
+[data-motion='reduced'] *::before,
+[data-motion='reduced'] *::after {
+  animation-play-state: paused !important;
 }
 
 /* ==========================================================================
@@ -290,7 +443,7 @@ html.dark .astro-code span {
   letter-spacing: 0.01em;
   text-wrap: pretty;
   overflow-wrap: break-word;
-  max-width: 72ch;
+  max-width: none;
 }
 
 .prose-m3 :where(p):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
