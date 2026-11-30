@@ -5,6 +5,7 @@ import GradientAsciiBackground from '@/components/background/GradientAsciiBackgr
 import BackToTop from '@/components/layout/BackToTop.astro';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
+import NavigationProgress from '@/components/motion/NavigationProgress.astro';
 import ReadingProgress from '@/components/motion/ReadingProgress.astro';
 import { SearchModalLauncher } from '@/components/search/SearchModalLauncher';
 import { MOTION_STORAGE_KEY } from '@/components/theme/theme-state';
@@ -167,6 +168,7 @@ const validPalettes = FLUENT_PALETTE_IDS;
       {messages.site.skipToContent}
     </a>
 
+    <NavigationProgress locale={resolvedLocale} />
     {showReadingProgress && <ReadingProgress />}
 
     <!-- Persistent 88px Desktop Fluent 2 Navigation Rail + Mobile Acrylic Sticky Bar -->
@@ -364,8 +366,31 @@ const validPalettes = FLUENT_PALETTE_IDS;
         });
       }
 
+      let activeNavigatingEl: HTMLElement | null = null;
+      let clearTransitionNameTimer = 0;
+
+      function clearNavigatingState() {
+        if (activeNavigatingEl) {
+          delete activeNavigatingEl.dataset.navigating;
+          activeNavigatingEl = null;
+        }
+      }
+
+      function scheduleClearMainTransitionName() {
+        if (clearTransitionNameTimer) {
+          window.clearTimeout(clearTransitionNameTimer);
+        }
+        // Clear view-transition-name only after the 280ms enter animation finishes
+        // so we never mutate it mid-transition.
+        clearTransitionNameTimer = window.setTimeout(() => {
+          clearTransitionNameTimer = 0;
+          setMainTransitionName(document, '');
+        }, 380);
+      }
+
       function runEnhancers() {
-        setMainTransitionName(document, '');
+        clearNavigatingState();
+        scheduleClearMainTransitionName();
         if (document.querySelector('.prose-fluent pre.astro-code')) {
           void import('@/scripts/code-enhance').then((mod) => mod.enhanceCodeBlocks());
         }
@@ -377,13 +402,40 @@ const validPalettes = FLUENT_PALETTE_IDS;
         scheduleAsciiBackground();
       }
 
-      document.addEventListener('astro:before-preparation', () => {
+      document.addEventListener(
+        'click',
+        (event) => {
+          const target = event.target instanceof Element ? event.target.closest('a') : null;
+          if (target instanceof HTMLElement && target.dataset.navigating === 'true') {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        },
+        true,
+      );
+
+      document.addEventListener('astro:before-preparation', (event) => {
+        if (clearTransitionNameTimer) {
+          window.clearTimeout(clearTransitionNameTimer);
+          clearTransitionNameTimer = 0;
+        }
         if (!isMotionReduced()) {
           setMainTransitionName(document, 'fluent-page');
+        }
+        clearNavigatingState();
+        const prepEvent = event as Event & {
+          sourceElement?: Element;
+          signal?: AbortSignal;
+        };
+        if (prepEvent.sourceElement instanceof HTMLElement) {
+          activeNavigatingEl = prepEvent.sourceElement;
+          activeNavigatingEl.dataset.navigating = 'true';
+          prepEvent.signal?.addEventListener('abort', clearNavigatingState, { once: true });
         }
       });
 
       document.addEventListener('astro:before-swap', (event) => {
+        clearNavigatingState();
         if (!isMotionReduced() && 'newDocument' in event && event.newDocument instanceof Document) {
           setMainTransitionName(event.newDocument, 'fluent-page');
         }

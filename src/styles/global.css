@@ -648,6 +648,8 @@
   /* Zero-JS radiant dome backdrop painted at 0ms from CSS custom property */
   .fluent-ascii-backdrop {
     background-image: var(--fluent-ascii-backdrop);
+    contain: layout style paint;
+    transform: translateZ(0);
   }
 
   /* Pure-CSS GPU-composited card hover/tap lift (replaces motion/react whileHover/whileTap) */
@@ -844,32 +846,113 @@
 }
 
 /* ==========================================================================
-   Fluent Design 2 View Transitions (Calm Decelerate/Accelerate Physics)
+   Fluent Design 2 Navigation Progress, Loading Hint & View Transitions
    ========================================================================== */
+
+@keyframes fluent-nav-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes fluent-nav-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Persistent top progress bar & frosted loading hint pill */
+[data-fluent-nav-progress][data-state='loading'] .fluent-nav-track,
+[data-fluent-nav-progress][data-state='finishing'] .fluent-nav-track {
+  opacity: 1;
+}
+
+.fluent-nav-bar {
+  position: relative;
+  transition: transform 220ms var(--fluent-curve-decelerate-max);
+  will-change: transform;
+}
+
+.fluent-nav-shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 0.55) 50%, transparent 100%);
+  animation: fluent-nav-shimmer 1.1s var(--fluent-curve-easy-ease) infinite;
+}
+
+.fluent-nav-pill {
+  opacity: 0;
+  transform: translate3d(0, -10px, 0) scale(0.95);
+  transition:
+    opacity 160ms var(--fluent-curve-decelerate-max),
+    transform 200ms var(--fluent-curve-decelerate-max);
+  will-change: opacity, transform;
+}
+
+[data-fluent-nav-progress][data-pill-visible='true'] .fluent-nav-pill {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.fluent-nav-spinner {
+  animation: fluent-nav-spin 720ms linear infinite;
+}
+
+/* Subtle immediate visual cue on the outgoing canvas while fetching next page */
+#main-content {
+  transition: opacity 160ms var(--fluent-curve-easy-ease);
+}
+
+html[data-nav-loading='true'] #main-content {
+  opacity: 0.72;
+}
 
 @keyframes fluent-page-out {
   from {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
   to {
     opacity: 0;
-    transform: translateY(-4px);
+    transform: translate3d(0, -10px, 0) scale(0.992);
   }
 }
 
 @keyframes fluent-page-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translate3d(0, 16px, 0) scale(0.994);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
-/* Keep persistent Gradient ASCII canvas, Navigation Rail & Mobile Header live without ghosting */
+@keyframes fluent-page-back-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.994);
+  }
+}
+
+@keyframes fluent-page-back-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Keep persistent Gradient ASCII canvas, Navigation Rail, Mobile Header & Progress Bar live */
 ::view-transition-group(fluent-ascii-bg) {
   animation: none;
 }
@@ -898,6 +981,19 @@
   animation: none;
 }
 
+::view-transition-group(fluent-nav-progress) {
+  animation: none;
+  z-index: 200;
+}
+
+::view-transition-old(fluent-nav-progress) {
+  display: none;
+}
+
+::view-transition-new(fluent-nav-progress) {
+  animation: none;
+}
+
 /* Disable redundant root crossfade so only the page canvas transitions cleanly */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -905,17 +1001,36 @@
 }
 
 ::view-transition-old(fluent-page) {
-  animation: 120ms var(--fluent-curve-accelerate-mid) both fluent-page-out;
+  animation: 150ms var(--fluent-curve-accelerate-mid) both fluent-page-out;
 }
 
 ::view-transition-new(fluent-page) {
-  animation: 220ms var(--fluent-curve-decelerate-max) 20ms both fluent-page-in;
+  animation: 280ms var(--fluent-curve-decelerate-max) 35ms both fluent-page-in;
+}
+
+html[data-astro-transition='back']::view-transition-old(fluent-page) {
+  animation: 150ms var(--fluent-curve-accelerate-mid) both fluent-page-back-out;
+}
+
+html[data-astro-transition='back']::view-transition-new(fluent-page) {
+  animation: 280ms var(--fluent-curve-decelerate-max) 35ms both fluent-page-back-in;
 }
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(fluent-page),
   ::view-transition-new(fluent-page) {
     animation: none !important;
+  }
+
+  .fluent-nav-shimmer,
+  .fluent-nav-spinner {
+    animation: none !important;
+  }
+
+  .fluent-nav-bar,
+  .fluent-nav-pill,
+  #main-content {
+    transition: none !important;
   }
 }
 

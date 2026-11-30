@@ -1,5 +1,3 @@
-import { render } from 'astro:content';
-
 import type { PostCardItem } from '@/components/blog/types';
 import {
   DEFAULT_LOCALE,
@@ -10,6 +8,52 @@ import {
   type Locale,
 } from '@/i18n';
 import type { BlogPost } from '@/lib/posts';
+
+const LATIN_WPM = 220;
+const CJK_CPM = 380;
+const CJK_CHAR_REGEX =
+  /[\u3040-\u309F\u30A0-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF]/g;
+const LATIN_WORD_REGEX = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
+
+/**
+ * Computes CJK + Latin aware reading time directly from raw Markdown/MDX body
+ * (matching `src/plugins/remark-reading-time.mjs`) without invoking the full
+ * Shiki/KaTeX/MDX `render(post)` pipeline on listing pages.
+ */
+function computeBodyReadingMeta(body: string | undefined, locale: Locale): PostRenderMeta {
+  if (!body) {
+    return { readingTime: formatReadingTime(1, locale), readingTimeMinutes: 1 };
+  }
+
+  const cleaned = body
+    .replace(/^---[\s\S]*?---\s*/m, '')
+    .replace(/```mermaid[\s\S]*?```/gi, ' ')
+    .replace(/```[^\n]*\n?/g, ' ')
+    .replace(/~~~[^\n]*\n?/g, ' ')
+    .replace(/^\s*import\s+[\s\S]*?from\s+['"][^'"]+['"];?\s*$/gm, ' ')
+    .replace(/^\s*import\s+['"][^'"]+['"];?\s*$/gm, ' ')
+    .replace(/^\s*export\s+(?:default|const|let|var|function|type|interface)\b.*$/gm, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<[A-Za-z][^>]*\/>/g, ' ')
+    .replace(/<\/?[A-Za-z][^>]*>/g, ' ')
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, ' $1 ')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, ' $1 ');
+
+  const cjkMatches = cleaned.match(CJK_CHAR_REGEX);
+  const cjkCount = cjkMatches ? cjkMatches.length : 0;
+  const nonCjkText = cleaned.replace(CJK_CHAR_REGEX, ' ');
+  const latinMatches = nonCjkText.match(LATIN_WORD_REGEX);
+  const latinCount = latinMatches ? latinMatches.length : 0;
+
+  const wordCount = cjkCount + latinCount;
+  const readingTimeMinutes = Math.max(1, Math.ceil(cjkCount / CJK_CPM + latinCount / LATIN_WPM));
+
+  return {
+    readingTime: formatReadingTime(readingTimeMinutes, locale),
+    readingTimeMinutes,
+    ...(wordCount > 0 ? { wordCount } : {}),
+  };
+}
 
 export interface PostRenderMeta {
   readingTime: string;
@@ -44,17 +88,13 @@ export function extractFrontmatterMeta(
     : { readingTime, readingTimeMinutes };
 }
 
-export async function toPostCardItem(
+export function toPostCardItem(
   post: BlogPost,
   locale: Locale = DEFAULT_LOCALE,
 ): Promise<PostCardItem> {
-  const { remarkPluginFrontmatter } = await render(post);
-  const { readingTime, readingTimeMinutes } = extractFrontmatterMeta(
-    remarkPluginFrontmatter,
-    locale,
-  );
+  const { readingTime, readingTimeMinutes } = computeBodyReadingMeta(post.body, locale);
 
-  return {
+  return Promise.resolve({
     id: post.id,
     slug: post.id,
     url: localizePath(`/posts/${post.id}`, locale),
@@ -68,7 +108,7 @@ export async function toPostCardItem(
     featured: post.data.featured,
     readingTime,
     readingTimeMinutes,
-  };
+  });
 }
 
 export async function toPostCardItems(

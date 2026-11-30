@@ -1,0 +1,261 @@
+---
+import { getLocaleFromPath, getMessages, type Locale } from '@/i18n';
+
+export interface Props {
+  locale?: Locale;
+}
+
+const resolvedLocale = Astro.props.locale ?? getLocaleFromPath(Astro.url.pathname);
+const messages = getMessages(resolvedLocale);
+const enLoading = getMessages('en').common.loading;
+const zhLoading = getMessages('zh').common.loading;
+---
+
+<div
+  id="fluent-nav-progress"
+  data-fluent-nav-progress
+  data-state="idle"
+  data-pill-visible="false"
+  data-label-en={enLoading}
+  data-label-zh={zhLoading}
+  transition:persist="fluent-nav-progress"
+  style="view-transition-name: fluent-nav-progress;"
+  class="pointer-events-none fixed inset-x-0 top-0 z-[60] select-none lg:left-[88px]"
+>
+  <!-- Top Fluent 2 Brand Progress Track -->
+  <div
+    aria-hidden="true"
+    class="fluent-nav-track relative h-[3px] w-full overflow-hidden bg-fluent-brand-bg/10 opacity-0 transition-opacity duration-200 ease-fluent-easy-ease"
+  >
+    <div
+      data-nav-progress-bar
+      class="fluent-nav-bar h-full w-full origin-left bg-linear-to-r from-fluent-brand-bg via-fluent-compound-brand to-fluent-brand-fg-1 shadow-[0_0_12px_var(--fluent-compound-brand)]"
+      style="transform: scaleX(0);"
+    >
+      <span class="fluent-nav-shimmer absolute inset-0 block"></span>
+    </div>
+  </div>
+
+  <!-- Floating Frosted Acrylic Loading Hint Pill -->
+  <div class="flex justify-center px-4 pt-[64px] lg:pt-4">
+    <div
+      data-nav-loading-pill
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      class="fluent-acrylic-thick fluent-nav-pill inline-flex items-center gap-2 rounded-fluent-circular px-3.5 py-1.5 text-xs font-medium text-fluent-fg-1 shadow-fluent-16"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        class="fluent-nav-spinner h-3.5 w-3.5 shrink-0 text-fluent-brand-fg-1"
+      >
+        <circle
+          cx="12"
+          cy="12"
+          r="9"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-opacity="0.22"
+        />
+        <path
+          d="M21 12a9 9 0 0 0-9-9"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        />
+      </svg>
+      <span data-nav-loading-label>{messages.common.loading}</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const win = window as Window & { fluentNavProgressBound?: boolean };
+    if (win.fluentNavProgressBound) return;
+    win.fluentNavProgressBound = true;
+
+    let progress = 0;
+    let trickleTimer = 0;
+    let pillTimer = 0;
+    let finishTimer = 0;
+    let failsafeTimer = 0;
+    let activeNavigationId = 0;
+
+    function getElements() {
+      const root = document.getElementById('fluent-nav-progress');
+      if (!(root instanceof HTMLElement)) return null;
+      const bar = root.querySelector<HTMLElement>('[data-nav-progress-bar]');
+      const label = root.querySelector<HTMLElement>('[data-nav-loading-label]');
+      return { root, bar, label };
+    }
+
+    function clearTimers() {
+      if (trickleTimer) {
+        window.clearInterval(trickleTimer);
+        trickleTimer = 0;
+      }
+      if (pillTimer) {
+        window.clearTimeout(pillTimer);
+        pillTimer = 0;
+      }
+      if (finishTimer) {
+        window.clearTimeout(finishTimer);
+        finishTimer = 0;
+      }
+      if (failsafeTimer) {
+        window.clearTimeout(failsafeTimer);
+        failsafeTimer = 0;
+      }
+    }
+
+    function setBarProgress(value: number, immediate = false) {
+      const els = getElements();
+      if (!els?.bar) return;
+      progress = Math.max(0, Math.min(1, value));
+      if (immediate) {
+        els.bar.style.transition = 'none';
+        els.bar.style.transform = `scaleX(${progress})`;
+        // Flush so subsequent transition animates smoothly from this scale
+        void els.bar.offsetWidth;
+        els.bar.style.transition = '';
+      } else {
+        els.bar.style.transform = `scaleX(${progress})`;
+      }
+    }
+
+    function resolveLoadingLabel(root: HTMLElement, targetPathname?: string): string {
+      const pathname = targetPathname ?? window.location.pathname;
+      const isZh = pathname === '/zh' || pathname.startsWith('/zh/');
+      return isZh
+        ? (root.dataset.labelZh ?? '加载中…')
+        : (root.dataset.labelEn ?? 'Loading…');
+    }
+
+    function resetImmediate() {
+      clearTimers();
+      delete document.documentElement.dataset.navLoading;
+      const els = getElements();
+      if (!els) return;
+      els.root.dataset.state = 'idle';
+      els.root.dataset.pillVisible = 'false';
+      setBarProgress(0, true);
+    }
+
+    function startNavigation(targetPathname?: string, signal?: AbortSignal) {
+      const navId = ++activeNavigationId;
+      clearTimers();
+
+      const els = getElements();
+      if (!els) return;
+
+      if (els.label) {
+        els.label.textContent = resolveLoadingLabel(els.root, targetPathname);
+      }
+
+      document.documentElement.dataset.navLoading = 'true';
+      els.root.dataset.state = 'loading';
+      els.root.dataset.pillVisible = 'false';
+
+      // Start from a crisp initial sweep so user sees 0ms response
+      setBarProgress(0.08, true);
+      window.requestAnimationFrame(() => {
+        if (navId !== activeNavigationId) return;
+        setBarProgress(0.32);
+      });
+
+      // Trickle smoothly toward 86% while fetching
+      trickleTimer = window.setInterval(() => {
+        if (navId !== activeNavigationId) return;
+        const remaining = 0.88 - progress;
+        if (remaining <= 0.01) return;
+        const step = Math.max(0.015, remaining * 0.18);
+        setBarProgress(Math.min(0.88, progress + step));
+      }, 140);
+
+      // Show frosted loading hint pill quickly (40ms avoids flicker on instant cache hits)
+      pillTimer = window.setTimeout(() => {
+        if (navId !== activeNavigationId) return;
+        const current = getElements();
+        if (current && current.root.dataset.state === 'loading') {
+          current.root.dataset.pillVisible = 'true';
+        }
+      }, 40);
+
+      // Safety failsafe in case a transition never resolves
+      failsafeTimer = window.setTimeout(() => {
+        if (navId === activeNavigationId) {
+          resetImmediate();
+        }
+      }, 12000);
+
+      signal?.addEventListener(
+        'abort',
+        () => {
+          if (navId === activeNavigationId) {
+            resetImmediate();
+          }
+        },
+        { once: true },
+      );
+    }
+
+    function advanceNavigation(target: number) {
+      const els = getElements();
+      if (!els || els.root.dataset.state !== 'loading') return;
+      if (target > progress) {
+        setBarProgress(target);
+      }
+    }
+
+    function completeNavigation() {
+      const navId = activeNavigationId;
+      clearTimers();
+      delete document.documentElement.dataset.navLoading;
+
+      const els = getElements();
+      if (!els) return;
+
+      if (els.root.dataset.state === 'idle') return;
+
+      els.root.dataset.pillVisible = 'false';
+      els.root.dataset.state = 'finishing';
+      setBarProgress(1);
+
+      finishTimer = window.setTimeout(() => {
+        if (navId !== activeNavigationId) return;
+        const current = getElements();
+        if (!current) return;
+        current.root.dataset.state = 'idle';
+        finishTimer = window.setTimeout(() => {
+          if (navId !== activeNavigationId) return;
+          setBarProgress(0, true);
+        }, 220);
+      }, 150);
+    }
+
+    document.addEventListener('astro:before-preparation', (event) => {
+      const prep = event as Event & { to?: URL; signal?: AbortSignal };
+      startNavigation(prep.to?.pathname, prep.signal);
+    });
+
+    document.addEventListener('astro:after-preparation', () => {
+      advanceNavigation(0.92);
+    });
+
+    document.addEventListener('astro:before-swap', () => {
+      advanceNavigation(0.96);
+    });
+
+    document.addEventListener('astro:page-load', () => {
+      completeNavigation();
+    });
+
+    // Also handle full-page MPA navigations (e.g. RSS or non-router links)
+    window.addEventListener('pageshow', () => {
+      resetImmediate();
+    });
+  })();
+</script>

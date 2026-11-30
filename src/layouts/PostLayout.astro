@@ -69,7 +69,8 @@ const soloDirection = prevPost && !nextPost ? 'prev' : 'next';
       <a
         href={localizePath('/posts', resolvedLocale)}
         data-fluent-reveal
-        class="fluent-acrylic-thin fluent-reveal fluent-focus-ring inline-flex items-center gap-2 rounded-fluent-lg px-3 py-1.5 text-xs font-medium text-fluent-fg-2 transition-colors duration-150 hover:text-fluent-fg-1"
+        data-astro-prefetch="load"
+        class="fluent-acrylic-thin fluent-reveal fluent-focus-ring group inline-flex cursor-pointer items-center gap-2 rounded-fluent-lg px-3 py-1.5 text-xs font-medium text-fluent-fg-2 transition-[color,background-color,transform,opacity] duration-150 ease-fluent-easy-ease hover:text-fluent-fg-1 active:scale-[0.97] active:opacity-80 data-[navigating=true]:opacity-75"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -81,6 +82,7 @@ const soloDirection = prevPost && !nextPost ? 'prev' : 'next';
           stroke-width="2"
           stroke-linecap="round"
           stroke-linejoin="round"
+          class="transition-transform duration-150 ease-fluent-easy-ease group-hover:-translate-x-0.5 motion-reduce:transition-none"
           aria-hidden="true"
         >
           <path d="m12 19-7-7 7-7"></path>

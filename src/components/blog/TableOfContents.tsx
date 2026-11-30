@@ -207,7 +207,7 @@ export function TableOfContents({
         behavior: reduced ? 'auto' : 'smooth',
         block: 'start',
       });
-      window.history.replaceState(null, '', `#${slug}`);
+      window.history.replaceState(window.history.state, '', `#${slug}`);
 
       if (closeMobile) {
         setMobileOpen(false);
