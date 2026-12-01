@@ -24,6 +24,8 @@
   --color-lab-ink-3: var(--lab-ink-3);
   --color-lab-ink-4: var(--lab-ink-4);
   --color-lab-rule: var(--lab-rule);
+  --color-lab-rule-subtle: var(--lab-rule-subtle);
+  --color-lab-rule-control: var(--lab-rule-control);
   --color-lab-rule-strong: var(--lab-rule-strong);
   --color-lab-band-dark: var(--lab-band-dark);
   --color-lab-band-dark-surface: var(--lab-band-dark-surface);
@@ -193,17 +195,18 @@
     color: var(--lab-ink);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    scrollbar-color: var(--lab-ink-4) transparent;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    scrollbar-width: thin;
-    scrollbar-color: var(--lab-rule) transparent;
   }
 
   body {
     background-color: var(--lab-canvas);
     color: var(--lab-ink);
     font-family: var(--font-sans);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     min-height: 100dvh;
     overflow-x: clip;
   }
@@ -214,7 +217,18 @@
   h4 {
     font-family: var(--font-display);
     font-optical-sizing: auto;
+    font-kerning: normal;
+    font-feature-settings:
+      'kern' 1,
+      'liga' 1;
     text-wrap: balance;
+  }
+
+  html[data-locale='zh'] h1,
+  html[data-locale='zh'] h2,
+  html[data-locale='zh'] h3,
+  html[data-locale='zh'] h4 {
+    letter-spacing: -0.005em;
   }
 
   ::selection {
@@ -226,26 +240,6 @@
     outline: 2px solid var(--lab-accent);
     outline-offset: 2px;
     border-radius: 4px;
-  }
-
-  ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background-color: var(--lab-rule);
-    border: 2px solid transparent;
-    border-radius: 9999px;
-    background-clip: content-box;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background-color: var(--lab-ink-3);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -275,6 +269,32 @@
   .flex-wrap-balanced {
     flex-wrap: wrap;
     flex-wrap: balance;
+  }
+
+  /* Reserve scrollbar space on nested scrollable regions */
+  .scrollbar-stable {
+    scrollbar-gutter: stable;
+  }
+
+  /* Preserve literal swatch colors in Forced Colors Mode where color IS information */
+  .preserve-swatch-color {
+    forced-color-adjust: none;
+  }
+
+  /* Press Editorial Section Rule with subtle accent lead mark */
+  .editorial-section-rule {
+    position: relative;
+    border-top: 1px solid var(--lab-rule);
+  }
+
+  .editorial-section-rule::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 2.75rem;
+    height: 2px;
+    background-color: var(--lab-accent);
   }
 
   /* Flat matte surface compatibility aliases (zero glassmorphism / zero blur) */
@@ -547,4 +567,63 @@ html[data-motion='reduced'] .fluent-animate-popover,
 html[data-motion='reduced'] .fluent-animate-fade,
 html[data-motion='reduced'] .fluent-animate-dialog {
   animation: none !important;
+}
+
+/* ==========================================================================
+   Forced Colors Mode & Monograph Print Stylesheet
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  :focus-visible,
+  .lab-focus-ring:focus-visible,
+  .fluent-focus-ring:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .editorial-section-rule::before {
+    background-color: CanvasText;
+  }
+
+  header [aria-current='page']::after {
+    background-color: Highlight;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  [data-print-hide],
+  #fluent-back-to-top,
+  #fluent-nav-progress,
+  [data-fluent-reading-progress] {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 11pt;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: underline !important;
+  }
+
+  pre,
+  blockquote,
+  table,
+  figure,
+  .mermaid-diagram,
+  .md-callout,
+  .fluent-callout {
+    break-inside: avoid;
+  }
 }

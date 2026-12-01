@@ -228,8 +228,11 @@ const validPalettes = FLUENT_PALETTE_IDS;
       function runEnhancers() {
         clearNavigatingState();
         scheduleClearMainTransitionName();
-        if (document.querySelector('.prose-fluent pre.astro-code')) {
-          void import('@/scripts/code-enhance').then((mod) => mod.enhanceCodeBlocks());
+        if (document.querySelector('.prose-fluent pre.astro-code, .prose-fluent table')) {
+          void import('@/scripts/code-enhance').then((mod) => {
+            mod.enhanceCodeBlocks();
+            mod.enhanceProseTables();
+          });
         }
         if (document.querySelector('.mermaid-diagram[data-mermaid]')) {
           void import('@/scripts/mermaid-client').then((mod) => mod.initMermaidDiagrams());

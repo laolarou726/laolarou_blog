@@ -1,7 +1,7 @@
 ---
 import { getMessages, localizePath, type Locale } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getPublishedPosts } from '@/lib/posts';
+import { getAllTags, getPublishedPosts } from '@/lib/posts';
 import { siteConfig } from '@/theme/theme.config';
 
 interface Props {
@@ -12,28 +12,33 @@ const { locale } = Astro.props;
 const t = getMessages(locale);
 
 const posts = await getPublishedPosts();
+const allTags = getAllTags(posts);
 ---
 
 <BaseLayout title={t.about.title} description={t.about.metaDescription} locale={locale}>
   <!-- 12-Column Editorial Split Header -->
-  <header class="mx-auto max-w-[1160px] border-b border-lab-rule px-5 pt-14 pb-12 sm:px-8 lg:px-10">
-    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+  <header class="mx-auto max-w-[1160px] px-5 pt-12 pb-12 sm:px-8 sm:pt-14 lg:px-10">
+    <div
+      class="relative grid grid-cols-1 gap-10 border-b border-lab-rule pb-12 after:absolute after:bottom-[-1px] after:left-0 after:h-[2px] after:w-11 after:bg-lab-accent lg:grid-cols-12 lg:items-start"
+    >
       <div class="lg:col-span-8 lg:pr-6">
-        <p class="font-mono text-xs font-medium tracking-wider text-lab-ink-3 uppercase">
+        <p class="font-mono text-[11px] font-medium tracking-[0.09em] text-lab-ink-3 uppercase">
           {siteConfig.author.handle}
         </p>
 
         <h1
-          class="mt-3 font-serif text-[clamp(2.15rem,1.45rem+2.2vw,3.35rem)] leading-[1.08] font-medium tracking-[-0.025em] text-lab-ink"
+          class="mt-3 font-serif text-[clamp(2.2rem,1.45rem+2.3vw,3.45rem)] leading-[1.06] font-normal tracking-[-0.025em] text-lab-ink"
         >
           {t.about.heading}
         </h1>
 
-        <p class="mt-4 max-w-[54ch] text-lg leading-snug font-medium text-lab-ink sm:text-xl">
+        <p
+          class="mt-4 max-w-[46ch] font-serif text-xl leading-[1.45] font-normal text-lab-ink sm:text-[1.35rem]"
+        >
           {t.about.subtitle}
         </p>
 
-        <p class="mt-3 max-w-[58ch] text-sm leading-relaxed text-lab-ink-2 sm:text-base">
+        <p class="mt-4 max-w-[58ch] text-sm leading-[1.78] text-lab-ink-2 sm:text-[0.96875rem]">
           {t.about.bio}
         </p>
 
@@ -44,34 +49,45 @@ const posts = await getPublishedPosts();
                 href={siteConfig.author.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="lab-focus-ring inline-flex min-h-10 items-center gap-2 rounded-lg bg-lab-ink px-5 py-2.5 text-sm font-medium text-lab-canvas transition-opacity duration-150 hover:opacity-90"
+                class="lab-focus-ring group inline-flex min-h-10 items-center gap-2 rounded-lg bg-lab-ink px-5 py-2.5 text-sm font-medium text-lab-canvas transition-opacity duration-150 hover:opacity-90"
               >
                 <span>{t.about.github}</span>
-                <span aria-hidden="true">↗</span>
+                <span
+                  aria-hidden="true"
+                  class="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                >
+                  ↗
+                </span>
               </a>
             )
           }
 
           <a
             href={localizePath('/posts', locale)}
-            class="lab-focus-ring inline-flex min-h-10 items-center text-sm font-medium text-lab-ink-2 transition-colors duration-150 hover:text-lab-ink"
+            class="lab-focus-ring inline-flex min-h-10 items-center text-sm font-medium text-lab-ink-2 transition-colors duration-150 hover:text-lab-accent-ink"
           >
             {t.about.browsePosts} ({posts.length})
           </a>
 
           <a
             href="/rss.xml"
-            class="lab-focus-ring inline-flex min-h-10 items-center text-sm font-medium text-lab-ink-2 transition-colors duration-150 hover:text-lab-ink"
+            class="lab-focus-ring group inline-flex min-h-10 items-center gap-1 text-sm font-medium text-lab-ink-2 transition-colors duration-150 hover:text-lab-accent-ink"
           >
-            {t.about.rssFeed} →
+            <span>{t.about.rssFeed}</span>
+            <span
+              aria-hidden="true"
+              class="transition-transform duration-150 group-hover:translate-x-0.5"
+            >
+              →
+            </span>
           </a>
         </div>
       </div>
 
       {/* Right: Warm Oat Specification Block */}
       <div class="lg:col-span-4">
-        <div class="rounded-2xl bg-lab-surface p-7 sm:p-8">
-          <p class="font-mono text-xs font-medium tracking-wider text-lab-ink-3 uppercase">
+        <div class="rounded-2xl border border-lab-rule bg-lab-surface p-7 sm:p-8">
+          <p class="font-mono text-[11px] font-medium tracking-[0.09em] text-lab-ink-3 uppercase">
             {locale === 'zh' ? '站点信息' : 'COLOPHON INDEX'}
           </p>
           <dl class="mt-4 divide-y divide-lab-rule text-xs">
@@ -86,6 +102,12 @@ const posts = await getPublishedPosts();
                 {locale === 'zh' ? '文章' : 'Articles'}
               </dt>
               <dd class="font-mono font-medium text-lab-ink tabular-nums">{posts.length}</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-3">
+              <dt class="font-mono text-lab-ink-3 uppercase">
+                {locale === 'zh' ? '主题' : 'Topics'}
+              </dt>
+              <dd class="font-mono font-medium text-lab-ink tabular-nums">{allTags.length}</dd>
             </div>
             <div class="flex items-baseline justify-between gap-4 py-3">
               <dt class="font-mono text-lab-ink-3 uppercase">
@@ -108,44 +130,58 @@ const posts = await getPublishedPosts();
   </header>
 
   <!-- Two-Column Hairline-Divided Editorial Notes -->
-  <div class="mx-auto max-w-[1160px] px-5 pb-16 sm:px-8 lg:px-10">
-    <div class="grid grid-cols-1 divide-y divide-lab-rule py-12 md:grid-cols-2 md:divide-x md:divide-y-0">
+  <div class="mx-auto max-w-[1160px] px-5 pb-16 sm:px-8 sm:pb-20 lg:px-10">
+    <div
+      class="grid grid-cols-1 divide-y divide-lab-rule py-2 md:grid-cols-2 md:divide-x md:divide-y-0"
+    >
       <section aria-labelledby="writing-heading" class="pb-8 md:pr-10 md:pb-0">
-        <p class="font-mono text-xs text-lab-ink-4">01</p>
+        <p class="font-mono text-xs text-lab-accent-ink tabular-nums">01</p>
         <h2
           id="writing-heading"
-          class="mt-2 font-serif text-2xl font-medium tracking-tight text-lab-ink"
+          class="mt-2 font-serif text-2xl font-normal tracking-tight text-lab-ink"
         >
           {t.about.writingHeading}
         </h2>
-        <p class="mt-3 max-w-[56ch] text-sm leading-relaxed text-lab-ink-2 sm:text-base">
+        <p class="mt-3 max-w-[54ch] text-sm leading-[1.78] text-lab-ink-2 sm:text-[0.96875rem]">
           {t.about.writingBody}
         </p>
         <div class="mt-5 flex flex-wrap items-center gap-5 text-sm font-medium text-lab-ink-2">
           <a
             href={localizePath('/archive', locale)}
-            class="lab-focus-ring transition-colors duration-150 hover:text-lab-accent-ink"
+            class="lab-focus-ring group inline-flex items-center gap-1 transition-colors duration-150 hover:text-lab-accent-ink"
           >
-            {t.nav.archive} →
+            <span>{t.nav.archive}</span>
+            <span
+              aria-hidden="true"
+              class="transition-transform duration-150 group-hover:translate-x-0.5"
+            >
+              →
+            </span>
           </a>
           <a
             href={localizePath('/tags', locale)}
-            class="lab-focus-ring transition-colors duration-150 hover:text-lab-accent-ink"
+            class="lab-focus-ring group inline-flex items-center gap-1 transition-colors duration-150 hover:text-lab-accent-ink"
           >
-            {t.nav.tags} →
+            <span>{t.nav.tags}</span>
+            <span
+              aria-hidden="true"
+              class="transition-transform duration-150 group-hover:translate-x-0.5"
+            >
+              →
+            </span>
           </a>
         </div>
       </section>
 
       <section aria-labelledby="colophon-heading" class="pt-8 md:pt-0 md:pl-10">
-        <p class="font-mono text-xs text-lab-ink-4">02</p>
+        <p class="font-mono text-xs text-lab-accent-ink tabular-nums">02</p>
         <h2
           id="colophon-heading"
-          class="mt-2 font-serif text-2xl font-medium tracking-tight text-lab-ink"
+          class="mt-2 font-serif text-2xl font-normal tracking-tight text-lab-ink"
         >
           {t.about.colophonHeading}
         </h2>
-        <p class="mt-3 max-w-[56ch] text-sm leading-relaxed text-lab-ink-2 sm:text-base">
+        <p class="mt-3 max-w-[54ch] text-sm leading-[1.78] text-lab-ink-2 sm:text-[0.96875rem]">
           {t.about.colophonBody}
         </p>
       </section>

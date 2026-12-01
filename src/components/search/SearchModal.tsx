@@ -407,7 +407,7 @@ export function SearchModal({
               inputRef.current?.focus();
             }}
             className={cn(
-              'fixed inset-x-0 top-[6vh] z-50 mx-auto flex max-h-[84vh] w-[calc(100%-1.5rem)] max-w-2xl flex-col overflow-hidden rounded-2xl border border-lab-rule bg-lab-canvas text-lab-ink shadow-fluent-28 outline-none sm:top-[10vh]',
+              'fixed inset-x-0 top-[6vh] z-50 mx-auto flex max-h-[84vh] w-[calc(100%-1.5rem)] max-w-2xl flex-col overflow-hidden rounded-2xl border border-lab-rule-control bg-lab-canvas text-lab-ink shadow-fluent-28 outline-none sm:top-[10vh]',
               !reduced &&
                 'fluent-animate-dialog animate-[fluent-dialog-in_180ms_var(--fluent-curve-decelerate-max)_both]',
             )}
@@ -416,7 +416,7 @@ export function SearchModal({
             <Dialog.Description className="sr-only">{t.search.emptyInitial}</Dialog.Description>
 
             {/* Top Search Input Bar */}
-            <div className="relative flex items-center gap-3 border-b border-lab-rule bg-lab-canvas px-4 py-3 after:pointer-events-none after:absolute after:right-0 after:-bottom-px after:left-0 after:h-[2px] after:scale-x-0 after:bg-lab-accent after:transition-transform after:duration-200 focus-within:after:scale-x-100 sm:px-5">
+            <div className="relative flex items-center gap-3 border-b border-lab-rule bg-lab-canvas px-4 py-3.5 after:pointer-events-none after:absolute after:right-0 after:-bottom-px after:left-0 after:h-[2px] after:scale-x-0 after:bg-lab-accent after:transition-transform after:duration-200 focus-within:after:scale-x-100 sm:px-5">
               {status === 'loading' ? (
                 <Loader2
                   className="size-4 shrink-0 animate-spin text-lab-accent"
@@ -436,7 +436,7 @@ export function SearchModal({
                 aria-label={t.search.inputLabel}
                 autoComplete="off"
                 spellCheck={false}
-                className="w-full bg-transparent text-base font-medium text-lab-ink placeholder:text-lab-ink-4 focus:outline-none focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
+                className="w-full bg-transparent text-[0.95rem] font-normal text-lab-ink placeholder:text-lab-ink-4 focus:outline-none focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
               />
 
               {hasQuery ? (
@@ -457,7 +457,7 @@ export function SearchModal({
                 <button
                   type="button"
                   aria-label={t.common.close}
-                  className="lab-focus-ring hidden min-h-7 shrink-0 cursor-pointer items-center rounded-md px-2 font-mono text-xs font-medium text-lab-ink-3 transition-colors duration-150 hover:bg-lab-surface hover:text-lab-ink sm:inline-flex"
+                  className="lab-focus-ring hidden min-h-7 shrink-0 cursor-pointer items-center rounded-md border border-lab-rule bg-lab-surface px-2 font-mono text-[11px] font-medium text-lab-ink-3 transition-colors duration-150 hover:border-lab-rule-control hover:text-lab-ink sm:inline-flex"
                 >
                   ESC
                 </button>
@@ -465,7 +465,7 @@ export function SearchModal({
             </div>
 
             {/* Scrollable Results & Popular Topics */}
-            <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5">
+            <div className="scrollbar-stable flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5">
               {status === 'loading' && documents.length === 0 ? (
                 <div className="space-y-3 py-2" aria-live="polite" aria-label={t.search.loading}>
                   {[0, 1, 2].map((skeletonIdx) => (
@@ -484,7 +484,7 @@ export function SearchModal({
                 >
                   <AlertCircle className="size-5 text-fluent-danger-accent" aria-hidden="true" />
                   <div className="space-y-1">
-                    <p className="font-display text-base font-bold">{t.search.error}</p>
+                    <p className="font-serif text-base font-medium">{t.search.error}</p>
                     {errorMessage ? <p className="text-sm opacity-90">{errorMessage}</p> : null}
                   </div>
                   <button
@@ -562,14 +562,14 @@ export function SearchModal({
                               onMouseEnter={() => setActiveIndex(index)}
                               onClick={(event) => handleResultClick(event, localizedUrl)}
                               className={cn(
-                                'lab-focus-ring group relative flex flex-col gap-1.5 px-3 py-3 transition-colors duration-150',
-                                isActive ? 'bg-lab-surface' : 'hover:bg-lab-surface',
+                                'lab-focus-ring group relative flex flex-col gap-1.5 rounded-lg px-3.5 py-3 transition-colors duration-150',
+                                isActive ? 'bg-lab-surface' : 'hover:bg-lab-surface/75',
                               )}
                             >
                               {isActive && (
                                 <span
                                   aria-hidden="true"
-                                  className="absolute top-2 bottom-2 left-0 w-[3px] bg-lab-accent"
+                                  className="absolute top-2.5 bottom-2.5 left-0 w-[2.5px] rounded-full bg-lab-accent"
                                 />
                               )}
 
@@ -639,7 +639,7 @@ export function SearchModal({
                     <div className="flex flex-col items-center gap-3 px-6 py-10 text-center">
                       <FileText className="size-5 text-lab-ink-3" aria-hidden="true" />
                       <div className="space-y-1">
-                        <p className="font-display text-base font-bold text-lab-ink">
+                        <p className="font-serif text-base font-medium text-lab-ink">
                           {interpolate(t.search.noResults, { query: trimmedQuery })}
                         </p>
                         <p className="text-sm text-lab-ink-3">{t.search.noResultsHint}</p>

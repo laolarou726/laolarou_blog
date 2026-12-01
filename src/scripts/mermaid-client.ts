@@ -1,3 +1,5 @@
+import { getDocumentLocale, getMessages } from '@/i18n';
+
 type MermaidApi = (typeof import('mermaid'))['default'];
 
 let mermaidApi: MermaidApi | null = null;
@@ -124,31 +126,38 @@ function createMermaidHeader(source: string): HTMLDivElement {
     'mermaid-diagram-header mb-4 flex w-full items-center justify-between gap-3 border-b border-lab-rule pb-2.5';
 
   const label = document.createElement('span');
-  label.className = 'font-mono text-xs font-medium tracking-wider text-lab-ink-3 uppercase';
+  label.className = 'font-mono text-[11px] font-medium tracking-[0.07em] text-lab-ink-3 uppercase';
   label.textContent = 'Mermaid';
+
+  const initialLocale = getDocumentLocale();
+  const initialMessages = getMessages(initialLocale);
+  const copySourceLabel = initialLocale === 'zh' ? '复制源码' : 'Copy Source';
 
   const copyButton = document.createElement('button');
   copyButton.type = 'button';
-  copyButton.setAttribute('aria-label', 'Copy Source (Mermaid)');
+  copyButton.setAttribute('aria-label', `${copySourceLabel} (Mermaid)`);
   copyButton.className =
-    'inline-flex min-h-7 items-center gap-1.5 rounded-[2px] px-2 py-1 font-mono text-xs font-medium text-lab-ink-3 transition-colors hover:bg-lab-surface-alt hover:text-lab-ink cursor-pointer';
+    'lab-focus-ring inline-flex min-h-7 items-center gap-1.5 rounded-md px-2 py-1 font-mono text-xs font-medium text-lab-ink-3 transition-colors hover:bg-lab-surface-alt hover:text-lab-ink cursor-pointer';
 
   const iconHolder = document.createElement('span');
   iconHolder.className = 'inline-flex items-center';
   iconHolder.innerHTML = COPY_ICON_SVG;
 
   const labelHolder = document.createElement('span');
-  labelHolder.textContent = 'Copy Source';
+  labelHolder.textContent = copySourceLabel;
 
   copyButton.append(iconHolder, labelHolder);
 
   let resetTimer: number | null = null;
   copyButton.addEventListener('click', () => {
+    const activeLocale = getDocumentLocale();
+    const activeMessages = getMessages(activeLocale);
+    const activeCopyLabel = activeLocale === 'zh' ? '复制源码' : 'Copy Source';
     void (async () => {
       try {
         await navigator.clipboard.writeText(source);
         iconHolder.innerHTML = CHECK_ICON_SVG;
-        labelHolder.textContent = 'Copied';
+        labelHolder.textContent = activeMessages.code.copied;
         copyButton.classList.remove(...REST_COPY_CLASSES);
         copyButton.classList.add(...COPIED_CLASSES);
 
@@ -157,7 +166,7 @@ function createMermaidHeader(source: string): HTMLDivElement {
         }
         resetTimer = window.setTimeout(() => {
           iconHolder.innerHTML = COPY_ICON_SVG;
-          labelHolder.textContent = 'Copy Source';
+          labelHolder.textContent = activeCopyLabel || initialMessages.code.copy;
           copyButton.classList.remove(...COPIED_CLASSES);
           copyButton.classList.add(...REST_COPY_CLASSES);
           resetTimer = null;

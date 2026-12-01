@@ -70,16 +70,16 @@ export function Callout({ type = 'note', title, locale, children, className }: C
       role="note"
       aria-label={resolvedTitle}
       className={cn(
-        'my-6 rounded-xl border border-l-[3px] px-4 py-3.5 text-lab-ink',
+        'my-7 rounded-xl border border-l-[3px] px-5 py-4 text-lab-ink',
         meta.containerClass,
         className,
       )}
     >
-      <div className="not-prose mb-1.5 flex items-center gap-2">
-        <Icon className={cn('size-[1.05rem] shrink-0', meta.iconClass)} aria-hidden={true} />
+      <div className="not-prose mb-2 flex items-center gap-2">
+        <Icon className={cn('size-4 shrink-0', meta.iconClass)} aria-hidden={true} />
         <span
           className={cn(
-            'font-display text-[0.9375rem] font-semibold tracking-[0.005em]',
+            'font-sans text-[0.8125rem] font-semibold tracking-[0.05em] uppercase',
             meta.titleClass,
           )}
         >

@@ -255,7 +255,7 @@ export function TableOfContents({
 
         {mobileOpen ? (
           <div id={mobilePanelId} className="border-t border-lab-rule bg-lab-canvas">
-            <ul className="max-h-72 space-y-0.5 overflow-y-auto overscroll-contain px-3 py-2.5">
+            <ul className="scrollbar-stable max-h-72 space-y-0.5 overflow-y-auto overscroll-contain px-3 py-2.5">
               {tocHeadings.map((heading) => {
                 const isActive = heading.slug === resolvedActiveSlug;
                 return (
@@ -263,7 +263,7 @@ export function TableOfContents({
                     {isActive ? (
                       <span
                         aria-hidden="true"
-                        className="absolute top-1.5 bottom-1.5 left-0 w-[2px] bg-lab-accent"
+                        className="absolute top-1.5 bottom-1.5 left-0 w-[2px] rounded-full bg-lab-accent forced-colors:bg-[Highlight]"
                       />
                     ) : null}
                     <a
@@ -288,7 +288,7 @@ export function TableOfContents({
     );
   }
 
-  // Desktop: Frameless Swiss Sticky Rail
+  // Desktop: Frameless Editorial Sticky Rail
   return (
     <nav
       ref={navRef}
@@ -306,7 +306,7 @@ export function TableOfContents({
           aria-hidden={!desktopCollapsed}
           onClick={() => setDesktopCollapsed(false)}
           className={cn(
-            'lab-focus-ring absolute top-0 right-0 z-10 flex size-9 cursor-pointer items-center justify-center rounded-lg border border-lab-rule bg-lab-canvas text-lab-ink-3 transition-[opacity,color,background-color,border-color] duration-150 hover:border-lab-ink hover:bg-lab-surface hover:text-lab-ink motion-reduce:transition-none',
+            'lab-focus-ring absolute top-0 right-0 z-10 flex size-9 cursor-pointer items-center justify-center rounded-lg border border-lab-rule-control bg-lab-canvas text-lab-ink-3 transition-[opacity,color,background-color,border-color] duration-150 hover:border-lab-ink hover:bg-lab-surface hover:text-lab-ink motion-reduce:transition-none',
             desktopCollapsed ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0',
           )}
         >
@@ -318,14 +318,14 @@ export function TableOfContents({
             id={sidebarPanelId}
             aria-hidden={desktopCollapsed}
             className={cn(
-              'w-[15.5rem] shrink-0 border-l border-lab-rule pl-4 xl:w-[16.5rem] motion-reduce:transition-none',
+              'w-[15.5rem] shrink-0 xl:w-[16.5rem] motion-reduce:transition-none',
               desktopCollapsed
                 ? 'pointer-events-none invisible opacity-0 transition-[opacity,visibility] duration-150'
                 : 'pointer-events-auto visible opacity-100 transition-[opacity,visibility] duration-200',
             )}
           >
-            <div className="flex items-center justify-between gap-2 pb-3">
-              <span className="truncate font-mono text-[11px] font-semibold tracking-wider text-lab-ink-3 uppercase">
+            <div className="flex items-center justify-between gap-2 pb-3 pl-4">
+              <span className="truncate font-mono text-[11px] font-medium tracking-[0.09em] text-lab-ink-3 uppercase">
                 {resolvedTitle}
               </span>
 
@@ -343,15 +343,15 @@ export function TableOfContents({
               </button>
             </div>
 
-            <ul className="relative max-h-[calc(100vh-11rem)] space-y-1 overflow-y-auto overscroll-contain pr-1">
+            <ul className="scrollbar-stable relative max-h-[calc(100vh-11rem)] space-y-0.5 overflow-y-auto overscroll-contain border-l border-lab-rule pr-1">
               {tocHeadings.map((heading) => {
                 const isActive = heading.slug === resolvedActiveSlug;
                 return (
-                  <li key={heading.slug} className="relative">
+                  <li key={heading.slug} className="relative pl-4">
                     {isActive ? (
                       <span
                         aria-hidden="true"
-                        className="absolute top-1 bottom-1 -left-[17px] w-[2px] bg-lab-accent"
+                        className="absolute top-1 bottom-1 left-0 w-[2px] bg-lab-accent forced-colors:bg-[Highlight]"
                       />
                     ) : null}
                     <a
@@ -361,7 +361,7 @@ export function TableOfContents({
                       onClick={(event) => handleHeadingClick(event, heading.slug, false)}
                       className={cn(
                         'lab-focus-ring block py-1 leading-snug transition-colors duration-150',
-                        heading.depth === 3 ? 'pl-3 text-[13px]' : 'text-[13.5px]',
+                        heading.depth === 3 ? 'pl-3 text-[12.5px]' : 'text-[13px]',
                         isActive ? 'font-medium text-lab-ink' : 'text-lab-ink-3 hover:text-lab-ink',
                       )}
                     >

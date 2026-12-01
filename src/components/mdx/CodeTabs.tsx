@@ -132,7 +132,7 @@ export function CodeTabs({ tabs, defaultIndex = 0, title, locale, className }: C
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           {title && (
             <>
-              <span className="inline-flex items-center gap-1.5 py-2.5 font-display text-xs font-semibold text-lab-ink-2">
+              <span className="inline-flex items-center gap-1.5 py-2.5 font-sans text-xs font-semibold text-lab-ink-2">
                 <Code2 className="size-3.5 text-lab-accent" aria-hidden={true} />
                 <span>{title}</span>
               </span>
@@ -162,7 +162,7 @@ export function CodeTabs({ tabs, defaultIndex = 0, title, locale, className }: C
                   onClick={() => handleSelectTab(index)}
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
                   className={cn(
-                    'lab-focus-ring relative -mb-px inline-flex cursor-pointer items-center px-3 py-2.5 font-display text-xs transition-colors',
+                    'lab-focus-ring relative -mb-px inline-flex cursor-pointer items-center px-3 py-2.5 font-mono text-xs transition-colors',
                     isSelected
                       ? 'font-semibold text-lab-ink'
                       : 'font-medium text-lab-ink-3 hover:text-lab-ink',
@@ -184,7 +184,9 @@ export function CodeTabs({ tabs, defaultIndex = 0, title, locale, className }: C
 
         <div className="flex items-center gap-3 py-2">
           {activeTab.language && (
-            <span className="font-mono text-xs text-lab-ink-3">{activeTab.language}</span>
+            <span className="font-mono text-[11px] tracking-[0.06em] text-lab-ink-3 uppercase">
+              {activeTab.language}
+            </span>
           )}
 
           <button
@@ -198,7 +200,7 @@ export function CodeTabs({ tabs, defaultIndex = 0, title, locale, className }: C
                 : interpolate(messages.code.copySnippet, { label: activeTab.label })
             }
             className={cn(
-              'lab-focus-ring inline-flex min-h-7 cursor-pointer items-center gap-1.5 rounded-[2px] px-2 py-1 font-mono text-xs font-medium transition-colors',
+              'lab-focus-ring inline-flex min-h-7 cursor-pointer items-center gap-1.5 rounded-md px-2 py-1 font-mono text-xs font-medium transition-colors',
               copied
                 ? 'text-lab-accent'
                 : 'text-lab-ink-3 hover:bg-lab-surface-alt hover:text-lab-ink',

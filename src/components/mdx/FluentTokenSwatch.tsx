@@ -228,7 +228,7 @@ export function FluentTokenSwatch({
           <span className="inline-flex items-center gap-1.5 font-semibold text-lab-accent-ink">
             <span
               aria-hidden={true}
-              className="size-2.5 rounded-full"
+              className="preserve-swatch-color size-2.5 rounded-full"
               style={{
                 backgroundColor: themeState.isDark ? palette.darkAccentHex : palette.seedHex,
               }}
@@ -271,7 +271,7 @@ export function FluentTokenSwatch({
                 className="lab-focus-ring group flex cursor-pointer flex-col overflow-hidden rounded-lg border border-lab-rule bg-lab-canvas p-2.5 text-left transition-colors hover:border-lab-ink hover:bg-lab-surface"
               >
                 <div
-                  className="relative mb-2.5 h-10 w-full rounded-md border border-lab-rule"
+                  className="preserve-swatch-color relative mb-2.5 h-10 w-full rounded-md border border-lab-rule"
                   style={{ backgroundColor: `var(${spec.cssVar})` }}
                 >
                   {isCopied && (
@@ -282,9 +282,7 @@ export function FluentTokenSwatch({
                 </div>
 
                 <div className="flex items-center justify-between gap-1">
-                  <span className="font-display text-xs font-semibold text-lab-ink">
-                    {spec.label}
-                  </span>
+                  <span className="font-sans text-xs font-semibold text-lab-ink">{spec.label}</span>
                   <span className="font-mono text-[10px] font-medium text-lab-ink-3">
                     {spec.role}
                   </span>

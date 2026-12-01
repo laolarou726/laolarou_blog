@@ -67,9 +67,9 @@ export function PostFilterGrid({
   return (
     <div className={cn('space-y-6', className)}>
       {/* Warm Oat Matte Filter Toolbar */}
-      <div className="space-y-3.5 rounded-xl bg-lab-surface px-4 py-4 sm:px-6">
+      <div className="space-y-3.5 rounded-xl border border-lab-rule bg-lab-surface/85 px-4 py-4 sm:px-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="relative flex w-full items-center rounded-lg border border-lab-rule bg-lab-canvas px-3 transition-colors focus-within:border-lab-ink sm:max-w-sm">
+          <div className="relative flex w-full items-center rounded-lg border border-lab-rule-control bg-lab-canvas px-3 transition-colors focus-within:border-lab-ink sm:max-w-sm">
             <Search
               className="pointer-events-none size-4 shrink-0 text-lab-ink-3"
               aria-hidden="true"
@@ -94,11 +94,11 @@ export function PostFilterGrid({
             ) : null}
           </div>
 
-          {hasActiveFilters ? (
-            <div className="flex items-center gap-4 text-xs text-lab-ink-3">
-              <span className="font-mono tabular-nums">
-                {filteredPosts.length} / {posts.length}
-              </span>
+          <div className="flex items-center gap-4 text-xs text-lab-ink-3">
+            <output aria-live="polite" className="font-mono tabular-nums">
+              {filteredPosts.length} / {posts.length}
+            </output>
+            {hasActiveFilters ? (
               <button
                 type="button"
                 onClick={handleReset}
@@ -107,11 +107,11 @@ export function PostFilterGrid({
                 <RotateCcw className="size-3" aria-hidden="true" />
                 <span>{messages.posts.reset}</span>
               </button>
-            </div>
-          ) : null}
+            ) : null}
+          </div>
         </div>
 
-        <fieldset className="m-0 flex flex-wrap-balanced items-center gap-x-5 gap-y-1.5 border-0 p-0">
+        <fieldset className="m-0 flex flex-wrap-balanced items-center gap-x-5 gap-y-1.5 border-0 border-t border-lab-rule pt-2.5 p-0">
           <legend className="sr-only">{messages.posts.filterRegionLabel}</legend>
 
           <button
@@ -119,13 +119,16 @@ export function PostFilterGrid({
             aria-pressed={selectedTagSlug === null}
             onClick={() => setSelectedTagSlug(null)}
             className={cn(
-              'lab-focus-ring inline-flex min-h-8 cursor-pointer items-center border-b-2 py-1 text-[0.8125rem] transition-colors duration-150',
+              'lab-focus-ring inline-flex min-h-8 cursor-pointer items-center gap-1.5 border-b-2 py-1 text-[0.8125rem] transition-colors duration-150',
               selectedTagSlug === null
                 ? 'border-lab-accent font-medium text-lab-ink'
                 : 'border-transparent text-lab-ink-3 hover:text-lab-ink',
             )}
           >
-            {messages.posts.allTags}
+            <span>{messages.posts.allTags}</span>
+            <span className="font-mono text-[11px] text-lab-ink-4 tabular-nums">
+              {posts.length}
+            </span>
           </button>
 
           {allTags.map((tag) => {
@@ -137,13 +140,16 @@ export function PostFilterGrid({
                 aria-pressed={isSelected}
                 onClick={() => setSelectedTagSlug(isSelected ? null : tag.slug)}
                 className={cn(
-                  'lab-focus-ring inline-flex min-h-8 cursor-pointer items-center border-b-2 py-1 text-[0.8125rem] transition-colors duration-150',
+                  'lab-focus-ring inline-flex min-h-8 cursor-pointer items-center gap-1.5 border-b-2 py-1 text-[0.8125rem] transition-colors duration-150',
                   isSelected
                     ? 'border-lab-accent font-medium text-lab-ink'
                     : 'border-transparent text-lab-ink-3 hover:text-lab-ink',
                 )}
               >
-                {tag.name}
+                <span>{tag.name}</span>
+                <span className="font-mono text-[11px] text-lab-ink-4 tabular-nums">
+                  {tag.count}
+                </span>
               </button>
             );
           })}
@@ -153,7 +159,7 @@ export function PostFilterGrid({
       {/* Editorial Publication List or Clean Empty State */}
       {filteredPosts.length > 0 ? (
         // oxlint-disable-next-line jsx-a11y/no-redundant-roles -- Restore Safari list semantics with list-style: none
-        <ul role="list" className="divide-y divide-lab-rule">
+        <ul role="list" className="divide-y divide-lab-rule border-t border-lab-rule">
           {filteredPosts.map((post) => (
             <li key={post.id}>
               <PostCard post={post} variant="default" locale={locale} />
@@ -161,7 +167,7 @@ export function PostFilterGrid({
           ))}
         </ul>
       ) : (
-        <div className="flex flex-col items-center gap-4 border-b border-lab-rule py-16 text-center">
+        <div className="flex flex-col items-center gap-4 border-t border-b border-lab-rule py-16 text-center">
           <FolderOpen className="size-6 text-lab-ink-3" aria-hidden="true" />
           <div className="space-y-1">
             <h3 className="font-serif text-lg font-medium text-lab-ink">

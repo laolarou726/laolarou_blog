@@ -40,13 +40,21 @@ const {
 const resolvedLocale = locale ?? getLocaleFromPath(Astro.url.pathname);
 const messages = getMessages(resolvedLocale);
 
-const { title, description, pubDate, updatedDate, tags, category, heroImage, toc } = post.data;
+const { title, description, pubDate, updatedDate, tags, category, heroImage, toc, lang } = post.data;
 
 const formattedPubDate = formatDate(pubDate, resolvedLocale);
 const formattedUpdatedDate = updatedDate ? formatDate(updatedDate, resolvedLocale) : null;
 const localizedReadingTime = readingTime
   ? formatReadingTime(parseReadingTimeMinutes(readingTime), resolvedLocale)
   : null;
+const quietLangLabel =
+  lang === 'bilingual'
+    ? messages.posts.langBilingual
+    : resolvedLocale === 'en' && lang === 'zh'
+      ? messages.posts.langZh
+      : resolvedLocale === 'zh' && lang === 'en'
+        ? messages.posts.langEn
+        : null;
 
 const hasTocSlot = Astro.slots.has('toc');
 const hasMobileTocSlot = Astro.slots.has('toc-mobile');
@@ -63,26 +71,45 @@ const soloDirection = prevPost && !nextPost ? 'prev' : 'next';
   showReadingProgress={true}
   locale={resolvedLocale}
 >
-  <article class="mx-auto w-full max-w-[1160px] px-5 pt-8 pb-16 sm:px-8 lg:px-10">
-    <!-- Quiet Back Link -->
-    <div>
+  <article class="mx-auto w-full max-w-[1160px] px-5 pt-8 pb-16 sm:px-8 sm:pt-10 sm:pb-20 lg:px-10">
+    <!-- Quiet Back Breadcrumb & Language Stamp -->
+    <div data-print-hide class="flex items-center justify-between gap-4">
       <a
         href={localizePath('/posts', resolvedLocale)}
         data-astro-prefetch="load"
-        class="lab-focus-ring inline-flex min-h-8 cursor-pointer items-center gap-1.5 text-xs font-medium text-lab-ink-3 transition-colors duration-150 hover:text-lab-ink"
+        class="lab-focus-ring group inline-flex min-h-8 cursor-pointer items-center gap-1.5 text-xs font-medium text-lab-ink-3 transition-colors duration-150 hover:text-lab-ink"
       >
-        <span aria-hidden="true">←</span>
+        <span
+          aria-hidden="true"
+          class="transition-transform duration-150 group-hover:-translate-x-0.5"
+        >
+          ←
+        </span>
         <span>{messages.post.backToPosts}</span>
       </a>
+
+      {
+        quietLangLabel && (
+          <span class="font-mono text-[11px] font-medium tracking-[0.06em] text-lab-ink-4 uppercase">
+            {quietLangLabel}
+          </span>
+        )
+      }
     </div>
 
     <!-- Literary Editorial Article Header -->
-    <header class="border-b border-lab-rule pt-6 pb-10">
-      <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-lab-ink-3">
+    <header
+      class="relative border-b border-lab-rule pt-7 pb-10 after:absolute after:bottom-[-1px] after:left-0 after:h-[2px] after:w-11 after:bg-lab-accent sm:pt-9 sm:pb-12"
+    >
+      <div
+        class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-lab-ink-3"
+      >
         {
           category && (
             <>
-              <span class="font-medium text-lab-accent-ink">{category}</span>
+              <span class="font-semibold tracking-[0.08em] text-lab-accent-ink uppercase">
+                {category}
+              </span>
               <span aria-hidden="true" class="text-lab-ink-4">
                 ·
               </span>
@@ -96,7 +123,7 @@ const soloDirection = prevPost && !nextPost ? 'prev' : 'next';
               <span aria-hidden="true" class="text-lab-ink-4">
                 ·
               </span>
-              <span>{localizedReadingTime}</span>
+              <span class="tabular-nums">{localizedReadingTime}</span>
             </>
           )
         }
@@ -118,12 +145,14 @@ const soloDirection = prevPost && !nextPost ? 'prev' : 'next';
       </div>
 
       <h1
-        class="mt-4 max-w-4xl font-serif text-[clamp(2rem,1.35rem+2.3vw,3.35rem)] leading-[1.1] font-medium tracking-[-0.025em] text-lab-ink"
+        class="mt-4 max-w-4xl font-serif text-[clamp(2.05rem,1.35rem+2.4vw,3.45rem)] leading-[1.09] font-normal tracking-[-0.025em] text-lab-ink"
       >
         {title}
       </h1>
 
-      <p class="mt-5 max-w-[60ch] text-base leading-relaxed text-lab-ink-2 sm:text-lg">
+      <p
+        class="mt-5 max-w-[54ch] font-serif text-lg leading-[1.56] font-normal text-lab-ink-2 sm:text-[1.275rem]"
+      >
         {description}
       </p>
 
@@ -133,9 +162,12 @@ const soloDirection = prevPost && !nextPost ? 'prev' : 'next';
             {tags.map((tag) => (
               <a
                 href={localizePath(`/tags/${slugifyTag(tag)}`, resolvedLocale)}
-                class="lab-focus-ring inline-flex min-h-6 items-center text-xs text-lab-ink-3 transition-colors duration-150 hover:text-lab-accent-ink"
+                class="lab-focus-ring inline-flex min-h-6 items-center font-mono text-xs text-lab-ink-3 transition-colors duration-150 hover:text-lab-accent-ink"
               >
-                #{tag}
+                <span aria-hidden="true" class="text-lab-accent-ink/80">
+                  #
+                </span>
+                <span>{tag}</span>
               </a>
             ))}
           </div>
@@ -146,8 +178,8 @@ const soloDirection = prevPost && !nextPost ? 'prev' : 'next';
     <!-- Optional Hero Image -->
     {
       heroImage && (
-        <figure class="mt-8 overflow-hidden rounded-2xl border border-lab-rule">
-          <img src={heroImage} alt={title} class="h-auto w-full object-cover" loading="eager" />
+        <figure class="mt-9 overflow-clip rounded-2xl border border-lab-rule">
+          <img src={heroImage} alt={title} class="block h-auto w-full object-cover" loading="eager" />
         </figure>
       )
     }
@@ -155,7 +187,7 @@ const soloDirection = prevPost && !nextPost ? 'prev' : 'next';
     <!-- Optional Mobile TOC Slot -->
     {
       toc && headings.length > 0 && hasMobileTocSlot && (
-        <div class="mt-6 lg:hidden">
+        <div data-print-hide class="mt-6 lg:hidden">
           <slot name="toc-mobile" />
         </div>
       )
@@ -166,8 +198,8 @@ const soloDirection = prevPost && !nextPost ? 'prev' : 'next';
       data-post-layout-grid
       data-toc-collapsed="false"
       class={showToc
-        ? 'mt-10 lg:grid lg:grid-cols-[minmax(0,1fr)_15.5rem] lg:items-start lg:gap-12 lg:transition-[grid-template-columns,column-gap] lg:duration-200 xl:grid-cols-[minmax(0,1fr)_16.5rem] motion-reduce:transition-none data-[toc-collapsed=true]:lg:grid-cols-[minmax(0,1fr)_2.5rem] data-[toc-collapsed=true]:lg:gap-6'
-        : 'mt-10'}
+        ? 'mt-11 lg:grid lg:grid-cols-[minmax(0,1fr)_15.5rem] lg:items-start lg:gap-12 lg:transition-[grid-template-columns,column-gap] lg:duration-200 xl:grid-cols-[minmax(0,1fr)_16.5rem] xl:gap-14 motion-reduce:transition-none data-[toc-collapsed=true]:lg:grid-cols-[minmax(0,1fr)_2.5rem] data-[toc-collapsed=true]:lg:gap-6'
+        : 'mt-11'}
     >
       <div class="min-w-0">
         <div class="prose-fluent min-w-0">
@@ -178,6 +210,7 @@ const soloDirection = prevPost && !nextPost ? 'prev' : 'next';
       {
         showToc && (
           <aside
+            data-print-hide
             aria-label={messages.toc.ariaLabel}
             class="hidden min-w-0 lg:sticky lg:top-20 lg:block"
           >
@@ -187,43 +220,61 @@ const soloDirection = prevPost && !nextPost ? 'prev' : 'next';
       }
     </div>
 
+    <!-- Quiet Press End-of-Article Mark -->
+    <div aria-hidden="true" class="mt-14 flex items-center gap-4 text-lab-ink-4">
+      <span class="h-px flex-1 bg-lab-rule"></span>
+      <span class="font-serif text-xs tracking-[0.25em] text-lab-accent-ink/70">◆</span>
+      <span class="h-px flex-1 bg-lab-rule"></span>
+    </div>
+
     <!-- Previous / Next Editorial Footer Navigation -->
     {
       hasBothNeighbors && prevPost && nextPost && (
         <nav
+          data-print-hide
           aria-label={messages.post.adjacentPosts}
-          class="mt-14 grid gap-6 border-t border-lab-rule pt-8 sm:grid-cols-2"
+          class="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-0 sm:divide-x sm:divide-lab-rule"
         >
           <a
             href={localizePath(`/posts/${prevPost.id}`, resolvedLocale)}
-            class="lab-focus-ring group -mx-4 flex flex-col justify-between gap-2 rounded-xl p-4 transition-colors duration-150 hover:bg-lab-surface"
+            class="lab-focus-ring group flex flex-col justify-between gap-2.5 rounded-xl p-4 transition-colors duration-150 hover:bg-lab-surface sm:rounded-r-none sm:pr-7 sm:pl-4"
           >
-            <span class="inline-flex items-center gap-2 text-xs text-lab-ink-3">
-              <span aria-hidden="true">←</span>
+            <span class="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.06em] text-lab-ink-3 uppercase">
+              <span
+                aria-hidden="true"
+                class="transition-transform duration-150 group-hover:-translate-x-0.5"
+              >
+                ←
+              </span>
               <span class="font-medium">{messages.post.previous}</span>
               <span aria-hidden="true" class="text-lab-ink-4">
                 ·
               </span>
               <span class="tabular-nums">{formatDate(prevPost.data.pubDate, resolvedLocale)}</span>
             </span>
-            <span class="font-serif text-lg font-medium tracking-tight text-lab-ink transition-colors duration-150 group-hover:text-lab-accent-ink">
+            <span class="font-serif text-lg leading-snug font-normal tracking-tight text-lab-ink transition-colors duration-150 group-hover:text-lab-accent-ink">
               {prevPost.data.title}
             </span>
           </a>
 
           <a
             href={localizePath(`/posts/${nextPost.id}`, resolvedLocale)}
-            class="lab-focus-ring group -mx-4 flex flex-col justify-between gap-2 rounded-xl p-4 transition-colors duration-150 hover:bg-lab-surface sm:text-right"
+            class="lab-focus-ring group flex flex-col justify-between gap-2.5 rounded-xl p-4 transition-colors duration-150 hover:bg-lab-surface sm:rounded-l-none sm:pr-4 sm:pl-7 sm:text-right"
           >
-            <span class="inline-flex items-center gap-2 text-xs text-lab-ink-3 sm:justify-end">
+            <span class="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.06em] text-lab-ink-3 uppercase sm:justify-end">
               <span class="tabular-nums">{formatDate(nextPost.data.pubDate, resolvedLocale)}</span>
               <span aria-hidden="true" class="text-lab-ink-4">
                 ·
               </span>
               <span class="font-medium">{messages.post.next}</span>
-              <span aria-hidden="true">→</span>
+              <span
+                aria-hidden="true"
+                class="transition-transform duration-150 group-hover:translate-x-0.5"
+              >
+                →
+              </span>
             </span>
-            <span class="font-serif text-lg font-medium tracking-tight text-lab-ink transition-colors duration-150 group-hover:text-lab-accent-ink">
+            <span class="font-serif text-lg leading-snug font-normal tracking-tight text-lab-ink transition-colors duration-150 group-hover:text-lab-accent-ink">
               {nextPost.data.title}
             </span>
           </a>
@@ -233,13 +284,13 @@ const soloDirection = prevPost && !nextPost ? 'prev' : 'next';
 
     {
       soloNeighbor && (
-        <nav aria-label={messages.post.adjacentPosts} class="mt-14 border-t border-lab-rule pt-8">
+        <nav data-print-hide aria-label={messages.post.adjacentPosts} class="mt-8">
           <a
             href={localizePath(`/posts/${soloNeighbor.id}`, resolvedLocale)}
             class="lab-focus-ring group -mx-4 flex items-center justify-between gap-6 rounded-xl p-4 transition-colors duration-150 hover:bg-lab-surface"
           >
-            <div class="min-w-0 space-y-1">
-              <span class="inline-flex items-center gap-2 text-xs text-lab-ink-3">
+            <div class="min-w-0 space-y-1.5">
+              <span class="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.06em] text-lab-ink-3 uppercase">
                 <span class="font-medium">
                   {soloDirection === 'prev' ? messages.post.previous : messages.post.next}
                 </span>
@@ -250,14 +301,19 @@ const soloDirection = prevPost && !nextPost ? 'prev' : 'next';
                   {formatDate(soloNeighbor.data.pubDate, resolvedLocale)}
                 </span>
               </span>
-              <span class="block font-serif text-lg font-medium tracking-tight text-lab-ink transition-colors duration-150 group-hover:text-lab-accent-ink">
+              <span class="block font-serif text-lg leading-snug font-normal tracking-tight text-lab-ink transition-colors duration-150 group-hover:text-lab-accent-ink">
                 {soloNeighbor.data.title}
               </span>
             </div>
 
             <span
               aria-hidden="true"
-              class="shrink-0 font-mono text-sm text-lab-ink-3 transition-colors duration-150 group-hover:text-lab-accent-ink"
+              class:list={[
+                'shrink-0 font-mono text-sm text-lab-ink-3 transition-[transform,color] duration-150 group-hover:text-lab-accent-ink',
+                soloDirection === 'prev'
+                  ? 'group-hover:-translate-x-0.5'
+                  : 'group-hover:translate-x-0.5',
+              ]}
             >
               {soloDirection === 'prev' ? '←' : '→'}
             </span>

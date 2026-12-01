@@ -157,7 +157,7 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
       >
         <span
           aria-hidden="true"
-          className="size-3.5 rounded-full border border-lab-ink/15 bg-lab-accent"
+          className="preserve-swatch-color size-3.5 rounded-full border border-lab-ink/20 bg-lab-accent"
         />
       </button>
 
@@ -188,7 +188,7 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
                 aria-label={`${t.controls.appearance} · ${t.controls.accentPalette}`}
                 style={{ top: popoverPos.top, right: popoverPos.right }}
                 className={cn(
-                  'fixed z-50 w-76 max-w-[calc(100vw-1.5rem)] origin-top-right rounded-2xl border border-lab-rule bg-lab-canvas p-3.5 text-lab-ink shadow-fluent-16',
+                  'fixed z-50 w-76 max-w-[calc(100vw-1.5rem)] origin-top-right rounded-2xl border border-lab-rule-control bg-lab-canvas p-3.5 text-lab-ink shadow-fluent-16',
                   !prefersReducedMotion &&
                     'fluent-animate-popover animate-[fluent-popover-in_150ms_var(--fluent-curve-decelerate-max)_both]',
                 )}
@@ -205,7 +205,7 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
 
                   <fieldset className="m-0 border-0 p-0">
                     <legend className="sr-only">{t.controls.colorMode}</legend>
-                    <div className="grid grid-cols-3 rounded-lg bg-lab-surface p-1">
+                    <div className="grid grid-cols-3 gap-0.5 rounded-lg border border-lab-rule bg-lab-surface p-1">
                       {COLOR_MODE_ICONS.map(({ value, Icon }) => {
                         const selected = mounted ? mode === value : value === 'system';
                         const label = getModeOptionLabel(value);
@@ -242,6 +242,7 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
                     const isActive = item.id === palette;
                     const primaryName = resolvedLocale === 'zh' ? item.labelZh : item.name;
                     const activeHex = isDark ? item.darkAccentHex : item.seedHex;
+                    const softPreviewHex = item.preview[2];
                     const secondaryMeta =
                       resolvedLocale === 'zh' ? `${item.name} · ${activeHex}` : activeHex;
                     return (
@@ -261,11 +262,19 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
                         <div className="flex min-w-0 items-center gap-2.5">
                           <span
                             aria-hidden="true"
-                            className="size-4 shrink-0 rounded-full border border-lab-ink/15"
-                            style={{ backgroundColor: activeHex }}
-                          />
+                            className="preserve-swatch-color inline-flex shrink-0 overflow-hidden rounded-full border border-lab-ink/15"
+                          >
+                            <span
+                              className="block h-4 w-2.5"
+                              style={{ backgroundColor: activeHex }}
+                            />
+                            <span
+                              className="block h-4 w-1.5"
+                              style={{ backgroundColor: softPreviewHex }}
+                            />
+                          </span>
                           <div className="min-w-0">
-                            <div className="truncate font-sans text-sm font-medium leading-tight text-lab-ink">
+                            <div className="truncate font-sans text-sm leading-tight font-medium text-lab-ink">
                               {primaryName}
                             </div>
                             <div className="mt-0.5 truncate font-mono text-[11px] text-lab-ink-3">

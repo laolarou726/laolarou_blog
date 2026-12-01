@@ -89,7 +89,8 @@ export function enhanceCodeBlocks(): void {
     header.className = 'code-block-header';
 
     const langLabel = document.createElement('span');
-    langLabel.className = 'font-mono text-xs font-medium text-fluent-fg-3';
+    langLabel.className =
+      'font-mono text-[11px] font-medium tracking-[0.07em] text-lab-ink-3 uppercase';
     langLabel.textContent = detectLanguage(pre);
 
     const messages = getMessages(getDocumentLocale());
@@ -98,7 +99,7 @@ export function enhanceCodeBlocks(): void {
     copyButton.type = 'button';
     copyButton.setAttribute('aria-label', messages.code.copyCode);
     copyButton.className =
-      'inline-flex min-h-7 items-center gap-1.5 rounded-fluent-md px-2 py-1 font-mono text-xs font-medium text-fluent-fg-3 transition-colors hover:bg-fluent-subtle-hover hover:text-fluent-fg-1 active:bg-fluent-subtle-pressed cursor-pointer';
+      'lab-focus-ring inline-flex min-h-7 items-center gap-1.5 rounded-md px-2 py-1 font-mono text-xs font-medium text-fluent-fg-3 transition-colors hover:bg-fluent-subtle-hover hover:text-fluent-fg-1 active:bg-fluent-subtle-pressed cursor-pointer';
 
     const iconSpan = document.createElement('span');
     iconSpan.className = 'inline-flex items-center';
@@ -140,5 +141,29 @@ export function enhanceCodeBlocks(): void {
     header.append(langLabel, copyButton);
     parent.insertBefore(wrapper, pre);
     wrapper.append(header, pre);
+  }
+}
+
+export function enhanceProseTables(): void {
+  if (typeof document === 'undefined') return;
+
+  const tables = document.querySelectorAll<HTMLTableElement>('.prose-fluent table');
+  for (const table of tables) {
+    if (
+      table.dataset.tableEnhanced === 'true' ||
+      table.closest('.table-scroll-wrapper') ||
+      table.closest('.not-prose')
+    ) {
+      continue;
+    }
+
+    const parent = table.parentNode;
+    if (!parent) continue;
+
+    table.dataset.tableEnhanced = 'true';
+    const wrapper = document.createElement('div');
+    wrapper.className = 'table-scroll-wrapper';
+    parent.insertBefore(wrapper, table);
+    wrapper.append(table);
   }
 }

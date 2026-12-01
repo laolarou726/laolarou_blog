@@ -30,35 +30,42 @@ const taggedSummary = interpolate(t.tags.taggedWith, { tag: tagSummary.name });
   description={`${taggedSummary} (${countLabel})`}
   locale={locale}
 >
-  <header class="mx-auto max-w-[1160px] border-b border-lab-rule px-5 pt-14 pb-10 sm:px-8 lg:px-10">
-    <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+  <header class="mx-auto max-w-[1160px] px-5 pt-12 pb-8 sm:px-8 sm:pt-14 lg:px-10">
+    <div
+      class="relative flex flex-col gap-5 border-b border-lab-rule pb-10 after:absolute after:bottom-[-1px] after:left-0 after:h-[2px] after:w-11 after:bg-lab-accent lg:flex-row lg:items-end lg:justify-between"
+    >
       <div class="max-w-2xl space-y-3">
-        <p class="font-mono text-xs font-medium tracking-wider text-lab-ink-3 uppercase">
+        <p class="font-mono text-[11px] font-medium tracking-[0.09em] text-lab-ink-3 uppercase">
           {countLabel}
         </p>
 
         <h1
-          class="font-serif text-[clamp(2.15rem,1.45rem+2.2vw,3.35rem)] leading-[1.08] font-medium tracking-[-0.025em] text-lab-ink"
+          class="font-serif text-[clamp(2.2rem,1.45rem+2.3vw,3.45rem)] leading-[1.06] font-normal tracking-[-0.025em] text-lab-ink"
         >
-          <span class="text-lab-accent-ink">#</span>{tagSummary.name}
+          <span class="font-mono text-[0.78em] text-lab-accent-ink">#</span>{tagSummary.name}
         </h1>
 
-        <p class="text-sm leading-relaxed text-lab-ink-2 sm:text-base">
+        <p class="font-serif text-base leading-[1.55] text-lab-ink-2 sm:text-lg">
           {taggedSummary}
         </p>
       </div>
 
       <a
         href={localizePath('/tags', locale)}
-        class="lab-focus-ring inline-flex w-fit items-center gap-1.5 text-sm font-medium text-lab-ink-2 transition-colors duration-150 hover:text-lab-accent-ink"
+        class="lab-focus-ring group inline-flex w-fit items-center gap-1.5 text-sm font-medium text-lab-ink-2 transition-colors duration-150 hover:text-lab-accent-ink"
       >
-        <span aria-hidden="true">←</span>
+        <span
+          aria-hidden="true"
+          class="transition-transform duration-150 group-hover:-translate-x-0.5"
+        >
+          ←
+        </span>
         <span>{t.tags.allTags}</span>
       </a>
     </div>
   </header>
 
-  <div class="mx-auto max-w-[1160px] px-5 pb-16 sm:px-8 lg:px-10">
+  <div class="mx-auto max-w-[1160px] px-5 pb-16 sm:px-8 sm:pb-20 lg:px-10">
     <section aria-label={taggedSummary}>
       <ul role="list" class="divide-y divide-lab-rule">
         {
@@ -75,11 +82,11 @@ const taggedSummary = interpolate(t.tags.taggedWith, { tag: tagSummary.name });
       otherTags.length > 0 && (
         <section
           aria-labelledby="other-topics-heading"
-          class="mt-10 rounded-2xl bg-lab-surface p-6 sm:p-8"
+          class="mt-10 rounded-2xl border border-lab-rule bg-lab-surface p-6 sm:p-8"
         >
           <h2
             id="other-topics-heading"
-            class="font-mono text-xs font-medium tracking-wider text-lab-ink-3 uppercase"
+            class="font-mono text-[11px] font-medium tracking-[0.09em] text-lab-ink-3 uppercase"
           >
             {t.tags.otherTopics}
           </h2>
@@ -88,10 +95,10 @@ const taggedSummary = interpolate(t.tags.taggedWith, { tag: tagSummary.name });
               <li>
                 <a
                   href={localizePath(`/tags/${tag.slug}`, locale)}
-                  class="lab-focus-ring inline-flex min-h-7 items-center gap-1.5 text-sm text-lab-ink-2 transition-colors duration-150 hover:text-lab-accent-ink"
+                  class="lab-focus-ring inline-flex min-h-7 items-center gap-1.5 font-mono text-xs text-lab-ink-2 transition-colors duration-150 hover:text-lab-accent-ink"
                 >
                   <span>#{tag.name}</span>
-                  <span class="font-mono text-xs text-lab-ink-4 tabular-nums">{tag.count}</span>
+                  <span class="text-lab-ink-4 tabular-nums">{tag.count}</span>
                 </a>
               </li>
             ))}

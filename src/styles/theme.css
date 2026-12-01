@@ -92,19 +92,21 @@
 
   /* ── Light Mode: Warm Ivory Parchment & Slate Carbon Ink ───────────────── */
   --lab-canvas: #faf9f5;
-  --lab-surface: #f0eee6;
+  --lab-surface: #f2f0e8;
   --lab-surface-alt: #e8e5db;
   --lab-ink: #141413;
-  --lab-ink-2: #3d3d3a;
-  --lab-ink-3: #6b6a64;
-  --lab-ink-4: #787770;
+  --lab-ink-2: #3b3a36;
+  --lab-ink-3: #5c5b55;
+  --lab-ink-4: #6c6b64;
   --lab-rule: #dfddd4;
+  --lab-rule-subtle: #eae8e0;
+  --lab-rule-control: #c7c4b8;
   --lab-rule-strong: #141413;
 
   --lab-band-dark: #141413;
   --lab-band-dark-surface: #1f1e1c;
   --lab-band-dark-ink: #faf9f5;
-  --lab-band-dark-muted: #b0aea5;
+  --lab-band-dark-muted: #b5b3aa;
 
   /* Default Earth-Tone Accent: Pine */
   --lab-accent: #236b5e;
@@ -142,6 +144,7 @@
   --fluent-smoke: rgb(20 20 19 / 0.45);
 
   color-scheme: light;
+  accent-color: var(--lab-accent);
 }
 
 .dark {
@@ -157,16 +160,18 @@
   --lab-surface: #1e1d1b;
   --lab-surface-alt: #282724;
   --lab-ink: #f5f4ee;
-  --lab-ink-2: #cccac2;
-  --lab-ink-3: #9a988f;
-  --lab-ink-4: #87857d;
+  --lab-ink-2: #d2d0c8;
+  --lab-ink-3: #a8a69d;
+  --lab-ink-4: #929087;
   --lab-rule: #2e2d29;
+  --lab-rule-subtle: #252421;
+  --lab-rule-control: #46443e;
   --lab-rule-strong: #f5f4ee;
 
-  --lab-band-dark: #0d0d0c;
+  --lab-band-dark: #0e0e0d;
   --lab-band-dark-surface: #181715;
   --lab-band-dark-ink: #f5f4ee;
-  --lab-band-dark-muted: #9e9c93;
+  --lab-band-dark-muted: #a6a49b;
 
   /* Default Earth-Tone Accent: Pine (Dark) */
   --lab-accent: #6dc2ae;
