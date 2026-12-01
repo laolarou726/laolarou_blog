@@ -65,14 +65,24 @@ export interface ThemeConfig {
 
 export const FLUENT_PALETTES: readonly FluentPaletteDefinition[] = [
   {
-    id: 'fluent-berry',
-    name: 'Clay',
-    labelZh: '陶土橙',
+    id: 'fluent-teal',
+    name: 'Pine',
+    labelZh: '松青',
     description:
-      'Warm terracotta clay anchored on ivory parchment and slate carbon for literary editorial contrast.',
-    seedHex: '#D97757',
-    darkAccentHex: '#DF8263',
-    preview: ['#C6613F', '#DF8263', '#F3E5DE'],
+      'Deep mineral pine anchored on warm ivory parchment and slate carbon for calm editorial contrast.',
+    seedHex: '#236B5E',
+    darkAccentHex: '#6DC2AE',
+    preview: ['#236B5E', '#6DC2AE', '#E3EFEA'],
+  },
+  {
+    id: 'fluent-blue',
+    name: 'Prussian',
+    labelZh: '普鲁士蓝',
+    description:
+      'Crisp Prussian slate blue tuned for technical diagrams, tables, and research notes.',
+    seedHex: '#2C5E96',
+    darkAccentHex: '#78ACE0',
+    preview: ['#2C5E96', '#78ACE0', '#E5EEF8'],
   },
   {
     id: 'fluent-forest',
@@ -80,29 +90,9 @@ export const FLUENT_PALETTES: readonly FluentPaletteDefinition[] = [
     labelZh: '橄榄绿',
     description:
       'Muted botanical olive pairing archival paper warmth with calm long-form legibility.',
-    seedHex: '#788C5D',
+    seedHex: '#5D7045',
     darkAccentHex: '#9AB07E',
     preview: ['#5D7045', '#9AB07E', '#E9EFE2'],
-  },
-  {
-    id: 'fluent-blue',
-    name: 'Sky',
-    labelZh: '晴空蓝',
-    description:
-      'Restrained slate-sky blue tuned for technical diagrams, tables, and research notes.',
-    seedHex: '#6A9BCC',
-    darkAccentHex: '#7EB0DF',
-    preview: ['#4577A8', '#7EB0DF', '#E6EFF7'],
-  },
-  {
-    id: 'fluent-teal',
-    name: 'Cactus',
-    labelZh: '仙人掌青',
-    description:
-      'Soft mineral seafoam-cactus tone balanced against warm oat and slate neutral surfaces.',
-    seedHex: '#6B9E90',
-    darkAccentHex: '#82B8A8',
-    preview: ['#3F7668', '#82B8A8', '#E4EFEA'],
   },
   {
     id: 'fluent-lavender',
@@ -110,9 +100,18 @@ export const FLUENT_PALETTES: readonly FluentPaletteDefinition[] = [
     labelZh: '无花果紫',
     description:
       'Subdued plum-fig accent crafted for featured research callouts and category markers.',
-    seedHex: '#C46686',
+    seedHex: '#A24A68',
     darkAccentHex: '#D985A2',
     preview: ['#A24A68', '#D985A2', '#F4E6EB'],
+  },
+  {
+    id: 'fluent-berry',
+    name: 'Burgundy',
+    labelZh: '勃艮第红',
+    description: 'Deep editorial burgundy paired with ivory parchment and warm carbon surfaces.',
+    seedHex: '#9B3543',
+    darkAccentHex: '#E28390',
+    preview: ['#9B3543', '#E28390', '#F5E6E8'],
   },
 ] as const;
 
@@ -143,18 +142,18 @@ export const siteConfig: SiteConfig = {
 };
 
 export const themeConfig: ThemeConfig = {
-  defaultPalette: 'fluent-berry',
+  defaultPalette: 'fluent-teal',
   defaultMode: 'system',
   defaultMaterial: 'solid',
   defaultMotionMode: 'fluent',
   storageKeys: {
     mode: 'laolarou-theme-mode',
-    palette: 'laolarou-anthropic-palette',
+    palette: 'laolarou-editorial-palette',
     motion: 'laolarou-theme-motion',
   },
   fonts: {
     display:
-      "'Source Serif 4', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, serif",
+      "'Newsreader', 'Source Serif 4', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, serif",
     body: "'Inter', 'Segoe UI Variable', 'SF Pro Text', system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Noto Sans SC', sans-serif",
     mono: "'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
   },
@@ -166,7 +165,7 @@ export function isValidPaletteId(value: unknown): value is FluentPaletteId {
 
 /**
  * Safely resolves a stored or external palette identifier to a valid palette preset,
- * falling back cleanly to `fluent-berry` (Clay) for legacy or unknown values.
+ * falling back cleanly to `fluent-teal` (Pine) for legacy or unknown values.
  */
 export function resolvePaletteId(value: unknown): FluentPaletteId {
   return isValidPaletteId(value) ? value : themeConfig.defaultPalette;

@@ -213,6 +213,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
+    font-optical-sizing: auto;
     text-wrap: balance;
   }
 

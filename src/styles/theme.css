@@ -21,10 +21,14 @@
   --fluent-radius-circular: 9999px;
 
   /* ── Editorial Bilingual Typography Families ───────────────────────────── */
+  /* Licensed self-hosted .woff2 display fonts can be declared via @font-face
+     from public/fonts/ and prepended to --font-display. */
   --font-display:
-    'Source Serif 4', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, serif;
+    'Newsreader', 'Source Serif 4', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia,
+    serif;
   --font-serif:
-    'Source Serif 4', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, serif;
+    'Newsreader', 'Source Serif 4', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia,
+    serif;
   --font-prose:
     'Source Serif 4', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI',
     'Noto Sans SC', Georgia, serif;
@@ -102,16 +106,16 @@
   --lab-band-dark-ink: #faf9f5;
   --lab-band-dark-muted: #b0aea5;
 
-  /* Default Earth-Tone Accent: Clay */
-  --lab-accent: #c6613f;
-  --lab-accent-fill: #d97757;
-  --lab-accent-hover: #ad5132;
-  --lab-accent-pressed: #8f4026;
-  --lab-accent-soft: #f3e5de;
-  --lab-accent-soft-hover: #ebd7cd;
-  --lab-accent-ink: #a34b2e;
+  /* Default Earth-Tone Accent: Pine */
+  --lab-accent: #236b5e;
+  --lab-accent-fill: #5ab5a1;
+  --lab-accent-hover: #1b574c;
+  --lab-accent-pressed: #14433a;
+  --lab-accent-soft: #e3efea;
+  --lab-accent-soft-hover: #d5e7df;
+  --lab-accent-ink: #184f45;
   --lab-on-accent: #ffffff;
-  --lab-accent-border: #dfc2b4;
+  --lab-accent-border: #b7d3c8;
 
   /* ── Semantic Status Colors (Light) ────────────────────────────────────── */
   --fluent-status-success-bg: #e9efe2;
@@ -164,16 +168,16 @@
   --lab-band-dark-ink: #f5f4ee;
   --lab-band-dark-muted: #9e9c93;
 
-  /* Default Earth-Tone Accent: Clay (Dark) */
-  --lab-accent: #df8263;
-  --lab-accent-fill: #df8263;
-  --lab-accent-hover: #ea967a;
-  --lab-accent-pressed: #c96c4e;
-  --lab-accent-soft: #291d19;
-  --lab-accent-soft-hover: #352520;
-  --lab-accent-ink: #eeaa93;
+  /* Default Earth-Tone Accent: Pine (Dark) */
+  --lab-accent: #6dc2ae;
+  --lab-accent-fill: #6dc2ae;
+  --lab-accent-hover: #84cebd;
+  --lab-accent-pressed: #54ad99;
+  --lab-accent-soft: #152420;
+  --lab-accent-soft-hover: #1d302b;
+  --lab-accent-ink: #9adbc9;
   --lab-on-accent: #141413;
-  --lab-accent-border: #55392f;
+  --lab-accent-border: #2c4d44;
 
   /* ── Semantic Status Colors (Dark) ─────────────────────────────────────── */
   --fluent-status-success-bg: #1f251a;
@@ -203,36 +207,65 @@
 }
 
 /* ==========================================================================
-   Earth-Tone Preset 1: Clay (Default)
+   Editorial Preset 1: Pine (Default)
    ========================================================================== */
 
-[data-palette='fluent-berry'] {
-  --lab-accent: #c6613f;
-  --lab-accent-fill: #d97757;
-  --lab-accent-hover: #ad5132;
-  --lab-accent-pressed: #8f4026;
-  --lab-accent-soft: #f3e5de;
-  --lab-accent-soft-hover: #ebd7cd;
-  --lab-accent-ink: #a34b2e;
+[data-palette='fluent-teal'] {
+  --lab-accent: #236b5e;
+  --lab-accent-fill: #5ab5a1;
+  --lab-accent-hover: #1b574c;
+  --lab-accent-pressed: #14433a;
+  --lab-accent-soft: #e3efea;
+  --lab-accent-soft-hover: #d5e7df;
+  --lab-accent-ink: #184f45;
   --lab-on-accent: #ffffff;
-  --lab-accent-border: #dfc2b4;
+  --lab-accent-border: #b7d3c8;
 }
 
-.dark[data-palette='fluent-berry'],
-.dark [data-palette='fluent-berry'] {
-  --lab-accent: #df8263;
-  --lab-accent-fill: #df8263;
-  --lab-accent-hover: #ea967a;
-  --lab-accent-pressed: #c96c4e;
-  --lab-accent-soft: #291d19;
-  --lab-accent-soft-hover: #352520;
-  --lab-accent-ink: #eeaa93;
+.dark[data-palette='fluent-teal'],
+.dark [data-palette='fluent-teal'] {
+  --lab-accent: #6dc2ae;
+  --lab-accent-fill: #6dc2ae;
+  --lab-accent-hover: #84cebd;
+  --lab-accent-pressed: #54ad99;
+  --lab-accent-soft: #152420;
+  --lab-accent-soft-hover: #1d302b;
+  --lab-accent-ink: #9adbc9;
   --lab-on-accent: #141413;
-  --lab-accent-border: #55392f;
+  --lab-accent-border: #2c4d44;
 }
 
 /* ==========================================================================
-   Earth-Tone Preset 2: Olive
+   Editorial Preset 2: Prussian
+   ========================================================================== */
+
+[data-palette='fluent-blue'] {
+  --lab-accent: #2c5e96;
+  --lab-accent-fill: #78ace0;
+  --lab-accent-hover: #224b7a;
+  --lab-accent-pressed: #193a60;
+  --lab-accent-soft: #e5eef8;
+  --lab-accent-soft-hover: #d7e5f4;
+  --lab-accent-ink: #204978;
+  --lab-on-accent: #ffffff;
+  --lab-accent-border: #b8cde5;
+}
+
+.dark[data-palette='fluent-blue'],
+.dark [data-palette='fluent-blue'] {
+  --lab-accent: #78ace0;
+  --lab-accent-fill: #78ace0;
+  --lab-accent-hover: #92bee9;
+  --lab-accent-pressed: #5e96cf;
+  --lab-accent-soft: #16222e;
+  --lab-accent-soft-hover: #1e2d3d;
+  --lab-accent-ink: #a4c9ee;
+  --lab-on-accent: #141413;
+  --lab-accent-border: #2f4761;
+}
+
+/* ==========================================================================
+   Editorial Preset 3: Olive
    ========================================================================== */
 
 [data-palette='fluent-forest'] {
@@ -261,65 +294,7 @@
 }
 
 /* ==========================================================================
-   Earth-Tone Preset 3: Sky
-   ========================================================================== */
-
-[data-palette='fluent-blue'] {
-  --lab-accent: #4577a8;
-  --lab-accent-fill: #6a9bcc;
-  --lab-accent-hover: #37638f;
-  --lab-accent-pressed: #2b4f73;
-  --lab-accent-soft: #e6eff7;
-  --lab-accent-soft-hover: #d8e6f2;
-  --lab-accent-ink: #325c87;
-  --lab-on-accent: #ffffff;
-  --lab-accent-border: #bdd2e6;
-}
-
-.dark[data-palette='fluent-blue'],
-.dark [data-palette='fluent-blue'] {
-  --lab-accent: #7eb0df;
-  --lab-accent-fill: #7eb0df;
-  --lab-accent-hover: #96c0e8;
-  --lab-accent-pressed: #6399cc;
-  --lab-accent-soft: #18232e;
-  --lab-accent-soft-hover: #202e3d;
-  --lab-accent-ink: #a4c9eb;
-  --lab-on-accent: #141413;
-  --lab-accent-border: #30475e;
-}
-
-/* ==========================================================================
-   Earth-Tone Preset 4: Cactus
-   ========================================================================== */
-
-[data-palette='fluent-teal'] {
-  --lab-accent: #3f7668;
-  --lab-accent-fill: #6b9e90;
-  --lab-accent-hover: #326054;
-  --lab-accent-pressed: #264a41;
-  --lab-accent-soft: #e4efea;
-  --lab-accent-soft-hover: #d6e7e0;
-  --lab-accent-ink: #2e5b50;
-  --lab-on-accent: #ffffff;
-  --lab-accent-border: #bcd1ca;
-}
-
-.dark[data-palette='fluent-teal'],
-.dark [data-palette='fluent-teal'] {
-  --lab-accent: #82b8a8;
-  --lab-accent-fill: #82b8a8;
-  --lab-accent-hover: #98c7b9;
-  --lab-accent-pressed: #6ba392;
-  --lab-accent-soft: #172420;
-  --lab-accent-soft-hover: #1f302b;
-  --lab-accent-ink: #a7d1c5;
-  --lab-on-accent: #141413;
-  --lab-accent-border: #314e45;
-}
-
-/* ==========================================================================
-   Earth-Tone Preset 5: Fig
+   Editorial Preset 4: Fig
    ========================================================================== */
 
 [data-palette='fluent-lavender'] {
@@ -345,6 +320,35 @@
   --lab-accent-ink: #e8aac0;
   --lab-on-accent: #141413;
   --lab-accent-border: #553542;
+}
+
+/* ==========================================================================
+   Editorial Preset 5: Burgundy
+   ========================================================================== */
+
+[data-palette='fluent-berry'] {
+  --lab-accent: #9b3543;
+  --lab-accent-fill: #e28390;
+  --lab-accent-hover: #812936;
+  --lab-accent-pressed: #671f2a;
+  --lab-accent-soft: #f5e6e8;
+  --lab-accent-soft-hover: #edd6d9;
+  --lab-accent-ink: #7d2733;
+  --lab-on-accent: #ffffff;
+  --lab-accent-border: #dfb9bf;
+}
+
+.dark[data-palette='fluent-berry'],
+.dark [data-palette='fluent-berry'] {
+  --lab-accent: #e28390;
+  --lab-accent-fill: #e28390;
+  --lab-accent-hover: #ec9ba6;
+  --lab-accent-pressed: #cf6b79;
+  --lab-accent-soft: #29171a;
+  --lab-accent-soft-hover: #351f23;
+  --lab-accent-ink: #f0aab3;
+  --lab-on-accent: #141413;
+  --lab-accent-border: #563036;
 }
 
 /* ==========================================================================

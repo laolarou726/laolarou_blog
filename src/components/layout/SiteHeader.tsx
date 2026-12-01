@@ -187,9 +187,8 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
             <a
               href={homeHref}
               onClick={() => setActivePath('/')}
-              className="lab-focus-ring inline-flex shrink-0 items-center gap-2.5 py-1"
+              className="lab-focus-ring inline-flex shrink-0 items-center py-1"
             >
-              <span aria-hidden="true" className="size-2.5 shrink-0 rounded-full bg-lab-accent" />
               <span className="font-sans text-[0.9375rem] font-semibold tracking-tight text-lab-ink">
                 {activeLocale === 'zh' ? t.site.title : 'LAOLAROU'}
               </span>

@@ -13,7 +13,7 @@ let initializedSignature = '';
 function getThemeSignature(): string {
   const root = document.documentElement;
   const isDark = root.classList.contains('dark') ? 'dark' : 'light';
-  const palette = root.dataset.palette ?? 'fluent-berry';
+  const palette = root.dataset.palette ?? 'fluent-teal';
   return `${isDark}|${palette}`;
 }
 
