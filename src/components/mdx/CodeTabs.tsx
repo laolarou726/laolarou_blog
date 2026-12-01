@@ -122,21 +122,21 @@ export function CodeTabs({ tabs, defaultIndex = 0, title, locale, className }: C
 
   return (
     <div
-      className={cn('fluent-mica-card not-prose my-7 overflow-hidden rounded-fluent-xl', className)}
+      className={cn(
+        'not-prose my-7 overflow-hidden rounded-[2px] border border-lab-rule bg-lab-canvas',
+        className,
+      )}
     >
-      {/* Fluent 2 Pivot / TabBar Header + Copy */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-fluent-glass-border bg-fluent-fg-1/[0.03] px-3 sm:px-4 dark:bg-white/[0.035]">
+      {/* TabBar Header + Copy */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-lab-rule bg-lab-surface px-3 sm:px-4">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           {title && (
             <>
-              <span className="inline-flex items-center gap-1.5 py-2.5 font-display text-xs font-semibold text-fluent-fg-2">
-                <Code2 className="size-3.5 text-fluent-brand-fg-1" aria-hidden={true} />
+              <span className="inline-flex items-center gap-1.5 py-2.5 font-display text-xs font-semibold text-lab-ink-2">
+                <Code2 className="size-3.5 text-lab-accent" aria-hidden={true} />
                 <span>{title}</span>
               </span>
-              <span
-                aria-hidden={true}
-                className="hidden h-4 w-px bg-fluent-glass-border sm:inline-block"
-              />
+              <span aria-hidden={true} className="hidden h-4 w-px bg-lab-rule sm:inline-block" />
             </>
           )}
 
@@ -162,10 +162,10 @@ export function CodeTabs({ tabs, defaultIndex = 0, title, locale, className }: C
                   onClick={() => handleSelectTab(index)}
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
                   className={cn(
-                    'fluent-focus-ring relative -mb-px inline-flex cursor-pointer items-center rounded-t-fluent-md px-3 py-2.5 font-display text-xs transition-colors',
+                    'lab-focus-ring relative -mb-px inline-flex cursor-pointer items-center px-3 py-2.5 font-display text-xs transition-colors',
                     isSelected
-                      ? 'font-semibold text-fluent-fg-1'
-                      : 'font-medium text-fluent-fg-3 hover:bg-fluent-fg-1/[0.045] hover:text-fluent-fg-1 dark:hover:bg-white/[0.055]',
+                      ? 'font-semibold text-lab-ink'
+                      : 'font-medium text-lab-ink-3 hover:text-lab-ink',
                   )}
                 >
                   <span className="relative z-10">{tab.label}</span>
@@ -173,7 +173,7 @@ export function CodeTabs({ tabs, defaultIndex = 0, title, locale, className }: C
                     <motion.span
                       layoutId={`${id}-fluent-code-tab-indicator`}
                       transition={indicatorTransition}
-                      className="pointer-events-none absolute inset-x-2.5 bottom-0 h-[2.5px] rounded-fluent-circular bg-fluent-compound-brand"
+                      className="pointer-events-none absolute inset-x-2 bottom-0 h-[2px] bg-lab-accent"
                     />
                   )}
                 </button>
@@ -182,11 +182,9 @@ export function CodeTabs({ tabs, defaultIndex = 0, title, locale, className }: C
           </div>
         </div>
 
-        <div className="flex items-center gap-2 py-2">
+        <div className="flex items-center gap-3 py-2">
           {activeTab.language && (
-            <span className="rounded-fluent-md bg-fluent-brand-bg-2/70 px-2 py-0.5 font-mono text-[11px] font-medium text-fluent-brand-fg-2 dark:bg-fluent-brand-bg-2/60">
-              {activeTab.language}
-            </span>
+            <span className="font-mono text-xs text-lab-ink-3">{activeTab.language}</span>
           )}
 
           <button
@@ -200,10 +198,10 @@ export function CodeTabs({ tabs, defaultIndex = 0, title, locale, className }: C
                 : interpolate(messages.code.copySnippet, { label: activeTab.label })
             }
             className={cn(
-              'fluent-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-fluent-md border px-2.5 py-1 text-xs font-medium transition-colors',
+              'lab-focus-ring inline-flex min-h-7 cursor-pointer items-center gap-1.5 rounded-[2px] px-2 py-1 font-mono text-xs font-medium transition-colors',
               copied
-                ? 'border-fluent-brand-stroke-2/70 bg-fluent-brand-bg-2/80 text-fluent-brand-fg-2'
-                : 'border-fluent-glass-border bg-fluent-bg-1/60 text-fluent-fg-2 hover:border-fluent-stroke-1 hover:bg-fluent-bg-1/85 hover:text-fluent-fg-1 dark:bg-white/[0.06] dark:hover:bg-white/[0.1]',
+                ? 'text-lab-accent'
+                : 'text-lab-ink-3 hover:bg-lab-surface-alt hover:text-lab-ink',
             )}
           >
             {copied ? (
@@ -226,7 +224,7 @@ export function CodeTabs({ tabs, defaultIndex = 0, title, locale, className }: C
         id={`${id}-panel-${clampedIndex}`}
         role="tabpanel"
         aria-labelledby={`${id}-tab-${clampedIndex}`}
-        className="bg-fluent-bg-1/75 dark:bg-black/25"
+        className="bg-lab-canvas"
       >
         <AnimatePresence mode="wait" initial={false}>
           <motion.pre

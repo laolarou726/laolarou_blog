@@ -1,5 +1,4 @@
 ---
-import { ExpressiveReveal } from '@/components/motion/ExpressiveReveal';
 import {
   formatDate,
   formatReadingTime,
@@ -11,7 +10,7 @@ import {
 } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { toPostCardItems } from '@/lib/post-cards';
-import { getPublishedPosts, groupPostsByYear, slugifyTag } from '@/lib/posts';
+import { getPublishedPosts, groupPostsByYear } from '@/lib/posts';
 
 interface Props {
   locale: Locale;
@@ -33,75 +32,66 @@ function getLangLabel(lang: 'en' | 'zh' | 'bilingual'): string | null {
 ---
 
 <BaseLayout title={t.archive.title} description={t.archive.metaDescription} locale={locale}>
-  <div class="flex w-full flex-col gap-7 px-3 pt-4 pb-10 sm:px-5 lg:gap-8 lg:px-6 xl:px-8">
-    <header
-      class="fluent-acrylic relative overflow-hidden rounded-fluent-2xl p-6 shadow-fluent-16 sm:p-8 lg:px-10 lg:py-9"
-    >
-      <span
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-x-10 top-0 h-px rounded-full opacity-70"
-        style="background: linear-gradient(90deg, transparent 0%, var(--fluent-compound-brand) 30%, var(--fluent-brand-fg-2) 70%, transparent 100%);"
-      ></span>
-
-      <div class="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-        <div class="max-w-2xl space-y-2.5">
-          <p class="font-mono text-xs font-medium text-fluent-fg-3">
+  <header class="border-b border-lab-rule">
+    <div class="mx-auto max-w-[1200px] px-5 pt-12 pb-9 sm:px-8 lg:px-10">
+      <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-2xl space-y-3">
+          <p class="font-mono text-xs font-medium tracking-wider text-lab-ink-3 uppercase">
             {interpolate(t.archive.summary, { posts: posts.length, years: yearGroups.length })}
           </p>
 
           <h1
-            class="font-display text-[clamp(2rem,3.6vw,3rem)] leading-[1.1] font-semibold tracking-tight text-fluent-fg-1"
+            class="font-display text-[clamp(2rem,1.4rem+2.2vw,3.25rem)] leading-[1.08] font-bold tracking-[-0.03em] text-lab-ink"
           >
             {t.archive.heading}
           </h1>
 
-          <p class="text-sm leading-relaxed text-fluent-fg-2 sm:text-base">
+          <p class="text-sm leading-relaxed text-lab-ink-2 sm:text-base">
             {t.archive.description}
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-wrap items-center gap-5 font-mono text-xs font-medium text-lab-ink-2">
           <a
             href={localizePath('/posts', locale)}
-            data-fluent-reveal
-            class="fluent-acrylic-thin fluent-reveal inline-flex items-center rounded-fluent-circular px-3.5 py-1.5 text-xs font-medium text-fluent-fg-1 shadow-fluent-2 transition-colors hover:text-fluent-brand-fg-1"
+            class="lab-focus-ring transition-colors duration-150 hover:text-lab-accent"
           >
-            {t.home.allPosts}
+            {t.home.allPosts} →
           </a>
           <a
             href="/rss.xml"
-            data-fluent-reveal
-            class="fluent-acrylic-thin fluent-reveal inline-flex items-center rounded-fluent-circular px-3.5 py-1.5 text-xs font-medium text-fluent-fg-1 shadow-fluent-2 transition-colors hover:text-fluent-brand-fg-1"
+            class="lab-focus-ring transition-colors duration-150 hover:text-lab-accent"
           >
-            {t.nav.rss}
+            {t.nav.rss} →
           </a>
         </div>
       </div>
-    </header>
+    </div>
+  </header>
 
+  <div class="mx-auto max-w-[1200px] px-5 py-10 pb-16 sm:px-8 lg:px-10">
     {
       yearGroups.length > 0 ? (
-        <div class="space-y-6">
+        <div>
           {yearGroups.map((group) => (
-            <ExpressiveReveal client:visible>
-              <section
-                aria-labelledby={`year-${group.year}`}
-                class="fluent-mica-card space-y-5 rounded-fluent-2xl p-5 shadow-fluent-8 sm:p-6 lg:p-7"
-              >
-                <div class="flex items-center gap-3">
-                  <h2
-                    id={`year-${group.year}`}
-                    class="font-display text-xl font-semibold tracking-tight text-fluent-fg-1 tabular-nums sm:text-2xl"
-                  >
-                    {group.year}
-                  </h2>
-                  <span class="font-mono text-xs text-fluent-fg-3">
-                    {interpolate(t.archive.yearCount, { count: group.posts.length })}
-                  </span>
-                  <div class="h-px flex-1 bg-fluent-stroke-2/60" aria-hidden="true" />
-                </div>
+            <section
+              aria-labelledby={`year-${group.year}`}
+              class="grid grid-cols-1 gap-6 border-t-2 border-lab-rule-strong py-10 first:border-t-0 first:pt-2 md:grid-cols-12 md:gap-8"
+            >
+              <div class="md:col-span-3">
+                <h2
+                  id={`year-${group.year}`}
+                  class="font-display text-4xl font-bold tracking-tighter text-lab-ink tabular-nums sm:text-5xl"
+                >
+                  {group.year}
+                </h2>
+                <p class="mt-1 font-mono text-xs text-lab-ink-3 uppercase">
+                  {interpolate(t.archive.yearCount, { count: group.posts.length })}
+                </p>
+              </div>
 
-                <ol class="relative ml-2 space-y-3 border-l border-fluent-stroke-2/70 pl-5 sm:ml-3 sm:pl-6">
+              <div class="md:col-span-9">
+                <ol role="list" class="divide-y divide-lab-rule">
                   {group.posts.map((post) => {
                     const item = cardById.get(post.id);
                     if (!item) return null;
@@ -113,97 +103,41 @@ function getLangLabel(lang: 'en' | 'zh' | 'bilingual'): string | null {
                     );
 
                     return (
-                      <li class="relative">
-                        <span
-                          aria-hidden="true"
-                          class="absolute top-6 -left-[1.52rem] size-2 rounded-fluent-circular bg-fluent-compound-brand sm:-left-[1.77rem]"
-                        />
-
-                        <article
-                          data-fluent-reveal
-                          class="fluent-acrylic-card fluent-reveal group relative rounded-fluent-xl p-4 shadow-fluent-2 transition-all duration-150 hover:shadow-fluent-8 focus-within:ring-2 focus-within:ring-fluent-brand-stroke-1 sm:p-5"
+                      <li>
+                        <a
+                          href={localizePath(item.url, locale)}
+                          class="lab-focus-ring group -mx-3 flex flex-col justify-between gap-2 px-3 py-4 transition-colors duration-150 hover:bg-lab-surface sm:flex-row sm:items-baseline sm:gap-6"
                         >
-                          <div class="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:justify-between">
-                            <div class="min-w-0 flex-1 space-y-1.5">
-                              <div class="flex flex-wrap items-center gap-2 text-xs text-fluent-fg-3">
-                                <time datetime={item.pubDate} class="font-mono text-fluent-fg-2">
-                                  {localizedDate}
-                                </time>
-                                <span aria-hidden="true" class="opacity-50">
+                          <span class="font-display text-base font-semibold tracking-tight text-lab-ink transition-colors duration-150 group-hover:text-lab-accent sm:text-lg">
+                            {item.title}
+                          </span>
+
+                          <span class="flex shrink-0 items-center gap-2 font-mono text-xs text-lab-ink-3 tabular-nums">
+                            <time datetime={item.pubDate}>{localizedDate}</time>
+                            <span aria-hidden="true" class="text-lab-ink-4">
+                              ·
+                            </span>
+                            <span>{localizedReadingTime}</span>
+                            {langLabel && (
+                              <>
+                                <span aria-hidden="true" class="text-lab-ink-4">
                                   ·
                                 </span>
-                                <span>{localizedReadingTime}</span>
-                                {langLabel && (
-                                  <>
-                                    <span aria-hidden="true" class="opacity-50">
-                                      ·
-                                    </span>
-                                    <span class="font-medium text-fluent-fg-2">{langLabel}</span>
-                                  </>
-                                )}
-                              </div>
-
-                              <h3 class="font-display text-lg font-semibold tracking-tight text-fluent-fg-1 transition-colors duration-150 group-hover:text-fluent-brand-fg-1 sm:text-xl">
-                                <a
-                                  href={localizePath(item.url, locale)}
-                                  class="after:absolute after:inset-0 after:z-0 after:content-[''] focus-visible:outline-none"
-                                >
-                                  {item.title}
-                                </a>
-                              </h3>
-
-                              <p class="line-clamp-2 max-w-4xl text-sm leading-relaxed text-fluent-fg-2">
-                                {item.description}
-                              </p>
-                            </div>
-
-                            <div class="flex shrink-0 flex-wrap items-center justify-between gap-3 lg:flex-nowrap">
-                              {item.tags.length > 0 && (
-                                <div class="flex flex-wrap items-center gap-1.5 lg:justify-end">
-                                  {item.tags.slice(0, 3).map((tag) => (
-                                    <a
-                                      href={localizePath(`/tags/${slugifyTag(tag)}`, locale)}
-                                      class="fluent-acrylic-thin relative z-10 inline-flex items-center rounded-fluent-circular px-2.5 py-0.5 text-xs font-medium text-fluent-fg-2 transition-colors duration-150 hover:text-fluent-brand-fg-1"
-                                    >
-                                      #{tag}
-                                    </a>
-                                  ))}
-                                </div>
-                              )}
-
-                              <span
-                                aria-hidden="true"
-                                class="hidden size-8 shrink-0 items-center justify-center rounded-fluent-circular text-fluent-fg-3 transition-colors duration-150 group-hover:text-fluent-brand-fg-1 sm:flex"
-                              >
-                                <svg
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  width="15"
-                                  height="15"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  stroke-width="2"
-                                  stroke-linecap="round"
-                                  stroke-linejoin="round"
-                                  class="transition-transform duration-150 ease-fluent-easy-ease group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                                >
-                                  <path d="M7 7h10v10" />
-                                  <path d="M7 17 17 7" />
-                                </svg>
-                              </span>
-                            </div>
-                          </div>
-                        </article>
+                                <span class="text-lab-ink-4">{langLabel}</span>
+                              </>
+                            )}
+                          </span>
+                        </a>
                       </li>
                     );
                   })}
                 </ol>
-              </section>
-            </ExpressiveReveal>
+              </div>
+            </section>
           ))}
         </div>
       ) : (
-        <div class="fluent-mica-card rounded-fluent-xl p-8 text-center text-sm text-fluent-fg-2">
+        <div class="border-b border-lab-rule py-12 text-center text-sm text-lab-ink-2">
           {t.archive.empty}
         </div>
       )

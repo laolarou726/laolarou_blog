@@ -19,56 +19,50 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: SiteFooterProps) {
   ] as const;
 
   return (
-    <footer className="mt-12 w-full px-3 pb-6 sm:px-5 lg:px-6 xl:px-8">
-      <div className="fluent-mica-card relative overflow-hidden rounded-fluent-xl px-5 py-4 shadow-fluent-2 sm:px-6">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-fluent-stroke-1/50 to-transparent"
-        />
-
-        <div className="relative flex flex-col gap-3 text-xs text-fluent-fg-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span>
-              © {CURRENT_YEAR}{' '}
+    <footer className="mt-auto w-full border-t-2 border-lab-rule-strong bg-lab-surface">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-5 py-10 text-xs text-lab-ink-3 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
+        <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+          <span aria-hidden="true" className="inline-block size-2.5 shrink-0 bg-lab-accent" />
+          <span>
+            © {CURRENT_YEAR}{' '}
+            <a
+              href={localizePath('/', locale)}
+              className="lab-focus-ring font-semibold text-lab-ink transition-colors duration-150 hover:text-lab-accent"
+            >
+              {t.site.title}
+            </a>
+          </span>
+          {siteConfig.author.github && (
+            <>
+              <span aria-hidden="true" className="text-lab-ink-4">
+                ·
+              </span>
               <a
-                href={localizePath('/', locale)}
-                className="fluent-focus-ring rounded-fluent-sm font-medium text-fluent-fg-2 transition-colors duration-150 ease-fluent-easy-ease hover:text-fluent-fg-1"
+                href={siteConfig.author.github}
+                target="_blank"
+                rel="noreferrer"
+                className="lab-focus-ring font-mono text-lab-ink-3 transition-colors duration-150 hover:text-lab-ink"
               >
-                {t.site.title}
+                @{siteConfig.author.handle.replace(/^@/, '')}
               </a>
-            </span>
-            {siteConfig.author.github && (
-              <>
-                <span aria-hidden="true" className="text-fluent-fg-4">
-                  ·
-                </span>
-                <a
-                  href={siteConfig.author.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="fluent-focus-ring rounded-fluent-sm text-fluent-fg-3 transition-colors duration-150 ease-fluent-easy-ease hover:text-fluent-fg-1"
-                >
-                  @{siteConfig.author.handle.replace(/^@/, '')}
-                </a>
-              </>
-            )}
-          </p>
+            </>
+          )}
+        </p>
 
-          <nav
-            aria-label={t.footer.navigation}
-            className="flex flex-wrap items-center gap-x-5 gap-y-1.5"
-          >
-            {footerLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="fluent-focus-ring rounded-fluent-sm font-medium text-fluent-fg-3 transition-colors duration-150 ease-fluent-easy-ease hover:text-fluent-fg-1"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-        </div>
+        <nav
+          aria-label={t.footer.navigation}
+          className="flex flex-wrap items-center gap-x-6 gap-y-2"
+        >
+          {footerLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="lab-focus-ring font-medium text-lab-ink-2 transition-colors duration-150 hover:text-lab-ink"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
       </div>
     </footer>
   );

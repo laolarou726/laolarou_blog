@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Check, Monitor, Moon, Palette, Sun } from 'lucide-react';
+import { Check, Monitor, Moon, Sun } from 'lucide-react';
 import { DEFAULT_LOCALE, getLocaleFromPath, getMessages, type Locale, type Messages } from '@/i18n';
 import { cn } from '@/lib/utils';
 import {
@@ -46,7 +46,7 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
   const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(null);
   const [popoverPos, setPopoverPos] = useState<{ top: number; right: number }>({
     top: 64,
-    right: 12,
+    right: 16,
   });
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerButtonRef = useRef<HTMLButtonElement>(null);
@@ -139,14 +139,8 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
   };
 
   return (
-    <div
-      ref={containerRef}
-      className={cn(
-        'relative inline-flex items-center gap-0.5 rounded-xl bg-fluent-fg-1/[0.05] p-0.5 ring-1 ring-inset ring-fluent-fg-1/[0.07] dark:bg-white/[0.055] dark:ring-white/[0.08]',
-        className,
-      )}
-    >
-      {/* Palette & Appearance Popover Trigger */}
+    <div ref={containerRef} className={cn('relative inline-flex items-center gap-0.5', className)}>
+      {/* Accent Color-Block Popover Trigger */}
       <button
         ref={triggerButtonRef}
         type="button"
@@ -156,52 +150,32 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
         aria-label={`${t.controls.appearance}: ${activePaletteLabel}, ${modeStatusLabel}`}
         title={`${t.controls.accentPalette}: ${activePaletteLabel}`}
         className={cn(
-          'fluent-focus-ring inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-xs font-medium',
-          'text-fluent-fg-2 transition-colors duration-150 ease-fluent-easy-ease',
-          'hover:bg-fluent-fg-1/[0.07] hover:text-fluent-fg-1 active:bg-fluent-fg-1/[0.11] dark:hover:bg-white/[0.08]',
-          menuOpen && 'bg-fluent-brand-bg-2/70 text-fluent-fg-1',
+          'lab-focus-ring inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center rounded-[2px] px-2',
+          'transition-colors duration-150 hover:bg-lab-surface',
+          menuOpen && 'bg-lab-surface',
         )}
       >
-        <Palette className="size-3.5 shrink-0" />
-        <span className="flex items-center -space-x-1" aria-hidden="true">
-          {activePalette.preview.map((hex, index) => (
-            <span
-              key={`${activePalette.id}-${index}`}
-              className="size-2.5 rounded-full ring-1 ring-black/15 dark:ring-white/20"
-              style={{ backgroundColor: hex }}
-            />
-          ))}
-        </span>
+        <span aria-hidden="true" className="size-3.5 border border-lab-ink/20 bg-lab-accent" />
       </button>
 
-      {/* 3-Way Cycle Button: System -> Light -> Dark -> System */}
+      {/* Color Mode Cycle Button */}
       <button
         type="button"
         onClick={cycleColorMode}
         aria-label={modeSummaryLabel}
         title={modeSummaryLabel}
-        className={cn(
-          'fluent-focus-ring relative inline-flex size-8 cursor-pointer items-center justify-center overflow-hidden rounded-lg',
-          'text-fluent-brand-fg-1 transition-colors duration-150 ease-fluent-easy-ease',
-          'hover:bg-fluent-fg-1/[0.07] active:bg-fluent-fg-1/[0.11] dark:hover:bg-white/[0.08]',
-        )}
+        className="lab-focus-ring inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center rounded-[2px] text-lab-ink-2 transition-colors duration-150 hover:bg-lab-surface hover:text-lab-ink"
       >
         {!mounted || mode === 'system' ? (
-          <span className="inline-flex items-center justify-center">
-            <Monitor className="size-4" />
-          </span>
+          <Monitor className="size-4" aria-hidden="true" />
         ) : mode === 'dark' ? (
-          <span className="inline-flex items-center justify-center">
-            <Moon className="size-4" />
-          </span>
+          <Moon className="size-4" aria-hidden="true" />
         ) : (
-          <span className="inline-flex items-center justify-center">
-            <Sun className="size-4" />
-          </span>
+          <Sun className="size-4" aria-hidden="true" />
         )}
       </button>
 
-      {/* Fluent Acrylic Appearance & Palette Popover (Portaled outside Backdrop Roots) */}
+      {/* Architectural Appearance & Color-Block Popover */}
       {portalTarget
         ? createPortal(
             menuOpen ? (
@@ -211,26 +185,24 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
                 aria-label={`${t.controls.appearance} · ${t.controls.accentPalette}`}
                 style={{ top: popoverPos.top, right: popoverPos.right }}
                 className={cn(
-                  'fluent-acrylic-thick fixed z-50 w-76 max-w-[calc(100vw-1.5rem)] origin-top-right overflow-hidden',
-                  'rounded-2xl p-2.5 text-fluent-fg-1 shadow-fluent-16',
+                  'fixed z-50 w-76 max-w-[calc(100vw-1.5rem)] origin-top-right rounded-[4px] border border-lab-rule bg-lab-canvas p-3 text-lab-ink shadow-fluent-16',
                   !prefersReducedMotion &&
                     'fluent-animate-popover animate-[fluent-popover-in_150ms_var(--fluent-curve-decelerate-max)_both]',
                 )}
               >
-                {/* 3-Way Color Mode Segmented Control */}
-                <div className="mb-2.5 space-y-2 border-b border-fluent-stroke-2/60 pb-2.5">
-                  <div className="flex items-center justify-between px-1.5">
-                    <span className="font-display text-[11px] font-semibold tracking-wider text-fluent-fg-3 uppercase">
+                <div className="mb-3 space-y-2 border-b border-lab-rule pb-3">
+                  <div className="flex items-center justify-between px-1">
+                    <span className="font-mono text-[11px] font-semibold tracking-wider text-lab-ink-3 uppercase">
                       {t.controls.appearance}
                     </span>
-                    <span className="text-[11px] font-semibold text-fluent-brand-fg-1">
+                    <span className="font-mono text-[11px] font-medium text-lab-accent">
                       {modeStatusLabel}
                     </span>
                   </div>
 
                   <fieldset className="m-0 border-0 p-0">
                     <legend className="sr-only">{t.controls.colorMode}</legend>
-                    <div className="grid grid-cols-3 gap-0.5 rounded-xl bg-fluent-fg-1/[0.05] p-0.5 ring-1 ring-inset ring-fluent-fg-1/[0.06] dark:bg-white/[0.045] dark:ring-white/[0.07]">
+                    <div className="grid grid-cols-3 border border-lab-rule bg-lab-surface p-0.5">
                       {COLOR_MODE_ICONS.map(({ value, Icon }) => {
                         const selected = mounted ? mode === value : value === 'system';
                         const label = getModeOptionLabel(value);
@@ -241,13 +213,13 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
                             onClick={() => setColorMode(value)}
                             aria-pressed={selected}
                             className={cn(
-                              'fluent-focus-ring inline-flex cursor-pointer items-center justify-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold transition-colors duration-150 ease-fluent-easy-ease',
+                              'lab-focus-ring inline-flex min-h-8 cursor-pointer items-center justify-center gap-1.5 rounded-[2px] px-2 py-1 text-xs font-medium transition-colors duration-150',
                               selected
-                                ? 'bg-fluent-bg-1/90 text-fluent-fg-1 shadow-fluent-2 dark:bg-white/[0.12]'
-                                : 'text-fluent-fg-3 hover:text-fluent-fg-1',
+                                ? 'bg-lab-ink font-semibold text-lab-canvas'
+                                : 'text-lab-ink-3 hover:text-lab-ink',
                             )}
                           >
-                            <Icon className="size-3.5 shrink-0" />
+                            <Icon className="size-3.5 shrink-0" aria-hidden="true" />
                             <span>{label}</span>
                           </button>
                         );
@@ -256,8 +228,8 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
                   </fieldset>
                 </div>
 
-                <div className="flex items-center justify-between px-1.5 py-1">
-                  <span className="font-display text-[11px] font-semibold tracking-wider text-fluent-fg-3 uppercase">
+                <div className="px-1 py-1">
+                  <span className="font-mono text-[11px] font-semibold tracking-wider text-lab-ink-3 uppercase">
                     {t.controls.accentPalette}
                   </span>
                 </div>
@@ -266,8 +238,9 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
                   {FLUENT_PALETTES.map((item) => {
                     const isActive = item.id === palette;
                     const primaryName = resolvedLocale === 'zh' ? item.labelZh : item.name;
+                    const activeHex = isDark ? item.darkAccentHex : item.seedHex;
                     const secondaryMeta =
-                      resolvedLocale === 'zh' ? `${item.name} · ${item.seedHex}` : item.seedHex;
+                      resolvedLocale === 'zh' ? `${item.name} · ${activeHex}` : activeHex;
                     return (
                       <button
                         key={item.id}
@@ -276,41 +249,30 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
                         aria-checked={isActive}
                         onClick={() => handleSelectPalette(item.id)}
                         className={cn(
-                          'fluent-focus-ring relative flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition-colors duration-150 ease-fluent-easy-ease',
+                          'lab-focus-ring flex w-full cursor-pointer items-center justify-between gap-3 rounded-[2px] px-2.5 py-2 text-left transition-colors duration-150',
                           isActive
-                            ? 'bg-fluent-brand-bg-2/55 text-fluent-fg-1'
-                            : 'text-fluent-fg-2 hover:bg-fluent-fg-1/[0.06] hover:text-fluent-fg-1 active:bg-fluent-fg-1/[0.1] dark:hover:bg-white/[0.06]',
+                            ? 'bg-lab-surface text-lab-ink'
+                            : 'text-lab-ink-2 hover:bg-lab-surface hover:text-lab-ink',
                         )}
                       >
-                        {isActive && (
-                          <span
-                            aria-hidden="true"
-                            className="absolute top-2 bottom-2 left-0 w-[3px] rounded-r-full bg-fluent-compound-brand"
-                          />
-                        )}
                         <div className="flex min-w-0 items-center gap-2.5">
                           <span
-                            className="flex shrink-0 items-center -space-x-1 rounded-fluent-md border border-fluent-stroke-2 bg-fluent-bg-1 p-1 shadow-fluent-2"
                             aria-hidden="true"
-                          >
-                            {item.preview.map((hex, idx) => (
-                              <span
-                                key={`${item.id}-dot-${idx}`}
-                                className="size-3 rounded-full ring-1 ring-fluent-bg-1"
-                                style={{ backgroundColor: hex }}
-                              />
-                            ))}
-                          </span>
+                            className="size-4 shrink-0 border border-lab-ink/15"
+                            style={{ backgroundColor: activeHex }}
+                          />
                           <div className="min-w-0">
-                            <div className="truncate font-display text-sm font-semibold leading-tight text-fluent-fg-1">
+                            <div className="truncate font-display text-sm font-semibold leading-tight text-lab-ink">
                               {primaryName}
                             </div>
-                            <div className="mt-0.5 truncate text-xs text-fluent-fg-3">
+                            <div className="mt-0.5 truncate font-mono text-[11px] text-lab-ink-3">
                               {secondaryMeta}
                             </div>
                           </div>
                         </div>
-                        {isActive && <Check className="size-4 shrink-0 text-fluent-brand-fg-1" />}
+                        {isActive && (
+                          <Check className="size-4 shrink-0 text-lab-accent" aria-hidden="true" />
+                        )}
                       </button>
                     );
                   })}

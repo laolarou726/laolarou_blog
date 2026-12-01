@@ -20,14 +20,11 @@ export function ReadingProgress({ className }: ReadingProgressProps) {
   return (
     <div
       aria-hidden="true"
-      className={cn(
-        'pointer-events-none fixed top-0 right-0 left-0 z-50 h-[2.5px] lg:left-[88px]',
-        className,
-      )}
+      className={cn('pointer-events-none fixed top-0 right-0 left-0 z-50 h-[2px]', className)}
     >
       <motion.div
         style={{ scaleX: reduced ? scrollYProgress : smoothProgress }}
-        className="h-full w-full origin-left bg-linear-to-r from-fluent-brand-bg via-fluent-compound-brand to-fluent-brand-fg-1"
+        className="h-full w-full origin-left bg-lab-accent"
       />
     </div>
   );

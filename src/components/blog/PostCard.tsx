@@ -51,62 +51,31 @@ export function PostCard({
   if (variant === 'compact') {
     return (
       <article
-        data-fluent-reveal=""
         className={cn(
-          'fluent-acrylic-card fluent-card-lift fluent-card-lift-subtle fluent-reveal group relative flex items-center justify-between gap-4 overflow-hidden rounded-fluent-xl px-5 py-4 focus-within:ring-2 focus-within:ring-fluent-brand-stroke-1 sm:px-6',
+          'group relative -mx-3 flex items-baseline justify-between gap-6 px-3 py-3.5 transition-colors duration-150 hover:bg-lab-surface focus-within:bg-lab-surface sm:-mx-4 sm:px-4',
           className,
         )}
       >
-        <div className="min-w-0 flex-1 space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-fluent-fg-3">
-            <time dateTime={post.pubDate}>{localizedDate}</time>
-            <span aria-hidden="true" className="text-fluent-stroke-1">
-              ·
-            </span>
-            <span>{localizedReadingTime}</span>
-            {quietLang ? (
-              <>
-                <span aria-hidden="true" className="text-fluent-stroke-1">
-                  ·
-                </span>
-                <span className="text-fluent-fg-4">{quietLang}</span>
-              </>
-            ) : null}
-          </div>
+        <h3 className="min-w-0 font-display text-base font-semibold tracking-tight text-lab-ink transition-colors duration-150 group-hover:text-lab-accent">
+          <a
+            href={postHref}
+            className="after:absolute after:inset-0 after:z-0 after:content-[''] focus-visible:outline-none"
+          >
+            {post.title}
+          </a>
+        </h3>
 
-          <h3 className="font-display text-base font-semibold tracking-tight text-fluent-fg-1 transition-colors duration-150 group-hover:text-fluent-brand-fg-1 sm:text-lg">
-            <a
-              href={postHref}
-              className="after:absolute after:inset-0 after:z-0 after:content-[''] focus-visible:outline-none"
-            >
-              {post.title}
-            </a>
-          </h3>
-
-          <p className="line-clamp-1 text-sm text-fluent-fg-2">{post.description}</p>
-
-          {post.tags.length > 0 ? (
-            <div className="flex flex-wrap items-center gap-1.5 pt-1">
-              {post.tags.slice(0, 3).map((tag) => {
-                const slug = slugifyTag(tag);
-                return (
-                  <a
-                    key={tag}
-                    href={localizePath(`/tags/${slug}`, locale)}
-                    className="fluent-acrylic-thin relative z-10 inline-flex items-center rounded-fluent-md px-2 py-0.5 text-[11px] font-medium text-fluent-fg-3 transition-colors duration-150 hover:border-fluent-brand-stroke-2 hover:text-fluent-brand-fg-1"
-                  >
-                    #{tag}
-                  </a>
-                );
-              })}
-            </div>
-          ) : null}
+        <div className="flex shrink-0 items-center gap-2 font-mono text-xs text-lab-ink-3 tabular-nums">
+          <time dateTime={post.pubDate}>{localizedDate}</time>
+          <span aria-hidden="true" className="text-lab-ink-4">
+            ·
+          </span>
+          <span className="hidden sm:inline">{localizedReadingTime}</span>
+          <ArrowUpRight
+            aria-hidden="true"
+            className="size-3.5 text-lab-ink-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lab-accent"
+          />
         </div>
-
-        <ArrowUpRight
-          aria-hidden="true"
-          className="h-4 w-4 shrink-0 text-fluent-fg-3 transition-[color,transform] duration-150 ease-fluent-easy-ease group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fluent-brand-fg-1"
-        />
       </article>
     );
   }
@@ -114,89 +83,67 @@ export function PostCard({
   if (variant === 'featured') {
     return (
       <article
-        data-fluent-reveal=""
         className={cn(
-          'fluent-acrylic-card fluent-card-lift fluent-reveal group relative overflow-hidden rounded-fluent-2xl focus-within:ring-2 focus-within:ring-fluent-brand-stroke-1',
+          'group relative border-t-4 border-t-lab-accent bg-lab-accent-soft p-7 transition-colors duration-150 hover:bg-lab-accent-soft-hover focus-within:bg-lab-accent-soft-hover sm:p-8',
           className,
         )}
       >
-        {/* Subtle top compound-brand hairline accent */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[2px] bg-gradient-to-r from-fluent-compound-brand via-fluent-brand-fg-1/70 to-transparent opacity-85"
-        />
-
-        {/* Split Editorial Layout when coverImage exists; clean single-column card otherwise */}
         <div
           className={cn(
             coverImage
-              ? 'grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_minmax(18rem,0.85fr)]'
+              ? 'grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(16rem,0.7fr)]'
               : '',
           )}
         >
-          {/* Editorial Content */}
-          <div className="flex flex-col justify-between gap-6 p-6 sm:p-8 lg:p-10">
-            <div className="space-y-4">
-              {/* Single Concise Meta Row */}
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-fluent-fg-3">
-                <span className="font-semibold text-fluent-brand-fg-1">
+          <div className="flex flex-col justify-between gap-6">
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-lab-accent-ink">
+                <span className="font-semibold tracking-wider uppercase">
                   {messages.posts.featured}
                 </span>
-                <span aria-hidden="true" className="text-fluent-stroke-1">
+                <span aria-hidden="true" className="opacity-50">
                   ·
                 </span>
-                <time dateTime={post.pubDate}>{localizedDate}</time>
-                <span aria-hidden="true" className="text-fluent-stroke-1">
+                <time dateTime={post.pubDate} className="tabular-nums">
+                  {localizedDate}
+                </time>
+                <span aria-hidden="true" className="opacity-50">
                   ·
                 </span>
                 <span>{localizedReadingTime}</span>
                 {quietLang ? (
                   <>
-                    <span aria-hidden="true" className="text-fluent-stroke-1">
+                    <span aria-hidden="true" className="opacity-50">
                       ·
                     </span>
-                    <span className="text-fluent-fg-4">{quietLang}</span>
+                    <span>{quietLang}</span>
                   </>
                 ) : null}
               </div>
 
-              {/* Crisp Title & Excerpt */}
-              <div className="space-y-3">
-                <h3
-                  className={cn(
-                    'font-display text-2xl leading-[1.2] font-semibold tracking-tight text-fluent-fg-1 transition-colors duration-150 group-hover:text-fluent-brand-fg-1 sm:text-3xl',
-                    !coverImage && 'max-w-4xl',
-                  )}
+              <h3 className="font-display text-2xl leading-[1.15] font-bold tracking-tight text-lab-ink transition-colors duration-150 group-hover:text-lab-accent sm:text-3xl">
+                <a
+                  href={postHref}
+                  className="after:absolute after:inset-0 after:z-0 after:content-[''] focus-visible:outline-none"
                 >
-                  <a
-                    href={postHref}
-                    className="after:absolute after:inset-0 after:z-0 after:content-[''] focus-visible:outline-none"
-                  >
-                    {post.title}
-                  </a>
-                </h3>
+                  {post.title}
+                </a>
+              </h3>
 
-                <p
-                  className={cn(
-                    'line-clamp-3 text-sm leading-relaxed text-fluent-fg-2 sm:text-base',
-                    coverImage ? 'max-w-2xl' : 'max-w-3xl',
-                  )}
-                >
-                  {post.description}
-                </p>
-              </div>
+              <p className="line-clamp-3 max-w-[60ch] text-sm leading-relaxed text-lab-ink-2 sm:text-base">
+                {post.description}
+              </p>
             </div>
 
-            {/* Footer: Understated Tag Chips + Clean Read Cue */}
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-fluent-stroke-2/50 pt-5">
-              <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-lab-accent-border pt-4">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 {post.tags.slice(0, 3).map((tag) => {
                   const slug = slugifyTag(tag);
                   return (
                     <a
                       key={tag}
                       href={localizePath(`/tags/${slug}`, locale)}
-                      className="fluent-acrylic-thin relative z-20 inline-flex items-center rounded-fluent-md px-2.5 py-0.5 text-xs font-medium text-fluent-fg-3 transition-colors duration-150 hover:border-fluent-brand-stroke-2 hover:text-fluent-brand-fg-1"
+                      className="lab-focus-ring relative z-20 inline-flex min-h-6 items-center font-mono text-xs text-lab-accent-ink transition-colors duration-150 hover:text-lab-ink"
                     >
                       #{tag}
                     </a>
@@ -206,26 +153,22 @@ export function PostCard({
 
               <span
                 aria-hidden="true"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-fluent-brand-fg-1 transition-colors duration-150 group-hover:text-fluent-brand-fg-2"
+                className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-lab-accent-ink transition-colors duration-150 group-hover:text-lab-accent"
               >
                 <span>{messages.posts.readArticle}</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-150 ease-fluent-easy-ease group-hover:translate-x-0.5" />
+                <ArrowRight className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
               </span>
             </div>
           </div>
 
-          {/* Optional Cover Image Pane (only rendered when post.coverImage exists) */}
           {coverImage ? (
-            <div
-              aria-hidden="true"
-              className="pointer-events-none relative min-h-[13rem] overflow-hidden border-t border-fluent-stroke-2/45 select-none lg:min-h-full lg:border-t-0 lg:border-l"
-            >
+            <div className="relative min-h-[12rem] overflow-hidden border border-lab-accent-border">
               <img
                 src={coverImage}
                 alt=""
                 loading="lazy"
                 decoding="async"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-fluent-decelerate-max group-hover:scale-[1.03]"
+                className="absolute inset-0 h-full w-full object-cover"
               />
             </div>
           ) : null}
@@ -234,42 +177,37 @@ export function PostCard({
     );
   }
 
-  // Default Fluent Design 2 Acrylic Glass Article Card
+  // Default: 12-Column Swiss Research Publication Ledger Row
   return (
     <article
-      data-fluent-reveal=""
       className={cn(
-        'fluent-acrylic-card fluent-card-lift fluent-reveal group relative flex h-full flex-col justify-between overflow-hidden rounded-fluent-xl p-5 focus-within:ring-2 focus-within:ring-fluent-brand-stroke-1 sm:p-6',
+        'group relative -mx-3 px-3 py-7 transition-colors duration-150 hover:bg-lab-surface focus-within:bg-lab-surface sm:-mx-4 sm:px-4',
         className,
       )}
     >
-      {/* Subtle Top Luminous Accent Shimmer on Hover */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-fluent-compound-brand to-transparent opacity-0 transition-opacity duration-200 ease-fluent-decelerate-max group-hover:opacity-100"
-      />
-
-      <div className="space-y-3">
-        {/* Single Concise Meta Line */}
-        <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-fluent-fg-3">
-          <time dateTime={post.pubDate}>{localizedDate}</time>
-          <span aria-hidden="true" className="text-fluent-stroke-1">
+      <div className="grid grid-cols-1 gap-y-2.5 md:grid-cols-12 md:items-baseline md:gap-x-6">
+        {/* Left Metadata Rail (Date, Reading Time, Language) */}
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-xs text-lab-ink-3 md:col-span-2 md:flex-col md:items-start md:gap-y-1">
+          <time dateTime={post.pubDate} className="tabular-nums">
+            {localizedDate}
+          </time>
+          <span aria-hidden="true" className="text-lab-ink-4 md:hidden">
             ·
           </span>
-          <span>{localizedReadingTime}</span>
+          <span className="text-lab-ink-4">{localizedReadingTime}</span>
           {quietLang ? (
             <>
-              <span aria-hidden="true" className="text-fluent-stroke-1">
+              <span aria-hidden="true" className="text-lab-ink-4 md:hidden">
                 ·
               </span>
-              <span className="text-fluent-fg-4">{quietLang}</span>
+              <span className="text-lab-ink-4">{quietLang}</span>
             </>
           ) : null}
         </div>
 
-        {/* Crisp Title & Readable Excerpt */}
-        <div className="space-y-2">
-          <h3 className="font-display text-lg leading-snug font-semibold tracking-tight text-fluent-fg-1 transition-colors duration-150 group-hover:text-fluent-brand-fg-1 sm:text-xl">
+        {/* Center Editorial Title & Abstract */}
+        <div className="min-w-0 md:col-span-7">
+          <h3 className="font-display text-lg leading-snug font-bold tracking-tight text-lab-ink transition-colors duration-150 group-hover:text-lab-accent sm:text-[1.3rem]">
             <a
               href={postHref}
               className="after:absolute after:inset-0 after:z-0 after:content-[''] focus-visible:outline-none"
@@ -278,33 +216,41 @@ export function PostCard({
             </a>
           </h3>
 
-          <p className="line-clamp-3 text-sm leading-relaxed text-fluent-fg-2">
+          <p className="mt-2 line-clamp-2 max-w-[60ch] text-sm leading-relaxed text-lab-ink-2">
             {post.description}
           </p>
         </div>
-      </div>
 
-      {/* Footer: Up to 3 Quiet Tag Chips + Minimal Arrow Cue */}
-      <div className="mt-5 flex items-center justify-between gap-3 border-t border-fluent-stroke-2/45 pt-4">
-        <div className="flex flex-wrap items-center gap-1.5">
-          {post.tags.slice(0, 3).map((tag) => {
-            const slug = slugifyTag(tag);
-            return (
-              <a
-                key={tag}
-                href={localizePath(`/tags/${slug}`, locale)}
-                className="fluent-acrylic-thin relative z-10 inline-flex items-center rounded-fluent-md px-2 py-0.5 text-xs font-medium text-fluent-fg-3 transition-colors duration-150 hover:border-fluent-brand-stroke-2 hover:text-fluent-brand-fg-1"
-              >
-                #{tag}
-              </a>
-            );
-          })}
+        {/* Right Category, Inline Tags & Arrow Cue */}
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pt-0.5 md:col-span-3 md:flex-col md:items-end md:pt-0 md:text-right">
+          {post.category ? (
+            <span className="font-mono text-[0.6875rem] font-semibold tracking-wider text-lab-accent uppercase">
+              {post.category}
+            </span>
+          ) : null}
+
+          {post.tags.length > 0 ? (
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 md:justify-end">
+              {post.tags.slice(0, 3).map((tag) => {
+                const slug = slugifyTag(tag);
+                return (
+                  <a
+                    key={tag}
+                    href={localizePath(`/tags/${slug}`, locale)}
+                    className="lab-focus-ring relative z-10 inline-flex min-h-6 items-center font-mono text-xs text-lab-ink-3 transition-colors duration-150 hover:text-lab-ink"
+                  >
+                    #{tag}
+                  </a>
+                );
+              })}
+            </div>
+          ) : null}
+
+          <ArrowUpRight
+            aria-hidden="true"
+            className="mt-1 hidden size-4 text-lab-ink-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lab-accent md:inline-block"
+          />
         </div>
-
-        <ArrowUpRight
-          aria-hidden="true"
-          className="h-4 w-4 shrink-0 text-fluent-fg-3 transition-[color,transform] duration-150 ease-fluent-easy-ease group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fluent-brand-fg-1"
-        />
       </div>
     </article>
   );

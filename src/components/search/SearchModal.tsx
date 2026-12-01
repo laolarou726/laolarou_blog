@@ -2,15 +2,12 @@ import * as Dialog from '@radix-ui/react-dialog';
 import {
   AlertCircle,
   ArrowUpRight,
-  Clock,
   CornerDownLeft,
   FileText,
   Hash,
   Loader2,
   RefreshCw,
   Search,
-  Sparkles,
-  Tag,
   X,
 } from 'lucide-react';
 import {
@@ -162,7 +159,7 @@ function HighlightedText({ text, terms }: { text: string; terms: readonly string
         segment.highlighted ? (
           <mark
             key={`${idx}-${segment.text}`}
-            className="rounded-fluent-sm bg-fluent-brand-bg-2 px-0.5 font-semibold text-fluent-brand-fg-2"
+            className="rounded-[2px] bg-lab-accent-soft px-0.5 font-semibold text-lab-accent-ink"
           >
             {segment.text}
           </mark>
@@ -268,8 +265,6 @@ export function SearchModal({
     };
   }, [defaultOpen, indexUrl]);
 
-  // Global keyboard shortcut (Cmd+K / Ctrl+K), custom 'open-search-modal' event,
-  // and ClientRouter navigation locale sync + close handler (persisted across navigations).
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
@@ -400,7 +395,7 @@ export function SearchModal({
         <Dialog.Portal>
           <Dialog.Overlay
             className={cn(
-              'fluent-smoke-blur fixed inset-0 z-50',
+              'fixed inset-0 z-50 bg-black/50',
               !reduced &&
                 'fluent-animate-fade animate-[fluent-fade-in_150ms_var(--fluent-curve-decelerate-max)_both]',
             )}
@@ -412,23 +407,24 @@ export function SearchModal({
               inputRef.current?.focus();
             }}
             className={cn(
-              'fluent-acrylic-thick fixed inset-x-0 top-[6vh] z-50 mx-auto flex max-h-[84vh] w-[calc(100%-1.5rem)] max-w-2xl flex-col overflow-hidden rounded-fluent-2xl text-fluent-fg-1 shadow-fluent-28 outline-none sm:top-[10vh]',
+              'fixed inset-x-0 top-[6vh] z-50 mx-auto flex max-h-[84vh] w-[calc(100%-1.5rem)] max-w-2xl flex-col overflow-hidden rounded-[4px] border border-lab-rule bg-lab-canvas text-lab-ink shadow-fluent-28 outline-none sm:top-[10vh]',
               !reduced &&
-                'fluent-animate-dialog animate-[fluent-dialog-in_200ms_var(--fluent-curve-decelerate-max)_both]',
+                'fluent-animate-dialog animate-[fluent-dialog-in_180ms_var(--fluent-curve-decelerate-max)_both]',
             )}
           >
             <Dialog.Title className="sr-only">{t.search.title}</Dialog.Title>
             <Dialog.Description className="sr-only">{t.search.emptyInitial}</Dialog.Description>
 
-            {/* Top Fluent Search Input Bar with Bottom-Accent Focus Line */}
-            <div className="relative flex items-center gap-3 border-b border-fluent-stroke-2/80 bg-fluent-bg-1/40 px-4 py-3 after:pointer-events-none after:absolute after:right-0 after:-bottom-px after:left-0 after:h-[2px] after:scale-x-0 after:bg-fluent-compound-brand after:transition-transform after:duration-200 after:ease-fluent-decelerate-max focus-within:after:scale-x-100 sm:px-5">
-              <span className="fluent-acrylic-accent flex size-8 shrink-0 items-center justify-center rounded-fluent-md text-fluent-brand-fg-1">
-                {status === 'loading' ? (
-                  <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-                ) : (
-                  <Search className="size-4" aria-hidden="true" />
-                )}
-              </span>
+            {/* Top Search Input Bar */}
+            <div className="relative flex items-center gap-3 border-b border-lab-rule bg-lab-canvas px-4 py-3 after:pointer-events-none after:absolute after:right-0 after:-bottom-px after:left-0 after:h-[2px] after:scale-x-0 after:bg-lab-accent after:transition-transform after:duration-200 focus-within:after:scale-x-100 sm:px-5">
+              {status === 'loading' ? (
+                <Loader2
+                  className="size-4 shrink-0 animate-spin text-lab-accent"
+                  aria-hidden="true"
+                />
+              ) : (
+                <Search className="size-4 shrink-0 text-lab-ink-3" aria-hidden="true" />
+              )}
 
               <input
                 ref={inputRef}
@@ -440,7 +436,7 @@ export function SearchModal({
                 aria-label={t.search.inputLabel}
                 autoComplete="off"
                 spellCheck={false}
-                className="w-full bg-transparent text-base font-medium text-fluent-fg-1 placeholder:text-fluent-fg-4 focus:outline-none focus-visible:shadow-none focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
+                className="w-full bg-transparent text-base font-medium text-lab-ink placeholder:text-lab-ink-4 focus:outline-none focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
               />
 
               {hasQuery ? (
@@ -450,9 +446,8 @@ export function SearchModal({
                     handleQueryChange('');
                     inputRef.current?.focus();
                   }}
-                  data-fluent-reveal=""
                   aria-label={t.search.clear}
-                  className="fluent-focus-ring fluent-reveal flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-fluent-md text-fluent-fg-3 transition-colors duration-150 ease-fluent-easy-ease hover:bg-fluent-subtle-hover/70 hover:text-fluent-fg-1 active:bg-fluent-subtle-pressed"
+                  className="lab-focus-ring flex min-h-7 min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-[2px] text-lab-ink-3 transition-colors duration-150 hover:bg-lab-surface hover:text-lab-ink"
                 >
                   <X className="size-4" aria-hidden="true" />
                 </button>
@@ -461,33 +456,22 @@ export function SearchModal({
               <Dialog.Close asChild>
                 <button
                   type="button"
-                  data-fluent-reveal=""
                   aria-label={t.common.close}
-                  className="fluent-focus-ring fluent-acrylic-thin fluent-reveal hidden shrink-0 cursor-pointer items-center rounded-fluent-sm px-1.5 py-0.5 font-mono text-[11px] font-medium text-fluent-fg-3 transition-colors duration-150 ease-fluent-easy-ease hover:text-fluent-fg-1 sm:inline-flex"
+                  className="lab-focus-ring hidden min-h-7 shrink-0 cursor-pointer items-center rounded-[2px] px-2 font-mono text-xs font-medium text-lab-ink-3 transition-colors duration-150 hover:bg-lab-surface hover:text-lab-ink sm:inline-flex"
                 >
                   ESC
                 </button>
               </Dialog.Close>
             </div>
 
-            {/* Scrollable Search Results & Shortcuts */}
-            <div className="flex-1 overflow-y-auto px-3 py-3 sm:px-4 sm:py-4">
+            {/* Scrollable Results & Popular Topics */}
+            <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5">
               {status === 'loading' && documents.length === 0 ? (
-                <div
-                  className="space-y-2 px-1 py-2"
-                  aria-live="polite"
-                  aria-label={t.search.loading}
-                >
+                <div className="space-y-3 py-2" aria-live="polite" aria-label={t.search.loading}>
                   {[0, 1, 2].map((skeletonIdx) => (
-                    <div
-                      key={skeletonIdx}
-                      className="animate-pulse rounded-fluent-lg border border-fluent-stroke-2/70 bg-fluent-bg-2/50 p-4"
-                    >
-                      <div className="mb-2.5 flex items-center gap-2">
-                        <div className="h-4 w-12 rounded-fluent-sm bg-fluent-stencil-1" />
-                        <div className="h-4 w-48 rounded-fluent-sm bg-fluent-stencil-1" />
-                      </div>
-                      <div className="h-3.5 w-4/5 rounded-fluent-sm bg-fluent-stencil-2" />
+                    <div key={skeletonIdx} className="animate-pulse border-b border-lab-rule pb-3">
+                      <div className="mb-2 h-4 w-48 bg-lab-surface-alt" />
+                      <div className="h-3 w-4/5 bg-lab-surface" />
                     </div>
                   ))}
                 </div>
@@ -496,17 +480,17 @@ export function SearchModal({
               {status === 'error' ? (
                 <div
                   role="alert"
-                  className="flex flex-col items-center gap-3 rounded-fluent-lg border border-fluent-danger-border border-l-[3px] border-l-fluent-danger-accent bg-fluent-danger-bg px-5 py-7 text-center text-fluent-danger-fg"
+                  className="flex flex-col items-center gap-3 border border-fluent-danger-border border-l-[3px] border-l-fluent-danger-accent bg-fluent-danger-bg px-5 py-7 text-center text-fluent-danger-fg"
                 >
-                  <AlertCircle className="size-6 text-fluent-danger-accent" aria-hidden="true" />
+                  <AlertCircle className="size-5 text-fluent-danger-accent" aria-hidden="true" />
                   <div className="space-y-1">
-                    <p className="font-display text-base font-semibold">{t.search.error}</p>
+                    <p className="font-display text-base font-bold">{t.search.error}</p>
                     {errorMessage ? <p className="text-sm opacity-90">{errorMessage}</p> : null}
                   </div>
                   <button
                     type="button"
                     onClick={loadIndex}
-                    className="fluent-focus-ring inline-flex cursor-pointer items-center gap-2 rounded-fluent-md bg-fluent-brand-bg px-4 py-2 text-sm font-semibold text-fluent-fg-on-brand shadow-fluent-2 transition-colors duration-150 ease-fluent-easy-ease hover:bg-fluent-brand-bg-hover active:bg-fluent-brand-bg-pressed"
+                    className="lab-focus-ring inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-[2px] bg-lab-ink px-4 py-2 text-xs font-semibold text-lab-canvas transition-colors duration-150 hover:bg-lab-accent hover:text-lab-on-accent"
                   >
                     <RefreshCw className="size-3.5" aria-hidden="true" />
                     {activeLocale === 'zh' ? '重试' : 'Retry'}
@@ -516,40 +500,33 @@ export function SearchModal({
 
               {status === 'ready' ? (
                 <>
-                  {/* Popular Tag Shortcuts when query is empty */}
                   {!hasQuery && popularTags.length > 0 ? (
                     <section
                       aria-label={activeLocale === 'zh' ? '热门标签' : 'Popular topics'}
-                      className="mb-4 px-1"
+                      className="mb-5"
                     >
-                      <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold tracking-wider text-fluent-fg-3 uppercase">
-                        <Sparkles className="size-3.5 text-fluent-brand-fg-1" aria-hidden="true" />
-                        <span>{activeLocale === 'zh' ? '热门标签' : 'Popular Topics'}</span>
-                      </div>
+                      <p className="mb-2.5 font-mono text-[11px] font-semibold tracking-wider text-lab-ink-3 uppercase">
+                        {activeLocale === 'zh' ? '热门标签' : 'Popular Topics'}
+                      </p>
                       <div className="flex flex-wrap gap-1.5">
                         {popularTags.map((tag) => (
                           <button
                             key={tag.name}
                             type="button"
-                            data-fluent-reveal=""
                             onClick={() => handleTagShortcutClick(tag.name)}
-                            className="fluent-focus-ring fluent-acrylic-thin fluent-reveal inline-flex cursor-pointer items-center gap-1.5 rounded-fluent-md px-2.5 py-1 text-xs font-medium text-fluent-fg-2 transition-colors duration-150 ease-fluent-easy-ease hover:border-fluent-brand-stroke-2 hover:bg-fluent-brand-bg-2/75 hover:text-fluent-brand-fg-2 active:bg-fluent-brand-bg-2-hover"
+                            className="lab-focus-ring inline-flex min-h-7 cursor-pointer items-center gap-1.5 rounded-[2px] bg-lab-surface px-2.5 py-1 font-mono text-xs text-lab-ink-2 transition-colors duration-150 hover:bg-lab-accent-soft hover:text-lab-accent-ink"
                           >
-                            <Tag className="size-3 opacity-75" aria-hidden="true" />
-                            <span>{tag.name}</span>
-                            <span className="rounded-fluent-sm bg-fluent-bg-3/80 px-1.5 py-0.25 text-[10px] font-semibold text-fluent-fg-3">
-                              {tag.count}
-                            </span>
+                            <span>#{tag.name}</span>
+                            <span className="text-lab-ink-4 tabular-nums">{tag.count}</span>
                           </button>
                         ))}
                       </div>
                     </section>
                   ) : null}
 
-                  {/* Section Heading */}
                   {displayEntries.length > 0 ? (
-                    <div className="mb-2 flex items-center justify-between px-2">
-                      <span className="text-xs font-semibold tracking-wider text-fluent-fg-3 uppercase">
+                    <div className="mb-2 flex items-center justify-between border-b border-lab-rule pb-2">
+                      <span className="font-mono text-[11px] font-semibold tracking-wider text-lab-ink-3 uppercase">
                         {hasQuery
                           ? interpolate(t.search.resultsCount, { count: displayEntries.length })
                           : t.home.latest}
@@ -557,12 +534,11 @@ export function SearchModal({
                     </div>
                   ) : null}
 
-                  {/* Results List */}
                   {displayEntries.length > 0 ? (
                     <ul
                       aria-label={hasQuery ? t.search.title : t.home.latest}
                       aria-live="polite"
-                      className="space-y-1"
+                      className="divide-y divide-lab-rule"
                     >
                       {displayEntries.map((entry, index) => {
                         const { doc, matchedTerms, matchedHeading, matchedExcerpt } = entry;
@@ -581,58 +557,38 @@ export function SearchModal({
                                 optionRefs.current[index] = node;
                               }}
                               href={localizedUrl}
-                              data-fluent-reveal=""
                               aria-current={isActive ? 'true' : undefined}
                               data-active={isActive ? 'true' : 'false'}
                               onMouseEnter={() => setActiveIndex(index)}
                               onClick={(event) => handleResultClick(event, localizedUrl)}
                               className={cn(
-                                'fluent-focus-ring fluent-reveal group relative flex flex-col gap-1.5 rounded-fluent-lg border px-3.5 py-2.5 transition-[background-color,border-color,box-shadow] duration-150 ease-fluent-easy-ease',
-                                isActive
-                                  ? 'border-fluent-brand-stroke-2/80 bg-fluent-brand-bg-2/55 text-fluent-fg-1 shadow-[inset_0_1px_0_var(--fluent-acrylic-highlight),var(--fluent-shadow-4)]'
-                                  : 'border-transparent bg-transparent text-fluent-fg-1 hover:border-fluent-stroke-2/60 hover:bg-fluent-bg-1/45 dark:hover:border-white/[0.08] dark:hover:bg-white/[0.05]',
+                                'lab-focus-ring group relative flex flex-col gap-1.5 px-3 py-3 transition-colors duration-150',
+                                isActive ? 'bg-lab-surface' : 'hover:bg-lab-surface',
                               )}
                             >
                               {isActive && (
                                 <span
                                   aria-hidden="true"
-                                  className="absolute top-2.5 bottom-2.5 left-0 w-[3px] rounded-r-full bg-fluent-compound-brand"
+                                  className="absolute top-2 bottom-2 left-0 w-[3px] bg-lab-accent"
                                 />
                               )}
 
                               <div className="flex items-start justify-between gap-3">
                                 <div className="min-w-0 flex-1">
-                                  <div className="flex flex-wrap items-center gap-2">
-                                    <span
-                                      className={cn(
-                                        'inline-flex shrink-0 items-center rounded-fluent-sm border px-1.5 py-0.5 text-[10px] font-semibold tracking-wide',
-                                        doc.lang === 'bilingual'
-                                          ? 'border-fluent-important-border bg-fluent-important-bg text-fluent-important-fg'
-                                          : 'border-fluent-stroke-2 bg-fluent-bg-3 text-fluent-fg-2',
-                                      )}
-                                    >
-                                      {getLangLabel(doc.lang, t)}
-                                    </span>
-                                    <span className="font-display text-sm font-semibold text-fluent-fg-1 sm:text-[15px]">
-                                      <HighlightedText text={doc.title} terms={matchedTerms} />
-                                    </span>
-                                  </div>
+                                  <span className="font-display text-sm font-bold tracking-tight text-lab-ink sm:text-[15px]">
+                                    <HighlightedText text={doc.title} terms={matchedTerms} />
+                                  </span>
 
-                                  {/* Description or contextual excerpt snippet */}
-                                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-fluent-fg-3 sm:text-[13px]">
+                                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-lab-ink-2 sm:text-[13px]">
                                     <HighlightedText
                                       text={matchedExcerpt ?? doc.description}
                                       terms={matchedTerms}
                                     />
                                   </p>
 
-                                  {/* Matched heading badge when search matched a section heading */}
                                   {matchedHeading ? (
-                                    <div className="mt-1.5 inline-flex max-w-full items-center gap-1 rounded-fluent-sm border border-fluent-stroke-2 bg-fluent-bg-2 px-2 py-0.5 text-[11px] font-medium text-fluent-fg-2">
-                                      <Hash
-                                        className="size-3 shrink-0 text-fluent-brand-fg-1"
-                                        aria-hidden="true"
-                                      />
+                                    <div className="mt-1.5 inline-flex max-w-full items-center gap-1 font-mono text-[11px] font-medium text-lab-accent">
+                                      <Hash className="size-3 shrink-0" aria-hidden="true" />
                                       <span className="truncate">
                                         <HighlightedText
                                           text={matchedHeading}
@@ -645,10 +601,8 @@ export function SearchModal({
 
                                 <span
                                   className={cn(
-                                    'mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-fluent-md transition-colors duration-150 ease-fluent-easy-ease',
-                                    isActive
-                                      ? 'bg-fluent-brand-bg text-fluent-fg-on-brand'
-                                      : 'bg-fluent-bg-3 text-fluent-fg-3',
+                                    'mt-0.5 shrink-0 transition-colors duration-150',
+                                    isActive ? 'text-lab-accent' : 'text-lab-ink-4',
                                   )}
                                   aria-hidden="true"
                                 >
@@ -660,24 +614,20 @@ export function SearchModal({
                                 </span>
                               </div>
 
-                              {/* Meta & Tags row */}
-                              <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[11px] text-fluent-fg-3">
-                                <div className="flex flex-wrap items-center gap-1.5">
-                                  {doc.tags.slice(0, 4).map((tag) => (
-                                    <span
-                                      key={tag}
-                                      className="rounded-fluent-sm bg-fluent-bg-3 px-1.5 py-0.5 font-medium text-fluent-fg-3"
-                                    >
+                              <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 font-mono text-[11px] text-lab-ink-3">
+                                <div className="flex flex-wrap items-center gap-2.5">
+                                  {doc.tags.slice(0, 3).map((tag) => (
+                                    <span key={tag}>
                                       #<HighlightedText text={tag} terms={matchedTerms} />
                                     </span>
                                   ))}
                                 </div>
-                                <div className="flex shrink-0 items-center gap-2.5 font-medium">
+                                <div className="flex shrink-0 items-center gap-1.5 tabular-nums">
                                   <span>{formattedDate}</span>
-                                  <span className="inline-flex items-center gap-1">
-                                    <Clock className="size-3" aria-hidden="true" />
-                                    {formattedReadTime}
-                                  </span>
+                                  <span aria-hidden="true">·</span>
+                                  <span>{formattedReadTime}</span>
+                                  <span aria-hidden="true">·</span>
+                                  <span>{getLangLabel(doc.lang, t)}</span>
                                 </div>
                               </div>
                             </a>
@@ -686,15 +636,13 @@ export function SearchModal({
                       })}
                     </ul>
                   ) : hasQuery ? (
-                    <div className="fluent-mica-card flex flex-col items-center gap-3 rounded-fluent-lg px-6 py-9 text-center">
-                      <span className="fluent-acrylic-thin flex size-11 items-center justify-center rounded-fluent-lg text-fluent-fg-3">
-                        <FileText className="size-5" aria-hidden="true" />
-                      </span>
+                    <div className="flex flex-col items-center gap-3 px-6 py-10 text-center">
+                      <FileText className="size-5 text-lab-ink-3" aria-hidden="true" />
                       <div className="space-y-1">
-                        <p className="font-display text-base font-semibold text-fluent-fg-1">
+                        <p className="font-display text-base font-bold text-lab-ink">
                           {interpolate(t.search.noResults, { query: trimmedQuery })}
                         </p>
-                        <p className="text-sm text-fluent-fg-3">{t.search.noResultsHint}</p>
+                        <p className="text-sm text-lab-ink-3">{t.search.noResultsHint}</p>
                       </div>
                       {popularTags.length > 0 ? (
                         <div className="mt-1 flex flex-wrap justify-center gap-1.5">
@@ -702,9 +650,8 @@ export function SearchModal({
                             <button
                               key={tag.name}
                               type="button"
-                              data-fluent-reveal=""
                               onClick={() => handleTagShortcutClick(tag.name)}
-                              className="fluent-focus-ring fluent-acrylic-accent fluent-reveal cursor-pointer rounded-fluent-md px-2.5 py-1 text-xs font-semibold text-fluent-brand-fg-2 transition-colors duration-150 ease-fluent-easy-ease hover:border-fluent-brand-stroke-1"
+                              className="lab-focus-ring cursor-pointer rounded-[2px] bg-lab-surface px-2.5 py-1 font-mono text-xs font-medium text-lab-ink-2 transition-colors duration-150 hover:bg-lab-accent-soft hover:text-lab-accent-ink"
                             >
                               #{tag.name}
                             </button>
@@ -713,7 +660,7 @@ export function SearchModal({
                       ) : null}
                     </div>
                   ) : (
-                    <div className="fluent-mica-card rounded-fluent-lg px-6 py-8 text-center text-sm text-fluent-fg-3">
+                    <div className="px-6 py-8 text-center text-sm text-lab-ink-3">
                       {t.home.emptyTitle}
                     </div>
                   )}
@@ -722,31 +669,31 @@ export function SearchModal({
             </div>
 
             {/* Keyboard Legend Footer */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-fluent-stroke-2/80 bg-fluent-bg-2/40 px-4 py-2.5 text-xs text-fluent-fg-3 sm:px-5">
-              <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-lab-rule bg-lab-surface px-4 py-2.5 font-mono text-[11px] text-lab-ink-3 sm:px-5">
+              <div className="flex flex-wrap items-center gap-4">
                 <span className="inline-flex items-center gap-1">
-                  <kbd className="rounded-fluent-sm border border-fluent-stroke-1/80 bg-fluent-bg-1/75 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-fluent-fg-2 shadow-fluent-2">
+                  <kbd className="rounded-[2px] border border-lab-rule bg-lab-canvas px-1.5 py-0.5 text-[10px] font-semibold text-lab-ink-2">
                     ↑
                   </kbd>
-                  <kbd className="rounded-fluent-sm border border-fluent-stroke-1/80 bg-fluent-bg-1/75 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-fluent-fg-2 shadow-fluent-2">
+                  <kbd className="rounded-[2px] border border-lab-rule bg-lab-canvas px-1.5 py-0.5 text-[10px] font-semibold text-lab-ink-2">
                     ↓
                   </kbd>
                   <span>{t.search.navigate}</span>
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <kbd className="rounded-fluent-sm border border-fluent-stroke-1/80 bg-fluent-bg-1/75 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-fluent-fg-2 shadow-fluent-2">
+                  <kbd className="rounded-[2px] border border-lab-rule bg-lab-canvas px-1.5 py-0.5 text-[10px] font-semibold text-lab-ink-2">
                     ↵
                   </kbd>
                   <span>{t.search.open}</span>
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <kbd className="rounded-fluent-sm border border-fluent-stroke-1/80 bg-fluent-bg-1/75 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-fluent-fg-2 shadow-fluent-2">
+                  <kbd className="rounded-[2px] border border-lab-rule bg-lab-canvas px-1.5 py-0.5 text-[10px] font-semibold text-lab-ink-2">
                     Esc
                   </kbd>
                   <span>{t.search.close}</span>
                 </span>
               </div>
-              <span className="font-mono text-[11px]">
+              <span className="tabular-nums">
                 {interpolate(t.search.indexedCount, { count: documents.length })}
               </span>
             </div>

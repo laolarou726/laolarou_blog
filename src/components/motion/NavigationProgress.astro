@@ -20,36 +20,36 @@ const zhLoading = getMessages('zh').common.loading;
   data-label-zh={zhLoading}
   transition:persist="fluent-nav-progress"
   style="view-transition-name: fluent-nav-progress;"
-  class="pointer-events-none fixed inset-x-0 top-0 z-[60] select-none lg:left-[88px]"
+  class="pointer-events-none fixed inset-x-0 top-0 z-[60] select-none"
 >
-  <!-- Top Fluent 2 Brand Progress Track -->
+  <!-- Top Progress Track -->
   <div
     aria-hidden="true"
-    class="fluent-nav-track relative h-[3px] w-full overflow-hidden bg-fluent-brand-bg/10 opacity-0 transition-opacity duration-200 ease-fluent-easy-ease"
+    class="fluent-nav-track relative h-[2px] w-full overflow-hidden bg-lab-accent/15 opacity-0 transition-opacity duration-150"
   >
     <div
       data-nav-progress-bar
-      class="fluent-nav-bar h-full w-full origin-left bg-linear-to-r from-fluent-brand-bg via-fluent-compound-brand to-fluent-brand-fg-1 shadow-[0_0_12px_var(--fluent-compound-brand)]"
+      class="fluent-nav-bar h-full w-full origin-left bg-lab-accent"
       style="transform: scaleX(0);"
     >
       <span class="fluent-nav-shimmer absolute inset-0 block"></span>
     </div>
   </div>
 
-  <!-- Floating Frosted Acrylic Loading Hint Pill -->
-  <div class="flex justify-center px-4 pt-[64px] lg:pt-4">
+  <!-- Minimal Solid Loading Hint -->
+  <div class="flex justify-center px-4 pt-16">
     <div
       data-nav-loading-pill
       role="status"
       aria-live="polite"
       aria-atomic="true"
-      class="fluent-acrylic-thick fluent-nav-pill inline-flex items-center gap-2 rounded-fluent-circular px-3.5 py-1.5 text-xs font-medium text-fluent-fg-1 shadow-fluent-16"
+      class="fluent-nav-pill inline-flex items-center gap-2 rounded-[2px] border border-lab-rule bg-lab-canvas px-3 py-1.5 font-mono text-xs font-medium text-lab-ink"
     >
       <svg
         aria-hidden="true"
         viewBox="0 0 24 24"
         fill="none"
-        class="fluent-nav-spinner h-3.5 w-3.5 shrink-0 text-fluent-brand-fg-1"
+        class="fluent-nav-spinner h-3.5 w-3.5 shrink-0 text-lab-accent"
       >
         <circle
           cx="12"
@@ -118,7 +118,6 @@ const zhLoading = getMessages('zh').common.loading;
       if (immediate) {
         els.bar.style.transition = 'none';
         els.bar.style.transform = `scaleX(${progress})`;
-        // Flush so subsequent transition animates smoothly from this scale
         void els.bar.offsetWidth;
         els.bar.style.transition = '';
       } else {
@@ -159,14 +158,12 @@ const zhLoading = getMessages('zh').common.loading;
       els.root.dataset.state = 'loading';
       els.root.dataset.pillVisible = 'false';
 
-      // Start from a crisp initial sweep so user sees 0ms response
       setBarProgress(0.08, true);
       window.requestAnimationFrame(() => {
         if (navId !== activeNavigationId) return;
         setBarProgress(0.32);
       });
 
-      // Trickle smoothly toward 86% while fetching
       trickleTimer = window.setInterval(() => {
         if (navId !== activeNavigationId) return;
         const remaining = 0.88 - progress;
@@ -175,16 +172,14 @@ const zhLoading = getMessages('zh').common.loading;
         setBarProgress(Math.min(0.88, progress + step));
       }, 140);
 
-      // Show frosted loading hint pill quickly (40ms avoids flicker on instant cache hits)
       pillTimer = window.setTimeout(() => {
         if (navId !== activeNavigationId) return;
         const current = getElements();
         if (current && current.root.dataset.state === 'loading') {
           current.root.dataset.pillVisible = 'true';
         }
-      }, 40);
+      }, 60);
 
-      // Safety failsafe in case a transition never resolves
       failsafeTimer = window.setTimeout(() => {
         if (navId === activeNavigationId) {
           resetImmediate();
@@ -253,7 +248,6 @@ const zhLoading = getMessages('zh').common.loading;
       completeNavigation();
     });
 
-    // Also handle full-page MPA navigations (e.g. RSS or non-router links)
     window.addEventListener('pageshow', () => {
       resetImmediate();
     });

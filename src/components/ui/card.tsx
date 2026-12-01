@@ -3,21 +3,18 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const cardVariants = cva(
-  'rounded-fluent-xl text-fluent-fg-1 transition-[background-color,border-color,box-shadow] duration-150 ease-fluent-easy-ease',
+  'rounded-[4px] text-lab-ink transition-[background-color,border-color] duration-150',
   {
     variants: {
       variant: {
-        filled:
-          'border border-fluent-stroke-2 bg-fluent-bg-1/88 backdrop-blur-md shadow-[inset_0_1px_0_var(--fluent-acrylic-highlight),var(--fluent-shadow-2)]',
-        elevated:
-          'border border-fluent-stroke-2 bg-fluent-bg-1/92 backdrop-blur-md shadow-[inset_0_1px_0_var(--fluent-acrylic-highlight),var(--fluent-shadow-4)]',
-        outlined: 'border border-fluent-stroke-1 bg-fluent-bg-1/72 backdrop-blur-sm shadow-none',
-        tonal:
-          'border border-fluent-brand-stroke-2 bg-fluent-brand-bg-2/60 backdrop-blur-md shadow-[inset_0_1px_0_var(--fluent-acrylic-highlight),var(--fluent-shadow-2)]',
-        acrylic: 'fluent-acrylic-card',
-        glass: 'fluent-acrylic',
-        mica: 'fluent-mica-card',
-        accent: 'fluent-acrylic-accent',
+        filled: 'border border-lab-rule bg-lab-canvas',
+        elevated: 'border border-lab-rule bg-lab-surface',
+        outlined: 'border border-lab-rule bg-lab-canvas',
+        tonal: 'border border-lab-accent-border bg-lab-accent-soft',
+        acrylic: 'border border-lab-rule bg-lab-canvas',
+        glass: 'border border-lab-rule bg-lab-canvas',
+        mica: 'border border-lab-rule bg-lab-surface',
+        accent: 'border border-lab-accent-border bg-lab-accent-soft',
       },
     },
     defaultVariants: {

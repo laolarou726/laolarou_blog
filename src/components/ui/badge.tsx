@@ -4,31 +4,27 @@ import { cn } from '@/lib/utils';
 
 const badgeVariants = cva(
   [
-    'inline-flex items-center gap-1.5 border font-semibold leading-4 whitespace-nowrap',
-    'transition-colors duration-150 ease-fluent-easy-ease fluent-focus-ring',
+    'inline-flex items-center gap-1.5 border font-mono font-medium leading-4 whitespace-nowrap',
+    'transition-colors duration-150 lab-focus-ring',
     '[&_svg]:size-3 [&_svg]:shrink-0',
   ].join(' '),
   {
     variants: {
       variant: {
-        default:
-          'border-fluent-brand-stroke-2 bg-fluent-brand-bg-2/85 text-fluent-brand-fg-2 shadow-[inset_0_1px_0_var(--fluent-acrylic-highlight)]',
-        secondary:
-          'border-fluent-stroke-2 bg-fluent-bg-3/85 text-fluent-fg-2 shadow-[inset_0_1px_0_var(--fluent-acrylic-highlight)]',
-        tertiary:
-          'border-fluent-important-border bg-fluent-important-bg/90 text-fluent-important-fg',
-        outline: 'border-fluent-stroke-1 bg-fluent-bg-1/85 text-fluent-fg-2',
-        filled:
-          'border-white/15 bg-fluent-brand-bg text-fluent-fg-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.2)]',
-        acrylic: 'fluent-acrylic-thin text-fluent-fg-1',
-        glass: 'fluent-acrylic-accent text-fluent-brand-fg-2',
-        success: 'border-fluent-success-border bg-fluent-success-bg/90 text-fluent-success-fg',
-        warning: 'border-fluent-warning-border bg-fluent-warning-bg/90 text-fluent-warning-fg',
-        danger: 'border-fluent-danger-border bg-fluent-danger-bg/90 text-fluent-danger-fg',
+        default: 'border-lab-accent-border bg-lab-accent-soft text-lab-accent-ink',
+        secondary: 'border-lab-rule bg-lab-surface text-lab-ink-2',
+        tertiary: 'border-fluent-important-border bg-fluent-important-bg text-fluent-important-fg',
+        outline: 'border-lab-rule bg-lab-canvas text-lab-ink-2',
+        filled: 'border-transparent bg-lab-ink text-lab-canvas',
+        acrylic: 'border-lab-rule bg-lab-surface text-lab-ink',
+        glass: 'border-lab-accent-border bg-lab-accent-soft text-lab-accent-ink',
+        success: 'border-fluent-success-border bg-fluent-success-bg text-fluent-success-fg',
+        warning: 'border-fluent-warning-border bg-fluent-warning-bg text-fluent-warning-fg',
+        danger: 'border-fluent-danger-border bg-fluent-danger-bg text-fluent-danger-fg',
       },
       size: {
-        sm: 'rounded-fluent-sm px-1.5 py-0.5 text-[11px]',
-        default: 'rounded-fluent-md px-2 py-0.5 text-xs',
+        sm: 'rounded-[2px] px-1.5 py-0.5 text-[11px]',
+        default: 'rounded-[2px] px-2 py-0.5 text-xs',
       },
     },
     defaultVariants: {

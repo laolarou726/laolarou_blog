@@ -24,36 +24,34 @@ interface CalloutVariantMeta {
 const CALLOUT_META: Record<CalloutType, CalloutVariantMeta> = {
   note: {
     icon: Info,
-    containerClass:
-      'bg-fluent-info-bg/70 dark:bg-fluent-info-bg/55 border-fluent-info-border/75 border-l-fluent-info-accent',
+    containerClass: 'bg-fluent-info-bg border-fluent-info-border border-l-fluent-info-accent',
     iconClass: 'text-fluent-info-accent',
     titleClass: 'text-fluent-info-fg',
   },
   tip: {
     icon: Lightbulb,
     containerClass:
-      'bg-fluent-success-bg/70 dark:bg-fluent-success-bg/55 border-fluent-success-border/75 border-l-fluent-success-accent',
+      'bg-fluent-success-bg border-fluent-success-border border-l-fluent-success-accent',
     iconClass: 'text-fluent-success-accent',
     titleClass: 'text-fluent-success-fg',
   },
   important: {
     icon: MessageSquareWarning,
     containerClass:
-      'bg-fluent-important-bg/70 dark:bg-fluent-important-bg/55 border-fluent-important-border/75 border-l-fluent-important-accent',
+      'bg-fluent-important-bg border-fluent-important-border border-l-fluent-important-accent',
     iconClass: 'text-fluent-important-accent',
     titleClass: 'text-fluent-important-fg',
   },
   warning: {
     icon: TriangleAlert,
     containerClass:
-      'bg-fluent-warning-bg/70 dark:bg-fluent-warning-bg/55 border-fluent-warning-border/75 border-l-fluent-warning-accent',
+      'bg-fluent-warning-bg border-fluent-warning-border border-l-fluent-warning-accent',
     iconClass: 'text-fluent-warning-accent',
     titleClass: 'text-fluent-warning-fg',
   },
   caution: {
     icon: OctagonAlert,
-    containerClass:
-      'bg-fluent-danger-bg/70 dark:bg-fluent-danger-bg/55 border-fluent-danger-border/75 border-l-fluent-danger-accent',
+    containerClass: 'bg-fluent-danger-bg border-fluent-danger-border border-l-fluent-danger-accent',
     iconClass: 'text-fluent-danger-accent',
     titleClass: 'text-fluent-danger-fg',
   },
@@ -72,7 +70,7 @@ export function Callout({ type = 'note', title, locale, children, className }: C
       role="note"
       aria-label={resolvedTitle}
       className={cn(
-        'my-6 rounded-fluent-xl border border-l-[3px] px-4 py-3.5 text-fluent-fg-1 shadow-[inset_0_1px_0_var(--fluent-acrylic-highlight-soft)] backdrop-blur-md',
+        'my-6 rounded-[2px] border border-l-[3px] px-4 py-3.5 text-lab-ink',
         meta.containerClass,
         className,
       )}
@@ -88,7 +86,7 @@ export function Callout({ type = 'note', title, locale, children, className }: C
           {resolvedTitle}
         </span>
       </div>
-      <div className="fluent-callout-body md-callout-body text-fluent-fg-1 [&>:first-child]:mt-0 [&>:last-child]:mb-0">
+      <div className="fluent-callout-body md-callout-body text-lab-ink [&>:first-child]:mt-0 [&>:last-child]:mb-0">
         {children}
       </div>
     </aside>

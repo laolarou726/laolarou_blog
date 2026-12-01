@@ -206,29 +206,29 @@ export function FluentTokenSwatch({
     <section
       aria-label={title}
       className={cn(
-        'not-prose my-7 overflow-hidden rounded-fluent-xl border border-fluent-stroke-2 bg-fluent-bg-1 shadow-fluent-2',
+        'not-prose my-7 overflow-hidden rounded-[2px] border border-lab-rule bg-lab-canvas',
         className,
       )}
     >
       {/* Reactive Theme Status Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-fluent-stroke-2 bg-fluent-bg-3 px-4 py-3 sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-lab-rule bg-lab-surface px-4 py-3 sm:px-5">
         <div className="flex items-center gap-2.5">
-          <span className="inline-flex size-8 items-center justify-center rounded-fluent-md border border-fluent-brand-stroke-2 bg-fluent-brand-bg-2 text-fluent-brand-fg-2">
+          <span className="inline-flex size-8 items-center justify-center rounded-[2px] border border-lab-accent-border bg-lab-accent-soft text-lab-accent-ink">
             <Palette className="size-4" aria-hidden={true} />
           </span>
           <div>
-            <p className="font-display text-sm font-semibold text-fluent-fg-1">{title}</p>
-            <p className="text-xs text-fluent-fg-3">
-              Auto-updates across Light / Dark mode and all 5 Fluent 2 accents
+            <p className="font-display text-sm font-semibold text-lab-ink">{title}</p>
+            <p className="text-xs text-lab-ink-3">
+              Auto-updates across Light / Dark mode and all 5 Research Lab accents
             </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-fluent-md border border-fluent-brand-stroke-2 bg-fluent-brand-bg-2 px-2.5 py-1 text-xs font-semibold text-fluent-brand-fg-2">
+        <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
+          <span className="inline-flex items-center gap-1.5 font-semibold text-lab-accent-ink">
             <span
               aria-hidden={true}
-              className="size-2 rounded-fluent-circular"
+              className="size-2.5"
               style={{
                 backgroundColor: themeState.isDark ? palette.darkAccentHex : palette.seedHex,
               }}
@@ -237,15 +237,15 @@ export function FluentTokenSwatch({
             <span className="opacity-75">· {palette.labelZh}</span>
           </span>
 
-          <span className="inline-flex items-center gap-1 rounded-fluent-md border border-fluent-stroke-2 bg-fluent-bg-1 px-2.5 py-1 text-xs font-medium text-fluent-fg-1">
+          <span className="inline-flex items-center gap-1 text-lab-ink-2">
             {themeState.isDark ? (
               <>
-                <Moon className="size-3.5 text-fluent-brand-fg-1" aria-hidden={true} />
+                <Moon className="size-3.5 text-lab-accent" aria-hidden={true} />
                 <span>Dark</span>
               </>
             ) : (
               <>
-                <Sun className="size-3.5 text-fluent-brand-fg-1" aria-hidden={true} />
+                <Sun className="size-3.5 text-lab-accent" aria-hidden={true} />
                 <span>Light</span>
               </>
             )}
@@ -268,33 +268,33 @@ export function FluentTokenSwatch({
                   void handleCopyToken(spec);
                 }}
                 title={`Copy ${spec.cssVar}`}
-                className="fluent-focus-ring group flex cursor-pointer flex-col overflow-hidden rounded-fluent-lg border border-fluent-stroke-2 bg-fluent-bg-1 p-2.5 text-left shadow-fluent-2 transition-colors hover:border-fluent-stroke-1 hover:bg-fluent-bg-1-hover hover:shadow-fluent-4 active:bg-fluent-bg-1-pressed"
+                className="lab-focus-ring group flex cursor-pointer flex-col overflow-hidden rounded-[2px] border border-lab-rule bg-lab-canvas p-2.5 text-left transition-colors hover:border-lab-ink hover:bg-lab-surface"
               >
                 <div
-                  className="relative mb-2.5 h-10 w-full rounded-fluent-md border border-fluent-stroke-2"
+                  className="relative mb-2.5 h-10 w-full rounded-[2px] border border-lab-rule"
                   style={{ backgroundColor: `var(${spec.cssVar})` }}
                 >
                   {isCopied && (
-                    <span className="absolute top-1.5 right-1.5 inline-flex size-5 items-center justify-center rounded-fluent-sm bg-fluent-bg-inverted text-fluent-fg-inverted shadow-fluent-4">
+                    <span className="absolute top-1.5 right-1.5 inline-flex size-5 items-center justify-center rounded-[2px] bg-lab-ink text-lab-canvas">
                       <Check className="size-3" aria-hidden={true} />
                     </span>
                   )}
                 </div>
 
                 <div className="flex items-center justify-between gap-1">
-                  <span className="font-display text-xs font-semibold text-fluent-fg-1">
+                  <span className="font-display text-xs font-semibold text-lab-ink">
                     {spec.label}
                   </span>
-                  <span className="rounded-fluent-sm bg-fluent-bg-3 px-1.5 py-0.5 text-[10px] font-medium text-fluent-fg-3">
+                  <span className="font-mono text-[10px] font-medium text-lab-ink-3">
                     {spec.role}
                   </span>
                 </div>
 
                 <div className="mt-1.5 space-y-0.5">
-                  <p className="font-mono text-[11px] font-semibold text-fluent-brand-fg-1">
+                  <p className="font-mono text-[11px] font-semibold text-lab-accent">
                     {isCopied ? 'Copied!' : hex || 'live token'}
                   </p>
-                  <p className="truncate font-mono text-[10px] text-fluent-fg-3">{spec.cssVar}</p>
+                  <p className="truncate font-mono text-[10px] text-lab-ink-3">{spec.cssVar}</p>
                 </div>
               </button>
             );
@@ -302,7 +302,7 @@ export function FluentTokenSwatch({
         </div>
 
         {/* Footer Hint */}
-        <div className="mt-3.5 text-xs text-fluent-fg-3">
+        <div className="mt-3.5 text-xs text-lab-ink-3">
           Click any swatch to copy its CSS custom property &amp; live computed hex value.
         </div>
       </div>

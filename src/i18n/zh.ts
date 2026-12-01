@@ -92,7 +92,7 @@ export const zh: Messages = {
       '追求清晰克制的工程表达——结合代码示例、数学公式与图表，让复杂主题更易于阅读与复盘。',
     colophonHeading: '构建信息',
     colophonBody:
-      '基于 Astro、React、MDX、Tailwind CSS、KaTeX、Mermaid 与定制 Fluent Design 2 Acrylic 材质系统静态构建。',
+      '基于 Astro、React、MDX、Tailwind CSS、KaTeX 与 Mermaid 静态构建，采用克制的瑞士网格排版与纯色块视觉系统。',
   },
   notFound: {
     title: '页面未找到',

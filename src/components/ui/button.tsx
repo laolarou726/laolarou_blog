@@ -6,9 +6,9 @@ import { cn } from '@/lib/utils';
 const buttonVariants = cva(
   [
     'inline-flex items-center justify-center whitespace-nowrap font-semibold',
-    'rounded-fluent-md select-none cursor-pointer',
-    'transition-[background-color,color,border-color,box-shadow] duration-150 ease-fluent-easy-ease',
-    'fluent-focus-ring',
+    'rounded-[2px] select-none cursor-pointer',
+    'transition-[background-color,color,border-color] duration-150',
+    'lab-focus-ring',
     'disabled:pointer-events-none disabled:opacity-45',
     '[&_svg]:pointer-events-none [&_svg]:shrink-0',
   ].join(' '),
@@ -16,30 +16,29 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          'border border-white/15 border-b-black/25 bg-fluent-brand-bg text-fluent-fg-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.22),var(--fluent-shadow-2)] hover:bg-fluent-brand-bg-hover hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.26),var(--fluent-shadow-4)] active:bg-fluent-brand-bg-pressed active:shadow-none',
+          'border border-transparent bg-lab-ink text-lab-canvas hover:bg-lab-accent hover:text-lab-on-accent active:bg-lab-accent-pressed',
         outline:
-          'border border-fluent-stroke-1 border-b-fluent-stroke-1-pressed bg-fluent-bg-1/90 text-fluent-fg-1 shadow-[inset_0_1px_0_var(--fluent-acrylic-highlight),var(--fluent-shadow-2)] hover:border-fluent-stroke-1-hover hover:bg-fluent-bg-1-hover/95 active:border-fluent-stroke-1-pressed active:bg-fluent-bg-1-pressed active:shadow-none',
+          'border border-lab-rule bg-lab-canvas text-lab-ink hover:border-lab-ink hover:bg-lab-surface active:bg-lab-surface-alt',
         subtle:
-          'border border-transparent bg-transparent text-fluent-fg-2 hover:bg-fluent-subtle-hover/80 hover:text-fluent-fg-1 active:bg-fluent-subtle-pressed active:text-fluent-fg-1',
+          'border border-transparent bg-transparent text-lab-ink-2 hover:bg-lab-surface hover:text-lab-ink active:bg-lab-surface-alt',
         tonal:
-          'border border-fluent-brand-stroke-2 border-b-fluent-brand-stroke-1/40 bg-fluent-brand-bg-2/88 text-fluent-brand-fg-2 shadow-[inset_0_1px_0_var(--fluent-acrylic-highlight)] hover:border-fluent-brand-stroke-1 hover:bg-fluent-brand-bg-2-hover active:bg-fluent-brand-bg-2',
+          'border border-lab-accent-border bg-lab-accent-soft text-lab-accent-ink hover:bg-lab-accent-soft-hover',
         elevated:
-          'border border-fluent-stroke-2 border-b-fluent-stroke-1 bg-fluent-bg-1/92 text-fluent-brand-fg-1 shadow-[inset_0_1px_0_var(--fluent-acrylic-highlight),var(--fluent-shadow-4)] hover:border-fluent-stroke-1 hover:bg-fluent-bg-1-hover hover:shadow-[inset_0_1px_0_var(--fluent-acrylic-highlight),var(--fluent-shadow-8)] active:bg-fluent-bg-1-pressed active:shadow-fluent-2',
-        acrylic:
-          'fluent-acrylic-thin fluent-reveal border-b-fluent-stroke-1-pressed text-fluent-fg-1 hover:border-fluent-stroke-1-hover active:shadow-none',
+          'border border-lab-rule bg-lab-surface text-lab-accent hover:border-lab-ink hover:bg-lab-surface-alt',
+        acrylic: 'border border-lab-rule bg-lab-surface text-lab-ink hover:border-lab-ink',
         glass:
-          'fluent-acrylic-accent fluent-reveal border-b-fluent-brand-stroke-1/45 text-fluent-brand-fg-2 hover:border-fluent-brand-stroke-1 active:shadow-none',
+          'border border-lab-accent-border bg-lab-accent-soft text-lab-accent-ink hover:border-lab-accent',
         ghost:
-          'border border-transparent bg-transparent text-fluent-fg-2 hover:bg-fluent-subtle-hover/80 hover:text-fluent-brand-fg-1 active:bg-fluent-subtle-pressed',
+          'border border-transparent bg-transparent text-lab-ink-2 hover:bg-lab-surface hover:text-lab-ink active:bg-lab-surface-alt',
         destructive:
-          'border border-white/15 border-b-black/25 bg-fluent-danger-accent text-fluent-fg-inverted shadow-[inset_0_1px_0_rgb(255_255_255/0.2),var(--fluent-shadow-2)] hover:brightness-95 active:brightness-90 active:shadow-none',
-        link: 'border border-transparent bg-transparent text-fluent-brand-fg-1 font-medium underline-offset-4 hover:text-fluent-brand-fg-2 hover:underline rounded-fluent-sm px-1 h-auto',
+          'border border-transparent bg-fluent-danger-accent text-white hover:brightness-95 active:brightness-90',
+        link: 'border border-transparent bg-transparent text-lab-accent font-medium underline-offset-4 hover:text-lab-accent-hover hover:underline rounded-[2px] px-1 h-auto',
       },
       size: {
-        sm: 'h-8 px-3 text-xs gap-1.5 rounded-fluent-md [&_svg]:size-3.5',
-        default: 'h-9 px-4 text-sm gap-2 rounded-fluent-md [&_svg]:size-4',
-        lg: 'h-11 px-5 text-[15px] gap-2 rounded-fluent-lg [&_svg]:size-4',
-        icon: 'size-9 p-0 rounded-fluent-md [&_svg]:size-4',
+        sm: 'min-h-8 px-3 py-1.5 text-xs gap-1.5 rounded-[2px] [&_svg]:size-3.5',
+        default: 'min-h-9 px-4 py-2 text-sm gap-2 rounded-[2px] [&_svg]:size-4',
+        lg: 'min-h-11 px-5 py-2.5 text-[15px] gap-2 rounded-[2px] [&_svg]:size-4',
+        icon: 'size-9 p-0 rounded-[2px] [&_svg]:size-4',
       },
     },
     defaultVariants: {

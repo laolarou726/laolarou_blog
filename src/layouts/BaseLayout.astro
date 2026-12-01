@@ -1,7 +1,6 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import '@/styles/global.css';
-import GradientAsciiBackground from '@/components/background/GradientAsciiBackground.astro';
 import BackToTop from '@/components/layout/BackToTop.astro';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
@@ -72,10 +71,10 @@ const validPalettes = FLUENT_PALETTE_IDS;
     <link rel="alternate" hreflang="zh-CN" href={zhAlternateUrl} />
     <link rel="alternate" hreflang="x-default" href={enAlternateUrl} />
 
-    <!-- Astro ClientRouter for calm Fluent Design 2 page transitions -->
+    <!-- Astro ClientRouter for crisp minimal page transitions -->
     <ClientRouter />
 
-    <!-- Zero-FOUC Fluent Design 2 theme, palette & motion initializer (+ ClientRouter swap preservation) -->
+    <!-- Zero-FOUC theme, accent palette & motion initializer (+ ClientRouter swap preservation) -->
     <script
       is:inline
       define:vars={{
@@ -157,13 +156,10 @@ const validPalettes = FLUENT_PALETTE_IDS;
     {resolvedOgImage && <meta name="twitter:image" content={resolvedOgImage} />}
   </head>
 
-  <body class="relative min-h-dvh text-fluent-fg-1 antialiased">
-    <!-- Persistent interactive Gradient ASCII background (palette & theme reactive) -->
-    <GradientAsciiBackground />
-
+  <body class="relative flex min-h-dvh flex-col bg-lab-canvas text-lab-ink antialiased">
     <a
       href="#main-content"
-      class="fluent-focus-ring sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-fluent-md focus:bg-fluent-brand-bg focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-fluent-fg-on-brand focus:shadow-fluent-8 lg:focus:left-[104px]"
+      class="lab-focus-ring sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-[70] focus:bg-lab-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-lab-canvas"
     >
       {messages.site.skipToContent}
     </a>
@@ -171,41 +167,31 @@ const validPalettes = FLUENT_PALETTE_IDS;
     <NavigationProgress locale={resolvedLocale} />
     {showReadingProgress && <ReadingProgress />}
 
-    <!-- Persistent 88px Desktop Fluent 2 Navigation Rail + Mobile Acrylic Sticky Bar -->
     <SiteHeader
       client:idle
       currentPath={Astro.url.pathname}
       locale={resolvedLocale}
-      transition:persist="fluent-nav-rail"
+      transition:persist="lab-header"
     />
 
-    <!-- Centered Editorial Fluent Canvas Shell beside the 88px Left Navigation Rail -->
-    <div class="flex min-h-dvh w-full flex-col lg:pl-[88px]">
-      <div class="mx-auto flex w-full max-w-[1160px] flex-1 flex-col">
-        <main id="main-content" class="w-full flex-1">
-          <slot />
-        </main>
+    <main id="main-content" tabindex="-1" class="w-full flex-1 focus:outline-none">
+      <slot />
+    </main>
 
-        <SiteFooter locale={resolvedLocale} />
-      </div>
-    </div>
+    <SiteFooter locale={resolvedLocale} />
 
     <BackToTop locale={resolvedLocale} />
     <SearchModalLauncher client:idle transition:persist="fluent-search-modal" />
     <slot name="portal" />
 
     <script>
-      const REVEAL_SELECTOR = '[data-fluent-reveal], .fluent-reveal';
       const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-      let revealController: AbortController | null = null;
-      let scrollRevealObserver: IntersectionObserver | null = null;
-      let pendingRaf = 0;
-      let asciiScheduled = false;
+      let activeNavigatingEl: HTMLElement | null = null;
+      let clearTransitionNameTimer = 0;
 
       function isMotionReduced(): boolean {
         return (
-          reducedMotionQuery.matches ||
-          document.documentElement.dataset.motion === 'reduced'
+          reducedMotionQuery.matches || document.documentElement.dataset.motion === 'reduced'
         );
       }
 
@@ -215,159 +201,6 @@ const validPalettes = FLUENT_PALETTE_IDS;
           main.style.viewTransitionName = name;
         }
       }
-
-      function mountAscii() {
-        void import('@/scripts/ascii-background').then((mod) => mod.mountAsciiBackground());
-      }
-
-      function scheduleAsciiBackground() {
-        if (asciiScheduled) return;
-        const wrapper = document.getElementById('fluent-ascii-bg');
-        if (!wrapper || wrapper.dataset.asciiMounted === 'true') return;
-        asciiScheduled = true;
-
-        if (typeof window.requestIdleCallback === 'function') {
-          window.requestIdleCallback(mountAscii, { timeout: 1500 });
-        } else {
-          window.setTimeout(mountAscii, 250);
-        }
-      }
-
-      function bindScrollReveals() {
-        scrollRevealObserver?.disconnect();
-        scrollRevealObserver = null;
-
-        const targets = document.querySelectorAll<HTMLElement>('[data-scroll-reveal]');
-        if (targets.length === 0) return;
-
-        if (isMotionReduced() || typeof IntersectionObserver === 'undefined') {
-          for (const el of targets) {
-            delete el.dataset.revealPending;
-            el.dataset.revealed = 'true';
-          }
-          return;
-        }
-
-        const vh = window.innerHeight || document.documentElement.clientHeight;
-        const pending: HTMLElement[] = [];
-
-        for (const el of targets) {
-          if (el.dataset.revealed === 'true') continue;
-          const rect = el.getBoundingClientRect();
-          // Reveal elements already inside or above the initial viewport immediately (zero LCP delay)
-          if (rect.top < vh * 0.96) {
-            delete el.dataset.revealPending;
-            el.dataset.revealed = 'true';
-          } else {
-            el.dataset.revealPending = 'true';
-            pending.push(el);
-          }
-        }
-
-        if (pending.length === 0) return;
-
-        scrollRevealObserver = new IntersectionObserver(
-          (entries, obs) => {
-            for (const entry of entries) {
-              if (!entry.isIntersecting) continue;
-              const target = entry.target;
-              if (target instanceof HTMLElement) {
-                delete target.dataset.revealPending;
-                target.dataset.revealed = 'true';
-              }
-              obs.unobserve(entry.target);
-            }
-          },
-          {
-            rootMargin: '0px 0px -40px 0px',
-            threshold: 0.01,
-          },
-        );
-
-        for (const el of pending) {
-          scrollRevealObserver.observe(el);
-        }
-      }
-
-      function bindFluentReveal() {
-        if (revealController) {
-          revealController.abort();
-          revealController = null;
-        }
-        if (pendingRaf) {
-          cancelAnimationFrame(pendingRaf);
-          pendingRaf = 0;
-        }
-
-        const controller = new AbortController();
-        revealController = controller;
-
-        let lastEvent: PointerEvent | null = null;
-        let cachedNodes: HTMLElement[] = [];
-        let cachedRects: DOMRect[] = [];
-        let cachedTarget: Element | null = null;
-
-        const invalidateRectCache = () => {
-          cachedTarget = null;
-          cachedNodes = [];
-          cachedRects = [];
-        };
-
-        const flushPointer = () => {
-          pendingRaf = 0;
-          const event = lastEvent;
-          lastEvent = null;
-          if (!event || isMotionReduced()) return;
-
-          const startNode = event.target instanceof Element ? event.target : null;
-          if (!startNode) return;
-
-          if (startNode !== cachedTarget) {
-            cachedTarget = startNode;
-            cachedNodes = [];
-            let node = startNode.closest(REVEAL_SELECTOR);
-            while (node instanceof HTMLElement && cachedNodes.length < 2) {
-              cachedNodes.push(node);
-              const parent = node.parentElement;
-              node = parent ? parent.closest(REVEAL_SELECTOR) : null;
-            }
-            // Batch all DOM geometry reads before any style writes
-            cachedRects = cachedNodes.map((el) => el.getBoundingClientRect());
-          }
-
-          for (let i = 0; i < cachedNodes.length; i += 1) {
-            const el = cachedNodes[i];
-            const rect = cachedRects[i];
-            if (!el || !rect) continue;
-            el.style.setProperty('--fluent-reveal-x', `${(event.clientX - rect.left).toFixed(1)}px`);
-            el.style.setProperty('--fluent-reveal-y', `${(event.clientY - rect.top).toFixed(1)}px`);
-          }
-        };
-
-        document.addEventListener(
-          'pointermove',
-          (event: PointerEvent) => {
-            if (event.pointerType === 'touch' || isMotionReduced()) return;
-            lastEvent = event;
-            if (!pendingRaf) {
-              pendingRaf = requestAnimationFrame(flushPointer);
-            }
-          },
-          { passive: true, signal: controller.signal },
-        );
-
-        window.addEventListener('scroll', invalidateRectCache, {
-          passive: true,
-          signal: controller.signal,
-        });
-        window.addEventListener('resize', invalidateRectCache, {
-          passive: true,
-          signal: controller.signal,
-        });
-      }
-
-      let activeNavigatingEl: HTMLElement | null = null;
-      let clearTransitionNameTimer = 0;
 
       function clearNavigatingState() {
         if (activeNavigatingEl) {
@@ -380,12 +213,10 @@ const validPalettes = FLUENT_PALETTE_IDS;
         if (clearTransitionNameTimer) {
           window.clearTimeout(clearTransitionNameTimer);
         }
-        // Clear view-transition-name only after the 280ms enter animation finishes
-        // so we never mutate it mid-transition.
         clearTransitionNameTimer = window.setTimeout(() => {
           clearTransitionNameTimer = 0;
           setMainTransitionName(document, '');
-        }, 380);
+        }, 280);
       }
 
       function runEnhancers() {
@@ -397,9 +228,6 @@ const validPalettes = FLUENT_PALETTE_IDS;
         if (document.querySelector('.mermaid-diagram[data-mermaid]')) {
           void import('@/scripts/mermaid-client').then((mod) => mod.initMermaidDiagrams());
         }
-        bindScrollReveals();
-        bindFluentReveal();
-        scheduleAsciiBackground();
       }
 
       document.addEventListener(

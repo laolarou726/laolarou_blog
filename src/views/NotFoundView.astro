@@ -15,66 +15,49 @@ const t = getMessages(locale);
   description={t.notFound.metaDescription}
   locale={locale}
 >
-  <div class="flex min-h-[72vh] w-full items-center justify-center px-3 pt-4 pb-10 sm:px-5 lg:px-6 xl:px-8">
-    <section
-      aria-labelledby="not-found-heading"
-      class="fluent-acrylic relative w-full max-w-2xl overflow-hidden rounded-fluent-2xl p-8 text-center shadow-fluent-16 sm:p-12"
-    >
-      <span
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-x-10 top-0 h-px rounded-full opacity-70"
-        style="background: linear-gradient(90deg, transparent 0%, var(--fluent-compound-brand) 30%, var(--fluent-brand-fg-2) 70%, transparent 100%);"
-      ></span>
+  <section
+    aria-labelledby="not-found-heading"
+    class="mx-auto flex min-h-[65vh] max-w-[1200px] flex-col items-start justify-center px-5 py-16 sm:px-8 lg:px-10"
+  >
+    <p class="font-mono text-5xl leading-none font-bold tracking-tighter text-lab-accent sm:text-7xl">
+      404
+    </p>
 
-      <div class="relative flex flex-col items-center gap-5">
-        <p class="not-found-code font-display text-6xl leading-none font-semibold tracking-tight sm:text-7xl">
-          404
-        </p>
+    <div class="mt-6 w-full max-w-xl border-t border-lab-rule pt-6">
+      <h1
+        id="not-found-heading"
+        class="font-display text-2xl font-bold tracking-tight text-lab-ink sm:text-3xl"
+      >
+        {t.notFound.heading}
+      </h1>
+      <p class="mt-2.5 text-sm leading-relaxed text-lab-ink-2 sm:text-base">
+        {t.notFound.description}
+      </p>
 
-        <div class="space-y-2">
-          <h1
-            id="not-found-heading"
-            class="font-display text-2xl font-semibold tracking-tight text-fluent-fg-1 sm:text-3xl"
-          >
-            {t.notFound.heading}
-          </h1>
-          <p class="mx-auto max-w-md text-sm leading-relaxed text-fluent-fg-2 sm:text-base">
-            {t.notFound.description}
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
-          <a
-            href={localizePath('/', locale)}
-            data-fluent-reveal
-            class="fluent-reveal inline-flex h-10 items-center rounded-fluent-md bg-fluent-brand-bg px-5 text-sm font-semibold text-fluent-fg-on-brand shadow-fluent-4 transition-[background-color,box-shadow,transform] duration-150 hover:-translate-y-px hover:bg-fluent-brand-bg-hover active:translate-y-0"
-          >
-            {t.notFound.backHome}
-          </a>
-          <a
-            href={localizePath('/posts', locale)}
-            data-fluent-reveal
-            class="fluent-acrylic-thin fluent-reveal inline-flex h-10 items-center rounded-fluent-md px-4 text-sm font-semibold text-fluent-fg-1 shadow-fluent-2 transition-colors hover:text-fluent-brand-fg-1"
-          >
-            {t.notFound.browsePosts}
-          </a>
-          <button
-            type="button"
-            data-open-search
-            data-fluent-reveal
-            class="fluent-acrylic-thin fluent-reveal inline-flex h-10 cursor-pointer items-center gap-2 rounded-fluent-md px-4 text-sm font-semibold text-fluent-fg-1 shadow-fluent-2 transition-colors hover:text-fluent-brand-fg-1"
-          >
-            <span>{t.notFound.search}</span>
-            <kbd
-              class="rounded-fluent-sm border border-fluent-stroke-2/60 bg-fluent-bg-1/55 px-1.5 py-0.5 font-mono text-[11px] font-medium text-fluent-fg-2"
-            >
-              ⌘K
-            </kbd>
-          </button>
-        </div>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a
+          href={localizePath('/', locale)}
+          class="lab-focus-ring inline-flex min-h-10 items-center rounded-[2px] bg-lab-ink px-5 py-2.5 text-sm font-semibold text-lab-canvas transition-colors duration-150 hover:bg-lab-accent hover:text-lab-on-accent"
+        >
+          {t.notFound.backHome}
+        </a>
+        <a
+          href={localizePath('/posts', locale)}
+          class="lab-focus-ring inline-flex min-h-10 items-center text-sm font-medium text-lab-ink-2 transition-colors duration-150 hover:text-lab-ink"
+        >
+          {t.notFound.browsePosts} →
+        </a>
+        <button
+          type="button"
+          data-open-search
+          class="lab-focus-ring inline-flex min-h-10 cursor-pointer items-center gap-2 text-sm font-medium text-lab-ink-2 transition-colors duration-150 hover:text-lab-ink"
+        >
+          <span>{t.notFound.search}</span>
+          <kbd class="font-mono text-xs text-lab-ink-3">⌘K</kbd>
+        </button>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 
   <script>
     function bindNotFoundSearchButtons() {
@@ -91,24 +74,3 @@ const t = getMessages(locale);
     document.addEventListener('astro:page-load', bindNotFoundSearchButtons);
   </script>
 </BaseLayout>
-
-<style>
-  .not-found-code {
-    background-image: linear-gradient(
-      115deg,
-      var(--fluent-fg-1) 0%,
-      var(--fluent-brand-fg-1) 65%,
-      var(--fluent-compound-brand) 100%
-    );
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-  }
-
-  @supports not (-webkit-background-clip: text) {
-    .not-found-code {
-      background-image: none;
-      color: var(--fluent-brand-fg-1);
-    }
-  }
-</style>

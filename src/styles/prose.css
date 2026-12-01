@@ -1,7 +1,7 @@
 @import 'katex/dist/katex.min.css';
 
 /* ==========================================================================
-   Dual-Theme Shiki Code Highlighting & Fluent 2 Code Block Wrappers
+   Dual-Theme Shiki Code Highlighting & Minimal Research Lab Code Wrappers
    ========================================================================== */
 
 .astro-code {
@@ -11,8 +11,8 @@
   font-size: 0.875rem;
   line-height: 1.68;
   padding: 1rem 1.25rem;
-  border-radius: var(--fluent-radius-xl);
-  border: 1px solid var(--fluent-stroke-2);
+  border-radius: 2px;
+  border: 1px solid var(--lab-rule);
   overflow-x: auto;
   tab-size: 2;
   margin-block: 1.5rem;
@@ -53,15 +53,14 @@ html.dark .astro-code span[style*='--shiki-dark:#6A737D'] {
   color: inherit;
 }
 
-/* Enhanced Fluent 2 code block wrapper (header bar + language badge + copy button) */
+/* Clean Architectural Code Block Wrapper */
 .code-block-wrapper {
   position: relative;
   margin-block: 1.75rem;
-  border-radius: var(--fluent-radius-xl);
-  border: 1px solid var(--fluent-stroke-2);
-  background-color: var(--fluent-bg-1);
+  border-radius: 2px;
+  border: 1px solid var(--lab-rule);
+  background-color: var(--lab-canvas);
   overflow: hidden;
-  box-shadow: var(--fluent-shadow-2);
 }
 
 .code-block-header {
@@ -69,12 +68,12 @@ html.dark .astro-code span[style*='--shiki-dark:#6A737D'] {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.5rem 0.875rem;
-  background-color: var(--fluent-bg-3);
-  border-bottom: 1px solid var(--fluent-stroke-2);
+  padding: 0.45rem 0.875rem;
+  background-color: var(--lab-surface);
+  border-bottom: 1px solid var(--lab-rule);
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--fluent-fg-3);
+  color: var(--lab-ink-3);
 }
 
 .code-block-wrapper .astro-code {
@@ -84,28 +83,28 @@ html.dark .astro-code span[style*='--shiki-dark:#6A737D'] {
 }
 
 /* ==========================================================================
-   Bilingual Fluent Design 2 Article Typography (`.prose-fluent`)
+   Bilingual Research Article Typography (`.prose-fluent`)
    ========================================================================== */
 
 .prose-fluent {
-  --tw-prose-body: var(--fluent-fg-1);
-  --tw-prose-headings: var(--fluent-fg-1);
-  --tw-prose-lead: var(--fluent-fg-2);
-  --tw-prose-links: var(--fluent-brand-fg-1);
-  --tw-prose-bold: var(--fluent-fg-1);
-  --tw-prose-counters: var(--fluent-brand-fg-1);
-  --tw-prose-bullets: var(--fluent-brand-fg-1);
-  --tw-prose-hr: var(--fluent-stroke-2);
-  --tw-prose-quotes: var(--fluent-fg-2);
-  --tw-prose-quote-borders: var(--fluent-compound-brand);
-  --tw-prose-captions: var(--fluent-fg-3);
-  --tw-prose-code: var(--fluent-brand-fg-2);
-  --tw-prose-pre-code: var(--fluent-fg-1);
-  --tw-prose-pre-bg: var(--fluent-bg-2);
-  --tw-prose-th-borders: var(--fluent-stroke-2);
-  --tw-prose-td-borders: var(--fluent-stroke-3);
+  --tw-prose-body: var(--lab-ink);
+  --tw-prose-headings: var(--lab-ink);
+  --tw-prose-lead: var(--lab-ink-2);
+  --tw-prose-links: var(--lab-accent);
+  --tw-prose-bold: var(--lab-ink);
+  --tw-prose-counters: var(--lab-accent);
+  --tw-prose-bullets: var(--lab-accent);
+  --tw-prose-hr: var(--lab-rule);
+  --tw-prose-quotes: var(--lab-ink-2);
+  --tw-prose-quote-borders: var(--lab-accent);
+  --tw-prose-captions: var(--lab-ink-3);
+  --tw-prose-code: var(--lab-accent-ink);
+  --tw-prose-pre-code: var(--lab-ink);
+  --tw-prose-pre-bg: var(--lab-surface);
+  --tw-prose-th-borders: var(--lab-rule-strong);
+  --tw-prose-td-borders: var(--lab-rule);
 
-  color: var(--fluent-fg-1);
+  color: var(--lab-ink);
   font-family: var(--font-sans);
   font-size: 1.03125rem;
   line-height: 1.82;
@@ -121,59 +120,57 @@ html.dark .astro-code span[style*='--shiki-dark:#6A737D'] {
   line-height: 1.82;
 }
 
-/* Comfortable bilingual editorial reading measure (~74ch) for body prose while
-   code blocks, tables, math, Mermaid diagrams & callouts span the full widened card */
 .prose-fluent
   :where(p, ul, ol, blockquote):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  max-width: 74ch;
+  max-width: 72ch;
 }
 
 .prose-fluent
   :where(h1, h2, h3, h4, h5, h6):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
   font-family: var(--font-display);
-  color: var(--fluent-fg-1);
+  color: var(--lab-ink);
   scroll-margin-top: 5.5rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .prose-fluent :where(h1):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
-  line-height: 1.22;
+  font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.25rem);
+  line-height: 1.18;
   letter-spacing: -0.025em;
   margin-top: 2.25rem;
   margin-bottom: 1rem;
 }
 
 .prose-fluent :where(h2):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  font-size: clamp(1.4rem, 2vw, 1.7rem);
-  line-height: 1.3;
+  font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.7rem);
+  line-height: 1.26;
   letter-spacing: -0.02em;
-  margin-top: 2.5rem;
+  margin-top: 2.75rem;
   margin-bottom: 0.9rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--fluent-stroke-2);
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--lab-rule);
 }
 
 .prose-fluent :where(h3):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  font-size: 1.25rem;
-  line-height: 1.38;
+  font-size: 1.2rem;
+  line-height: 1.36;
   letter-spacing: -0.015em;
   margin-top: 1.9rem;
   margin-bottom: 0.6rem;
 }
 
 .prose-fluent :where(h4):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  font-size: 1.0625rem;
+  font-size: 1.05rem;
   line-height: 1.42;
   margin-top: 1.45rem;
   margin-bottom: 0.45rem;
 }
 
 .prose-fluent :where(a):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  color: var(--fluent-brand-fg-1);
+  color: var(--lab-accent);
   font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--fluent-brand-fg-1) 40%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--lab-accent) 38%, transparent);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   transition:
@@ -182,25 +179,25 @@ html.dark .astro-code span[style*='--shiki-dark:#6A737D'] {
 }
 
 .prose-fluent :where(a):hover:not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  color: var(--fluent-brand-fg-2);
-  text-decoration-color: var(--fluent-brand-fg-2);
+  color: var(--lab-accent-hover);
+  text-decoration-color: var(--lab-accent-hover);
 }
 
 .prose-fluent :where(strong):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  color: var(--fluent-fg-1);
+  color: var(--lab-ink);
   font-weight: 600;
 }
 
-/* Inline code chip (never affects fenced code blocks) */
+/* Quiet Inline Code Chip */
 .prose-fluent :where(:not(pre) > code):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
   font-family: var(--font-mono);
   font-size: 0.855em;
   font-weight: 500;
-  color: var(--fluent-brand-fg-2);
-  background-color: var(--fluent-bg-3);
-  padding: 0.14em 0.4em;
-  border-radius: var(--fluent-radius-md);
-  border: 1px solid var(--fluent-stroke-2);
+  color: var(--lab-ink);
+  background-color: var(--lab-surface);
+  padding: 0.14em 0.38em;
+  border-radius: 2px;
+  border: 1px solid var(--lab-rule);
 }
 
 .prose-fluent :where(:not(pre) > code)::before,
@@ -208,15 +205,15 @@ html.dark .astro-code span[style*='--shiki-dark:#6A737D'] {
   content: none;
 }
 
-/* Fluent 2 Blockquote */
+/* Editorial Pull-Quote */
 .prose-fluent :where(blockquote):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
   margin-block: 1.65rem;
-  padding: 0.9rem 1.25rem;
-  border: 1px solid var(--fluent-stroke-2);
-  border-left: 3px solid var(--fluent-compound-brand);
-  border-radius: var(--fluent-radius-lg);
-  background-color: var(--fluent-bg-2);
-  color: var(--fluent-fg-2);
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border: 0;
+  border-left: 3px solid var(--lab-accent);
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--lab-ink-2);
   font-style: normal;
 }
 
@@ -233,7 +230,7 @@ html.dark .astro-code span[style*='--shiki-dark:#6A737D'] {
   margin-bottom: 0;
 }
 
-/* Fluent 2 Lists */
+/* Lists */
 .prose-fluent :where(ul, ol):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
   margin-block: 1.1em;
   padding-left: 1.5em;
@@ -245,20 +242,21 @@ html.dark .astro-code span[style*='--shiki-dark:#6A737D'] {
 }
 
 .prose-fluent :where(li)::marker {
-  color: var(--fluent-brand-fg-1);
+  color: var(--lab-accent);
   font-weight: 600;
 }
 
-/* Fluent 2 Data Tables */
+/* Academic Booktabs Data Tables */
 .prose-fluent :where(table):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
   width: 100%;
-  margin-block: 1.65rem;
+  margin-block: 1.75rem;
   border-collapse: separate;
   border-spacing: 0;
-  border: 1px solid var(--fluent-stroke-2);
-  border-radius: var(--fluent-radius-xl);
-  background-color: var(--fluent-bg-1);
-  overflow: hidden;
+  border: 0;
+  border-top: 2px solid var(--lab-rule-strong);
+  border-bottom: 2px solid var(--lab-rule-strong);
+  border-radius: 0;
+  background-color: transparent;
   font-size: 0.9375rem;
   line-height: 1.6;
   display: block;
@@ -266,7 +264,7 @@ html.dark .astro-code span[style*='--shiki-dark:#6A737D'] {
 }
 
 .prose-fluent :where(thead):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  background-color: var(--fluent-bg-3);
+  background-color: transparent;
 }
 
 .prose-fluent :where(th):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
@@ -274,14 +272,14 @@ html.dark .astro-code span[style*='--shiki-dark:#6A737D'] {
   text-align: left;
   font-family: var(--font-display);
   font-weight: 600;
-  color: var(--fluent-fg-1);
-  border-bottom: 1px solid var(--fluent-stroke-2);
+  color: var(--lab-ink);
+  border-bottom: 1px solid var(--lab-rule-strong);
 }
 
 .prose-fluent :where(td):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
   padding: 0.65rem 0.95rem;
-  color: var(--fluent-fg-1);
-  border-bottom: 1px solid var(--fluent-stroke-3);
+  color: var(--lab-ink);
+  border-bottom: 1px solid var(--lab-rule);
 }
 
 .prose-fluent
@@ -290,21 +288,20 @@ html.dark .astro-code span[style*='--shiki-dark:#6A737D'] {
 }
 
 .prose-fluent :where(tbody tr:hover):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  background-color: var(--fluent-bg-subtle-hover);
+  background-color: var(--lab-surface);
 }
 
 /* Images, Figures, and Horizontal Rules */
 .prose-fluent :where(img):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  border-radius: var(--fluent-radius-xl);
-  border: 1px solid var(--fluent-stroke-2);
+  border-radius: 2px;
+  border: 1px solid var(--lab-rule);
   margin-block: 1.65rem;
-  box-shadow: var(--fluent-shadow-4);
 }
 
 .prose-fluent :where(figcaption):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
   text-align: center;
   font-size: 0.875rem;
-  color: var(--fluent-fg-3);
+  color: var(--lab-ink-3);
   margin-top: -1rem;
   margin-bottom: 1.65rem;
 }
@@ -313,26 +310,26 @@ html.dark .astro-code span[style*='--shiki-dark:#6A737D'] {
   margin-block: 2.25rem;
   border: 0;
   height: 1px;
-  background-color: var(--fluent-stroke-2);
+  background-color: var(--lab-rule);
 }
 
 /* ==========================================================================
-   KaTeX LaTeX Math Styling (Inline & Display Equations)
+   KaTeX LaTeX Math Styling
    ========================================================================== */
 
 .katex {
   font-size: 1.04em;
-  color: var(--fluent-fg-1);
+  color: var(--lab-ink);
 }
 
 .katex-display {
   margin-block: 1.65rem !important;
-  padding: 1.05rem 1.25rem;
+  padding: 1rem 1.25rem;
   overflow-x: auto;
   overflow-y: hidden;
-  border-radius: var(--fluent-radius-lg);
-  background-color: var(--fluent-bg-2);
-  border: 1px solid var(--fluent-stroke-2);
+  border-radius: 2px;
+  background-color: var(--lab-surface);
+  border: 0;
 }
 
 .katex-display > .katex {
@@ -347,10 +344,9 @@ html.dark .astro-code span[style*='--shiki-dark:#6A737D'] {
 .mermaid-diagram {
   margin-block: 1.75rem;
   padding: 1.25rem 1.5rem;
-  border-radius: var(--fluent-radius-xl);
-  background-color: var(--fluent-bg-1);
-  border: 1px solid var(--fluent-stroke-2);
-  box-shadow: var(--fluent-shadow-2);
+  border-radius: 2px;
+  background-color: var(--lab-surface);
+  border: 1px solid var(--lab-rule);
   overflow-x: auto;
   display: flex;
   flex-direction: column;
@@ -381,10 +377,10 @@ html.dark .astro-code span[style*='--shiki-dark:#6A737D'] {
   width: 100%;
   margin: 0;
   padding: 0.75rem 1rem;
-  border-radius: var(--fluent-radius-md);
-  background-color: var(--fluent-bg-3);
-  border: 1px solid var(--fluent-stroke-2);
-  color: var(--fluent-fg-2);
+  border-radius: 2px;
+  background-color: var(--lab-canvas);
+  border: 1px solid var(--lab-rule);
+  color: var(--lab-ink-2);
   font-family: var(--font-mono);
   font-size: 0.85rem;
   line-height: 1.65;
@@ -400,8 +396,7 @@ html.dark .astro-code span[style*='--shiki-dark:#6A737D'] {
 }
 
 /* ==========================================================================
-   Fluent Design 2 MessageBar Callouts (`.fluent-callout` & `.md-callout`)
-   Generated by `src/plugins/remark-callouts.mjs` in both `.md` and `.mdx`
+   Research Callouts (`.fluent-callout` & `.md-callout`)
    ========================================================================== */
 
 .fluent-callout,
@@ -413,11 +408,11 @@ html.dark .astro-code span[style*='--shiki-dark:#6A737D'] {
 
   margin-block: 1.65rem;
   padding: 0.95rem 1.2rem;
-  border-radius: var(--fluent-radius-lg);
+  border-radius: 2px;
   background-color: var(--callout-bg);
   border: 1px solid var(--callout-border);
   border-left: 3px solid var(--callout-accent);
-  color: var(--fluent-fg-1);
+  color: var(--lab-ink);
 }
 
 .fluent-callout-title,
@@ -452,7 +447,7 @@ html.dark .astro-code span[style*='--shiki-dark:#6A737D'] {
 .md-callout-body {
   font-size: 0.95rem;
   line-height: 1.72;
-  color: var(--fluent-fg-1);
+  color: var(--lab-ink);
 }
 
 .fluent-callout-body > :first-child,
@@ -465,7 +460,6 @@ html.dark .astro-code span[style*='--shiki-dark:#6A737D'] {
   margin-bottom: 0;
 }
 
-/* MessageBar Semantic Variants + Crisp Inline SVG Mask Icons */
 .fluent-callout-note,
 .md-callout-note {
   --callout-bg: var(--fluent-status-info-bg);

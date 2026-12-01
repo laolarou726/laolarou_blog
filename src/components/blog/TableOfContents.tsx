@@ -1,4 +1,4 @@
-import { ChevronDown, ListTree, PanelRightClose, PanelRightOpen } from 'lucide-react';
+import { ChevronDown, PanelRightClose, PanelRightOpen } from 'lucide-react';
 import {
   useCallback,
   useEffect,
@@ -70,7 +70,6 @@ export function TableOfContents({
   const mobilePanelId = useId();
   const sidebarPanelId = useId();
 
-  // Sync horizontal collapse state onto PostLayout's grid container so the reading area widens cleanly
   useEffect(() => {
     if (variant !== 'sidebar') return;
     const grid = navRef.current?.closest('[data-post-layout-grid]');
@@ -79,12 +78,10 @@ export function TableOfContents({
     }
   }, [desktopCollapsed, variant]);
 
-  // Derive valid active slug during render when headings prop changes
   const resolvedActiveSlug = tocHeadings.some((h) => h.slug === activeSlug)
     ? activeSlug
     : (tocHeadings[0]?.slug ?? '');
 
-  // IntersectionObserver + scroll-position tracking (ClientRouter-safe across post navigations)
   useEffect(() => {
     if (tocHeadings.length === 0) return undefined;
 
@@ -115,7 +112,6 @@ export function TableOfContents({
         }
       }
 
-      // First prefer the topmost heading currently within the IntersectionObserver band
       for (const { slug } of headingElements) {
         if (visibleSlugs.has(slug)) {
           setActiveSlug(slug);
@@ -123,7 +119,6 @@ export function TableOfContents({
         }
       }
 
-      // Fallback to the last heading scrolled past the sticky top threshold
       let current = headingElements[0]?.slug ?? '';
       for (const { slug, element } of headingElements) {
         if (element.getBoundingClientRect().top <= HEADING_TOP_OFFSET_PX) {
@@ -226,43 +221,38 @@ export function TableOfContents({
     return (
       <nav
         aria-label={messages.toc.ariaLabel}
-        className={cn('fluent-acrylic overflow-hidden rounded-fluent-2xl', className)}
+        className={cn('border-y border-lab-rule bg-lab-surface', className)}
       >
         <button
           type="button"
           aria-expanded={mobileOpen}
           aria-controls={mobilePanelId}
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="fluent-focus-ring flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left transition-colors duration-150 hover:bg-fluent-fg-1/[0.04] dark:hover:bg-white/[0.05]"
+          className="lab-focus-ring flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left transition-colors duration-150 hover:bg-lab-surface-alt"
         >
-          <div className="flex min-w-0 items-center gap-2.5">
-            <ListTree className="h-4 w-4 shrink-0 text-fluent-brand-fg-1" aria-hidden="true" />
-            <div className="min-w-0">
-              <span className="block font-display text-[11px] font-semibold tracking-wider text-fluent-fg-3 uppercase">
-                {resolvedTitle}
+          <div className="min-w-0">
+            <span className="block font-mono text-[11px] font-semibold tracking-wider text-lab-ink-3 uppercase">
+              {resolvedTitle}
+            </span>
+            {activeHeading ? (
+              <span className="mt-0.5 block truncate text-sm font-medium text-lab-ink">
+                {activeHeading.text}
               </span>
-              {activeHeading ? (
-                <span className="block truncate text-sm font-medium text-fluent-fg-1">
-                  {activeHeading.text}
-                </span>
-              ) : null}
-            </div>
+            ) : null}
           </div>
 
-          <span
+          <ChevronDown
             aria-hidden="true"
             className={cn(
-              'flex h-7 w-7 shrink-0 items-center justify-center rounded-fluent-lg text-fluent-fg-3 transition-transform duration-150 ease-fluent-easy-ease',
+              'size-4 shrink-0 text-lab-ink-3 transition-transform duration-150',
               mobileOpen && 'rotate-180',
             )}
-          >
-            <ChevronDown className="h-4 w-4" />
-          </span>
+          />
         </button>
 
         {mobileOpen ? (
-          <div id={mobilePanelId} className="overflow-hidden border-t border-fluent-glass-border">
-            <ul className="space-y-0.5 p-2.5">
+          <div id={mobilePanelId} className="border-t border-lab-rule bg-lab-canvas">
+            <ul className="max-h-72 space-y-0.5 overflow-y-auto overscroll-contain px-3 py-2.5">
               {tocHeadings.map((heading) => {
                 const isActive = heading.slug === resolvedActiveSlug;
                 return (
@@ -270,7 +260,7 @@ export function TableOfContents({
                     {isActive ? (
                       <span
                         aria-hidden="true"
-                        className="absolute top-1/2 left-0.5 h-4 w-[3px] -translate-y-1/2 rounded-fluent-circular bg-fluent-compound-brand"
+                        className="absolute top-1.5 bottom-1.5 left-0 w-[2px] bg-lab-accent"
                       />
                     ) : null}
                     <a
@@ -278,11 +268,11 @@ export function TableOfContents({
                       aria-current={isActive ? 'location' : undefined}
                       onClick={(event) => handleHeadingClick(event, heading.slug, true)}
                       className={cn(
-                        'fluent-focus-ring block rounded-fluent-lg py-2 pr-3 transition-colors duration-150',
-                        heading.depth === 3 ? 'pl-6 text-[13px]' : 'pl-3.5 text-sm',
+                        'lab-focus-ring block py-1.5 pr-2 transition-colors duration-150',
+                        heading.depth === 3 ? 'pl-5 text-[13px]' : 'pl-3 text-sm',
                         isActive
-                          ? 'bg-fluent-fg-1/[0.07] font-semibold text-fluent-fg-1 dark:bg-white/[0.085]'
-                          : 'text-fluent-fg-2 hover:bg-fluent-fg-1/[0.045] hover:text-fluent-fg-1 dark:hover:bg-white/[0.055]',
+                          ? 'font-semibold text-lab-ink'
+                          : 'text-lab-ink-2 hover:text-lab-ink',
                       )}
                     >
                       {heading.text}
@@ -297,14 +287,16 @@ export function TableOfContents({
     );
   }
 
-  // Sidebar variant (default): smoothly animated horizontally-collapsible frosted Acrylic glass rail
+  // Desktop: Frameless Swiss Sticky Rail
   return (
-    <nav ref={navRef} aria-label={messages.toc.ariaLabel} className={cn('sticky top-6', className)}>
-      <div className="relative min-h-11">
-        {/* Compact sticky restore button — cross-fades & scales in at top-right when collapsed */}
+    <nav
+      ref={navRef}
+      aria-label={messages.toc.ariaLabel}
+      className={cn('sticky top-20', className)}
+    >
+      <div className="relative min-h-9">
         <button
           type="button"
-          data-fluent-reveal
           aria-expanded={!desktopCollapsed}
           aria-controls={sidebarPanelId}
           aria-label={messages.toc.expandAria}
@@ -313,37 +305,28 @@ export function TableOfContents({
           aria-hidden={!desktopCollapsed}
           onClick={() => setDesktopCollapsed(false)}
           className={cn(
-            'fluent-acrylic fluent-reveal fluent-focus-ring absolute top-0 right-0 z-10 flex h-11 w-11 cursor-pointer items-center justify-center overflow-hidden rounded-fluent-xl text-fluent-fg-2 transition-[opacity,transform,color] duration-200 ease-fluent-decelerate-max hover:text-fluent-fg-1 motion-reduce:transition-none motion-reduce:delay-0',
-            desktopCollapsed
-              ? 'pointer-events-auto scale-100 opacity-100 delay-100'
-              : 'pointer-events-none scale-90 opacity-0 delay-0',
+            'lab-focus-ring absolute top-0 right-0 z-10 flex size-9 cursor-pointer items-center justify-center rounded-[2px] border border-lab-rule bg-lab-canvas text-lab-ink-3 transition-[opacity,color,background-color,border-color] duration-150 hover:border-lab-ink hover:bg-lab-surface hover:text-lab-ink motion-reduce:transition-none',
+            desktopCollapsed ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0',
           )}
         >
-          <PanelRightOpen className="h-[18px] w-[18px]" aria-hidden="true" />
+          <PanelRightOpen className="size-4" aria-hidden="true" />
         </button>
 
-        {/* Right-anchored fixed-width TOC card — glides & fades cleanly without text squish or shadow clipping */}
         <div className="flex justify-end">
           <div
             id={sidebarPanelId}
             aria-hidden={desktopCollapsed}
             className={cn(
-              'fluent-acrylic w-[16.5rem] shrink-0 origin-top-right overflow-hidden rounded-fluent-2xl p-4 sm:p-5 xl:w-[17.5rem] motion-reduce:transition-none motion-reduce:delay-0',
+              'w-[15.5rem] shrink-0 border-l border-lab-rule pl-4 xl:w-[16.5rem] motion-reduce:transition-none',
               desktopCollapsed
-                ? 'pointer-events-none invisible translate-x-3 scale-[0.97] opacity-0 transition-[opacity,transform,visibility] duration-150 ease-fluent-accelerate-min'
-                : 'pointer-events-auto visible translate-x-0 scale-100 opacity-100 transition-[opacity,transform,visibility] delay-75 duration-250 ease-fluent-decelerate-max',
+                ? 'pointer-events-none invisible opacity-0 transition-[opacity,visibility] duration-150'
+                : 'pointer-events-auto visible opacity-100 transition-[opacity,visibility] duration-200',
             )}
           >
-            <div className="flex items-center justify-between gap-2 border-b border-fluent-glass-border pb-3">
-              <div className="flex min-w-0 items-center gap-2">
-                <ListTree
-                  className="h-3.5 w-3.5 shrink-0 text-fluent-brand-fg-1"
-                  aria-hidden="true"
-                />
-                <span className="truncate font-display text-[11px] font-semibold tracking-wider text-fluent-fg-3 uppercase">
-                  {resolvedTitle}
-                </span>
-              </div>
+            <div className="flex items-center justify-between gap-2 pb-3">
+              <span className="truncate font-mono text-[11px] font-semibold tracking-wider text-lab-ink-3 uppercase">
+                {resolvedTitle}
+              </span>
 
               <button
                 type="button"
@@ -353,13 +336,13 @@ export function TableOfContents({
                 title={messages.toc.collapse}
                 tabIndex={desktopCollapsed ? -1 : 0}
                 onClick={() => setDesktopCollapsed(true)}
-                className="fluent-focus-ring flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-fluent-lg text-fluent-fg-3 transition-colors duration-150 hover:bg-fluent-fg-1/[0.06] hover:text-fluent-fg-1 dark:hover:bg-white/[0.08]"
+                className="lab-focus-ring flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[2px] text-lab-ink-3 transition-colors duration-150 hover:bg-lab-surface hover:text-lab-ink"
               >
-                <PanelRightClose className="h-4 w-4" aria-hidden="true" />
+                <PanelRightClose className="size-3.5" aria-hidden="true" />
               </button>
             </div>
 
-            <ul className="relative mt-3 max-h-[calc(100vh-11rem)] space-y-0.5 overflow-y-auto pr-1">
+            <ul className="relative max-h-[calc(100vh-11rem)] space-y-1 overflow-y-auto overscroll-contain pr-1">
               {tocHeadings.map((heading) => {
                 const isActive = heading.slug === resolvedActiveSlug;
                 return (
@@ -367,7 +350,7 @@ export function TableOfContents({
                     {isActive ? (
                       <span
                         aria-hidden="true"
-                        className="absolute top-1/2 left-0.5 h-4 w-[3px] -translate-y-1/2 rounded-fluent-circular bg-fluent-compound-brand"
+                        className="absolute top-1 bottom-1 -left-[17px] w-[2px] bg-lab-accent"
                       />
                     ) : null}
                     <a
@@ -376,11 +359,11 @@ export function TableOfContents({
                       tabIndex={desktopCollapsed ? -1 : undefined}
                       onClick={(event) => handleHeadingClick(event, heading.slug, false)}
                       className={cn(
-                        'fluent-focus-ring block rounded-fluent-lg py-1.5 pr-2.5 leading-snug transition-colors duration-150',
-                        heading.depth === 3 ? 'pl-6 text-[13px]' : 'pl-3.5 text-[13.5px]',
+                        'lab-focus-ring block py-1 leading-snug transition-colors duration-150',
+                        heading.depth === 3 ? 'pl-3 text-[13px]' : 'text-[13.5px]',
                         isActive
-                          ? 'bg-fluent-fg-1/[0.07] font-semibold text-fluent-fg-1 dark:bg-white/[0.085]'
-                          : 'text-fluent-fg-2 hover:bg-fluent-fg-1/[0.045] hover:text-fluent-fg-1 dark:hover:bg-white/[0.055]',
+                          ? 'font-semibold text-lab-ink'
+                          : 'text-lab-ink-3 hover:text-lab-ink',
                       )}
                     >
                       {heading.text}

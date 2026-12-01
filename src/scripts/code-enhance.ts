@@ -6,12 +6,8 @@ const COPY_ICON_SVG =
 const CHECK_ICON_SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 
-const REST_COPY_CLASSES = ['border-fluent-stroke-1', 'bg-fluent-bg-1', 'text-fluent-fg-2'];
-const COPIED_CLASSES = [
-  'border-fluent-brand-stroke-2',
-  'bg-fluent-brand-bg-2',
-  'text-fluent-brand-fg-2',
-];
+const REST_COPY_CLASSES = ['text-fluent-fg-3'];
+const COPIED_CLASSES = ['text-fluent-brand-fg-1'];
 
 const LANGUAGE_LABELS: Record<string, string> = {
   ts: 'TypeScript',
@@ -92,17 +88,9 @@ export function enhanceCodeBlocks(): void {
     const header = document.createElement('div');
     header.className = 'code-block-header';
 
-    const langBadge = document.createElement('span');
-    langBadge.className =
-      'inline-flex items-center gap-1.5 rounded-fluent-md border border-fluent-stroke-2 bg-fluent-bg-1 px-2 py-0.5 font-mono text-[11px] font-semibold tracking-wide text-fluent-fg-2';
-
-    const dot = document.createElement('span');
-    dot.className = 'size-1.5 rounded-full bg-fluent-compound-brand';
-    dot.setAttribute('aria-hidden', 'true');
-
-    const langText = document.createElement('span');
-    langText.textContent = detectLanguage(pre);
-    langBadge.append(dot, langText);
+    const langLabel = document.createElement('span');
+    langLabel.className = 'font-mono text-xs font-medium text-fluent-fg-3';
+    langLabel.textContent = detectLanguage(pre);
 
     const messages = getMessages(getDocumentLocale());
 
@@ -110,7 +98,7 @@ export function enhanceCodeBlocks(): void {
     copyButton.type = 'button';
     copyButton.setAttribute('aria-label', messages.code.copyCode);
     copyButton.className =
-      'inline-flex items-center gap-1.5 rounded-fluent-md border border-fluent-stroke-1 bg-fluent-bg-1 px-2.5 py-1 font-mono text-[11px] font-medium text-fluent-fg-2 shadow-fluent-2 transition-colors hover:border-fluent-stroke-1-hover hover:bg-fluent-bg-1-hover hover:text-fluent-fg-1 active:bg-fluent-bg-1-pressed cursor-pointer';
+      'inline-flex min-h-7 items-center gap-1.5 rounded-fluent-md px-2 py-1 font-mono text-xs font-medium text-fluent-fg-3 transition-colors hover:bg-fluent-subtle-hover hover:text-fluent-fg-1 active:bg-fluent-subtle-pressed cursor-pointer';
 
     const iconSpan = document.createElement('span');
     iconSpan.className = 'inline-flex items-center';
@@ -149,7 +137,7 @@ export function enhanceCodeBlocks(): void {
       })();
     });
 
-    header.append(langBadge, copyButton);
+    header.append(langLabel, copyButton);
     parent.insertBefore(wrapper, pre);
     wrapper.append(header, pre);
   }

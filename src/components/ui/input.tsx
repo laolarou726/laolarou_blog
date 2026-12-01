@@ -4,21 +4,21 @@ import { cn } from '@/lib/utils';
 
 const inputVariants = cva(
   [
-    'fluent-input-bevel relative flex w-full items-center rounded-fluent-md',
-    'transition-[background-color,border-color,box-shadow] duration-150 ease-fluent-easy-ease',
+    'relative flex w-full items-center rounded-[2px]',
+    'transition-[background-color,border-color] duration-150',
     'has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50',
   ].join(' '),
   {
     variants: {
       variant: {
         outlined:
-          'border border-fluent-stroke-1 border-b-fluent-stroke-accessible bg-fluent-bg-1/88 shadow-[inset_0_1px_0_var(--fluent-acrylic-highlight)] hover:border-fluent-stroke-1-hover hover:border-b-fluent-stroke-accessible-hover hover:bg-fluent-bg-1/94 focus-within:border-fluent-stroke-1 focus-within:border-b-fluent-compound-brand focus-within:bg-fluent-bg-1/96 focus-within:shadow-[inset_0_1px_0_var(--fluent-acrylic-highlight),var(--fluent-shadow-4)]',
+          'border border-lab-rule bg-lab-canvas hover:border-lab-ink-3 focus-within:border-lab-ink',
         filled:
-          'border border-fluent-stroke-2/70 border-b-fluent-stroke-accessible bg-fluent-bg-3/85 hover:bg-fluent-bg-2/90 hover:border-b-fluent-stroke-accessible-hover focus-within:border-fluent-stroke-2 focus-within:border-b-fluent-compound-brand focus-within:bg-fluent-bg-1/96 focus-within:shadow-[inset_0_1px_0_var(--fluent-acrylic-highlight),var(--fluent-shadow-4)]',
+          'border border-lab-rule bg-lab-surface hover:border-lab-ink-3 focus-within:border-lab-ink focus-within:bg-lab-canvas',
         acrylic:
-          'fluent-acrylic-thin border-b-fluent-stroke-accessible hover:border-fluent-stroke-1-hover hover:border-b-fluent-stroke-accessible-hover focus-within:border-fluent-brand-stroke-2 focus-within:border-b-fluent-compound-brand focus-within:shadow-fluent-4',
+          'border border-lab-rule bg-lab-surface hover:border-lab-ink-3 focus-within:border-lab-ink',
         glass:
-          'fluent-acrylic-thin border-b-fluent-stroke-accessible hover:border-fluent-stroke-1-hover hover:border-b-fluent-stroke-accessible-hover focus-within:border-fluent-brand-stroke-2 focus-within:border-b-fluent-compound-brand focus-within:shadow-fluent-4',
+          'border border-lab-rule bg-lab-surface hover:border-lab-ink-3 focus-within:border-lab-ink',
       },
     },
     defaultVariants: {

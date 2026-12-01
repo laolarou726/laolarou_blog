@@ -16,11 +16,11 @@ export interface FluentPaletteDefinition {
   name: string;
   labelZh: string;
   description: string;
-  /** Light-mode brand accent seed (brand[80]) */
+  /** Light-mode architectural accent */
   seedHex: string;
-  /** Dark-mode luminous accent foreground/stroke (brand[100]) */
+  /** Dark-mode high-contrast accent */
   darkAccentHex: string;
-  /** Preview swatches: [brandLight, brandDarkLuminous, tintSurface] */
+  /** Preview swatches: [lightAccent, darkAccent, softBlockBg] */
   preview: readonly [string, string, string];
 }
 
@@ -66,53 +66,52 @@ export interface ThemeConfig {
 export const FLUENT_PALETTES: readonly FluentPaletteDefinition[] = [
   {
     id: 'fluent-blue',
-    name: 'Fluent Blue',
-    labelZh: '微软流光蓝',
+    name: 'Research Cobalt',
+    labelZh: '科研钴蓝',
     description:
-      'Signature Microsoft Fluent Design 2 communication blue with calm Mica neutrality and crisp dark-mode luminance.',
-    seedHex: '#0F6CBD',
-    darkAccentHex: '#479EF5',
-    preview: ['#0F6CBD', '#479EF5', '#EBF3FC'],
+      'High-contrast scientific cobalt anchored on crisp architectural paper and matte obsidian surfaces.',
+    seedHex: '#1A56DB',
+    darkAccentHex: '#4F8BFF',
+    preview: ['#1A56DB', '#4F8BFF', '#EEF4FF'],
   },
   {
     id: 'fluent-teal',
-    name: 'Teal',
-    labelZh: '青碧苍翠',
+    name: 'Signal Teal',
+    labelZh: '光谱青',
     description:
-      'Balanced Fluent 2 shared teal pairing mineral cyan clarity with restful neutral canvas surfaces.',
-    seedHex: '#038387',
-    darkAccentHex: '#4CBFC3',
-    preview: ['#03787C', '#4CBFC3', '#E6F6F6'],
+      'Precision mineral cyan designed for diagrams, datasets, and focused technical reading.',
+    seedHex: '#0B7285',
+    darkAccentHex: '#22B8CF',
+    preview: ['#0B7285', '#22B8CF', '#EBF8FA'],
   },
   {
     id: 'fluent-lavender',
-    name: 'Lavender',
-    labelZh: '丁香紫韵',
-    description:
-      'Refined Fluent 2 collaborative indigo-lavender inspired by Microsoft Teams with luminous dark highlights.',
-    seedHex: '#5B5FC7',
-    darkAccentHex: '#9299F7',
-    preview: ['#5B5FC7', '#9299F7', '#EEEFF9'],
+    name: 'Neural Indigo',
+    labelZh: '神经靛',
+    description: 'Measured electric indigo pairing editorial restraint with sharp visual contrast.',
+    seedHex: '#4F46E5',
+    darkAccentHex: '#818CF8',
+    preview: ['#4F46E5', '#818CF8', '#F1F0FF'],
   },
   {
     id: 'fluent-forest',
-    name: 'Forest',
-    labelZh: '森林松绿',
+    name: 'Lab Viridian',
+    labelZh: '松石绿',
     description:
-      'Grounded Fluent 2 pine green engineered for high legibility and calm, focused long-form reading.',
-    seedHex: '#107C10',
-    darkAccentHex: '#54B054',
-    preview: ['#107C10', '#54B054', '#EAF6EA'],
+      'Calm archival viridian green tuned for extended long-form reading and code legibility.',
+    seedHex: '#157347',
+    darkAccentHex: '#34D399',
+    preview: ['#157347', '#34D399', '#EDF7F1'],
   },
   {
     id: 'fluent-berry',
-    name: 'Berry',
-    labelZh: '浆果赤陶',
+    name: 'Archival Vermilion',
+    labelZh: '朱砂红',
     description:
-      'Expressive Fluent 2 magenta-berry accent balanced against quiet neutral strokes and Acrylic translucency.',
-    seedHex: '#B11E67',
-    darkAccentHex: '#F07CB4',
-    preview: ['#B11E67', '#F07CB4', '#FCEBF4'],
+      'Swiss-style vermilion accent for bold section markers, callouts, and high-priority anchors.',
+    seedHex: '#C83E2B',
+    darkAccentHex: '#F27059',
+    preview: ['#C83E2B', '#F27059', '#FDF1EE'],
   },
 ] as const;
 
@@ -145,7 +144,7 @@ export const siteConfig: SiteConfig = {
 export const themeConfig: ThemeConfig = {
   defaultPalette: 'fluent-blue',
   defaultMode: 'system',
-  defaultMaterial: 'mica',
+  defaultMaterial: 'solid',
   defaultMotionMode: 'fluent',
   storageKeys: {
     mode: 'laolarou-theme-mode',
@@ -154,9 +153,9 @@ export const themeConfig: ThemeConfig = {
   },
   fonts: {
     display:
-      "'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif",
-    body: "'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif",
-    mono: "'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+      "'Inter Variable', 'Inter', 'Segoe UI Variable Display', 'SF Pro Display', system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif",
+    body: "'Inter Variable', 'Inter', 'Segoe UI Variable', 'SF Pro Text', system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif",
+    mono: "'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
   },
 };
 
@@ -165,7 +164,7 @@ export function isValidPaletteId(value: unknown): value is FluentPaletteId {
 }
 
 /**
- * Safely resolves a stored or external palette identifier to a valid Fluent 2 preset,
+ * Safely resolves a stored or external palette identifier to a valid palette preset,
  * falling back cleanly to `fluent-blue` for legacy or unknown values.
  */
 export function resolvePaletteId(value: unknown): FluentPaletteId {

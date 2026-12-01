@@ -1,5 +1,4 @@
 ---
-import { ExpressiveReveal } from '@/components/motion/ExpressiveReveal';
 import { getMessages, localizePath, type Locale } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getPublishedPosts } from '@/lib/posts';
@@ -16,142 +15,142 @@ const posts = await getPublishedPosts();
 ---
 
 <BaseLayout title={t.about.title} description={t.about.metaDescription} locale={locale}>
-  <div class="flex w-full flex-col gap-7 px-3 pt-4 pb-10 sm:px-5 lg:gap-8 lg:px-6 xl:px-8">
-    <!-- Author Introduction -->
-    <header
-      class="fluent-acrylic relative overflow-hidden rounded-fluent-2xl p-6 shadow-fluent-16 sm:p-9 lg:px-10 lg:py-10"
-    >
-      <span
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-x-10 top-0 h-px rounded-full opacity-70"
-        style="background: linear-gradient(90deg, transparent 0%, var(--fluent-compound-brand) 30%, var(--fluent-brand-fg-2) 70%, transparent 100%);"
-      ></span>
+  <!-- 12-Column Architectural Split Header -->
+  <header class="border-b border-lab-rule">
+    <div class="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <div class="py-12 sm:py-16 lg:col-span-8 lg:pr-12">
+          <p class="font-mono text-xs font-medium tracking-wider text-lab-ink-3 uppercase">
+            {siteConfig.author.handle}
+          </p>
 
-      <div class="relative flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-7">
-        <div
-          aria-hidden="true"
-          class="flex size-16 shrink-0 items-center justify-center rounded-fluent-xl bg-fluent-brand-bg font-display text-3xl font-semibold text-fluent-fg-on-brand shadow-fluent-4 sm:size-20"
-        >
-          L
-        </div>
+          <h1
+            class="mt-3 font-display text-[clamp(2rem,1.4rem+2.2vw,3.25rem)] leading-[1.08] font-bold tracking-[-0.03em] text-lab-ink"
+          >
+            {t.about.heading}
+          </h1>
 
-        <div class="max-w-3xl space-y-4">
-          <div class="space-y-2.5">
-            <p class="font-mono text-xs font-medium text-fluent-fg-3">
-              {siteConfig.author.handle}
-            </p>
-            <h1
-              class="font-display text-[clamp(2rem,3.6vw,3.1rem)] leading-[1.1] font-semibold tracking-tight text-fluent-fg-1"
-            >
-              {t.about.heading}
-            </h1>
-            <p class="font-display text-base font-medium text-fluent-fg-1 sm:text-lg">
-              {t.about.subtitle}
-            </p>
-            <p class="text-sm leading-relaxed text-fluent-fg-2 sm:text-base">
-              {t.about.bio}
-            </p>
-          </div>
+          <p class="mt-4 max-w-[54ch] font-display text-lg leading-snug font-medium text-lab-ink sm:text-xl">
+            {t.about.subtitle}
+          </p>
 
-          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <p class="mt-3 max-w-[58ch] text-sm leading-relaxed text-lab-ink-2 sm:text-base">
+            {t.about.bio}
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
             {
               siteConfig.author.github && (
                 <a
                   href={siteConfig.author.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-fluent-reveal
-                  class="fluent-reveal inline-flex h-10 items-center gap-2 rounded-fluent-md bg-fluent-brand-bg px-4 text-sm font-semibold text-fluent-fg-on-brand shadow-fluent-4 transition-[background-color,box-shadow,transform] duration-150 hover:-translate-y-px hover:bg-fluent-brand-bg-hover active:translate-y-0"
+                  class="lab-focus-ring inline-flex min-h-10 items-center gap-2 rounded-[2px] bg-lab-ink px-5 py-2.5 text-sm font-semibold text-lab-canvas transition-colors duration-150 hover:bg-lab-accent hover:text-lab-on-accent"
                 >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-                    <path d="M9 18c-4.51 2-5-2-7-2" />
-                  </svg>
                   <span>{t.about.github}</span>
+                  <span aria-hidden="true">↗</span>
                 </a>
               )
             }
+
             <a
               href={localizePath('/posts', locale)}
-              data-fluent-reveal
-              class="fluent-acrylic-thin fluent-reveal inline-flex h-10 items-center rounded-fluent-md px-4 text-sm font-semibold text-fluent-fg-1 shadow-fluent-2 transition-colors hover:text-fluent-brand-fg-1"
+              class="lab-focus-ring inline-flex min-h-10 items-center text-sm font-medium text-lab-ink-2 transition-colors duration-150 hover:text-lab-ink"
             >
               {t.about.browsePosts} ({posts.length})
             </a>
+
             <a
               href="/rss.xml"
-              class="inline-flex h-10 items-center rounded-fluent-md px-3 text-sm font-semibold text-fluent-fg-2 transition-colors hover:text-fluent-brand-fg-1"
+              class="lab-focus-ring inline-flex min-h-10 items-center text-sm font-medium text-lab-ink-2 transition-colors duration-150 hover:text-lab-ink"
             >
               {t.about.rssFeed} →
             </a>
           </div>
         </div>
-      </div>
-    </header>
 
-    <!-- Editorial Notes & Colophon -->
-    <ExpressiveReveal client:visible>
-      <div class="grid gap-5 lg:grid-cols-2">
-        <section
-          aria-labelledby="writing-heading"
-          class="fluent-acrylic-card flex flex-col justify-between gap-4 rounded-fluent-2xl p-6 shadow-fluent-8 sm:p-7"
-        >
-          <div class="space-y-3">
-            <h2
-              id="writing-heading"
-              class="font-display text-xl font-semibold tracking-tight text-fluent-fg-1"
-            >
-              {t.about.writingHeading}
-            </h2>
-            <p class="text-sm leading-relaxed text-fluent-fg-2 sm:text-base">
-              {t.about.writingBody}
+        {/* Right: Structured Spec Table Block */}
+        <div class="border-t border-lab-rule lg:col-span-4 lg:border-t-0 lg:border-l">
+          <div class="h-full border-t-4 border-t-lab-accent bg-lab-surface p-7 sm:p-8">
+            <p class="font-mono text-xs font-semibold tracking-wider text-lab-ink-3 uppercase">
+              {locale === 'zh' ? '站点索引' : 'SPECIFICATION'}
             </p>
+            <dl class="mt-4 divide-y divide-lab-rule text-xs">
+              <div class="flex items-baseline justify-between gap-4 py-3">
+                <dt class="font-mono text-lab-ink-3 uppercase">
+                  {locale === 'zh' ? '作者' : 'Author'}
+                </dt>
+                <dd class="font-mono font-medium text-lab-ink">{siteConfig.author.handle}</dd>
+              </div>
+              <div class="flex items-baseline justify-between gap-4 py-3">
+                <dt class="font-mono text-lab-ink-3 uppercase">
+                  {locale === 'zh' ? '文章' : 'Articles'}
+                </dt>
+                <dd class="font-mono font-medium text-lab-ink tabular-nums">{posts.length}</dd>
+              </div>
+              <div class="flex items-baseline justify-between gap-4 py-3">
+                <dt class="font-mono text-lab-ink-3 uppercase">
+                  {locale === 'zh' ? '语言' : 'Languages'}
+                </dt>
+                <dd class="font-mono font-medium text-lab-ink">EN / 中文</dd>
+              </div>
+              <div class="flex items-baseline justify-between gap-4 py-3">
+                <dt class="font-mono text-lab-ink-3 uppercase">RSS</dt>
+                <dd class="font-mono font-medium text-lab-accent">
+                  <a href="/rss.xml" class="lab-focus-ring hover:underline">
+                    /rss.xml
+                  </a>
+                </dd>
+              </div>
+            </dl>
           </div>
-
-          <div class="flex flex-wrap items-center gap-4 border-t border-fluent-stroke-2/50 pt-4 text-xs font-medium text-fluent-fg-2">
-            <a
-              href={localizePath('/archive', locale)}
-              class="transition-colors hover:text-fluent-brand-fg-1"
-            >
-              {t.nav.archive} →
-            </a>
-            <a
-              href={localizePath('/tags', locale)}
-              class="transition-colors hover:text-fluent-brand-fg-1"
-            >
-              {t.nav.tags} →
-            </a>
-          </div>
-        </section>
-
-        <section
-          aria-labelledby="colophon-heading"
-          class="fluent-mica-card flex flex-col justify-between gap-4 rounded-fluent-2xl p-6 shadow-fluent-8 sm:p-7"
-        >
-          <div class="space-y-3">
-            <h2
-              id="colophon-heading"
-              class="font-display text-xl font-semibold tracking-tight text-fluent-fg-1"
-            >
-              {t.about.colophonHeading}
-            </h2>
-            <p class="text-sm leading-relaxed text-fluent-fg-2 sm:text-base">
-              {t.about.colophonBody}
-            </p>
-          </div>
-        </section>
+        </div>
       </div>
-    </ExpressiveReveal>
+    </div>
+  </header>
+
+  <!-- Two-Column Hairline-Divided Editorial Notes -->
+  <div class="mx-auto max-w-[1200px] px-5 pb-16 sm:px-8 lg:px-10">
+    <div class="grid grid-cols-1 divide-y divide-lab-rule py-10 md:grid-cols-2 md:divide-x md:divide-y-0">
+      <section aria-labelledby="writing-heading" class="pb-8 md:pr-10 md:pb-0">
+        <p class="font-mono text-xs text-lab-ink-4">01</p>
+        <h2
+          id="writing-heading"
+          class="mt-2 font-display text-xl font-bold tracking-tight text-lab-ink"
+        >
+          {t.about.writingHeading}
+        </h2>
+        <p class="mt-3 max-w-[56ch] text-sm leading-relaxed text-lab-ink-2 sm:text-base">
+          {t.about.writingBody}
+        </p>
+        <div class="mt-5 flex flex-wrap items-center gap-5 font-mono text-xs font-medium text-lab-ink-2">
+          <a
+            href={localizePath('/archive', locale)}
+            class="lab-focus-ring transition-colors duration-150 hover:text-lab-accent"
+          >
+            {t.nav.archive} →
+          </a>
+          <a
+            href={localizePath('/tags', locale)}
+            class="lab-focus-ring transition-colors duration-150 hover:text-lab-accent"
+          >
+            {t.nav.tags} →
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="colophon-heading" class="pt-8 md:pt-0 md:pl-10">
+        <p class="font-mono text-xs text-lab-ink-4">02</p>
+        <h2
+          id="colophon-heading"
+          class="mt-2 font-display text-xl font-bold tracking-tight text-lab-ink"
+        >
+          {t.about.colophonHeading}
+        </h2>
+        <p class="mt-3 max-w-[56ch] text-sm leading-relaxed text-lab-ink-2 sm:text-base">
+          {t.about.colophonBody}
+        </p>
+      </section>
+    </div>
   </div>
 </BaseLayout>
