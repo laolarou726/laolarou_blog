@@ -181,7 +181,7 @@ export function FluentMotionDemo({
 
   return (
     <section
-      aria-label="Microsoft Fluent Design 2 Motion Curves and Durations Interactive Lab"
+      aria-label="Editorial Motion Curves and Durations Interactive Lab"
       className={cn(
         'not-prose my-7 overflow-hidden rounded-xl border border-lab-rule bg-lab-canvas',
         className,
@@ -217,7 +217,7 @@ export function FluentMotionDemo({
       {/* Curve Pivot Strip */}
       <div className="border-b border-fluent-stroke-2 bg-fluent-bg-2 px-4 sm:px-5">
         <fieldset
-          aria-label="Fluent 2 motion curve selector"
+          aria-label="Editorial motion curve selector"
           className="m-0 flex flex-wrap items-stretch gap-1 border-0 p-0"
         >
           {CURVE_OPTIONS.map((option) => {
@@ -266,7 +266,7 @@ export function FluentMotionDemo({
           <div className="space-y-1.5">
             <p className="text-xs font-medium text-fluent-fg-2">{activeCurveSpec.usage}</p>
             <fieldset
-              aria-label="Fluent 2 motion duration selector"
+              aria-label="Editorial motion duration selector"
               className="m-0 flex flex-wrap items-center gap-1.5 border-0 p-0"
             >
               {DURATION_OPTIONS.map((option) => {

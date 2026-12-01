@@ -1,7 +1,8 @@
 ---
-title: '双语技术博客的排版与架构思考：从 Markdown 到 Fluent Design 2'
-description: '探讨中英混排技术博客在字体阶梯、行高与行宽节奏、CJK 标签路由与阅读时长估算上的工程实践，以及如何借助 Microsoft Fluent Design 2 材质层级平衡清晰度与长文阅读舒适度。'
+title: '双语技术博客的排版与架构思考：从 Markdown 到极简编辑视觉体系'
+description: '探讨中英混排技术博客在光学衬线字体阶梯、行高与行宽节奏、CJK 标签路由与阅读时长估算上的工程实践，以及如何以温润纸感与低噪色块平衡长文专注力。'
 pubDate: 2026-11-15
+updatedDate: 2026-12-01
 tags: ['中文排版', 'Astro', '设计系统', 'Typography']
 category: '随笔'
 draft: false
@@ -12,7 +13,7 @@ toc: true
 
 写技术博客这件事，本质上是在为自己的思考搭建一座长期可维护的阅读空间。当你同时用中文和英文写作时，许多在纯英文模板里被忽略的细节会迅速浮现出来：中文字形密度远高于拉丁字母、内联代码与正文基线容易错位、中文标签放进 URL 后可能变成一串难以阅读的乱码，甚至连“预计阅读时间”都会因为空格分词假设而严重失真。
 
-这篇文章记录了我们在构建 **Laolarou's Blog** 时，围绕**中英双语排版**、**内容管线工程**与 **Microsoft Fluent Design 2 视觉系统**做出的一系列克制但关键的设计决策。
+这篇文章记录了我们在构建 **Laolarou's Blog** 时，围绕**中英双语排版**、**内容管线工程**与**极简编辑视觉体系（Warm Editorial Design System）**做出的一系列克制但关键的设计决策。
 
 ## 中英混排的视觉节奏与字体阶梯
 
@@ -20,29 +21,33 @@ toc: true
 
 ### 行高、行宽与字距的黄金平衡
 
-在 `.prose-fluent` 正文样式中，我们将基准字号设定在 `1.03125rem`（约 `16.5px`），并将行高调整为 $L = 1.82\text{em}$、轻微字距 `0.005em` 与 `max-width: 72ch` 的栏宽上限：
+在 `.prose-fluent` 正文样式中，我们将基准字号设定在 `1.0625rem`（约 `17px`），并将行高调整为 $L = 1.82\text{em}$、轻微字距 `0.004em` 与 `max-width: 68ch` 的栏宽上限：
 
 - **宽裕的行间呼吸感**：$1.82$ 倍行高为中文字符和行内公式（例如 $E = mc^2$ 或 $\mathcal{O}(n)$）留出充足的纵向缓冲区，避免上下行标点与公式上下标“打架”。
-- **舒适的扫视行宽**：`72ch` 在英文下约 65–75 个字符，在中文下约 36–42 个汉字，恰好落在眼球单次扫视最省力的区间。
-- **标题与正文的字体分工**：标题遵循 Fluent Design 2 规范使用 `Segoe UI Variable Display` 的 Semibold（`600`）字重并搭配 `PingFang SC` / `Microsoft YaHei UI` / `Noto Sans SC`，正文采用 `Segoe UI Variable` 承接中英混排，代码统一由 `Cascadia Code` 与 `JetBrains Mono` 呈现。
+- **舒适的扫视行宽**：`68ch` 在英文下约 62–72 个字符，在中文下约 34–40 个汉字，恰好落在眼球单次扫视最省力的区间。
+- **标题与正文的字体分工**：标题与首页横幅选用支持光学尺寸轴（`opsz 6..72`）的 **`Newsreader`** 搭配 `Noto Serif SC` 并启用 `font-optical-sizing: auto`，长文正文采用温润易读的 **`Source Serif 4`** 混排系统无衬线字体，导航与控件使用干净的 **`Inter`**，代码与技术元信息统一由 **`JetBrains Mono`** 呈现。
 
 > [!NOTE] 排版细节
-> 在中英混排正文里，适当为内联代码（如 `astro.config.mjs` 或 `--fluent-brand-fg-1`）添加柔和的 `4px` 圆角灰底边框芯片（`--fluent-bg-3` 与 `--fluent-stroke-2`）以及 `0.855em` 字号缩放，能让等宽拉丁字符与汉字的视觉重心自然对齐，不需要刻意在每个反引号两侧手动塞入额外空格也能保持清晰边界。
+> 在中英混排正文里，适当为内联代码（如 `astro.config.mjs` 或 `--lab-accent`）添加柔和的 `5px` 圆角暖燕麦底色芯片（`--lab-surface` 与 `1px solid var(--lab-rule)`）以及 `0.84em` 字号缩放，能让等宽拉丁字符与汉字的视觉重心自然对齐，不需要刻意在每个反引号两侧手动塞入额外空格也能保持清晰边界。
 
 ### 字体栈的工程定义
 
-我们把三套字体家族集中在 `src/styles/theme.css` 中，确保在 Windows、macOS 与 Linux 上都能优先命中本地高品质可变字体，并平滑回退到 `Noto Sans SC` 与 `JetBrains Mono`：
+我们把四组排版变量集中在 `src/styles/theme.css` 中，确保大字号横幅标题与长文段落各自拥有合适的视觉重量，并在无本地字库时平滑回退到高品质衬线与无衬线族：
 
 ```css
 :root {
   --font-display:
-    'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', -apple-system, BlinkMacSystemFont,
-    'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans SC', sans-serif;
+    'Newsreader', 'Source Serif 4', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia,
+    serif;
+  --font-prose:
+    'Source Serif 4', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI',
+    'Noto Sans SC', Georgia, serif;
   --font-sans:
-    'Segoe UI Variable', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'PingFang SC',
-    'Microsoft YaHei UI', 'Noto Sans SC', sans-serif;
+    'Inter', 'Segoe UI Variable', 'SF Pro Text', system-ui, -apple-system, BlinkMacSystemFont,
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Noto Sans SC', sans-serif;
   --font-mono:
-    'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
 }
 ```
 
@@ -55,9 +60,9 @@ flowchart TD
   MD["双语内容源码（Markdown / MDX）"] --> Stats["双语阅读统计（CJK 字符 + 拉丁词数）"]
   MD --> Slug["Unicode 安全标签路由（slugifyTag）"]
   MD --> Render["KaTeX 公式 + Shiki 双主题代码 + Mermaid 图表"]
-  Stats --> Meta["文章元信息栏与摘要卡片"]
+  Stats --> Meta["文章元信息栏与摘要列表"]
   Slug --> Tags["标签聚合页（如 /tags/中文排版）"]
-  Render --> Prose["Fluent 2 材质层级与 .prose-fluent 排版容器"]
+  Render --> Prose["扁平纸感编辑体系与 .prose-fluent 正文容器"]
   Meta --> Prose
   Tags --> Prose
 ```
@@ -91,19 +96,19 @@ export function slugifyTag(tag: string): string {
 
 这样一来，`中文排版` 就会稳定映射为 `/tags/中文排版`，而 `Design Systems` 则自然生成 `/tags/design-systems`，两种语言在归档、筛选与搜索体验里完全平等。
 
-## Fluent Design 2 与长文专注力
+## 极简编辑视觉体系与长文专注力
 
-谈到现代设计系统，人们常常担心半透明材质或强调色会干扰严肃技术文章的阅读。但 **Microsoft Fluent Design 2** 的精妙之处恰恰在于**克制的材质与层级分工**：
+谈到极简博客设计，真正的难点在于如何去掉冗余卡片、徽章和阴影噪点之后，依然让页面保有清晰的秩序与温润的人文气质。
 
-### 材质与色彩角色的功能边界
+### 纸感色块与克制线条的功能边界
 
-1. **Mica 画布承托静谧底色**：页面基底 `--fluent-canvas`（Mica）与导航栏 `--fluent-mica-alt`（Mica Alt）仅混入 `6%–8%` 的微弱主题色倾向，让整个视口保持沉静统一，而文章主体落在纯净的 `--fluent-bg-1` 卡片表面上，确保正文对比度在浅色与深色模式下始终达到 WCAG AA/AAA 级。
-2. **1px 细描边与克制圆角建立秩序**：卡片、代码块、Mermaid 容器与悬浮目录统一采用 `1px solid var(--fluent-stroke-2)` 细描边与 `6px–8px` 的规整圆角，即便在深色模式（`webDarkTheme`）下，每一个信息平面也依然边界清晰、层次分明。
-3. **Acrylic 与品牌色只给关键交互**：毛玻璃（`.fluent-acrylic`）克制地用于主题弹窗、搜索对话框与粘性目录等浮层；鲜明的 `--fluent-brand-bg` 与 `--fluent-compound-brand` 只落在导航激活条、主要行动按钮与链接高亮上，让页面既有辨识度，又绝不喧宾夺主。
+1. **温润象牙白与炭灰墨色作为安静基底**：浅色模式下采用象牙纸底 `--lab-canvas`（`#FAF9F5`）、暖燕麦色块 `--lab-surface`（`#F0EEE6`）与深炭墨黑 `--lab-ink`（`#141413`），深色模式切换到暖墨黑画布，放弃刺眼纯白与毛玻璃炫技，只用大面积扁平色块区分结构层级。
+2. **极细分割线与学术三线表建立秩序**：文章列表、代码块、引用块（`2px` 强调色竖线）与数据表格（`booktabs` 顶底三线样式）仅依靠 `1px solid var(--lab-rule)` 与留白建立节奏，不再堆叠圆角边框卡片。
+3. **克制原创的默认强调色与多主题扩展**：默认采用兼具书卷气与工程冷静感的**松青 Pine（`#236B5E` / 深色 `#6DC2AE`）**，并在头部调色盘提供**普鲁士蓝 Prussian**、**橄榄绿 Olive**、**无花果紫 Fig** 与**勃艮第红 Burgundy** 四组精选配色，全部通过浅/深色 WCAG 对比度校验。
 
 > [!TIP] 写作习惯
-> 善用二级标题（`##`）与三级标题（`###`）组织文章脉络。右侧的 Acrylic 悬浮目录（Table of Contents）会自动提取这两级标题，并在滚动时通过 Fluent 标志性的 `3px` 左侧品牌指示条与平滑贝塞尔过渡实时反馈当前阅读位置，对中长篇技术随笔尤其友好。
+> 善用二级标题（`##`）与三级标题（`###`）组织文章脉络。右侧无边框的粘性目录导轨（Table of Contents）会自动提取这两级标题，并在滚动时通过一道 `2px` 强调色竖条实时标注当前阅读位置，对中长篇技术随笔尤其友好。
 
 ## 结语
 
-一套顺手的博客系统应该像一本装帧精良的笔记本：打开编辑器就能用最朴素的 Markdown 写下想法，偶尔需要推导公式、绘制架构图或演示交互细节时，工具链默默接住一切复杂性。剩下的，就交给时间与持续写作本身。
+一套顺手的博客系统应该像一本装帧精良的学术专刊或笔记本：打开编辑器就能用最朴素的 Markdown 写下想法，偶尔需要推导公式、绘制架构图或演示交互细节时，工具链默默接住一切复杂性；而在阅读侧，只留下干净的文字、明确的层次与安静呼吸的版面。

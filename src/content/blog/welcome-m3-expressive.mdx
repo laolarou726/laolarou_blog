@@ -1,9 +1,9 @@
 ---
-title: 'Building a Fluent Design 2 Blog with Astro, shadcn/ui & Motion'
-description: "A bilingual tour of laolarou's blog architecture — combining static Markdown authoring, Microsoft Fluent Design 2 materials & motion tokens, and selective interactive React islands."
+title: 'Designing a Minimalist Editorial Blog with Astro, Tailwind v4 & Motion'
+description: "A bilingual tour of laolarou's literary editorial architecture — combining static Markdown authoring, warm ivory & slate carbon color blocks, optical serif typography, and selective interactive React islands."
 pubDate: 2026-11-28
-updatedDate: 2026-11-29
-tags: ['Astro', 'Fluent Design', 'MDX', 'shadcn', 'Motion']
+updatedDate: 2026-12-01
+tags: ['Astro', 'Editorial Design', 'MDX', 'Tailwind CSS', 'Motion']
 category: 'Design Systems'
 draft: false
 featured: true
@@ -28,87 +28,87 @@ Welcome to **Laolarou's Blog** — a personal digital garden built around a simp
   day-to-day essays and notes, standard <code>.md</code> files work with zero JSX boilerplate.
 </Callout>
 
-## Why Astro + Fluent Design 2? · 架构与视觉选型
+## Why Astro + Minimalist Editorial Design? · 架构与视觉选型
 
-Most developer blogs fall into one of two extremes: either ultra-minimal monochrome pages that feel identical to every template on the web, or heavy single-page applications that download megabytes of hydration bundles just to render paragraphs.
+Most developer blogs fall into one of two extremes: either stark developer templates stripped of warmth, or cluttered card-and-badge grids wrapped in heavy single-page hydration bundles.
 
-**Astro 7** solves the performance side with its Islands Architecture, while **Microsoft Fluent Design 2** solves the visual side with calm, tactile hierarchy: subtly tinted **Mica** & **Mica Alt** canvases, frosted **Acrylic** floating surfaces, crisp `1px` hairline strokes (`--fluent-stroke-2`), disciplined `4px–12px` corner radii (`rounded-fluent-md` to `rounded-fluent-2xl`), `Segoe UI Variable` typography, and purposeful cubic-bezier motion.
+**Astro 7** solves the performance side with its Islands Architecture, while our **warm literary editorial system** solves the visual side through restraint: flat matte **Warm Ivory** (`#FAF9F5`) paper and **Warm Oat** (`#F0EEE6`) surfaces paired with **Slate Carbon** (`#141413`) contrast blocks, zero nested card or badge clutter, crisp `1px` architectural hairlines (`--lab-rule`), optical display serif headlines (`Newsreader`), long-form `Source Serif 4` reading prose with `Noto Serif SC` CJK pairing, `Inter` UI chrome, and `JetBrains Mono` technical metadata.
 
 ```mermaid
 flowchart LR
   Author["Authoring Layer (.md / .mdx)"] --> Remark["Remark & Rehype Pipeline (Reading Time, Callouts, Mermaid, KaTeX)"]
   Remark --> Astro["Astro 7 Content Layer & Static Build"]
   Astro --> HTML["Static Semantic HTML + Shiki Dual-Theme Code"]
-  Astro --> Islands["Selective React 19 Islands (client:visible / client:load)"]
-  Theme["Fluent Design 2 Token Engine (5 Palettes x Light & Dark)"] --> HTML
+  Astro --> Islands["Selective React 19 Islands (client:visible / client:idle)"]
+  Theme["Editorial Token Engine (5 Palettes x Light & Dark)"] --> HTML
   Theme --> Islands
 ```
 
-### Materials, Neutral Layers & Reactive Brand Tokens · 材质层次与动态品牌色
+### Color Blocks, Hairlines & Reactive Accent Tokens · 色块层级与动态强调色
 
-Instead of reaching for arbitrary Tailwind grays or hardcoded hex values, every surface in this blog maps directly to official Fluent 2 `webLightTheme` / `webDarkTheme` CSS custom properties (`--fluent-*`) bridged to Tailwind CSS v4 and shadcn/ui tokens.
+Instead of reaching for arbitrary Tailwind grays or hardcoded hex values, every surface in this blog maps directly to semantic `--lab-*` tokens in `src/styles/theme.css`, bridged cleanly to Tailwind CSS v4 utilities, shadcn/ui primitives, and legacy compatibility variables.
 
-Try switching between **Light / Dark** or choosing across the five curated Fluent 2 presets (**Fluent Blue / 微软流光蓝**, **Teal / 青碧苍翠**, **Lavender / 丁香紫韵**, **Forest / 森林松绿**, **Berry / 浆果赤陶**) in the navigation theme controls — the embedded React island below listens to `fluent-theme-change` events and updates every live computed hex token on the spot:
+Try switching between **Light / Dark / System** or choosing across the five curated editorial palettes (**Pine / 松青**, **Prussian / 普鲁士蓝**, **Olive / 橄榄绿**, **Fig / 无花果紫**, **Burgundy / 勃艮第红**) in the sticky header controls — the embedded React island below listens to theme changes and updates every live computed hex token on the spot:
 
 <FluentTokenSwatch client:visible />
 
-Notice how shadcn/ui components inherit the exact same Fluent Design 2 neutral & brand ladder without duplicating theme logic. Here is how `src/styles/theme.css` bridges Fluent 2 tokens into shadcn/ui semantic variables:
+Notice how shadcn/ui primitives and MDX components inherit the exact same surface and accent ladder without duplicating theme logic. Here is how `src/styles/theme.css` bridges `--lab-*` tokens into shadcn/ui semantic variables:
 
 ```css
 :root,
 .dark,
 [data-palette] {
-  --background: var(--fluent-canvas);
-  --foreground: var(--fluent-fg-1);
-  --card: var(--fluent-bg-1);
-  --card-foreground: var(--fluent-fg-1);
-  --primary: var(--fluent-brand-bg);
-  --primary-foreground: var(--fluent-fg-on-brand);
-  --secondary: var(--fluent-bg-3);
-  --secondary-foreground: var(--fluent-fg-1);
-  --accent: var(--fluent-brand-bg-2);
-  --accent-foreground: var(--fluent-brand-fg-2);
-  --border: var(--fluent-stroke-2);
-  --input: var(--fluent-stroke-1);
-  --ring: var(--fluent-brand-stroke-1);
+  --background: var(--lab-canvas);
+  --foreground: var(--lab-ink);
+  --card: var(--lab-canvas);
+  --card-foreground: var(--lab-ink);
+  --primary: var(--lab-accent);
+  --primary-foreground: var(--lab-on-accent);
+  --secondary: var(--lab-surface);
+  --secondary-foreground: var(--lab-ink);
+  --accent: var(--lab-accent-soft);
+  --accent-foreground: var(--lab-accent-ink);
+  --border: var(--lab-rule);
+  --input: var(--lab-rule);
+  --ring: var(--lab-accent);
 }
 ```
 
 > [!TIP]
-> You can switch between all five Fluent Design 2 brand presets and Light/Dark/System appearance modes anytime using the **Palette switcher** in the navigation dock — every preset is persisted cleanly in `localStorage` with a zero-FOUC inline boot script.
+> You can switch between all five editorial palettes and Light/Dark/System appearance modes anytime using the **Appearance & Accent switcher** in the top navigation bar — every preference is persisted cleanly in `localStorage` with a zero-FOUC inline boot script.
 
-## Calm Cubic-Bezier Motion · 克制精准的 Fluent 动效
+## Calm Cubic-Bezier Motion · 克制精准的编辑动效
 
-Rather than relying on bouncy overshoot springs, Microsoft Fluent Design 2 builds motion around **clarity and composure**. Official `@fluentui/tokens` define cubic-bezier timing curves $B(t) = (1-t)^3 P_0 + 3(1-t)^2 t P_1 + 3(1-t) t^2 P_2 + t^3 P_3$ paired with tight durations from `50ms` to `300ms` so every surface arrives promptly and settles without distraction.
+Rather than relying on bouncy overshoot springs, our motion language builds around **clarity and composure**. Centralized timing tokens in `src/theme/motion.ts` define cubic-bezier curves $B(t) = (1-t)^3 P_0 + 3(1-t)^2 t P_1 + 3(1-t) t^2 P_2 + t^3 P_3$ paired with tight durations from `50ms` to `300ms` so every surface arrives promptly and settles without distraction.
 
-在 Motion（`motion/react`）中，我们将 `@fluentui/tokens` 的官方贝塞尔曲线与时长阶梯统一封装在 `src/theme/motion.ts` 中，使页面进入、导航指示条滑动与弹层退出保持一致的节奏感：
+在 Motion（`motion/react`）中，我们将经过校调的贝塞尔曲线与时长阶梯统一封装在 `src/theme/motion.ts` 中，使页面切换、标签页指示条滑动与弹层退出保持一致的从容节奏：
 
-- **`decelerateMax`** (`cubic-bezier(0.1, 0.9, 0.2, 1)`): Fast entrance with a calm landing — ideal for page reveals, dialogs, and popovers.
-- **`easyEase`** (`cubic-bezier(0.33, 0, 0.67, 1)`): Balanced, unhurried ease for hover fills, stroke shifts, and subtle state transitions.
-- **`easyEaseMax`** (`cubic-bezier(0.8, 0, 0.2, 1)`): Crisp S-curve glide tailored for Pivot tab underlines and navigation rail indicators.
-- **`accelerateMax`** (`cubic-bezier(0.9, 0.1, 1, 0.2)`): Swift departure for modals, tooltips, and menus leaving the viewport.
+- **`decelerateMax`** (`cubic-bezier(0.1, 0.9, 0.2, 1)`): Fast entrance with a calm landing — ideal for page reveals, search dialogs, and popovers.
+- **`easyEase`** (`cubic-bezier(0.33, 0, 0.67, 1)`): Balanced, unhurried ease for hover fills, hairline shifts, and subtle link transitions.
+- **`easyEaseMax`** (`cubic-bezier(0.8, 0, 0.2, 1)`): Crisp S-curve glide tailored for tab indicators and sliding highlights.
+- **`accelerateMax`** (`cubic-bezier(0.9, 0.1, 1, 0.2)`): Swift departure for overlays leaving the viewport.
 
-Click **Play Transition** below to compare all four Fluent 2 curves against linear timing across `50ms`–`300ms`:
+Click **Play Transition** below to compare all four timing curves against linear motion across `50ms`–`300ms`:
 
 <FluentMotionDemo client:visible />
 
-Under the hood, every island imports the same strongly typed Fluent motion helpers (`src/theme/motion.ts`) and respects both OS `prefers-reduced-motion` and the navigation rail's pause-animations toggle via `useFluentReducedMotion()`:
+Under the hood, every island imports the same strongly typed helpers (`src/theme/motion.ts`) and honors OS `prefers-reduced-motion` preferences automatically via `useFluentReducedMotion()`:
 
 ```ts
 import { FLUENT_CURVES, FLUENT_TRANSITIONS, getFluentTransition } from '@/theme/motion';
 
-// Build an official Fluent 2 entrance transition for motion/react
+// Build a calm deceleration entrance transition for motion/react
 const panelEnter = getFluentTransition('normal', 'decelerateMax');
 // => { duration: 0.2, ease: [0.1, 0.9, 0.2, 1] }
 
-// Reuse semantic presets for Pivot indicators and modal exits
+// Reuse semantic presets for tab indicators and modal exits
 const indicatorTransition = FLUENT_TRANSITIONS.indicator;
 console.log({ curve: FLUENT_CURVES.easyEaseMax, indicatorTransition });
 ```
 
 ## Authoring in `.md` vs `.mdx` · 写作工作流对比
 
-Because our custom Remark and Rehype pipeline runs identically on both Markdown and MDX, you never need to upgrade a file to `.mdx` just to use **LaTeX equations**, **Mermaid diagrams**, **reading time estimation**, or **GitHub-style Fluent MessageBar callouts**. Reach for `.mdx` only when an article benefits from a bespoke interactive widget.
+Because our custom Remark and Rehype pipeline runs identically on both Markdown and MDX, you never need to upgrade a file to `.mdx` just to use **LaTeX equations**, **Mermaid diagrams**, **reading time estimation**, or **GitHub-style editorial callouts**. Reach for `.mdx` only when an article benefits from a bespoke interactive widget.
 
 <CodeTabs
   client:visible
@@ -136,10 +136,10 @@ Because our custom Remark and Rehype pipeline runs identically on both Markdown 
       language: 'mdx',
       content: [
         '---',
-        "title: 'Visualizing Fluent 2 Motion Curves'",
+        "title: 'Visualizing Editorial Motion Curves'",
         "description: 'Drop interactive React islands directly into prose.'",
         'pubDate: 2026-11-28',
-        "tags: ['Fluent Design', 'MDX', 'Motion']",
+        "tags: ['Editorial Design', 'MDX', 'Motion']",
         "lang: 'bilingual'",
         '---',
         '',
@@ -159,7 +159,7 @@ Because our custom Remark and Rehype pipeline runs identically on both Markdown 
         '# Start local dev server with instant HMR',
         'pnpm dev',
         '',
-        '# Run TypeScript 7 (tsgo) typecheck + Oxlint type-aware lint',
+        '# Run TypeScript typecheck + Oxlint type-aware lint',
         'pnpm check',
         '',
         '# Format codebase with Oxfmt and produce a production build',
@@ -171,9 +171,9 @@ Because our custom Remark and Rehype pipeline runs identically on both Markdown 
 
 ## What's Next · 结语与后续探索
 
-This blog is intentionally modular and easy to extend. Whether you want to read pure technical notes with heavy LaTeX & Mermaid diagrams, browse bilingual Chinese + English typography essays, or press `⌘K` to search across headings and tags in milliseconds, everything is wired to stay fast, readable, and unmistakably Fluent.
+This blog is intentionally calm, modular, and easy to extend. Whether you want to read pure technical notes with dense LaTeX & Mermaid diagrams, browse bilingual Chinese + English typography essays, or press `⌘K` to search across headings and tags in milliseconds, everything stays fast, readable, and visually quiet.
 
 如果你对某一部分的实现感兴趣，不妨继续阅读接下来的两篇示例文章：
 
-1. **[Technical Writing with Pure Markdown](/posts/math-and-diagrams-showcase)** — showcasing complex KaTeX formulas, three Mermaid diagram types, and all five Fluent MessageBar callout styles in a pure `.md` file.
-2. **[双语技术博客的排版与架构思考](/posts/bilingual-typography-and-notes)** — diving into CJK + Latin typography rhythm, Unicode-safe tag slugs, and Chinese reading-time heuristics.
+1. **[Technical Writing with Pure Markdown](/posts/math-and-diagrams-showcase)** — showcasing complex KaTeX formulas, three Mermaid diagram types, booktabs tables, and all five editorial callout styles in a pure `.md` file.
+2. **[双语技术博客的排版与架构思考](/posts/bilingual-typography-and-notes)** — diving into CJK + Latin optical serif rhythm, Unicode-safe tag slugs, and Chinese reading-time heuristics.

@@ -25,52 +25,52 @@ interface SwatchSpec {
 
 const SWATCH_SPECS: readonly SwatchSpec[] = [
   {
-    id: 'brand-bg',
-    label: 'Brand Fill',
-    role: 'Brand',
-    cssVar: '--fluent-brand-bg',
-  },
-  {
-    id: 'brand-bg-2',
-    label: 'Brand Tint 2',
-    role: 'Brand',
-    cssVar: '--fluent-brand-bg-2',
-  },
-  {
-    id: 'brand-fg-1',
-    label: 'Brand Foreground',
+    id: 'accent',
+    label: 'Editorial Accent',
     role: 'Accent',
-    cssVar: '--fluent-brand-fg-1',
+    cssVar: '--lab-accent',
+  },
+  {
+    id: 'accent-soft',
+    label: 'Soft Accent Block',
+    role: 'Block',
+    cssVar: '--lab-accent-soft',
+  },
+  {
+    id: 'accent-ink',
+    label: 'Accent Ink',
+    role: 'Ink',
+    cssVar: '--lab-accent-ink',
   },
   {
     id: 'canvas',
-    label: 'Mica Canvas',
-    role: 'Material',
-    cssVar: '--fluent-canvas',
+    label: 'Ivory Canvas',
+    role: 'Canvas',
+    cssVar: '--lab-canvas',
   },
   {
-    id: 'bg-1',
-    label: 'Neutral Surface 1',
+    id: 'surface',
+    label: 'Oat Surface',
     role: 'Surface',
-    cssVar: '--fluent-bg-1',
+    cssVar: '--lab-surface',
   },
   {
-    id: 'fg-1',
-    label: 'Primary Text',
-    role: 'Foreground',
-    cssVar: '--fluent-fg-1',
+    id: 'ink',
+    label: 'Primary Ink',
+    role: 'Text',
+    cssVar: '--lab-ink',
   },
   {
-    id: 'stroke-2',
-    label: 'Hairline Stroke 2',
-    role: 'Stroke',
-    cssVar: '--fluent-stroke-2',
+    id: 'rule',
+    label: 'Hairline Rule',
+    role: 'Rule',
+    cssVar: '--lab-rule',
   },
   {
-    id: 'status-success',
-    label: 'Success Accent',
-    role: 'Status',
-    cssVar: '--fluent-status-success-accent',
+    id: 'band-dark',
+    label: 'Slate Carbon Band',
+    role: 'Band',
+    cssVar: '--lab-band-dark',
   },
 ] as const;
 
@@ -142,7 +142,7 @@ function readLiveThemeState(): LiveThemeState {
 }
 
 export function FluentTokenSwatch({
-  title = 'Live Fluent Design 2 Tokens',
+  title = 'Live Editorial Design Tokens',
   compact = false,
   className,
 }: FluentTokenSwatchProps) {
@@ -219,7 +219,7 @@ export function FluentTokenSwatch({
           <div>
             <p className="font-serif text-base font-medium text-lab-ink">{title}</p>
             <p className="text-xs text-lab-ink-3">
-              Auto-updates across Light / Dark mode and all 5 earth-tone accents
+              Auto-updates across Light / Dark mode and all 5 editorial palettes
             </p>
           </div>
         </div>
