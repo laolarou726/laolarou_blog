@@ -1,5 +1,4 @@
-import { useId, useState } from 'react';
-import { motion } from 'motion/react';
+import { useState } from 'react';
 import { Activity, Layers, Play, RotateCcw, SlidersHorizontal } from 'lucide-react';
 
 import { useFluentReducedMotion } from '@/components/theme/theme-state';
@@ -10,8 +9,6 @@ import {
   FLUENT_DURATIONS,
   FLUENT_DURATIONS_MS,
   FLUENT_DURATION_SPECS,
-  FLUENT_TRANSITIONS,
-  getFluentTransition,
   type FluentCurveToken,
   type FluentDurationToken,
 } from '@/theme/motion';
@@ -143,7 +140,6 @@ export function FluentMotionDemo({
   defaultDuration = 'normal',
   className,
 }: FluentMotionDemoProps) {
-  const id = useId();
   const prefersReducedMotion = useFluentReducedMotion();
   const [curve, setCurve] = useState<FeaturedFluentCurve>(defaultCurve);
   const [duration, setDuration] = useState<FeaturedFluentDuration>(defaultDuration);
@@ -157,15 +153,9 @@ export function FluentMotionDemo({
   const activeDurationMeta =
     DURATION_OPTIONS.find((item) => item.id === duration) ?? DURATION_OPTIONS[3];
 
-  const activeTransition = prefersReducedMotion
-    ? FLUENT_TRANSITIONS.reduced
-    : getFluentTransition(duration, curve);
-  const linearTransition = prefersReducedMotion
-    ? FLUENT_TRANSITIONS.reduced
-    : getFluentTransition(duration, 'linear');
-  const indicatorTransition = prefersReducedMotion
-    ? FLUENT_TRANSITIONS.reduced
-    : FLUENT_TRANSITIONS.indicator;
+  const slideTransform = shifted
+    ? 'translate3d(calc(100cqi - 100%), 0, 0)'
+    : 'translate3d(0, 0, 0)';
 
   function handlePlayToggle() {
     setShifted((prev) => !prev);
@@ -183,7 +173,7 @@ export function FluentMotionDemo({
     <section
       aria-label="Editorial Motion Curves and Durations Interactive Lab"
       className={cn(
-        'not-prose my-7 overflow-hidden rounded-xl border border-lab-rule bg-lab-canvas',
+        'not-prose my-7 overflow-clip rounded-xl border border-lab-rule bg-lab-canvas',
         className,
       )}
     >
@@ -198,8 +188,7 @@ export function FluentMotionDemo({
               Motion Curves &amp; Durations Lab
             </p>
             <p className="text-xs text-lab-ink-3">
-              Interactive React Island · Cubic-bezier tokens via{' '}
-              <code className="font-mono">motion/react</code>
+              Interactive React Island · GPU-composited CSS cubic-bezier tokens
             </p>
           </div>
         </div>
@@ -208,7 +197,7 @@ export function FluentMotionDemo({
           {prefersReducedMotion && (
             <span className="font-semibold text-fluent-warning-fg">Reduced motion active</span>
           )}
-          <span className="font-semibold text-lab-accent">
+          <span className="font-semibold text-lab-accent tabular-nums">
             {FLUENT_DURATIONS_MS[duration]}ms · {activeCurveMeta.role}
           </span>
         </div>
@@ -246,13 +235,13 @@ export function FluentMotionDemo({
                 >
                   {option.role}
                 </span>
-                {isSelected && (
-                  <motion.span
-                    layoutId={`${id}-fluent-curve-indicator`}
-                    transition={indicatorTransition}
-                    className="pointer-events-none absolute inset-x-2 bottom-0 h-[2.5px] rounded-fluent-sm bg-fluent-compound-brand"
-                  />
-                )}
+                <span
+                  aria-hidden={true}
+                  className={cn(
+                    'pointer-events-none absolute inset-x-2 bottom-0 h-[2.5px] origin-center rounded-fluent-sm bg-fluent-compound-brand transition-transform duration-200 motion-reduce:transition-none',
+                    isSelected ? 'scale-x-100' : 'scale-x-0',
+                  )}
+                />
               </button>
             );
           })}
@@ -295,9 +284,9 @@ export function FluentMotionDemo({
           <CurvePlot bezier={FLUENT_CURVES[curve]} />
         </div>
 
-        {/* Preview Track Stage */}
-        <div className="space-y-3 rounded-fluent-lg border border-fluent-stroke-2 bg-fluent-bg-2 p-4">
-          {/* Active Fluent Curve Track */}
+        {/* Preview Track Stage (Isolated Paint & Pure GPU Compositor Transform) */}
+        <div className="space-y-3 rounded-fluent-lg border border-fluent-stroke-2 bg-fluent-bg-2 p-4 [contain:layout_style_paint]">
+          {/* Active Curve Track */}
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-fluent-fg-3">
               <span className="flex items-center gap-1.5">
@@ -308,29 +297,33 @@ export function FluentMotionDemo({
               <span className="font-mono">{activeCurveSpec.css}</span>
             </div>
 
-            <div className="relative overflow-hidden rounded-fluent-lg border border-fluent-stroke-2 bg-fluent-bg-1 p-2">
+            <div className="relative overflow-clip rounded-fluent-lg border border-fluent-stroke-2 bg-fluent-bg-1 p-2">
               <div
                 aria-hidden={true}
                 className="pointer-events-none absolute inset-x-6 top-1/2 h-px -translate-y-1/2 border-t border-dashed border-fluent-stroke-2"
               />
 
               <div
-                className={cn(
-                  'relative flex w-full items-center',
-                  shifted ? 'justify-end' : 'justify-start',
-                )}
+                className="relative flex w-full items-center justify-start"
+                style={{ containerType: 'inline-size' }}
               >
-                <motion.button
+                <button
                   type="button"
-                  layout="position"
                   onClick={handlePlayToggle}
-                  transition={{ layout: activeTransition, ...activeTransition }}
                   aria-label={`${activeCurveSpec.label} — toggle motion preview`}
-                  className="lab-focus-ring flex min-h-10 cursor-pointer items-center gap-2 rounded-lg bg-lab-accent px-4 py-2 font-sans text-xs font-semibold text-lab-on-accent select-none transition-colors hover:bg-lab-accent-hover active:bg-lab-accent-pressed"
+                  style={{
+                    transform: slideTransform,
+                    transitionProperty: 'transform, background-color',
+                    transitionDuration: prefersReducedMotion
+                      ? '0ms, 150ms'
+                      : `${activeDurationSpec.ms}ms, 150ms`,
+                    transitionTimingFunction: `${activeCurveSpec.css}, ease`,
+                  }}
+                  className="lab-focus-ring flex min-h-10 cursor-pointer items-center gap-2 rounded-lg bg-lab-accent px-4 py-2 font-sans text-xs font-semibold text-lab-on-accent select-none hover:bg-lab-accent-hover active:bg-lab-accent-pressed"
                 >
                   <Activity className="size-3.5" aria-hidden={true} />
                   <span>{activeCurveSpec.label}</span>
-                </motion.button>
+                </button>
               </div>
             </div>
           </div>
@@ -347,25 +340,29 @@ export function FluentMotionDemo({
                 <span className="font-mono">{FLUENT_CURVE_SPECS.linear.css}</span>
               </div>
 
-              <div className="relative overflow-hidden rounded-fluent-lg border border-fluent-stroke-2 bg-fluent-bg-3/70 p-2">
+              <div className="relative overflow-clip rounded-fluent-lg border border-fluent-stroke-2 bg-fluent-bg-3/70 p-2">
                 <div
                   aria-hidden={true}
                   className="pointer-events-none absolute inset-x-6 top-1/2 h-px -translate-y-1/2 border-t border-dashed border-fluent-stroke-2"
                 />
 
                 <div
-                  className={cn(
-                    'relative flex w-full items-center',
-                    shifted ? 'justify-end' : 'justify-start',
-                  )}
+                  className="relative flex w-full items-center justify-start"
+                  style={{ containerType: 'inline-size' }}
                 >
-                  <motion.div
-                    layout="position"
-                    transition={{ layout: linearTransition, ...linearTransition }}
+                  <div
+                    style={{
+                      transform: slideTransform,
+                      transitionProperty: 'transform',
+                      transitionDuration: prefersReducedMotion
+                        ? '0ms'
+                        : `${activeDurationSpec.ms}ms`,
+                      transitionTimingFunction: FLUENT_CURVE_SPECS.linear.css,
+                    }}
                     className="flex min-h-9 items-center gap-2 rounded-lg border border-lab-rule bg-lab-canvas px-3.5 py-1.5 font-sans text-[11px] font-semibold text-lab-ink-2"
                   >
                     <span>Linear ({activeDurationSpec.ms}ms)</span>
-                  </motion.div>
+                  </div>
                 </div>
               </div>
             </div>

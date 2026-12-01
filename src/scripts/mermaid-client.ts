@@ -202,8 +202,14 @@ async function loadMermaid(): Promise<MermaidApi> {
   return mermaidImportPromise;
 }
 
-function yieldToMain(): Promise<void> {
-  return new Promise((resolve) => {
+async function yieldToMain(): Promise<void> {
+  const globalScheduler = (window as Window & { scheduler?: { yield?: () => Promise<void> } })
+    .scheduler;
+  if (globalScheduler && typeof globalScheduler.yield === 'function') {
+    await globalScheduler.yield();
+    return;
+  }
+  await new Promise<void>((resolve) => {
     window.setTimeout(resolve, 0);
   });
 }

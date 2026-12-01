@@ -80,16 +80,26 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
     const el = containerRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    setPopoverPos({
-      top: Math.round(rect.bottom + 8),
-      right: Math.max(12, Math.round(window.innerWidth - rect.right)),
-    });
+    const nextTop = Math.round(rect.bottom + 8);
+    const nextRight = Math.max(12, Math.round(window.innerWidth - rect.right));
+    setPopoverPos((prev) =>
+      prev.top === nextTop && prev.right === nextRight ? prev : { top: nextTop, right: nextRight },
+    );
   }, []);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
 
     updatePopoverPos();
+    let resizeRaf = 0;
+
+    const handleResize = () => {
+      if (resizeRaf !== 0) return;
+      resizeRaf = window.requestAnimationFrame(() => {
+        resizeRaf = 0;
+        updatePopoverPos();
+      });
+    };
 
     const handlePointerDown = (event: PointerEvent) => {
       const target = event.target;
@@ -110,13 +120,14 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
 
     document.addEventListener('pointerdown', handlePointerDown);
     document.addEventListener('keydown', handleKeyDown);
-    window.addEventListener('resize', updatePopoverPos);
-    window.addEventListener('scroll', updatePopoverPos, { passive: true });
+    window.addEventListener('resize', handleResize, { passive: true });
     return () => {
+      if (resizeRaf !== 0) {
+        window.cancelAnimationFrame(resizeRaf);
+      }
       document.removeEventListener('pointerdown', handlePointerDown);
       document.removeEventListener('keydown', handleKeyDown);
-      window.removeEventListener('resize', updatePopoverPos);
-      window.removeEventListener('scroll', updatePopoverPos);
+      window.removeEventListener('resize', handleResize);
     };
   }, [menuOpen, updatePopoverPos]);
 
@@ -188,9 +199,8 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
                 aria-label={`${t.controls.appearance} · ${t.controls.accentPalette}`}
                 style={{ top: popoverPos.top, right: popoverPos.right }}
                 className={cn(
-                  'fixed z-50 w-76 max-w-[calc(100vw-1.5rem)] origin-top-right rounded-2xl border border-lab-rule-control bg-lab-canvas p-3.5 text-lab-ink shadow-fluent-16',
-                  !prefersReducedMotion &&
-                    'fluent-animate-popover animate-[fluent-popover-in_150ms_var(--fluent-curve-decelerate-max)_both]',
+                  'fixed z-50 w-76 max-w-[calc(100vw-1.5rem)] origin-top-right rounded-2xl border border-lab-rule-control bg-lab-canvas p-3.5 text-lab-ink shadow-fluent-16 [contain:layout_style_paint]',
+                  !prefersReducedMotion && 'fluent-animate-popover',
                 )}
               >
                 <div className="mb-3 space-y-2 border-b border-lab-rule pb-3">

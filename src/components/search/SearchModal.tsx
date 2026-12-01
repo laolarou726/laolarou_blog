@@ -205,6 +205,7 @@ export function SearchModal({
 
   const inputRef = useRef<HTMLInputElement>(null);
   const optionRefs = useRef<Array<HTMLAnchorElement | null>>([]);
+  const keyboardNavRef = useRef(false);
 
   const t = getMessages(activeLocale);
   const resolvedPlaceholder = placeholder ?? t.search.placeholder;
@@ -334,6 +335,8 @@ export function SearchModal({
     displayEntries.length === 0 ? 0 : Math.min(activeIndex, displayEntries.length - 1);
 
   useEffect(() => {
+    if (!keyboardNavRef.current) return;
+    keyboardNavRef.current = false;
     const activeEl = optionRefs.current[clampedActiveIndex];
     if (activeEl && open) {
       activeEl.scrollIntoView({ block: 'nearest' });
@@ -369,6 +372,7 @@ export function SearchModal({
     if (event.key === 'ArrowDown') {
       if (displayEntries.length === 0) return;
       event.preventDefault();
+      keyboardNavRef.current = true;
       setActiveIndex((prev) => (prev + 1) % displayEntries.length);
       return;
     }
@@ -376,6 +380,7 @@ export function SearchModal({
     if (event.key === 'ArrowUp') {
       if (displayEntries.length === 0) return;
       event.preventDefault();
+      keyboardNavRef.current = true;
       setActiveIndex((prev) => (prev - 1 + displayEntries.length) % displayEntries.length);
       return;
     }
@@ -394,11 +399,7 @@ export function SearchModal({
       {open ? (
         <Dialog.Portal>
           <Dialog.Overlay
-            className={cn(
-              'fixed inset-0 z-50 bg-black/50',
-              !reduced &&
-                'fluent-animate-fade animate-[fluent-fade-in_150ms_var(--fluent-curve-decelerate-max)_both]',
-            )}
+            className={cn('fixed inset-0 z-50 bg-black/50', !reduced && 'fluent-animate-fade')}
           />
 
           <Dialog.Content
@@ -407,9 +408,8 @@ export function SearchModal({
               inputRef.current?.focus();
             }}
             className={cn(
-              'fixed inset-x-0 top-[6vh] z-50 mx-auto flex max-h-[84vh] w-[calc(100%-1.5rem)] max-w-2xl flex-col overflow-hidden rounded-2xl border border-lab-rule-control bg-lab-canvas text-lab-ink shadow-fluent-28 outline-none sm:top-[10vh]',
-              !reduced &&
-                'fluent-animate-dialog animate-[fluent-dialog-in_180ms_var(--fluent-curve-decelerate-max)_both]',
+              'fixed inset-x-0 top-[6vh] z-50 mx-auto flex max-h-[84vh] w-[calc(100%-1.5rem)] max-w-2xl flex-col overflow-hidden rounded-2xl border border-lab-rule-control bg-lab-canvas text-lab-ink shadow-fluent-28 outline-none [contain:layout_style_paint] sm:top-[10vh]',
+              !reduced && 'fluent-animate-dialog',
             )}
           >
             <Dialog.Title className="sr-only">{t.search.title}</Dialog.Title>

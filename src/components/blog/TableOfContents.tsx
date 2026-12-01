@@ -65,7 +65,6 @@ export function TableOfContents({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [desktopCollapsed, setDesktopCollapsed] = useState(false);
 
-  const visibleSlugsRef = useRef<Set<string>>(new Set());
   const navRef = useRef<HTMLElement | null>(null);
   const mobilePanelId = useId();
   const sidebarPanelId = useId();
@@ -85,83 +84,63 @@ export function TableOfContents({
   useEffect(() => {
     if (tocHeadings.length === 0) return undefined;
 
-    const visibleSlugs = visibleSlugsRef.current;
-    let observer: IntersectionObserver | null = null;
+    let headingOffsets: Array<{ slug: string; top: number }> = [];
+    let maxScrollY = 0;
     let rafId = 0;
+    let measureRafId = 0;
+    let resizeObserver: ResizeObserver | null = null;
 
-    const getHeadingElements = () =>
-      tocHeadings
-        .map((heading) => ({
-          slug: heading.slug,
-          element: document.getElementById(heading.slug),
-        }))
-        .filter((entry): entry is { slug: string; element: HTMLElement } => entry.element !== null);
-
-    let headingElements = getHeadingElements();
-
-    const computeActiveHeading = () => {
-      if (headingElements.length === 0) return;
-
-      const scrollBottom = window.innerHeight + window.scrollY;
+    // Batch all DOM geometry reads once on mount/resize/content-growth rather than per scroll frame
+    const measureHeadings = () => {
+      measureRafId = 0;
+      const scrollY = window.scrollY;
       const docHeight = document.documentElement.scrollHeight;
-      if (docHeight > window.innerHeight && scrollBottom >= docHeight - 24) {
-        const lastHeading = headingElements.at(-1);
+      maxScrollY = Math.max(0, docHeight - window.innerHeight);
+
+      const nextOffsets: Array<{ slug: string; top: number }> = [];
+      for (const heading of tocHeadings) {
+        const element = document.getElementById(heading.slug);
+        if (!element) continue;
+        nextOffsets.push({
+          slug: heading.slug,
+          top: element.getBoundingClientRect().top + scrollY,
+        });
+      }
+      headingOffsets = nextOffsets;
+      computeActiveHeading();
+    };
+
+    const scheduleMeasure = () => {
+      if (measureRafId !== 0) return;
+      measureRafId = window.requestAnimationFrame(measureHeadings);
+    };
+
+    // Pure numeric lookup — zero DOM reads or layout reflows during scroll
+    const computeActiveHeading = () => {
+      if (headingOffsets.length === 0) return;
+
+      const scrollY = window.scrollY;
+      if (maxScrollY > 0 && scrollY >= maxScrollY - 24) {
+        const lastHeading = headingOffsets.at(-1);
         if (lastHeading) {
-          setActiveSlug(lastHeading.slug);
+          setActiveSlug((prev) => (prev === lastHeading.slug ? prev : lastHeading.slug));
           return;
         }
       }
 
-      for (const { slug } of headingElements) {
-        if (visibleSlugs.has(slug)) {
-          setActiveSlug(slug);
-          return;
-        }
-      }
-
-      let current = headingElements[0]?.slug ?? '';
-      for (const { slug, element } of headingElements) {
-        if (element.getBoundingClientRect().top <= HEADING_TOP_OFFSET_PX) {
-          current = slug;
+      const threshold = scrollY + HEADING_TOP_OFFSET_PX;
+      let current = headingOffsets[0]?.slug ?? '';
+      for (const entry of headingOffsets) {
+        if (entry.top <= threshold) {
+          current = entry.slug;
         } else {
           break;
         }
       }
+
       if (current) {
-        setActiveSlug(current);
+        setActiveSlug((prev) => (prev === current ? prev : current));
       }
-    };
-
-    const bindObserver = () => {
-      observer?.disconnect();
-      visibleSlugs.clear();
-      headingElements = getHeadingElements();
-      if (headingElements.length === 0) return;
-
-      observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            const id = entry.target.id;
-            if (!id) continue;
-            if (entry.isIntersecting) {
-              visibleSlugs.add(id);
-            } else {
-              visibleSlugs.delete(id);
-            }
-          }
-          computeActiveHeading();
-        },
-        {
-          rootMargin: '-96px 0px -65% 0px',
-          threshold: [0, 1],
-        },
-      );
-
-      for (const { element } of headingElements) {
-        observer.observe(element);
-      }
-
-      computeActiveHeading();
     };
 
     const handleScroll = () => {
@@ -172,20 +151,32 @@ export function TableOfContents({
       });
     };
 
-    const handlePageLoad = () => {
-      bindObserver();
+    const bindObservers = () => {
+      resizeObserver?.disconnect();
+      measureHeadings();
+
+      const proseRoot = document.querySelector('.prose-fluent');
+      if (typeof ResizeObserver !== 'undefined' && proseRoot instanceof HTMLElement) {
+        resizeObserver = new ResizeObserver(scheduleMeasure);
+        resizeObserver.observe(proseRoot);
+      }
     };
 
-    bindObserver();
+    bindObservers();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    document.addEventListener('astro:page-load', handlePageLoad);
+    window.addEventListener('resize', scheduleMeasure, { passive: true });
+    document.addEventListener('astro:page-load', bindObservers);
 
     return () => {
-      observer?.disconnect();
+      resizeObserver?.disconnect();
       window.removeEventListener('scroll', handleScroll);
-      document.removeEventListener('astro:page-load', handlePageLoad);
+      window.removeEventListener('resize', scheduleMeasure);
+      document.removeEventListener('astro:page-load', bindObservers);
       if (rafId !== 0) {
         window.cancelAnimationFrame(rafId);
+      }
+      if (measureRafId !== 0) {
+        window.cancelAnimationFrame(measureRafId);
       }
     };
   }, [tocHeadings]);
@@ -221,10 +212,7 @@ export function TableOfContents({
     return (
       <nav
         aria-label={messages.toc.ariaLabel}
-        className={cn(
-          'overflow-hidden rounded-xl border border-lab-rule bg-lab-surface',
-          className,
-        )}
+        className={cn('overflow-clip rounded-xl border border-lab-rule bg-lab-surface', className)}
       >
         <button
           type="button"
@@ -247,14 +235,20 @@ export function TableOfContents({
           <ChevronDown
             aria-hidden="true"
             className={cn(
-              'size-4 shrink-0 text-lab-ink-3 transition-transform duration-150',
+              'size-4 shrink-0 text-lab-ink-3 transition-transform duration-200',
               mobileOpen && 'rotate-180',
             )}
           />
         </button>
 
         {mobileOpen ? (
-          <div id={mobilePanelId} className="border-t border-lab-rule bg-lab-canvas">
+          <div
+            id={mobilePanelId}
+            className={cn(
+              'border-t border-lab-rule bg-lab-canvas',
+              !reduced && 'fluent-animate-panel',
+            )}
+          >
             <ul className="scrollbar-stable max-h-72 space-y-0.5 overflow-y-auto overscroll-contain px-3 py-2.5">
               {tocHeadings.map((heading) => {
                 const isActive = heading.slug === resolvedActiveSlug;
@@ -288,7 +282,7 @@ export function TableOfContents({
     );
   }
 
-  // Desktop: Frameless Editorial Sticky Rail
+  // Desktop: Frameless Editorial Sticky Rail (compositor-only opacity + transform transitions)
   return (
     <nav
       ref={navRef}
@@ -306,8 +300,10 @@ export function TableOfContents({
           aria-hidden={!desktopCollapsed}
           onClick={() => setDesktopCollapsed(false)}
           className={cn(
-            'lab-focus-ring absolute top-0 right-0 z-10 flex size-9 cursor-pointer items-center justify-center rounded-lg border border-lab-rule-control bg-lab-canvas text-lab-ink-3 transition-[opacity,color,background-color,border-color] duration-150 hover:border-lab-ink hover:bg-lab-surface hover:text-lab-ink motion-reduce:transition-none',
-            desktopCollapsed ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0',
+            'lab-focus-ring absolute top-0 right-0 z-10 flex size-9 cursor-pointer items-center justify-center rounded-lg border border-lab-rule-control bg-lab-canvas text-lab-ink-3 transition-[opacity,transform,color,background-color,border-color] duration-200 hover:border-lab-ink hover:bg-lab-surface hover:text-lab-ink motion-reduce:transition-none',
+            desktopCollapsed
+              ? 'pointer-events-auto scale-100 opacity-100'
+              : 'pointer-events-none scale-95 opacity-0',
           )}
         >
           <PanelRightOpen className="size-4" aria-hidden="true" />
@@ -318,10 +314,10 @@ export function TableOfContents({
             id={sidebarPanelId}
             aria-hidden={desktopCollapsed}
             className={cn(
-              'w-[15.5rem] shrink-0 xl:w-[16.5rem] motion-reduce:transition-none',
+              'w-[15.5rem] shrink-0 transition-[opacity,transform,visibility] duration-200 xl:w-[16.5rem] motion-reduce:transition-none',
               desktopCollapsed
-                ? 'pointer-events-none invisible opacity-0 transition-[opacity,visibility] duration-150'
-                : 'pointer-events-auto visible opacity-100 transition-[opacity,visibility] duration-200',
+                ? 'pointer-events-none invisible translate-x-2 opacity-0'
+                : 'pointer-events-auto visible translate-x-0 opacity-100',
             )}
           >
             <div className="flex items-center justify-between gap-2 pb-3 pl-4">

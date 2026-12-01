@@ -6,13 +6,11 @@ import {
   useSyncExternalStore,
   type KeyboardEvent,
 } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
 import { Check, Code2, Copy } from 'lucide-react';
 
 import { useFluentReducedMotion } from '@/components/theme/theme-state';
 import { DEFAULT_LOCALE, getDocumentLocale, getMessages, interpolate, type Locale } from '@/i18n';
 import { cn } from '@/lib/utils';
-import { FLUENT_TRANSITIONS } from '@/theme/motion';
 
 export interface CodeTabItem {
   label: string;
@@ -74,13 +72,6 @@ export function CodeTabs({ tabs, defaultIndex = 0, title, locale, className }: C
   const clampedIndex = Math.min(activeIndex, tabs.length - 1);
   const activeTab = tabs[clampedIndex];
 
-  const indicatorTransition = prefersReducedMotion
-    ? FLUENT_TRANSITIONS.reduced
-    : FLUENT_TRANSITIONS.indicator;
-  const panelTransition = prefersReducedMotion
-    ? FLUENT_TRANSITIONS.reduced
-    : FLUENT_TRANSITIONS.enter;
-
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(activeTab.content);
@@ -123,7 +114,7 @@ export function CodeTabs({ tabs, defaultIndex = 0, title, locale, className }: C
   return (
     <div
       className={cn(
-        'not-prose my-7 overflow-hidden rounded-xl border border-lab-rule bg-lab-canvas',
+        'not-prose my-7 overflow-clip rounded-xl border border-lab-rule bg-lab-canvas',
         className,
       )}
     >
@@ -169,13 +160,13 @@ export function CodeTabs({ tabs, defaultIndex = 0, title, locale, className }: C
                   )}
                 >
                   <span className="relative z-10">{tab.label}</span>
-                  {isSelected && (
-                    <motion.span
-                      layoutId={`${id}-fluent-code-tab-indicator`}
-                      transition={indicatorTransition}
-                      className="pointer-events-none absolute inset-x-2 bottom-0 h-[2px] bg-lab-accent"
-                    />
-                  )}
+                  <span
+                    aria-hidden={true}
+                    className={cn(
+                      'pointer-events-none absolute inset-x-2 bottom-0 h-[2px] origin-center bg-lab-accent transition-transform duration-200 motion-reduce:transition-none',
+                      isSelected ? 'scale-x-100' : 'scale-x-0',
+                    )}
+                  />
                 </button>
               );
             })}
@@ -228,18 +219,15 @@ export function CodeTabs({ tabs, defaultIndex = 0, title, locale, className }: C
         aria-labelledby={`${id}-tab-${clampedIndex}`}
         className="bg-lab-canvas"
       >
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.pre
-            key={clampedIndex}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 3 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -3 }}
-            transition={panelTransition}
-            className="m-0 overflow-x-auto px-4 py-4 font-mono text-[0.86rem] leading-relaxed text-fluent-fg-1 sm:px-5"
-          >
-            <code className="block w-max min-w-full whitespace-pre">{activeTab.content}</code>
-          </motion.pre>
-        </AnimatePresence>
+        <pre
+          key={clampedIndex}
+          className={cn(
+            'm-0 overflow-x-auto px-4 py-4 font-mono text-[0.86rem] leading-relaxed text-fluent-fg-1 sm:px-5',
+            !prefersReducedMotion && 'fluent-animate-panel',
+          )}
+        >
+          <code className="block w-max min-w-full whitespace-pre">{activeTab.content}</code>
+        </pre>
       </div>
     </div>
   );

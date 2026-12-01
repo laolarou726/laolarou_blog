@@ -19,7 +19,7 @@ const zhLoading = getMessages('zh').common.loading;
   data-label-en={enLoading}
   data-label-zh={zhLoading}
   transition:persist="fluent-nav-progress"
-  style="view-transition-name: fluent-nav-progress;"
+  style="view-transition-name: fluent-nav-progress; contain: layout style;"
   class="pointer-events-none fixed inset-x-0 top-0 z-[60] select-none"
 >
   <!-- Top Progress Track -->
@@ -82,6 +82,7 @@ const zhLoading = getMessages('zh').common.loading;
     let pillTimer = 0;
     let finishTimer = 0;
     let failsafeTimer = 0;
+    let rafHandle = 0;
     let activeNavigationId = 0;
 
     function getElements() {
@@ -93,6 +94,10 @@ const zhLoading = getMessages('zh').common.loading;
     }
 
     function clearTimers() {
+      if (rafHandle) {
+        window.cancelAnimationFrame(rafHandle);
+        rafHandle = 0;
+      }
       if (trickleTimer) {
         window.clearInterval(trickleTimer);
         trickleTimer = 0;
@@ -118,9 +123,8 @@ const zhLoading = getMessages('zh').common.loading;
       if (immediate) {
         els.bar.style.transition = 'none';
         els.bar.style.transform = `scaleX(${progress})`;
-        void els.bar.offsetWidth;
-        els.bar.style.transition = '';
       } else {
+        els.bar.style.transition = '';
         els.bar.style.transform = `scaleX(${progress})`;
       }
     }
@@ -159,9 +163,12 @@ const zhLoading = getMessages('zh').common.loading;
       els.root.dataset.pillVisible = 'false';
 
       setBarProgress(0.08, true);
-      window.requestAnimationFrame(() => {
-        if (navId !== activeNavigationId) return;
-        setBarProgress(0.32);
+      rafHandle = window.requestAnimationFrame(() => {
+        rafHandle = window.requestAnimationFrame(() => {
+          rafHandle = 0;
+          if (navId !== activeNavigationId) return;
+          setBarProgress(0.32);
+        });
       });
 
       trickleTimer = window.setInterval(() => {
@@ -170,7 +177,7 @@ const zhLoading = getMessages('zh').common.loading;
         if (remaining <= 0.01) return;
         const step = Math.max(0.015, remaining * 0.18);
         setBarProgress(Math.min(0.88, progress + step));
-      }, 140);
+      }, 180);
 
       pillTimer = window.setTimeout(() => {
         if (navId !== activeNavigationId) return;
@@ -178,7 +185,7 @@ const zhLoading = getMessages('zh').common.loading;
         if (current && current.root.dataset.state === 'loading') {
           current.root.dataset.pillVisible = 'true';
         }
-      }, 60);
+      }, 160);
 
       failsafeTimer = window.setTimeout(() => {
         if (navId === activeNavigationId) {

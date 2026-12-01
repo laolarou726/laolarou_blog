@@ -76,8 +76,8 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
   const updateMobileDrawerPos = useCallback(() => {
     const el = headerRef.current;
     if (!el) return;
-    const rect = el.getBoundingClientRect();
-    setMobileDrawerTop(Math.round(rect.bottom));
+    const nextTop = Math.round(el.getBoundingClientRect().bottom);
+    setMobileDrawerTop((prev) => (prev === nextTop ? prev : nextTop));
   }, []);
 
   useEffect(() => {
@@ -114,6 +114,15 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
     if (!mobileOpen) return undefined;
 
     updateMobileDrawerPos();
+    let resizeRaf = 0;
+
+    const handleResize = () => {
+      if (resizeRaf !== 0) return;
+      resizeRaf = window.requestAnimationFrame(() => {
+        resizeRaf = 0;
+        updateMobileDrawerPos();
+      });
+    };
 
     const handlePointerDown = (event: PointerEvent) => {
       const target = event.target;
@@ -134,13 +143,14 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
 
     document.addEventListener('pointerdown', handlePointerDown);
     document.addEventListener('keydown', handleKeyDown);
-    window.addEventListener('resize', updateMobileDrawerPos);
-    window.addEventListener('scroll', updateMobileDrawerPos, { passive: true });
+    window.addEventListener('resize', handleResize, { passive: true });
     return () => {
+      if (resizeRaf !== 0) {
+        window.cancelAnimationFrame(resizeRaf);
+      }
       document.removeEventListener('pointerdown', handlePointerDown);
       document.removeEventListener('keydown', handleKeyDown);
-      window.removeEventListener('resize', updateMobileDrawerPos);
-      window.removeEventListener('scroll', updateMobileDrawerPos);
+      window.removeEventListener('resize', handleResize);
     };
   }, [mobileOpen, updateMobileDrawerPos]);
 
@@ -290,14 +300,14 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
                   aria-hidden="true"
                   style={{ top: mobileDrawerTop }}
                   onClick={() => setMobileOpen(false)}
-                  className="fixed inset-x-0 bottom-0 z-30 bg-black/25 md:hidden"
+                  className="fluent-animate-fade fixed inset-x-0 bottom-0 z-30 bg-black/25 md:hidden"
                 />
                 <nav
                   ref={mobileDrawerRef}
                   id="mobile-navigation-drawer"
                   aria-label={t.nav.mainNavigation}
                   style={{ top: mobileDrawerTop }}
-                  className="fixed inset-x-0 z-40 border-b border-lab-rule bg-lab-canvas shadow-fluent-16 md:hidden"
+                  className="fluent-animate-panel fixed inset-x-0 z-40 border-b border-lab-rule bg-lab-canvas shadow-fluent-16 [contain:layout_style_paint] md:hidden"
                 >
                   <div className="divide-y divide-lab-rule px-5 py-1">
                     {siteConfig.nav.map((item) => {
