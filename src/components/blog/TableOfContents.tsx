@@ -221,7 +221,10 @@ export function TableOfContents({
     return (
       <nav
         aria-label={messages.toc.ariaLabel}
-        className={cn('border-y border-lab-rule bg-lab-surface', className)}
+        className={cn(
+          'overflow-hidden rounded-xl border border-lab-rule bg-lab-surface',
+          className,
+        )}
       >
         <button
           type="button"
@@ -270,9 +273,7 @@ export function TableOfContents({
                       className={cn(
                         'lab-focus-ring block py-1.5 pr-2 transition-colors duration-150',
                         heading.depth === 3 ? 'pl-5 text-[13px]' : 'pl-3 text-sm',
-                        isActive
-                          ? 'font-semibold text-lab-ink'
-                          : 'text-lab-ink-2 hover:text-lab-ink',
+                        isActive ? 'font-medium text-lab-ink' : 'text-lab-ink-2 hover:text-lab-ink',
                       )}
                     >
                       {heading.text}
@@ -305,7 +306,7 @@ export function TableOfContents({
           aria-hidden={!desktopCollapsed}
           onClick={() => setDesktopCollapsed(false)}
           className={cn(
-            'lab-focus-ring absolute top-0 right-0 z-10 flex size-9 cursor-pointer items-center justify-center rounded-[2px] border border-lab-rule bg-lab-canvas text-lab-ink-3 transition-[opacity,color,background-color,border-color] duration-150 hover:border-lab-ink hover:bg-lab-surface hover:text-lab-ink motion-reduce:transition-none',
+            'lab-focus-ring absolute top-0 right-0 z-10 flex size-9 cursor-pointer items-center justify-center rounded-lg border border-lab-rule bg-lab-canvas text-lab-ink-3 transition-[opacity,color,background-color,border-color] duration-150 hover:border-lab-ink hover:bg-lab-surface hover:text-lab-ink motion-reduce:transition-none',
             desktopCollapsed ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0',
           )}
         >
@@ -336,7 +337,7 @@ export function TableOfContents({
                 title={messages.toc.collapse}
                 tabIndex={desktopCollapsed ? -1 : 0}
                 onClick={() => setDesktopCollapsed(true)}
-                className="lab-focus-ring flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[2px] text-lab-ink-3 transition-colors duration-150 hover:bg-lab-surface hover:text-lab-ink"
+                className="lab-focus-ring flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-lg text-lab-ink-3 transition-colors duration-150 hover:bg-lab-surface hover:text-lab-ink"
               >
                 <PanelRightClose className="size-3.5" aria-hidden="true" />
               </button>
@@ -361,9 +362,7 @@ export function TableOfContents({
                       className={cn(
                         'lab-focus-ring block py-1 leading-snug transition-colors duration-150',
                         heading.depth === 3 ? 'pl-3 text-[13px]' : 'text-[13.5px]',
-                        isActive
-                          ? 'font-semibold text-lab-ink'
-                          : 'text-lab-ink-3 hover:text-lab-ink',
+                        isActive ? 'font-medium text-lab-ink' : 'text-lab-ink-3 hover:text-lab-ink',
                       )}
                     >
                       {heading.text}

@@ -66,10 +66,10 @@ export function PostFilterGrid({
 
   return (
     <div className={cn('space-y-6', className)}>
-      {/* Architectural Matte Filter Band */}
-      <div className="space-y-4 border-b border-lab-rule bg-lab-surface px-4 py-4 sm:px-6">
+      {/* Warm Oat Matte Filter Toolbar */}
+      <div className="space-y-3.5 rounded-xl bg-lab-surface px-4 py-4 sm:px-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="relative flex w-full items-center border-b border-lab-rule transition-colors focus-within:border-lab-ink sm:max-w-sm">
+          <div className="relative flex w-full items-center rounded-lg border border-lab-rule bg-lab-canvas px-3 transition-colors focus-within:border-lab-ink sm:max-w-sm">
             <Search
               className="pointer-events-none size-4 shrink-0 text-lab-ink-3"
               aria-hidden="true"
@@ -80,14 +80,14 @@ export function PostFilterGrid({
               onChange={(event) => setQuery(event.target.value)}
               placeholder={messages.posts.filterPlaceholder}
               aria-label={messages.posts.filterLabel}
-              className="min-h-9 w-full bg-transparent px-2.5 py-1.5 text-sm text-lab-ink placeholder:text-lab-ink-4 focus:outline-none focus-visible:outline-none"
+              className="min-h-10 w-full bg-transparent px-2.5 py-1.5 text-sm text-lab-ink placeholder:text-lab-ink-4 focus:outline-none focus-visible:outline-none"
             />
             {query ? (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label={messages.search.clear}
-                className="lab-focus-ring flex min-h-7 min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-[2px] text-lab-ink-3 transition-colors duration-150 hover:text-lab-ink"
+                className="lab-focus-ring flex min-h-7 min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-lab-ink-3 transition-colors duration-150 hover:text-lab-ink"
               >
                 <X className="size-3.5" aria-hidden="true" />
               </button>
@@ -95,14 +95,14 @@ export function PostFilterGrid({
           </div>
 
           {hasActiveFilters ? (
-            <div className="flex items-center gap-4 font-mono text-xs text-lab-ink-3">
-              <span className="tabular-nums">
+            <div className="flex items-center gap-4 text-xs text-lab-ink-3">
+              <span className="font-mono tabular-nums">
                 {filteredPosts.length} / {posts.length}
               </span>
               <button
                 type="button"
                 onClick={handleReset}
-                className="lab-focus-ring inline-flex min-h-7 cursor-pointer items-center gap-1.5 font-medium text-lab-accent hover:underline"
+                className="lab-focus-ring inline-flex min-h-7 cursor-pointer items-center gap-1.5 font-medium text-lab-accent-ink hover:underline"
               >
                 <RotateCcw className="size-3" aria-hidden="true" />
                 <span>{messages.posts.reset}</span>
@@ -111,7 +111,7 @@ export function PostFilterGrid({
           ) : null}
         </div>
 
-        <fieldset className="m-0 flex flex-wrap-balanced items-center gap-x-5 gap-y-2 border-0 p-0">
+        <fieldset className="m-0 flex flex-wrap-balanced items-center gap-x-5 gap-y-1.5 border-0 p-0">
           <legend className="sr-only">{messages.posts.filterRegionLabel}</legend>
 
           <button
@@ -119,9 +119,9 @@ export function PostFilterGrid({
             aria-pressed={selectedTagSlug === null}
             onClick={() => setSelectedTagSlug(null)}
             className={cn(
-              'lab-focus-ring inline-flex min-h-7 cursor-pointer items-center border-b-2 py-1 font-mono text-xs transition-colors duration-150',
+              'lab-focus-ring inline-flex min-h-8 cursor-pointer items-center border-b-2 py-1 text-[0.8125rem] transition-colors duration-150',
               selectedTagSlug === null
-                ? 'border-lab-accent font-semibold text-lab-ink'
+                ? 'border-lab-accent font-medium text-lab-ink'
                 : 'border-transparent text-lab-ink-3 hover:text-lab-ink',
             )}
           >
@@ -137,9 +137,9 @@ export function PostFilterGrid({
                 aria-pressed={isSelected}
                 onClick={() => setSelectedTagSlug(isSelected ? null : tag.slug)}
                 className={cn(
-                  'lab-focus-ring inline-flex min-h-7 cursor-pointer items-center border-b-2 py-1 font-mono text-xs transition-colors duration-150',
+                  'lab-focus-ring inline-flex min-h-8 cursor-pointer items-center border-b-2 py-1 text-[0.8125rem] transition-colors duration-150',
                   isSelected
-                    ? 'border-lab-accent font-semibold text-lab-ink'
+                    ? 'border-lab-accent font-medium text-lab-ink'
                     : 'border-transparent text-lab-ink-3 hover:text-lab-ink',
                 )}
               >
@@ -150,7 +150,7 @@ export function PostFilterGrid({
         </fieldset>
       </div>
 
-      {/* Publication Ledger or Clean Empty State */}
+      {/* Editorial Publication List or Clean Empty State */}
       {filteredPosts.length > 0 ? (
         // oxlint-disable-next-line jsx-a11y/no-redundant-roles -- Restore Safari list semantics with list-style: none
         <ul role="list" className="divide-y divide-lab-rule">
@@ -164,7 +164,7 @@ export function PostFilterGrid({
         <div className="flex flex-col items-center gap-4 border-b border-lab-rule py-16 text-center">
           <FolderOpen className="size-6 text-lab-ink-3" aria-hidden="true" />
           <div className="space-y-1">
-            <h3 className="font-display text-lg font-bold text-lab-ink">
+            <h3 className="font-serif text-lg font-medium text-lab-ink">
               {messages.posts.noResults}
             </h3>
             <p className="max-w-md text-sm text-lab-ink-3">{messages.posts.noResultsHint}</p>
@@ -172,7 +172,7 @@ export function PostFilterGrid({
           <button
             type="button"
             onClick={handleReset}
-            className="lab-focus-ring inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-[2px] bg-lab-ink px-4 py-2 text-xs font-semibold text-lab-canvas transition-colors duration-150 hover:bg-lab-accent hover:text-lab-on-accent"
+            className="lab-focus-ring inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-lg bg-lab-ink px-4 py-2 text-xs font-medium text-lab-canvas transition-opacity duration-150 hover:opacity-90"
           >
             <RotateCcw className="size-3.5" aria-hidden="true" />
             <span>{messages.posts.reset}</span>

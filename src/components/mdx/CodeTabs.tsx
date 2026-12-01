@@ -123,7 +123,7 @@ export function CodeTabs({ tabs, defaultIndex = 0, title, locale, className }: C
   return (
     <div
       className={cn(
-        'not-prose my-7 overflow-hidden rounded-[2px] border border-lab-rule bg-lab-canvas',
+        'not-prose my-7 overflow-hidden rounded-xl border border-lab-rule bg-lab-canvas',
         className,
       )}
     >

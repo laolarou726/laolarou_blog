@@ -183,18 +183,18 @@ export function FluentMotionDemo({
     <section
       aria-label="Microsoft Fluent Design 2 Motion Curves and Durations Interactive Lab"
       className={cn(
-        'not-prose my-7 overflow-hidden rounded-[2px] border border-lab-rule bg-lab-canvas',
+        'not-prose my-7 overflow-hidden rounded-xl border border-lab-rule bg-lab-canvas',
         className,
       )}
     >
       {/* Top Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-lab-rule bg-lab-surface px-4 py-3 sm:px-5">
         <div className="flex items-center gap-2.5">
-          <span className="inline-flex size-8 items-center justify-center rounded-[2px] border border-lab-accent-border bg-lab-accent-soft text-lab-accent-ink">
+          <span className="inline-flex size-8 items-center justify-center rounded-lg border border-lab-accent-border bg-lab-accent-soft text-lab-accent-ink">
             <SlidersHorizontal className="size-4" aria-hidden={true} />
           </span>
           <div>
-            <p className="font-display text-sm font-semibold text-lab-ink">
+            <p className="font-serif text-base font-medium text-lab-ink">
               Motion Curves &amp; Durations Lab
             </p>
             <p className="text-xs text-lab-ink-3">
@@ -326,7 +326,7 @@ export function FluentMotionDemo({
                   onClick={handlePlayToggle}
                   transition={{ layout: activeTransition, ...activeTransition }}
                   aria-label={`${activeCurveSpec.label} — toggle motion preview`}
-                  className="lab-focus-ring flex min-h-10 cursor-pointer items-center gap-2 rounded-[2px] bg-lab-accent px-4 py-2 font-display text-xs font-semibold text-lab-on-accent select-none transition-colors hover:bg-lab-accent-hover active:bg-lab-accent-pressed"
+                  className="lab-focus-ring flex min-h-10 cursor-pointer items-center gap-2 rounded-lg bg-lab-accent px-4 py-2 font-sans text-xs font-semibold text-lab-on-accent select-none transition-colors hover:bg-lab-accent-hover active:bg-lab-accent-pressed"
                 >
                   <Activity className="size-3.5" aria-hidden={true} />
                   <span>{activeCurveSpec.label}</span>
@@ -362,7 +362,7 @@ export function FluentMotionDemo({
                   <motion.div
                     layout="position"
                     transition={{ layout: linearTransition, ...linearTransition }}
-                    className="flex min-h-9 items-center gap-2 rounded-[2px] border border-lab-rule bg-lab-canvas px-3.5 py-1.5 font-display text-[11px] font-semibold text-lab-ink-2"
+                    className="flex min-h-9 items-center gap-2 rounded-lg border border-lab-rule bg-lab-canvas px-3.5 py-1.5 font-sans text-[11px] font-semibold text-lab-ink-2"
                   >
                     <span>Linear ({activeDurationSpec.ms}ms)</span>
                   </motion.div>
@@ -378,7 +378,7 @@ export function FluentMotionDemo({
             <button
               type="button"
               onClick={handlePlayToggle}
-              className="lab-focus-ring inline-flex cursor-pointer items-center gap-2 rounded-[2px] bg-lab-ink px-4 py-2 font-display text-xs font-semibold text-lab-canvas transition-colors hover:bg-lab-accent hover:text-lab-on-accent"
+              className="lab-focus-ring inline-flex cursor-pointer items-center gap-2 rounded-lg bg-lab-ink px-4 py-2 font-sans text-xs font-medium text-lab-canvas transition-opacity hover:opacity-90"
             >
               <Play className="size-3.5 fill-current" aria-hidden={true} />
               <span>{shifted ? 'Return' : 'Play Transition'}</span>
@@ -389,7 +389,7 @@ export function FluentMotionDemo({
               aria-pressed={compareLinear}
               onClick={() => setCompareLinear((prev) => !prev)}
               className={cn(
-                'lab-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] border px-3 py-2 text-xs font-medium transition-colors',
+                'lab-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors',
                 compareLinear
                   ? 'border-lab-accent-border bg-lab-accent-soft text-lab-accent-ink'
                   : 'border-lab-rule bg-lab-canvas text-lab-ink-2 hover:bg-lab-surface hover:text-lab-ink',
@@ -402,7 +402,7 @@ export function FluentMotionDemo({
             <button
               type="button"
               onClick={handleReset}
-              className="lab-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] border border-lab-rule bg-lab-canvas px-3 py-2 text-xs font-medium text-lab-ink-2 transition-colors hover:bg-lab-surface hover:text-lab-ink"
+              className="lab-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-lab-rule bg-lab-canvas px-3 py-2 text-xs font-medium text-lab-ink-2 transition-colors hover:bg-lab-surface hover:text-lab-ink"
             >
               <RotateCcw className="size-3.5" aria-hidden={true} />
               <span>Reset</span>

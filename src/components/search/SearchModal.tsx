@@ -159,7 +159,7 @@ function HighlightedText({ text, terms }: { text: string; terms: readonly string
         segment.highlighted ? (
           <mark
             key={`${idx}-${segment.text}`}
-            className="rounded-[2px] bg-lab-accent-soft px-0.5 font-semibold text-lab-accent-ink"
+            className="rounded-md bg-lab-accent-soft px-0.5 font-medium text-lab-accent-ink"
           >
             {segment.text}
           </mark>
@@ -407,7 +407,7 @@ export function SearchModal({
               inputRef.current?.focus();
             }}
             className={cn(
-              'fixed inset-x-0 top-[6vh] z-50 mx-auto flex max-h-[84vh] w-[calc(100%-1.5rem)] max-w-2xl flex-col overflow-hidden rounded-[4px] border border-lab-rule bg-lab-canvas text-lab-ink shadow-fluent-28 outline-none sm:top-[10vh]',
+              'fixed inset-x-0 top-[6vh] z-50 mx-auto flex max-h-[84vh] w-[calc(100%-1.5rem)] max-w-2xl flex-col overflow-hidden rounded-2xl border border-lab-rule bg-lab-canvas text-lab-ink shadow-fluent-28 outline-none sm:top-[10vh]',
               !reduced &&
                 'fluent-animate-dialog animate-[fluent-dialog-in_180ms_var(--fluent-curve-decelerate-max)_both]',
             )}
@@ -447,7 +447,7 @@ export function SearchModal({
                     inputRef.current?.focus();
                   }}
                   aria-label={t.search.clear}
-                  className="lab-focus-ring flex min-h-7 min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-[2px] text-lab-ink-3 transition-colors duration-150 hover:bg-lab-surface hover:text-lab-ink"
+                  className="lab-focus-ring flex min-h-7 min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-lab-ink-3 transition-colors duration-150 hover:bg-lab-surface hover:text-lab-ink"
                 >
                   <X className="size-4" aria-hidden="true" />
                 </button>
@@ -457,7 +457,7 @@ export function SearchModal({
                 <button
                   type="button"
                   aria-label={t.common.close}
-                  className="lab-focus-ring hidden min-h-7 shrink-0 cursor-pointer items-center rounded-[2px] px-2 font-mono text-xs font-medium text-lab-ink-3 transition-colors duration-150 hover:bg-lab-surface hover:text-lab-ink sm:inline-flex"
+                  className="lab-focus-ring hidden min-h-7 shrink-0 cursor-pointer items-center rounded-md px-2 font-mono text-xs font-medium text-lab-ink-3 transition-colors duration-150 hover:bg-lab-surface hover:text-lab-ink sm:inline-flex"
                 >
                   ESC
                 </button>
@@ -490,7 +490,7 @@ export function SearchModal({
                   <button
                     type="button"
                     onClick={loadIndex}
-                    className="lab-focus-ring inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-[2px] bg-lab-ink px-4 py-2 text-xs font-semibold text-lab-canvas transition-colors duration-150 hover:bg-lab-accent hover:text-lab-on-accent"
+                    className="lab-focus-ring inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-lg bg-lab-ink px-4 py-2 text-xs font-medium text-lab-canvas transition-opacity duration-150 hover:opacity-90"
                   >
                     <RefreshCw className="size-3.5" aria-hidden="true" />
                     {activeLocale === 'zh' ? '重试' : 'Retry'}
@@ -514,7 +514,7 @@ export function SearchModal({
                             key={tag.name}
                             type="button"
                             onClick={() => handleTagShortcutClick(tag.name)}
-                            className="lab-focus-ring inline-flex min-h-7 cursor-pointer items-center gap-1.5 rounded-[2px] bg-lab-surface px-2.5 py-1 font-mono text-xs text-lab-ink-2 transition-colors duration-150 hover:bg-lab-accent-soft hover:text-lab-accent-ink"
+                            className="lab-focus-ring inline-flex min-h-7 cursor-pointer items-center gap-1.5 rounded-md bg-lab-surface px-2.5 py-1 font-mono text-xs text-lab-ink-2 transition-colors duration-150 hover:bg-lab-accent-soft hover:text-lab-accent-ink"
                           >
                             <span>#{tag.name}</span>
                             <span className="text-lab-ink-4 tabular-nums">{tag.count}</span>
@@ -575,7 +575,7 @@ export function SearchModal({
 
                               <div className="flex items-start justify-between gap-3">
                                 <div className="min-w-0 flex-1">
-                                  <span className="font-display text-sm font-bold tracking-tight text-lab-ink sm:text-[15px]">
+                                  <span className="font-serif text-base font-medium tracking-tight text-lab-ink sm:text-[1.0625rem]">
                                     <HighlightedText text={doc.title} terms={matchedTerms} />
                                   </span>
 
@@ -651,7 +651,7 @@ export function SearchModal({
                               key={tag.name}
                               type="button"
                               onClick={() => handleTagShortcutClick(tag.name)}
-                              className="lab-focus-ring cursor-pointer rounded-[2px] bg-lab-surface px-2.5 py-1 font-mono text-xs font-medium text-lab-ink-2 transition-colors duration-150 hover:bg-lab-accent-soft hover:text-lab-accent-ink"
+                              className="lab-focus-ring cursor-pointer rounded-md bg-lab-surface px-2.5 py-1 font-mono text-xs font-medium text-lab-ink-2 transition-colors duration-150 hover:bg-lab-accent-soft hover:text-lab-accent-ink"
                             >
                               #{tag.name}
                             </button>
@@ -672,22 +672,22 @@ export function SearchModal({
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-lab-rule bg-lab-surface px-4 py-2.5 font-mono text-[11px] text-lab-ink-3 sm:px-5">
               <div className="flex flex-wrap items-center gap-4">
                 <span className="inline-flex items-center gap-1">
-                  <kbd className="rounded-[2px] border border-lab-rule bg-lab-canvas px-1.5 py-0.5 text-[10px] font-semibold text-lab-ink-2">
+                  <kbd className="rounded-md border border-lab-rule bg-lab-canvas px-1.5 py-0.5 text-[10px] font-semibold text-lab-ink-2">
                     ↑
                   </kbd>
-                  <kbd className="rounded-[2px] border border-lab-rule bg-lab-canvas px-1.5 py-0.5 text-[10px] font-semibold text-lab-ink-2">
+                  <kbd className="rounded-md border border-lab-rule bg-lab-canvas px-1.5 py-0.5 text-[10px] font-semibold text-lab-ink-2">
                     ↓
                   </kbd>
                   <span>{t.search.navigate}</span>
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <kbd className="rounded-[2px] border border-lab-rule bg-lab-canvas px-1.5 py-0.5 text-[10px] font-semibold text-lab-ink-2">
+                  <kbd className="rounded-md border border-lab-rule bg-lab-canvas px-1.5 py-0.5 text-[10px] font-semibold text-lab-ink-2">
                     ↵
                   </kbd>
                   <span>{t.search.open}</span>
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <kbd className="rounded-[2px] border border-lab-rule bg-lab-canvas px-1.5 py-0.5 text-[10px] font-semibold text-lab-ink-2">
+                  <kbd className="rounded-md border border-lab-rule bg-lab-canvas px-1.5 py-0.5 text-[10px] font-semibold text-lab-ink-2">
                     Esc
                   </kbd>
                   <span>{t.search.close}</span>

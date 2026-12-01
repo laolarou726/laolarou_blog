@@ -32,56 +32,54 @@ function getLangLabel(lang: 'en' | 'zh' | 'bilingual'): string | null {
 ---
 
 <BaseLayout title={t.archive.title} description={t.archive.metaDescription} locale={locale}>
-  <header class="border-b border-lab-rule">
-    <div class="mx-auto max-w-[1200px] px-5 pt-12 pb-9 sm:px-8 lg:px-10">
-      <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-        <div class="max-w-2xl space-y-3">
-          <p class="font-mono text-xs font-medium tracking-wider text-lab-ink-3 uppercase">
-            {interpolate(t.archive.summary, { posts: posts.length, years: yearGroups.length })}
-          </p>
+  <header class="mx-auto max-w-[1160px] border-b border-lab-rule px-5 pt-14 pb-10 sm:px-8 lg:px-10">
+    <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-2xl space-y-3">
+        <p class="font-mono text-xs font-medium tracking-wider text-lab-ink-3 uppercase">
+          {interpolate(t.archive.summary, { posts: posts.length, years: yearGroups.length })}
+        </p>
 
-          <h1
-            class="font-display text-[clamp(2rem,1.4rem+2.2vw,3.25rem)] leading-[1.08] font-bold tracking-[-0.03em] text-lab-ink"
-          >
-            {t.archive.heading}
-          </h1>
+        <h1
+          class="font-serif text-[clamp(2.15rem,1.45rem+2.2vw,3.35rem)] leading-[1.08] font-medium tracking-[-0.025em] text-lab-ink"
+        >
+          {t.archive.heading}
+        </h1>
 
-          <p class="text-sm leading-relaxed text-lab-ink-2 sm:text-base">
-            {t.archive.description}
-          </p>
-        </div>
+        <p class="text-sm leading-relaxed text-lab-ink-2 sm:text-base">
+          {t.archive.description}
+        </p>
+      </div>
 
-        <div class="flex flex-wrap items-center gap-5 font-mono text-xs font-medium text-lab-ink-2">
-          <a
-            href={localizePath('/posts', locale)}
-            class="lab-focus-ring transition-colors duration-150 hover:text-lab-accent"
-          >
-            {t.home.allPosts} →
-          </a>
-          <a
-            href="/rss.xml"
-            class="lab-focus-ring transition-colors duration-150 hover:text-lab-accent"
-          >
-            {t.nav.rss} →
-          </a>
-        </div>
+      <div class="flex flex-wrap items-center gap-5 text-sm font-medium text-lab-ink-2">
+        <a
+          href={localizePath('/posts', locale)}
+          class="lab-focus-ring transition-colors duration-150 hover:text-lab-accent-ink"
+        >
+          {t.home.allPosts} →
+        </a>
+        <a
+          href="/rss.xml"
+          class="lab-focus-ring transition-colors duration-150 hover:text-lab-accent-ink"
+        >
+          {t.nav.rss} →
+        </a>
       </div>
     </div>
   </header>
 
-  <div class="mx-auto max-w-[1200px] px-5 py-10 pb-16 sm:px-8 lg:px-10">
+  <div class="mx-auto max-w-[1160px] px-5 py-10 pb-16 sm:px-8 lg:px-10">
     {
       yearGroups.length > 0 ? (
-        <div>
+        <div class="divide-y divide-lab-rule">
           {yearGroups.map((group) => (
             <section
               aria-labelledby={`year-${group.year}`}
-              class="grid grid-cols-1 gap-6 border-t-2 border-lab-rule-strong py-10 first:border-t-0 first:pt-2 md:grid-cols-12 md:gap-8"
+              class="grid grid-cols-1 gap-6 py-10 first:pt-2 md:grid-cols-12 md:gap-8"
             >
               <div class="md:col-span-3">
                 <h2
                   id={`year-${group.year}`}
-                  class="font-display text-4xl font-bold tracking-tighter text-lab-ink tabular-nums sm:text-5xl"
+                  class="font-serif text-3xl font-medium tracking-tight text-lab-ink tabular-nums sm:text-4xl"
                 >
                   {group.year}
                 </h2>
@@ -106,13 +104,13 @@ function getLangLabel(lang: 'en' | 'zh' | 'bilingual'): string | null {
                       <li>
                         <a
                           href={localizePath(item.url, locale)}
-                          class="lab-focus-ring group -mx-3 flex flex-col justify-between gap-2 px-3 py-4 transition-colors duration-150 hover:bg-lab-surface sm:flex-row sm:items-baseline sm:gap-6"
+                          class="lab-focus-ring group -mx-3 flex flex-col justify-between gap-2 rounded-xl px-3 py-4 transition-colors duration-150 hover:bg-lab-surface sm:flex-row sm:items-baseline sm:gap-6"
                         >
-                          <span class="font-display text-base font-semibold tracking-tight text-lab-ink transition-colors duration-150 group-hover:text-lab-accent sm:text-lg">
+                          <span class="font-serif text-base font-medium tracking-tight text-lab-ink transition-colors duration-150 group-hover:text-lab-accent-ink sm:text-lg">
                             {item.title}
                           </span>
 
-                          <span class="flex shrink-0 items-center gap-2 font-mono text-xs text-lab-ink-3 tabular-nums">
+                          <span class="flex shrink-0 items-center gap-2 text-xs text-lab-ink-3 tabular-nums">
                             <time datetime={item.pubDate}>{localizedDate}</time>
                             <span aria-hidden="true" class="text-lab-ink-4">
                               ·

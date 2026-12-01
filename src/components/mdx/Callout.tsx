@@ -70,7 +70,7 @@ export function Callout({ type = 'note', title, locale, children, className }: C
       role="note"
       aria-label={resolvedTitle}
       className={cn(
-        'my-6 rounded-[2px] border border-l-[3px] px-4 py-3.5 text-lab-ink',
+        'my-6 rounded-xl border border-l-[3px] px-4 py-3.5 text-lab-ink',
         meta.containerClass,
         className,
       )}

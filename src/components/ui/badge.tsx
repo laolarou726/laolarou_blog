@@ -23,8 +23,8 @@ const badgeVariants = cva(
         danger: 'border-fluent-danger-border bg-fluent-danger-bg text-fluent-danger-fg',
       },
       size: {
-        sm: 'rounded-[2px] px-1.5 py-0.5 text-[11px]',
-        default: 'rounded-[2px] px-2 py-0.5 text-xs',
+        sm: 'rounded-md px-1.5 py-0.5 text-[11px]',
+        default: 'rounded-md px-2 py-0.5 text-xs',
       },
     },
     defaultVariants: {

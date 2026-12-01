@@ -10,10 +10,12 @@
 @theme inline {
   /* ── Typography ────────────────────────────────────────────────────────── */
   --font-display: var(--font-display);
+  --font-serif: var(--font-serif);
+  --font-prose: var(--font-prose);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
 
-  /* ── Research Lab Architectural Color Tokens ───────────────────────────── */
+  /* ── Editorial Architectural Color Tokens ──────────────────────────────── */
   --color-lab-canvas: var(--lab-canvas);
   --color-lab-surface: var(--lab-surface);
   --color-lab-surface-alt: var(--lab-surface-alt);
@@ -23,7 +25,12 @@
   --color-lab-ink-4: var(--lab-ink-4);
   --color-lab-rule: var(--lab-rule);
   --color-lab-rule-strong: var(--lab-rule-strong);
+  --color-lab-band-dark: var(--lab-band-dark);
+  --color-lab-band-dark-surface: var(--lab-band-dark-surface);
+  --color-lab-band-dark-ink: var(--lab-band-dark-ink);
+  --color-lab-band-dark-muted: var(--lab-band-dark-muted);
   --color-lab-accent: var(--lab-accent);
+  --color-lab-accent-fill: var(--lab-accent-fill);
   --color-lab-accent-hover: var(--lab-accent-hover);
   --color-lab-accent-pressed: var(--lab-accent-pressed);
   --color-lab-accent-soft: var(--lab-accent-soft);
@@ -217,7 +224,7 @@
   :focus-visible {
     outline: 2px solid var(--lab-accent);
     outline-offset: 2px;
-    border-radius: 2px;
+    border-radius: 4px;
   }
 
   ::-webkit-scrollbar {
@@ -260,7 +267,7 @@
   .fluent-focus-ring:focus-visible {
     outline: 2px solid var(--lab-accent);
     outline-offset: 2px;
-    border-radius: 2px;
+    border-radius: 4px;
   }
 
   /* Progressive balanced wrapping for compact tag/filter rows */

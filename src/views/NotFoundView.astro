@@ -17,16 +17,16 @@ const t = getMessages(locale);
 >
   <section
     aria-labelledby="not-found-heading"
-    class="mx-auto flex min-h-[65vh] max-w-[1200px] flex-col items-start justify-center px-5 py-16 sm:px-8 lg:px-10"
+    class="mx-auto flex min-h-[65vh] max-w-[1160px] flex-col items-start justify-center px-5 py-16 sm:px-8 lg:px-10"
   >
-    <p class="font-mono text-5xl leading-none font-bold tracking-tighter text-lab-accent sm:text-7xl">
+    <p class="font-serif text-6xl leading-none font-medium tracking-tight text-lab-accent sm:text-7xl">
       404
     </p>
 
     <div class="mt-6 w-full max-w-xl border-t border-lab-rule pt-6">
       <h1
         id="not-found-heading"
-        class="font-display text-2xl font-bold tracking-tight text-lab-ink sm:text-3xl"
+        class="font-serif text-2xl font-medium tracking-tight text-lab-ink sm:text-3xl"
       >
         {t.notFound.heading}
       </h1>
@@ -34,10 +34,10 @@ const t = getMessages(locale);
         {t.notFound.description}
       </p>
 
-      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
         <a
           href={localizePath('/', locale)}
-          class="lab-focus-ring inline-flex min-h-10 items-center rounded-[2px] bg-lab-ink px-5 py-2.5 text-sm font-semibold text-lab-canvas transition-colors duration-150 hover:bg-lab-accent hover:text-lab-on-accent"
+          class="lab-focus-ring inline-flex min-h-10 items-center rounded-lg bg-lab-ink px-5 py-2.5 text-sm font-medium text-lab-canvas transition-opacity duration-150 hover:opacity-90"
         >
           {t.notFound.backHome}
         </a>

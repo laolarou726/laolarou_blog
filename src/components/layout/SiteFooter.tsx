@@ -19,29 +19,33 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: SiteFooterProps) {
   ] as const;
 
   return (
-    <footer className="mt-auto w-full border-t-2 border-lab-rule-strong bg-lab-surface">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-5 py-10 text-xs text-lab-ink-3 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
-        <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-          <span aria-hidden="true" className="inline-block size-2.5 shrink-0 bg-lab-accent" />
-          <span>
-            © {CURRENT_YEAR}{' '}
-            <a
-              href={localizePath('/', locale)}
-              className="lab-focus-ring font-semibold text-lab-ink transition-colors duration-150 hover:text-lab-accent"
-            >
-              {t.site.title}
-            </a>
+    <footer className="mt-auto w-full bg-lab-band-dark text-lab-band-dark-ink">
+      <div className="mx-auto flex max-w-[1160px] flex-col gap-5 px-5 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
+        <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-lab-band-dark-muted">
+          <span
+            aria-hidden="true"
+            className="inline-block size-2.5 shrink-0 rounded-full bg-lab-accent-fill"
+          />
+          <a
+            href={localizePath('/', locale)}
+            className="lab-focus-ring font-serif text-base font-medium text-lab-band-dark-ink transition-opacity duration-150 hover:opacity-80"
+          >
+            {t.site.title}
+          </a>
+          <span aria-hidden="true" className="opacity-50">
+            ·
           </span>
+          <span className="text-xs">© {CURRENT_YEAR}</span>
           {siteConfig.author.github && (
             <>
-              <span aria-hidden="true" className="text-lab-ink-4">
+              <span aria-hidden="true" className="opacity-50">
                 ·
               </span>
               <a
                 href={siteConfig.author.github}
                 target="_blank"
                 rel="noreferrer"
-                className="lab-focus-ring font-mono text-lab-ink-3 transition-colors duration-150 hover:text-lab-ink"
+                className="lab-focus-ring font-mono text-xs text-lab-band-dark-muted transition-colors duration-150 hover:text-lab-band-dark-ink"
               >
                 @{siteConfig.author.handle.replace(/^@/, '')}
               </a>
@@ -57,7 +61,7 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: SiteFooterProps) {
             <a
               key={link.href}
               href={link.href}
-              className="lab-focus-ring font-medium text-lab-ink-2 transition-colors duration-150 hover:text-lab-ink"
+              className="lab-focus-ring text-sm text-lab-band-dark-muted transition-colors duration-150 hover:text-lab-band-dark-ink"
             >
               {link.label}
             </a>

@@ -92,7 +92,7 @@ export const en = {
       'Articles focus on practical engineering clarity — combining interactive code, mathematical notation, and diagrams without unnecessary noise.',
     colophonHeading: 'Colophon',
     colophonBody:
-      'Built statically with Astro, React, MDX, Tailwind CSS, KaTeX, and Mermaid on a restrained Swiss editorial grid.',
+      'Built statically with Astro, React, MDX, Tailwind CSS, KaTeX, and Mermaid — pairing editorial serif typography with warm ivory paper and earth-tone color blocks.',
   },
   notFound: {
     title: 'Page Not Found',

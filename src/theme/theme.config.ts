@@ -16,9 +16,9 @@ export interface FluentPaletteDefinition {
   name: string;
   labelZh: string;
   description: string;
-  /** Light-mode architectural accent */
+  /** Light-mode accent */
   seedHex: string;
-  /** Dark-mode high-contrast accent */
+  /** Dark-mode accent */
   darkAccentHex: string;
   /** Preview swatches: [lightAccent, darkAccent, softBlockBg] */
   preview: readonly [string, string, string];
@@ -65,53 +65,54 @@ export interface ThemeConfig {
 
 export const FLUENT_PALETTES: readonly FluentPaletteDefinition[] = [
   {
-    id: 'fluent-blue',
-    name: 'Research Cobalt',
-    labelZh: '科研钴蓝',
+    id: 'fluent-berry',
+    name: 'Clay',
+    labelZh: '陶土橙',
     description:
-      'High-contrast scientific cobalt anchored on crisp architectural paper and matte obsidian surfaces.',
-    seedHex: '#1A56DB',
-    darkAccentHex: '#4F8BFF',
-    preview: ['#1A56DB', '#4F8BFF', '#EEF4FF'],
-  },
-  {
-    id: 'fluent-teal',
-    name: 'Signal Teal',
-    labelZh: '光谱青',
-    description:
-      'Precision mineral cyan designed for diagrams, datasets, and focused technical reading.',
-    seedHex: '#0B7285',
-    darkAccentHex: '#22B8CF',
-    preview: ['#0B7285', '#22B8CF', '#EBF8FA'],
-  },
-  {
-    id: 'fluent-lavender',
-    name: 'Neural Indigo',
-    labelZh: '神经靛',
-    description: 'Measured electric indigo pairing editorial restraint with sharp visual contrast.',
-    seedHex: '#4F46E5',
-    darkAccentHex: '#818CF8',
-    preview: ['#4F46E5', '#818CF8', '#F1F0FF'],
+      'Warm terracotta clay anchored on ivory parchment and slate carbon for literary editorial contrast.',
+    seedHex: '#D97757',
+    darkAccentHex: '#DF8263',
+    preview: ['#C6613F', '#DF8263', '#F3E5DE'],
   },
   {
     id: 'fluent-forest',
-    name: 'Lab Viridian',
-    labelZh: '松石绿',
+    name: 'Olive',
+    labelZh: '橄榄绿',
     description:
-      'Calm archival viridian green tuned for extended long-form reading and code legibility.',
-    seedHex: '#157347',
-    darkAccentHex: '#34D399',
-    preview: ['#157347', '#34D399', '#EDF7F1'],
+      'Muted botanical olive pairing archival paper warmth with calm long-form legibility.',
+    seedHex: '#788C5D',
+    darkAccentHex: '#9AB07E',
+    preview: ['#5D7045', '#9AB07E', '#E9EFE2'],
   },
   {
-    id: 'fluent-berry',
-    name: 'Archival Vermilion',
-    labelZh: '朱砂红',
+    id: 'fluent-blue',
+    name: 'Sky',
+    labelZh: '晴空蓝',
     description:
-      'Swiss-style vermilion accent for bold section markers, callouts, and high-priority anchors.',
-    seedHex: '#C83E2B',
-    darkAccentHex: '#F27059',
-    preview: ['#C83E2B', '#F27059', '#FDF1EE'],
+      'Restrained slate-sky blue tuned for technical diagrams, tables, and research notes.',
+    seedHex: '#6A9BCC',
+    darkAccentHex: '#7EB0DF',
+    preview: ['#4577A8', '#7EB0DF', '#E6EFF7'],
+  },
+  {
+    id: 'fluent-teal',
+    name: 'Cactus',
+    labelZh: '仙人掌青',
+    description:
+      'Soft mineral seafoam-cactus tone balanced against warm oat and slate neutral surfaces.',
+    seedHex: '#6B9E90',
+    darkAccentHex: '#82B8A8',
+    preview: ['#3F7668', '#82B8A8', '#E4EFEA'],
+  },
+  {
+    id: 'fluent-lavender',
+    name: 'Fig',
+    labelZh: '无花果紫',
+    description:
+      'Subdued plum-fig accent crafted for featured research callouts and category markers.',
+    seedHex: '#C46686',
+    darkAccentHex: '#D985A2',
+    preview: ['#A24A68', '#D985A2', '#F4E6EB'],
   },
 ] as const;
 
@@ -142,19 +143,19 @@ export const siteConfig: SiteConfig = {
 };
 
 export const themeConfig: ThemeConfig = {
-  defaultPalette: 'fluent-blue',
+  defaultPalette: 'fluent-berry',
   defaultMode: 'system',
   defaultMaterial: 'solid',
   defaultMotionMode: 'fluent',
   storageKeys: {
     mode: 'laolarou-theme-mode',
-    palette: 'laolarou-fluent-palette',
+    palette: 'laolarou-anthropic-palette',
     motion: 'laolarou-theme-motion',
   },
   fonts: {
     display:
-      "'Inter Variable', 'Inter', 'Segoe UI Variable Display', 'SF Pro Display', system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif",
-    body: "'Inter Variable', 'Inter', 'Segoe UI Variable', 'SF Pro Text', system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif",
+      "'Source Serif 4', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, serif",
+    body: "'Inter', 'Segoe UI Variable', 'SF Pro Text', system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Noto Sans SC', sans-serif",
     mono: "'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
   },
 };
@@ -165,7 +166,7 @@ export function isValidPaletteId(value: unknown): value is FluentPaletteId {
 
 /**
  * Safely resolves a stored or external palette identifier to a valid palette preset,
- * falling back cleanly to `fluent-blue` for legacy or unknown values.
+ * falling back cleanly to `fluent-berry` (Clay) for legacy or unknown values.
  */
 export function resolvePaletteId(value: unknown): FluentPaletteId {
   return isValidPaletteId(value) ? value : themeConfig.defaultPalette;

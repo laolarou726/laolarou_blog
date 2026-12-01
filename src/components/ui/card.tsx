@@ -3,7 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const cardVariants = cva(
-  'rounded-[4px] text-lab-ink transition-[background-color,border-color] duration-150',
+  'rounded-xl text-lab-ink transition-[background-color,border-color] duration-150',
   {
     variants: {
       variant: {

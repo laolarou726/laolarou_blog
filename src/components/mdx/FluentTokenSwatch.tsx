@@ -206,20 +206,20 @@ export function FluentTokenSwatch({
     <section
       aria-label={title}
       className={cn(
-        'not-prose my-7 overflow-hidden rounded-[2px] border border-lab-rule bg-lab-canvas',
+        'not-prose my-7 overflow-hidden rounded-xl border border-lab-rule bg-lab-canvas',
         className,
       )}
     >
       {/* Reactive Theme Status Header */}
       <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-lab-rule bg-lab-surface px-4 py-3 sm:px-5">
         <div className="flex items-center gap-2.5">
-          <span className="inline-flex size-8 items-center justify-center rounded-[2px] border border-lab-accent-border bg-lab-accent-soft text-lab-accent-ink">
+          <span className="inline-flex size-8 items-center justify-center rounded-lg border border-lab-accent-border bg-lab-accent-soft text-lab-accent-ink">
             <Palette className="size-4" aria-hidden={true} />
           </span>
           <div>
-            <p className="font-display text-sm font-semibold text-lab-ink">{title}</p>
+            <p className="font-serif text-base font-medium text-lab-ink">{title}</p>
             <p className="text-xs text-lab-ink-3">
-              Auto-updates across Light / Dark mode and all 5 Research Lab accents
+              Auto-updates across Light / Dark mode and all 5 earth-tone accents
             </p>
           </div>
         </div>
@@ -228,7 +228,7 @@ export function FluentTokenSwatch({
           <span className="inline-flex items-center gap-1.5 font-semibold text-lab-accent-ink">
             <span
               aria-hidden={true}
-              className="size-2.5"
+              className="size-2.5 rounded-full"
               style={{
                 backgroundColor: themeState.isDark ? palette.darkAccentHex : palette.seedHex,
               }}
@@ -268,14 +268,14 @@ export function FluentTokenSwatch({
                   void handleCopyToken(spec);
                 }}
                 title={`Copy ${spec.cssVar}`}
-                className="lab-focus-ring group flex cursor-pointer flex-col overflow-hidden rounded-[2px] border border-lab-rule bg-lab-canvas p-2.5 text-left transition-colors hover:border-lab-ink hover:bg-lab-surface"
+                className="lab-focus-ring group flex cursor-pointer flex-col overflow-hidden rounded-lg border border-lab-rule bg-lab-canvas p-2.5 text-left transition-colors hover:border-lab-ink hover:bg-lab-surface"
               >
                 <div
-                  className="relative mb-2.5 h-10 w-full rounded-[2px] border border-lab-rule"
+                  className="relative mb-2.5 h-10 w-full rounded-md border border-lab-rule"
                   style={{ backgroundColor: `var(${spec.cssVar})` }}
                 >
                   {isCopied && (
-                    <span className="absolute top-1.5 right-1.5 inline-flex size-5 items-center justify-center rounded-[2px] bg-lab-ink text-lab-canvas">
+                    <span className="absolute top-1.5 right-1.5 inline-flex size-5 items-center justify-center rounded-md bg-lab-ink text-lab-canvas">
                       <Check className="size-3" aria-hidden={true} />
                     </span>
                   )}

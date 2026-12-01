@@ -1,33 +1,36 @@
 /* ==========================================================================
-   AI Research Lab Minimalism — Theme Token Engine
-   Crisp matte architectural surfaces, bold structural color blocks,
-   1px/2px hairline rules, sharp 0-4px geometry, and full compatibility bridge.
+   Anthropic-Inspired Literary Editorial Design System
+   Warm Ivory (#FAF9F5) & Slate Carbon (#141413), Earth-Tone Color Blocks,
+   Editorial Serif Display + Reading Prose, and Compatibility Bridge.
    ========================================================================== */
 
 :root {
-  /* ── Architectural Corner Radius Scale (Sharp 0–4px) ───────────────────── */
+  /* ── Soft Flat Architectural Radii ─────────────────────────────────────── */
   --lab-radius-none: 0px;
-  --lab-radius-sm: 2px;
-  --lab-radius-md: 2px;
-  --lab-radius-lg: 4px;
+  --lab-radius-sm: 4px;
+  --lab-radius-md: 8px;
+  --lab-radius-lg: 12px;
+  --lab-radius-xl: 16px;
 
   --fluent-radius-none: 0px;
-  --fluent-radius-sm: 2px;
-  --fluent-radius-md: 2px;
-  --fluent-radius-lg: 4px;
-  --fluent-radius-xl: 4px;
-  --fluent-radius-2xl: 4px;
+  --fluent-radius-sm: 4px;
+  --fluent-radius-md: 8px;
+  --fluent-radius-lg: 12px;
+  --fluent-radius-xl: 12px;
+  --fluent-radius-2xl: 16px;
   --fluent-radius-circular: 9999px;
 
-  /* ── Bilingual Research Typography Families (English + CJK) ────────────── */
+  /* ── Editorial Bilingual Typography Families ───────────────────────────── */
   --font-display:
-    'Inter Variable', 'Inter', 'Segoe UI Variable Display', 'SF Pro Display', system-ui,
-    -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI',
-    'Noto Sans CJK SC', 'Noto Sans SC', sans-serif;
+    'Source Serif 4', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, serif;
+  --font-serif:
+    'Source Serif 4', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, serif;
+  --font-prose:
+    'Source Serif 4', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI',
+    'Noto Sans SC', Georgia, serif;
   --font-sans:
-    'Inter Variable', 'Inter', 'Segoe UI Variable', 'SF Pro Text', system-ui, -apple-system,
-    BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Noto Sans CJK SC',
-    'Noto Sans SC', sans-serif;
+    'Inter', 'Segoe UI Variable', 'SF Pro Text', system-ui, -apple-system, BlinkMacSystemFont,
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Noto Sans SC', sans-serif;
   --font-mono:
     'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     monospace;
@@ -55,7 +58,7 @@
   --fluent-line-height-900: 3.25rem;
   --fluent-line-height-1000: 5.75rem;
 
-  /* ── Crisp Motion Curves & Durations ───────────────────────────────────── */
+  /* ── Calm Motion Curves & Durations ────────────────────────────────────── */
   --fluent-curve-accelerate-max: cubic-bezier(0.9, 0.1, 1, 0.2);
   --fluent-curve-accelerate-mid: cubic-bezier(1, 0, 1, 1);
   --fluent-curve-accelerate-min: cubic-bezier(0.8, 0, 0.78, 1);
@@ -75,57 +78,64 @@
   --fluent-duration-slower: 400ms;
   --fluent-duration-ultra-slow: 500ms;
 
-  /* ── Flat Geometry: No Card Drop Shadows (Overlays Only) ───────────────── */
+  /* ── Flat Surfaces: Shadows Only on Elevated Overlays ──────────────────── */
   --fluent-shadow-2: none;
   --fluent-shadow-4: none;
   --fluent-shadow-8: none;
-  --fluent-shadow-16: 0 8px 24px rgb(0 0 0 / 0.1);
-  --fluent-shadow-28: 0 16px 40px rgb(0 0 0 / 0.14);
-  --fluent-shadow-64: 0 24px 64px rgb(0 0 0 / 0.18);
+  --fluent-shadow-16: 0 10px 28px rgb(20 20 19 / 0.1);
+  --fluent-shadow-28: 0 18px 48px rgb(20 20 19 / 0.14);
+  --fluent-shadow-64: 0 28px 68px rgb(20 20 19 / 0.18);
 
-  /* ── Light Mode Matte Architectural Surfaces & Ink ─────────────────────── */
-  --lab-canvas: #ffffff;
-  --lab-surface: #f5f5f3;
-  --lab-surface-alt: #ecece8;
-  --lab-ink: #111111;
-  --lab-ink-2: #3a3a3a;
-  --lab-ink-3: #666666;
-  --lab-ink-4: #767676;
-  --lab-rule: #e2e2de;
-  --lab-rule-strong: #111111;
+  /* ── Light Mode: Warm Ivory Parchment & Slate Carbon Ink ───────────────── */
+  --lab-canvas: #faf9f5;
+  --lab-surface: #f0eee6;
+  --lab-surface-alt: #e8e5db;
+  --lab-ink: #141413;
+  --lab-ink-2: #3d3d3a;
+  --lab-ink-3: #6b6a64;
+  --lab-ink-4: #787770;
+  --lab-rule: #dfddd4;
+  --lab-rule-strong: #141413;
 
-  --lab-accent: #1a56db;
-  --lab-accent-hover: #1443ad;
-  --lab-accent-pressed: #0e3282;
-  --lab-accent-soft: #eef4ff;
-  --lab-accent-soft-hover: #dfeaff;
-  --lab-accent-ink: #123ea3;
+  --lab-band-dark: #141413;
+  --lab-band-dark-surface: #1f1e1c;
+  --lab-band-dark-ink: #faf9f5;
+  --lab-band-dark-muted: #b0aea5;
+
+  /* Default Earth-Tone Accent: Clay */
+  --lab-accent: #c6613f;
+  --lab-accent-fill: #d97757;
+  --lab-accent-hover: #ad5132;
+  --lab-accent-pressed: #8f4026;
+  --lab-accent-soft: #f3e5de;
+  --lab-accent-soft-hover: #ebd7cd;
+  --lab-accent-ink: #a34b2e;
   --lab-on-accent: #ffffff;
-  --lab-accent-border: #bfd4ff;
+  --lab-accent-border: #dfc2b4;
 
   /* ── Semantic Status Colors (Light) ────────────────────────────────────── */
-  --fluent-status-success-bg: #eef7f1;
-  --fluent-status-success-fg: #0e5a2b;
-  --fluent-status-success-border: #a7d7b8;
-  --fluent-status-success-accent: #157347;
+  --fluent-status-success-bg: #e9efe2;
+  --fluent-status-success-fg: #3b4b2a;
+  --fluent-status-success-border: #c9d6bb;
+  --fluent-status-success-accent: #5d7045;
 
-  --fluent-status-important-bg: #f1f0ff;
-  --fluent-status-important-fg: #3c3599;
-  --fluent-status-important-border: #c5c1f5;
-  --fluent-status-important-accent: #4f46e5;
+  --fluent-status-important-bg: #f4e6eb;
+  --fluent-status-important-fg: #752f47;
+  --fluent-status-important-border: #dec0cb;
+  --fluent-status-important-accent: #a24a68;
 
-  --fluent-status-warning-bg: #fdf6ec;
-  --fluent-status-warning-fg: #7a3e06;
-  --fluent-status-warning-border: #f0cca0;
-  --fluent-status-warning-accent: #b85c0b;
+  --fluent-status-warning-bg: #f8ede1;
+  --fluent-status-warning-fg: #7d4414;
+  --fluent-status-warning-border: #e6cbb0;
+  --fluent-status-warning-accent: #b86622;
 
-  --fluent-status-danger-bg: #fdf1ee;
-  --fluent-status-danger-fg: #9c2b1c;
-  --fluent-status-danger-border: #efb9b0;
-  --fluent-status-danger-accent: #c83e2b;
+  --fluent-status-danger-bg: #f9e6e3;
+  --fluent-status-danger-fg: #8c2d20;
+  --fluent-status-danger-border: #e5bbb4;
+  --fluent-status-danger-accent: #b93c2b;
 
-  --fluent-fg-disabled: #a8a8a4;
-  --fluent-smoke: rgb(17 17 17 / 0.45);
+  --fluent-fg-disabled: #aba9a0;
+  --fluent-smoke: rgb(20 20 19 / 0.45);
 
   color-scheme: light;
 }
@@ -134,190 +144,207 @@
   --fluent-shadow-2: none;
   --fluent-shadow-4: none;
   --fluent-shadow-8: none;
-  --fluent-shadow-16: 0 10px 28px rgb(0 0 0 / 0.42);
-  --fluent-shadow-28: 0 20px 52px rgb(0 0 0 / 0.56);
-  --fluent-shadow-64: 0 28px 72px rgb(0 0 0 / 0.68);
+  --fluent-shadow-16: 0 12px 32px rgb(0 0 0 / 0.44);
+  --fluent-shadow-28: 0 20px 56px rgb(0 0 0 / 0.58);
+  --fluent-shadow-64: 0 28px 72px rgb(0 0 0 / 0.7);
 
-  /* ── Dark Mode Deep Scientific Obsidian Surfaces & Ink ─────────────────── */
-  --lab-canvas: #0b0c0e;
-  --lab-surface: #14161a;
-  --lab-surface-alt: #1c1f25;
-  --lab-ink: #f4f4f2;
-  --lab-ink-2: #c4c5c9;
-  --lab-ink-3: #8a8d94;
-  --lab-ink-4: #787b82;
-  --lab-rule: #24272e;
-  --lab-rule-strong: #f4f4f2;
+  /* ── Dark Mode: Warm Slate Carbon & Ivory Ink ──────────────────────────── */
+  --lab-canvas: #141413;
+  --lab-surface: #1e1d1b;
+  --lab-surface-alt: #282724;
+  --lab-ink: #f5f4ee;
+  --lab-ink-2: #cccac2;
+  --lab-ink-3: #9a988f;
+  --lab-ink-4: #87857d;
+  --lab-rule: #2e2d29;
+  --lab-rule-strong: #f5f4ee;
 
-  --lab-accent: #4f8bff;
-  --lab-accent-hover: #6da0ff;
-  --lab-accent-pressed: #3b74e8;
-  --lab-accent-soft: #111e36;
-  --lab-accent-soft-hover: #17294a;
-  --lab-accent-ink: #82b1ff;
-  --lab-on-accent: #09111f;
-  --lab-accent-border: #25437a;
+  --lab-band-dark: #0d0d0c;
+  --lab-band-dark-surface: #181715;
+  --lab-band-dark-ink: #f5f4ee;
+  --lab-band-dark-muted: #9e9c93;
+
+  /* Default Earth-Tone Accent: Clay (Dark) */
+  --lab-accent: #df8263;
+  --lab-accent-fill: #df8263;
+  --lab-accent-hover: #ea967a;
+  --lab-accent-pressed: #c96c4e;
+  --lab-accent-soft: #291d19;
+  --lab-accent-soft-hover: #352520;
+  --lab-accent-ink: #eeaa93;
+  --lab-on-accent: #141413;
+  --lab-accent-border: #55392f;
 
   /* ── Semantic Status Colors (Dark) ─────────────────────────────────────── */
-  --fluent-status-success-bg: #0c2116;
-  --fluent-status-success-fg: #8ce0ad;
-  --fluent-status-success-border: #1e5435;
-  --fluent-status-success-accent: #34d399;
+  --fluent-status-success-bg: #1f251a;
+  --fluent-status-success-fg: #b7ca9e;
+  --fluent-status-success-border: #3c4731;
+  --fluent-status-success-accent: #9ab07e;
 
-  --fluent-status-important-bg: #181736;
-  --fluent-status-important-fg: #c1c6fc;
-  --fluent-status-important-border: #393982;
-  --fluent-status-important-accent: #818cf8;
+  --fluent-status-important-bg: #2a1b21;
+  --fluent-status-important-fg: #e8aac0;
+  --fluent-status-important-border: #553542;
+  --fluent-status-important-accent: #d985a2;
 
-  --fluent-status-warning-bg: #291a0a;
-  --fluent-status-warning-fg: #f8c68e;
-  --fluent-status-warning-border: #6b4114;
-  --fluent-status-warning-accent: #f59e0b;
+  --fluent-status-warning-bg: #291f14;
+  --fluent-status-warning-fg: #edc08f;
+  --fluent-status-warning-border: #574026;
+  --fluent-status-warning-accent: #d8964e;
 
-  --fluent-status-danger-bg: #2a120f;
-  --fluent-status-danger-fg: #f7b0a5;
-  --fluent-status-danger-border: #6e281e;
-  --fluent-status-danger-accent: #f27059;
+  --fluent-status-danger-bg: #2b1815;
+  --fluent-status-danger-fg: #f0aca2;
+  --fluent-status-danger-border: #5c312b;
+  --fluent-status-danger-accent: #df7b6d;
 
-  --fluent-fg-disabled: #54575e;
+  --fluent-fg-disabled: #5e5d57;
   --fluent-smoke: rgb(0 0 0 / 0.65);
 
   color-scheme: dark;
 }
 
 /* ==========================================================================
-   Preset 1: Research Cobalt
-   ========================================================================== */
-
-[data-palette='fluent-blue'] {
-  --lab-accent: #1a56db;
-  --lab-accent-hover: #1443ad;
-  --lab-accent-pressed: #0e3282;
-  --lab-accent-soft: #eef4ff;
-  --lab-accent-soft-hover: #dfeaff;
-  --lab-accent-ink: #123ea3;
-  --lab-on-accent: #ffffff;
-  --lab-accent-border: #bfd4ff;
-}
-
-.dark[data-palette='fluent-blue'],
-.dark [data-palette='fluent-blue'] {
-  --lab-accent: #4f8bff;
-  --lab-accent-hover: #6da0ff;
-  --lab-accent-pressed: #3b74e8;
-  --lab-accent-soft: #111e36;
-  --lab-accent-soft-hover: #17294a;
-  --lab-accent-ink: #82b1ff;
-  --lab-on-accent: #09111f;
-  --lab-accent-border: #25437a;
-}
-
-/* ==========================================================================
-   Preset 2: Signal Teal
-   ========================================================================== */
-
-[data-palette='fluent-teal'] {
-  --lab-accent: #0b7285;
-  --lab-accent-hover: #085c6b;
-  --lab-accent-pressed: #064550;
-  --lab-accent-soft: #ebf8fa;
-  --lab-accent-soft-hover: #d8f0f4;
-  --lab-accent-ink: #085766;
-  --lab-on-accent: #ffffff;
-  --lab-accent-border: #a6dbe3;
-}
-
-.dark[data-palette='fluent-teal'],
-.dark [data-palette='fluent-teal'] {
-  --lab-accent: #22b8cf;
-  --lab-accent-hover: #4ac8db;
-  --lab-accent-pressed: #169bb0;
-  --lab-accent-soft: #0c2329;
-  --lab-accent-soft-hover: #113139;
-  --lab-accent-ink: #72daea;
-  --lab-on-accent: #06161a;
-  --lab-accent-border: #195663;
-}
-
-/* ==========================================================================
-   Preset 3: Neural Indigo
-   ========================================================================== */
-
-[data-palette='fluent-lavender'] {
-  --lab-accent: #4f46e5;
-  --lab-accent-hover: #4138c9;
-  --lab-accent-pressed: #332ca3;
-  --lab-accent-soft: #f1f0ff;
-  --lab-accent-soft-hover: #e3e1ff;
-  --lab-accent-ink: #3c34b8;
-  --lab-on-accent: #ffffff;
-  --lab-accent-border: #c5c1fb;
-}
-
-.dark[data-palette='fluent-lavender'],
-.dark [data-palette='fluent-lavender'] {
-  --lab-accent: #818cf8;
-  --lab-accent-hover: #9ca5fa;
-  --lab-accent-pressed: #6673f5;
-  --lab-accent-soft: #171836;
-  --lab-accent-soft-hover: #20224a;
-  --lab-accent-ink: #aeb5fc;
-  --lab-on-accent: #0c0d24;
-  --lab-accent-border: #383b80;
-}
-
-/* ==========================================================================
-   Preset 4: Lab Viridian
-   ========================================================================== */
-
-[data-palette='fluent-forest'] {
-  --lab-accent: #157347;
-  --lab-accent-hover: #105b38;
-  --lab-accent-pressed: #0b4228;
-  --lab-accent-soft: #edf7f1;
-  --lab-accent-soft-hover: #dbf0e4;
-  --lab-accent-ink: #0f5635;
-  --lab-on-accent: #ffffff;
-  --lab-accent-border: #a7d9be;
-}
-
-.dark[data-palette='fluent-forest'],
-.dark [data-palette='fluent-forest'] {
-  --lab-accent: #34d399;
-  --lab-accent-hover: #58deb0;
-  --lab-accent-pressed: #1fba82;
-  --lab-accent-soft: #0c231a;
-  --lab-accent-soft-hover: #123326;
-  --lab-accent-ink: #79e5be;
-  --lab-on-accent: #061811;
-  --lab-accent-border: #1a573f;
-}
-
-/* ==========================================================================
-   Preset 5: Archival Vermilion
+   Earth-Tone Preset 1: Clay (Default)
    ========================================================================== */
 
 [data-palette='fluent-berry'] {
-  --lab-accent: #c83e2b;
-  --lab-accent-hover: #a63222;
-  --lab-accent-pressed: #822518;
-  --lab-accent-soft: #fdf1ee;
-  --lab-accent-soft-hover: #fae2dc;
-  --lab-accent-ink: #9c2b1c;
+  --lab-accent: #c6613f;
+  --lab-accent-fill: #d97757;
+  --lab-accent-hover: #ad5132;
+  --lab-accent-pressed: #8f4026;
+  --lab-accent-soft: #f3e5de;
+  --lab-accent-soft-hover: #ebd7cd;
+  --lab-accent-ink: #a34b2e;
   --lab-on-accent: #ffffff;
-  --lab-accent-border: #efc0b7;
+  --lab-accent-border: #dfc2b4;
 }
 
 .dark[data-palette='fluent-berry'],
 .dark [data-palette='fluent-berry'] {
-  --lab-accent: #f27059;
-  --lab-accent-hover: #f58d7a;
-  --lab-accent-pressed: #e6553c;
-  --lab-accent-soft: #2b1310;
-  --lab-accent-soft-hover: #3b1a16;
-  --lab-accent-ink: #f7a292;
-  --lab-on-accent: #1d0907;
-  --lab-accent-border: #6e2a20;
+  --lab-accent: #df8263;
+  --lab-accent-fill: #df8263;
+  --lab-accent-hover: #ea967a;
+  --lab-accent-pressed: #c96c4e;
+  --lab-accent-soft: #291d19;
+  --lab-accent-soft-hover: #352520;
+  --lab-accent-ink: #eeaa93;
+  --lab-on-accent: #141413;
+  --lab-accent-border: #55392f;
+}
+
+/* ==========================================================================
+   Earth-Tone Preset 2: Olive
+   ========================================================================== */
+
+[data-palette='fluent-forest'] {
+  --lab-accent: #5d7045;
+  --lab-accent-fill: #788c5d;
+  --lab-accent-hover: #4c5c38;
+  --lab-accent-pressed: #3b472b;
+  --lab-accent-soft: #e9efe2;
+  --lab-accent-soft-hover: #dce6d1;
+  --lab-accent-ink: #475734;
+  --lab-on-accent: #ffffff;
+  --lab-accent-border: #c9d6bb;
+}
+
+.dark[data-palette='fluent-forest'],
+.dark [data-palette='fluent-forest'] {
+  --lab-accent: #9ab07e;
+  --lab-accent-fill: #9ab07e;
+  --lab-accent-hover: #aec296;
+  --lab-accent-pressed: #839a67;
+  --lab-accent-soft: #1f251a;
+  --lab-accent-soft-hover: #283022;
+  --lab-accent-ink: #b7ca9e;
+  --lab-on-accent: #141413;
+  --lab-accent-border: #3c4731;
+}
+
+/* ==========================================================================
+   Earth-Tone Preset 3: Sky
+   ========================================================================== */
+
+[data-palette='fluent-blue'] {
+  --lab-accent: #4577a8;
+  --lab-accent-fill: #6a9bcc;
+  --lab-accent-hover: #37638f;
+  --lab-accent-pressed: #2b4f73;
+  --lab-accent-soft: #e6eff7;
+  --lab-accent-soft-hover: #d8e6f2;
+  --lab-accent-ink: #325c87;
+  --lab-on-accent: #ffffff;
+  --lab-accent-border: #bdd2e6;
+}
+
+.dark[data-palette='fluent-blue'],
+.dark [data-palette='fluent-blue'] {
+  --lab-accent: #7eb0df;
+  --lab-accent-fill: #7eb0df;
+  --lab-accent-hover: #96c0e8;
+  --lab-accent-pressed: #6399cc;
+  --lab-accent-soft: #18232e;
+  --lab-accent-soft-hover: #202e3d;
+  --lab-accent-ink: #a4c9eb;
+  --lab-on-accent: #141413;
+  --lab-accent-border: #30475e;
+}
+
+/* ==========================================================================
+   Earth-Tone Preset 4: Cactus
+   ========================================================================== */
+
+[data-palette='fluent-teal'] {
+  --lab-accent: #3f7668;
+  --lab-accent-fill: #6b9e90;
+  --lab-accent-hover: #326054;
+  --lab-accent-pressed: #264a41;
+  --lab-accent-soft: #e4efea;
+  --lab-accent-soft-hover: #d6e7e0;
+  --lab-accent-ink: #2e5b50;
+  --lab-on-accent: #ffffff;
+  --lab-accent-border: #bcd1ca;
+}
+
+.dark[data-palette='fluent-teal'],
+.dark [data-palette='fluent-teal'] {
+  --lab-accent: #82b8a8;
+  --lab-accent-fill: #82b8a8;
+  --lab-accent-hover: #98c7b9;
+  --lab-accent-pressed: #6ba392;
+  --lab-accent-soft: #172420;
+  --lab-accent-soft-hover: #1f302b;
+  --lab-accent-ink: #a7d1c5;
+  --lab-on-accent: #141413;
+  --lab-accent-border: #314e45;
+}
+
+/* ==========================================================================
+   Earth-Tone Preset 5: Fig
+   ========================================================================== */
+
+[data-palette='fluent-lavender'] {
+  --lab-accent: #a24a68;
+  --lab-accent-fill: #c46686;
+  --lab-accent-hover: #8a3d58;
+  --lab-accent-pressed: #703046;
+  --lab-accent-soft: #f4e6eb;
+  --lab-accent-soft-hover: #ecd8df;
+  --lab-accent-ink: #843752;
+  --lab-on-accent: #ffffff;
+  --lab-accent-border: #dec0cb;
+}
+
+.dark[data-palette='fluent-lavender'],
+.dark [data-palette='fluent-lavender'] {
+  --lab-accent: #d985a2;
+  --lab-accent-fill: #d985a2;
+  --lab-accent-hover: #e39bb4;
+  --lab-accent-pressed: #c46b8a;
+  --lab-accent-soft: #2a1b21;
+  --lab-accent-soft-hover: #36222a;
+  --lab-accent-ink: #e8aac0;
+  --lab-on-accent: #141413;
+  --lab-accent-border: #553542;
 }
 
 /* ==========================================================================

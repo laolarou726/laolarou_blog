@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 
 const inputVariants = cva(
   [
-    'relative flex w-full items-center rounded-[2px]',
+    'relative flex w-full items-center rounded-lg',
     'transition-[background-color,border-color] duration-150',
     'has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50',
   ].join(' '),

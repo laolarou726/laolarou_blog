@@ -45,7 +45,7 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(null);
   const [popoverPos, setPopoverPos] = useState<{ top: number; right: number }>({
-    top: 64,
+    top: 68,
     right: 16,
   });
   const containerRef = useRef<HTMLDivElement>(null);
@@ -140,7 +140,7 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
 
   return (
     <div ref={containerRef} className={cn('relative inline-flex items-center gap-0.5', className)}>
-      {/* Accent Color-Block Popover Trigger */}
+      {/* Earth-Tone Palette Popover Trigger */}
       <button
         ref={triggerButtonRef}
         type="button"
@@ -150,12 +150,15 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
         aria-label={`${t.controls.appearance}: ${activePaletteLabel}, ${modeStatusLabel}`}
         title={`${t.controls.accentPalette}: ${activePaletteLabel}`}
         className={cn(
-          'lab-focus-ring inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center rounded-[2px] px-2',
+          'lab-focus-ring inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center rounded-lg px-2',
           'transition-colors duration-150 hover:bg-lab-surface',
           menuOpen && 'bg-lab-surface',
         )}
       >
-        <span aria-hidden="true" className="size-3.5 border border-lab-ink/20 bg-lab-accent" />
+        <span
+          aria-hidden="true"
+          className="size-3.5 rounded-full border border-lab-ink/15 bg-lab-accent"
+        />
       </button>
 
       {/* Color Mode Cycle Button */}
@@ -164,7 +167,7 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
         onClick={cycleColorMode}
         aria-label={modeSummaryLabel}
         title={modeSummaryLabel}
-        className="lab-focus-ring inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center rounded-[2px] text-lab-ink-2 transition-colors duration-150 hover:bg-lab-surface hover:text-lab-ink"
+        className="lab-focus-ring inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center rounded-lg text-lab-ink-2 transition-colors duration-150 hover:bg-lab-surface hover:text-lab-ink"
       >
         {!mounted || mode === 'system' ? (
           <Monitor className="size-4" aria-hidden="true" />
@@ -175,7 +178,7 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
         )}
       </button>
 
-      {/* Architectural Appearance & Color-Block Popover */}
+      {/* Editorial Appearance & Earth-Tone Popover */}
       {portalTarget
         ? createPortal(
             menuOpen ? (
@@ -185,24 +188,24 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
                 aria-label={`${t.controls.appearance} · ${t.controls.accentPalette}`}
                 style={{ top: popoverPos.top, right: popoverPos.right }}
                 className={cn(
-                  'fixed z-50 w-76 max-w-[calc(100vw-1.5rem)] origin-top-right rounded-[4px] border border-lab-rule bg-lab-canvas p-3 text-lab-ink shadow-fluent-16',
+                  'fixed z-50 w-76 max-w-[calc(100vw-1.5rem)] origin-top-right rounded-2xl border border-lab-rule bg-lab-canvas p-3.5 text-lab-ink shadow-fluent-16',
                   !prefersReducedMotion &&
                     'fluent-animate-popover animate-[fluent-popover-in_150ms_var(--fluent-curve-decelerate-max)_both]',
                 )}
               >
                 <div className="mb-3 space-y-2 border-b border-lab-rule pb-3">
                   <div className="flex items-center justify-between px-1">
-                    <span className="font-mono text-[11px] font-semibold tracking-wider text-lab-ink-3 uppercase">
+                    <span className="font-mono text-[11px] font-medium tracking-wider text-lab-ink-3 uppercase">
                       {t.controls.appearance}
                     </span>
-                    <span className="font-mono text-[11px] font-medium text-lab-accent">
+                    <span className="font-mono text-[11px] font-medium text-lab-accent-ink">
                       {modeStatusLabel}
                     </span>
                   </div>
 
                   <fieldset className="m-0 border-0 p-0">
                     <legend className="sr-only">{t.controls.colorMode}</legend>
-                    <div className="grid grid-cols-3 border border-lab-rule bg-lab-surface p-0.5">
+                    <div className="grid grid-cols-3 rounded-lg bg-lab-surface p-1">
                       {COLOR_MODE_ICONS.map(({ value, Icon }) => {
                         const selected = mounted ? mode === value : value === 'system';
                         const label = getModeOptionLabel(value);
@@ -213,9 +216,9 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
                             onClick={() => setColorMode(value)}
                             aria-pressed={selected}
                             className={cn(
-                              'lab-focus-ring inline-flex min-h-8 cursor-pointer items-center justify-center gap-1.5 rounded-[2px] px-2 py-1 text-xs font-medium transition-colors duration-150',
+                              'lab-focus-ring inline-flex min-h-8 cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium transition-colors duration-150',
                               selected
-                                ? 'bg-lab-ink font-semibold text-lab-canvas'
+                                ? 'bg-lab-ink text-lab-canvas'
                                 : 'text-lab-ink-3 hover:text-lab-ink',
                             )}
                           >
@@ -229,7 +232,7 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
                 </div>
 
                 <div className="px-1 py-1">
-                  <span className="font-mono text-[11px] font-semibold tracking-wider text-lab-ink-3 uppercase">
+                  <span className="font-mono text-[11px] font-medium tracking-wider text-lab-ink-3 uppercase">
                     {t.controls.accentPalette}
                   </span>
                 </div>
@@ -249,7 +252,7 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
                         aria-checked={isActive}
                         onClick={() => handleSelectPalette(item.id)}
                         className={cn(
-                          'lab-focus-ring flex w-full cursor-pointer items-center justify-between gap-3 rounded-[2px] px-2.5 py-2 text-left transition-colors duration-150',
+                          'lab-focus-ring flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left transition-colors duration-150',
                           isActive
                             ? 'bg-lab-surface text-lab-ink'
                             : 'text-lab-ink-2 hover:bg-lab-surface hover:text-lab-ink',
@@ -258,11 +261,11 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
                         <div className="flex min-w-0 items-center gap-2.5">
                           <span
                             aria-hidden="true"
-                            className="size-4 shrink-0 border border-lab-ink/15"
+                            className="size-4 shrink-0 rounded-full border border-lab-ink/15"
                             style={{ backgroundColor: activeHex }}
                           />
                           <div className="min-w-0">
-                            <div className="truncate font-display text-sm font-semibold leading-tight text-lab-ink">
+                            <div className="truncate font-sans text-sm font-medium leading-tight text-lab-ink">
                               {primaryName}
                             </div>
                             <div className="mt-0.5 truncate font-mono text-[11px] text-lab-ink-3">

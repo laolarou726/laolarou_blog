@@ -15,124 +15,122 @@ const posts = await getPublishedPosts();
 ---
 
 <BaseLayout title={t.about.title} description={t.about.metaDescription} locale={locale}>
-  <!-- 12-Column Architectural Split Header -->
-  <header class="border-b border-lab-rule">
-    <div class="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12">
-        <div class="py-12 sm:py-16 lg:col-span-8 lg:pr-12">
-          <p class="font-mono text-xs font-medium tracking-wider text-lab-ink-3 uppercase">
-            {siteConfig.author.handle}
-          </p>
+  <!-- 12-Column Editorial Split Header -->
+  <header class="mx-auto max-w-[1160px] border-b border-lab-rule px-5 pt-14 pb-12 sm:px-8 lg:px-10">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+      <div class="lg:col-span-8 lg:pr-6">
+        <p class="font-mono text-xs font-medium tracking-wider text-lab-ink-3 uppercase">
+          {siteConfig.author.handle}
+        </p>
 
-          <h1
-            class="mt-3 font-display text-[clamp(2rem,1.4rem+2.2vw,3.25rem)] leading-[1.08] font-bold tracking-[-0.03em] text-lab-ink"
+        <h1
+          class="mt-3 font-serif text-[clamp(2.15rem,1.45rem+2.2vw,3.35rem)] leading-[1.08] font-medium tracking-[-0.025em] text-lab-ink"
+        >
+          {t.about.heading}
+        </h1>
+
+        <p class="mt-4 max-w-[54ch] text-lg leading-snug font-medium text-lab-ink sm:text-xl">
+          {t.about.subtitle}
+        </p>
+
+        <p class="mt-3 max-w-[58ch] text-sm leading-relaxed text-lab-ink-2 sm:text-base">
+          {t.about.bio}
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+          {
+            siteConfig.author.github && (
+              <a
+                href={siteConfig.author.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="lab-focus-ring inline-flex min-h-10 items-center gap-2 rounded-lg bg-lab-ink px-5 py-2.5 text-sm font-medium text-lab-canvas transition-opacity duration-150 hover:opacity-90"
+              >
+                <span>{t.about.github}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            )
+          }
+
+          <a
+            href={localizePath('/posts', locale)}
+            class="lab-focus-ring inline-flex min-h-10 items-center text-sm font-medium text-lab-ink-2 transition-colors duration-150 hover:text-lab-ink"
           >
-            {t.about.heading}
-          </h1>
+            {t.about.browsePosts} ({posts.length})
+          </a>
 
-          <p class="mt-4 max-w-[54ch] font-display text-lg leading-snug font-medium text-lab-ink sm:text-xl">
-            {t.about.subtitle}
-          </p>
-
-          <p class="mt-3 max-w-[58ch] text-sm leading-relaxed text-lab-ink-2 sm:text-base">
-            {t.about.bio}
-          </p>
-
-          <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            {
-              siteConfig.author.github && (
-                <a
-                  href={siteConfig.author.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="lab-focus-ring inline-flex min-h-10 items-center gap-2 rounded-[2px] bg-lab-ink px-5 py-2.5 text-sm font-semibold text-lab-canvas transition-colors duration-150 hover:bg-lab-accent hover:text-lab-on-accent"
-                >
-                  <span>{t.about.github}</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              )
-            }
-
-            <a
-              href={localizePath('/posts', locale)}
-              class="lab-focus-ring inline-flex min-h-10 items-center text-sm font-medium text-lab-ink-2 transition-colors duration-150 hover:text-lab-ink"
-            >
-              {t.about.browsePosts} ({posts.length})
-            </a>
-
-            <a
-              href="/rss.xml"
-              class="lab-focus-ring inline-flex min-h-10 items-center text-sm font-medium text-lab-ink-2 transition-colors duration-150 hover:text-lab-ink"
-            >
-              {t.about.rssFeed} →
-            </a>
-          </div>
+          <a
+            href="/rss.xml"
+            class="lab-focus-ring inline-flex min-h-10 items-center text-sm font-medium text-lab-ink-2 transition-colors duration-150 hover:text-lab-ink"
+          >
+            {t.about.rssFeed} →
+          </a>
         </div>
+      </div>
 
-        {/* Right: Structured Spec Table Block */}
-        <div class="border-t border-lab-rule lg:col-span-4 lg:border-t-0 lg:border-l">
-          <div class="h-full border-t-4 border-t-lab-accent bg-lab-surface p-7 sm:p-8">
-            <p class="font-mono text-xs font-semibold tracking-wider text-lab-ink-3 uppercase">
-              {locale === 'zh' ? '站点索引' : 'SPECIFICATION'}
-            </p>
-            <dl class="mt-4 divide-y divide-lab-rule text-xs">
-              <div class="flex items-baseline justify-between gap-4 py-3">
-                <dt class="font-mono text-lab-ink-3 uppercase">
-                  {locale === 'zh' ? '作者' : 'Author'}
-                </dt>
-                <dd class="font-mono font-medium text-lab-ink">{siteConfig.author.handle}</dd>
-              </div>
-              <div class="flex items-baseline justify-between gap-4 py-3">
-                <dt class="font-mono text-lab-ink-3 uppercase">
-                  {locale === 'zh' ? '文章' : 'Articles'}
-                </dt>
-                <dd class="font-mono font-medium text-lab-ink tabular-nums">{posts.length}</dd>
-              </div>
-              <div class="flex items-baseline justify-between gap-4 py-3">
-                <dt class="font-mono text-lab-ink-3 uppercase">
-                  {locale === 'zh' ? '语言' : 'Languages'}
-                </dt>
-                <dd class="font-mono font-medium text-lab-ink">EN / 中文</dd>
-              </div>
-              <div class="flex items-baseline justify-between gap-4 py-3">
-                <dt class="font-mono text-lab-ink-3 uppercase">RSS</dt>
-                <dd class="font-mono font-medium text-lab-accent">
-                  <a href="/rss.xml" class="lab-focus-ring hover:underline">
-                    /rss.xml
-                  </a>
-                </dd>
-              </div>
-            </dl>
-          </div>
+      {/* Right: Warm Oat Specification Block */}
+      <div class="lg:col-span-4">
+        <div class="rounded-2xl bg-lab-surface p-7 sm:p-8">
+          <p class="font-mono text-xs font-medium tracking-wider text-lab-ink-3 uppercase">
+            {locale === 'zh' ? '站点信息' : 'COLOPHON INDEX'}
+          </p>
+          <dl class="mt-4 divide-y divide-lab-rule text-xs">
+            <div class="flex items-baseline justify-between gap-4 py-3">
+              <dt class="font-mono text-lab-ink-3 uppercase">
+                {locale === 'zh' ? '作者' : 'Author'}
+              </dt>
+              <dd class="font-mono font-medium text-lab-ink">{siteConfig.author.handle}</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-3">
+              <dt class="font-mono text-lab-ink-3 uppercase">
+                {locale === 'zh' ? '文章' : 'Articles'}
+              </dt>
+              <dd class="font-mono font-medium text-lab-ink tabular-nums">{posts.length}</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-3">
+              <dt class="font-mono text-lab-ink-3 uppercase">
+                {locale === 'zh' ? '语言' : 'Languages'}
+              </dt>
+              <dd class="font-mono font-medium text-lab-ink">EN / 中文</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-3">
+              <dt class="font-mono text-lab-ink-3 uppercase">RSS</dt>
+              <dd class="font-mono font-medium text-lab-accent-ink">
+                <a href="/rss.xml" class="lab-focus-ring hover:underline">
+                  /rss.xml
+                </a>
+              </dd>
+            </div>
+          </dl>
         </div>
       </div>
     </div>
   </header>
 
   <!-- Two-Column Hairline-Divided Editorial Notes -->
-  <div class="mx-auto max-w-[1200px] px-5 pb-16 sm:px-8 lg:px-10">
-    <div class="grid grid-cols-1 divide-y divide-lab-rule py-10 md:grid-cols-2 md:divide-x md:divide-y-0">
+  <div class="mx-auto max-w-[1160px] px-5 pb-16 sm:px-8 lg:px-10">
+    <div class="grid grid-cols-1 divide-y divide-lab-rule py-12 md:grid-cols-2 md:divide-x md:divide-y-0">
       <section aria-labelledby="writing-heading" class="pb-8 md:pr-10 md:pb-0">
         <p class="font-mono text-xs text-lab-ink-4">01</p>
         <h2
           id="writing-heading"
-          class="mt-2 font-display text-xl font-bold tracking-tight text-lab-ink"
+          class="mt-2 font-serif text-2xl font-medium tracking-tight text-lab-ink"
         >
           {t.about.writingHeading}
         </h2>
         <p class="mt-3 max-w-[56ch] text-sm leading-relaxed text-lab-ink-2 sm:text-base">
           {t.about.writingBody}
         </p>
-        <div class="mt-5 flex flex-wrap items-center gap-5 font-mono text-xs font-medium text-lab-ink-2">
+        <div class="mt-5 flex flex-wrap items-center gap-5 text-sm font-medium text-lab-ink-2">
           <a
             href={localizePath('/archive', locale)}
-            class="lab-focus-ring transition-colors duration-150 hover:text-lab-accent"
+            class="lab-focus-ring transition-colors duration-150 hover:text-lab-accent-ink"
           >
             {t.nav.archive} →
           </a>
           <a
             href={localizePath('/tags', locale)}
-            class="lab-focus-ring transition-colors duration-150 hover:text-lab-accent"
+            class="lab-focus-ring transition-colors duration-150 hover:text-lab-accent-ink"
           >
             {t.nav.tags} →
           </a>
@@ -143,7 +141,7 @@ const posts = await getPublishedPosts();
         <p class="font-mono text-xs text-lab-ink-4">02</p>
         <h2
           id="colophon-heading"
-          class="mt-2 font-display text-xl font-bold tracking-tight text-lab-ink"
+          class="mt-2 font-serif text-2xl font-medium tracking-tight text-lab-ink"
         >
           {t.about.colophonHeading}
         </h2>

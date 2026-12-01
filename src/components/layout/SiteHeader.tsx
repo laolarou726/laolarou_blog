@@ -59,7 +59,7 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
   const [activePath, setActivePath] = useState(() => normalizePath(stripLocalePrefix(currentPath)));
   const [mobileOpen, setMobileOpen] = useState(false);
   const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(null);
-  const [mobileDrawerTop, setMobileDrawerTop] = useState(57);
+  const [mobileDrawerTop, setMobileDrawerTop] = useState(65);
 
   const headerRef = useRef<HTMLElement>(null);
   const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
@@ -179,21 +179,20 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
       <header
         ref={headerRef}
         style={{ viewTransitionName: 'lab-header' }}
-        className="sticky top-0 z-40 w-full border-b border-lab-rule bg-lab-canvas/95"
+        className="sticky top-0 z-40 w-full border-b border-lab-rule/80 bg-lab-canvas/95"
       >
-        <div className="mx-auto flex min-h-14 max-w-[1200px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
-          {/* Left: Architectural Wordmark + Primary Text Nav */}
+        <div className="mx-auto flex min-h-16 max-w-[1160px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
+          {/* Left: Clean Editorial Wordmark + Nav */}
           <div className="flex min-w-0 items-center gap-8 lg:gap-10">
             <a
               href={homeHref}
               onClick={() => setActivePath('/')}
-              className="lab-focus-ring group inline-flex shrink-0 items-center gap-2.5 py-1"
+              className="lab-focus-ring inline-flex shrink-0 items-center gap-2.5 py-1"
             >
-              <span aria-hidden="true" className="size-3 shrink-0 bg-lab-accent" />
-              <span className="font-display text-sm font-bold tracking-tight text-lab-ink">
+              <span aria-hidden="true" className="size-2.5 shrink-0 rounded-full bg-lab-accent" />
+              <span className="font-sans text-[0.9375rem] font-semibold tracking-tight text-lab-ink">
                 {activeLocale === 'zh' ? t.site.title : 'LAOLAROU'}
               </span>
-              <span className="hidden font-mono text-xs text-lab-ink-3 sm:inline">/ NOTES</span>
             </a>
 
             <nav aria-label={t.nav.mainNavigation} className="hidden items-center gap-7 md:flex">
@@ -209,10 +208,10 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
                     onClick={() => setActivePath(normalizePath(item.href))}
                     aria-current={active ? 'page' : undefined}
                     className={cn(
-                      'lab-focus-ring relative inline-flex min-h-14 items-center text-[0.8125rem] transition-colors duration-150',
+                      'lab-focus-ring relative inline-flex min-h-16 items-center text-sm transition-colors duration-150',
                       active
-                        ? 'font-semibold text-lab-ink after:absolute after:inset-x-0 after:-bottom-px after:h-[2px] after:bg-lab-accent'
-                        : 'font-medium text-lab-ink-3 hover:text-lab-ink',
+                        ? 'font-medium text-lab-ink after:absolute after:inset-x-0 after:-bottom-px after:h-[1.5px] after:bg-lab-accent'
+                        : 'font-normal text-lab-ink-3 hover:text-lab-ink',
                     )}
                   >
                     {label}
@@ -229,9 +228,9 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
               onClick={handleOpenSearch}
               title={t.nav.searchShortcut}
               aria-label={t.nav.searchShortcut}
-              className="lab-focus-ring inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-[2px] px-2.5 text-xs font-medium text-lab-ink-2 transition-colors duration-150 hover:bg-lab-surface hover:text-lab-ink"
+              className="lab-focus-ring inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-lab-ink-2 transition-colors duration-150 hover:bg-lab-surface hover:text-lab-ink"
             >
-              <Search className="size-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+              <Search className="size-3.5 shrink-0" strokeWidth={1.85} aria-hidden="true" />
               <span className="hidden sm:inline">{t.nav.search}</span>
               <kbd className="hidden font-mono text-[11px] text-lab-ink-3 sm:inline">⌘K</kbd>
             </button>
@@ -244,7 +243,7 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
               data-locale-switcher="desktop"
               aria-label={t.controls.languageSwitchAria}
               title={t.controls.languageSwitchTitle}
-              className="lab-focus-ring inline-flex min-h-9 cursor-pointer items-center justify-center rounded-[2px] px-2.5 font-mono text-xs font-medium text-lab-ink-2 transition-colors duration-150 hover:bg-lab-surface hover:text-lab-ink"
+              className="lab-focus-ring inline-flex min-h-9 cursor-pointer items-center justify-center rounded-lg px-2.5 font-mono text-xs font-medium text-lab-ink-2 transition-colors duration-150 hover:bg-lab-surface hover:text-lab-ink"
             >
               {t.controls.languageSwitchBadge}
             </button>
@@ -258,7 +257,7 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-drawer"
               aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
-              className="lab-focus-ring inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center rounded-[2px] text-lab-ink transition-colors duration-150 hover:bg-lab-surface md:hidden"
+              className="lab-focus-ring inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center rounded-lg text-lab-ink transition-colors duration-150 hover:bg-lab-surface md:hidden"
             >
               {mobileOpen ? (
                 <X className="size-4" aria-hidden="true" />
@@ -270,7 +269,7 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
         </div>
       </header>
 
-      {/* Mobile Flat Architectural Slide-Down Drawer */}
+      {/* Mobile Warm Ivory Slide-Down Drawer */}
       {portalTarget
         ? createPortal(
             mobileOpen ? (
@@ -299,13 +298,16 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
                         className={cn(
                           'lab-focus-ring flex min-h-11 items-center justify-between py-3 text-sm transition-colors duration-150',
                           active
-                            ? 'font-semibold text-lab-accent'
-                            : 'font-medium text-lab-ink-2 hover:text-lab-ink',
+                            ? 'font-medium text-lab-accent-ink'
+                            : 'font-normal text-lab-ink-2 hover:text-lab-ink',
                         )}
                       >
                         <span>{label}</span>
                         {active ? (
-                          <span aria-hidden="true" className="size-1.5 bg-lab-accent" />
+                          <span
+                            aria-hidden="true"
+                            className="size-1.5 rounded-full bg-lab-accent"
+                          />
                         ) : null}
                       </a>
                     );
