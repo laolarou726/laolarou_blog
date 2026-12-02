@@ -3,39 +3,71 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const cardVariants = cva(
-  'rounded-xl text-lab-ink transition-[background-color,border-color] duration-150',
+  'editorial-card rounded-2xl text-lab-ink transition-[background-color,border-color] duration-150',
   {
     variants: {
       variant: {
+        default: 'border border-lab-rule bg-lab-canvas',
+        surface: 'border border-lab-rule bg-lab-surface',
+        accent:
+          'border border-lab-accent-border/80 bg-lab-accent-soft [--card-hover-bg:var(--lab-accent-soft-hover)]',
+        carbon:
+          'border border-transparent bg-lab-band-dark text-lab-band-dark-ink dark:border-lab-rule',
+        ghost: 'border border-transparent bg-transparent rounded-xl',
         filled: 'border border-lab-rule bg-lab-canvas',
         elevated: 'border border-lab-rule bg-lab-surface',
         outlined: 'border border-lab-rule bg-lab-canvas',
-        tonal: 'border border-lab-accent-border bg-lab-accent-soft',
+        tonal:
+          'border border-lab-accent-border bg-lab-accent-soft [--card-hover-bg:var(--lab-accent-soft-hover)]',
         acrylic: 'border border-lab-rule bg-lab-canvas',
         glass: 'border border-lab-rule bg-lab-canvas',
         mica: 'border border-lab-rule bg-lab-surface',
-        accent: 'border border-lab-accent-border bg-lab-accent-soft',
       },
     },
     defaultVariants: {
-      variant: 'filled',
+      variant: 'default',
     },
   },
 );
 
-export interface CardProps extends React.ComponentProps<'div'>, VariantProps<typeof cardVariants> {
+type CardElement = 'div' | 'article' | 'section' | 'aside';
+
+export interface CardProps
+  extends React.HTMLAttributes<HTMLElement>, VariantProps<typeof cardVariants> {
+  as?: CardElement;
+  interactive?: boolean;
+  container?: boolean;
   reveal?: boolean;
+  ref?: React.Ref<HTMLElement>;
 }
 
-function Card({ className, variant, reveal = false, ref, ...props }: CardProps) {
-  return (
-    <div
-      ref={ref}
-      data-slot="card"
-      data-fluent-reveal={reveal ? '' : undefined}
-      className={cn(cardVariants({ variant }), reveal && 'fluent-reveal', className)}
-      {...props}
-    />
+function Card({
+  as = 'div',
+  className,
+  variant,
+  interactive = false,
+  container = false,
+  reveal = false,
+  ref,
+  children,
+  ...props
+}: CardProps) {
+  return React.createElement(
+    as,
+    {
+      ref,
+      'data-slot': 'card',
+      'data-fluent-reveal': reveal ? '' : undefined,
+      className: cn(
+        cardVariants({ variant }),
+        interactive && 'editorial-card-interactive',
+        container && '@container',
+        reveal && 'fluent-reveal',
+        className,
+      ),
+      ...props,
+    },
+    children,
   );
 }
 
@@ -56,7 +88,7 @@ function CardTitle({ className, children, ref, ...props }: React.ComponentProps<
       ref={ref}
       data-slot="card-title"
       className={cn(
-        'font-display text-lg font-semibold leading-snug tracking-tight text-fluent-fg-1',
+        'font-serif text-lg leading-snug font-normal tracking-tight text-lab-ink',
         className,
       )}
       {...props}
@@ -71,7 +103,18 @@ function CardDescription({ className, ref, ...props }: React.ComponentProps<'p'>
     <p
       ref={ref}
       data-slot="card-description"
-      className={cn('text-sm leading-relaxed text-fluent-fg-3', className)}
+      className={cn('text-sm leading-relaxed text-lab-ink-2', className)}
+      {...props}
+    />
+  );
+}
+
+function CardAction({ className, ref, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      ref={ref}
+      data-slot="card-action"
+      className={cn('self-start justify-self-end', className)}
       {...props}
     />
   );
@@ -99,4 +142,13 @@ function CardFooter({ className, ref, ...props }: React.ComponentProps<'div'>) {
   );
 }
 
-export { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, cardVariants };
+export {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardAction,
+  CardContent,
+  CardFooter,
+  cardVariants,
+};

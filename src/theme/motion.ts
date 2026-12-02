@@ -23,6 +23,8 @@ export type FluentDurationToken =
   | 'slower'
   | 'ultraSlow';
 
+export type MaiCurveToken = 'easeOut' | 'easeOutQuint' | 'easeOutCubic';
+
 export interface FluentCurveSpec {
   id: FluentCurveToken;
   label: string;
@@ -38,6 +40,29 @@ export interface FluentDurationSpec {
   seconds: number;
   usage: string;
 }
+
+/**
+ * MAI Humanist Editorial signature cubic-bezier curves.
+ */
+export const MAI_CURVES: Record<MaiCurveToken, FluentBezierTuple> = {
+  easeOut: [0.43, 0.195, 0.02, 1],
+  easeOutQuint: [0.23, 1, 0.32, 1],
+  easeOutCubic: [0.215, 0.61, 0.355, 1],
+};
+
+export const MAI_CURVE_CSS: Record<MaiCurveToken, string> = {
+  easeOut: 'cubic-bezier(0.43, 0.195, 0.02, 1)',
+  easeOutQuint: 'cubic-bezier(0.23, 1, 0.32, 1)',
+  easeOutCubic: 'cubic-bezier(0.215, 0.61, 0.355, 1)',
+};
+
+export const MAI_TRANSITIONS = {
+  pill: { duration: 0.2, ease: MAI_CURVES.easeOutCubic } satisfies Transition,
+  pillArrow: { duration: 0.28, ease: MAI_CURVES.easeOutCubic } satisfies Transition,
+  coverZoom: { duration: 0.4, ease: MAI_CURVES.easeOutCubic } satisfies Transition,
+  reveal: { duration: 0.35, ease: MAI_CURVES.easeOutQuint } satisfies Transition,
+  surface: { duration: 0.22, ease: MAI_CURVES.easeOut } satisfies Transition,
+} as const satisfies Record<string, Transition>;
 
 /**
  * Official Microsoft Fluent Design 2 (`@fluentui/tokens`) easing curves
@@ -225,7 +250,7 @@ export function getFluentTransition(
 }
 
 /**
- * Curated semantic Fluent Design 2 transitions for common component interactions.
+ * Curated semantic transitions for common component interactions.
  */
 export const FLUENT_TRANSITIONS = {
   enter: getFluentTransition('normal', 'decelerateMax'),
@@ -241,7 +266,7 @@ export const FLUENT_TRANSITIONS = {
 } as const satisfies Record<string, Transition>;
 
 /**
- * Reusable calm, crisp Fluent Design 2 motion variants for React islands.
+ * Reusable calm motion variants for React islands.
  */
 export const FLUENT_VARIANTS = {
   fadeIn: {

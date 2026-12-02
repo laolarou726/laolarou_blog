@@ -9,11 +9,11 @@ const { class: className = '' } = Astro.props;
 <div
   aria-hidden="true"
   style="contain: strict;"
-  class:list={['pointer-events-none fixed top-0 right-0 left-0 z-50 h-[2px]', className]}
+  class:list={['pointer-events-none fixed top-0 right-0 left-0 z-50 h-[2px] bg-transparent', className]}
 >
   <div
     data-fluent-reading-progress
-    class="fluent-reading-progress-bar h-full w-full origin-left bg-lab-accent"
+    class="fluent-reading-progress-bar h-full w-full origin-left bg-gradient-to-r from-[var(--lab-taupe)] via-[var(--lab-accent)] to-[var(--lab-accent)]"
   >
   </div>
 </div>

@@ -1,5 +1,5 @@
 import { FolderOpen, RotateCcw, Search, X } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 
 import { DEFAULT_LOCALE, getMessages, type Locale } from '@/i18n';
 import { cn } from '@/lib/utils';
@@ -30,6 +30,7 @@ export function PostFilterGrid({
   locale = DEFAULT_LOCALE,
   className,
 }: PostFilterGridProps) {
+  const filterInputId = useId();
   const messages = getMessages(locale);
   const [selectedTagSlug, setSelectedTagSlug] = useState<string | null>(() =>
     normalizeInitialTag(initialTag),
@@ -65,44 +66,49 @@ export function PostFilterGrid({
   };
 
   return (
-    <div className={cn('space-y-6', className)}>
-      {/* Warm Oat Matte Filter Toolbar */}
-      <div className="space-y-3.5 rounded-xl border border-lab-rule bg-lab-surface/85 px-4 py-4 sm:px-6">
+    <div className={cn('space-y-10', className)}>
+      {/* Crisp White-on-Ivory Filter Panel */}
+      <div className="mai-card space-y-5 p-5 sm:p-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="relative flex w-full items-center rounded-lg border border-lab-rule-control bg-lab-canvas px-3 transition-colors focus-within:border-lab-ink sm:max-w-sm">
-            <Search
-              className="pointer-events-none size-4 shrink-0 text-lab-ink-3"
-              aria-hidden="true"
-            />
-            <input
-              type="text"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder={messages.posts.filterPlaceholder}
-              aria-label={messages.posts.filterLabel}
-              className="min-h-10 w-full bg-transparent px-2.5 py-1.5 text-sm text-lab-ink placeholder:text-lab-ink-4 focus:outline-none focus-visible:outline-none"
-            />
-            {query ? (
-              <button
-                type="button"
-                onClick={() => setQuery('')}
-                aria-label={messages.search.clear}
-                className="lab-focus-ring flex min-h-7 min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-lab-ink-3 transition-colors duration-150 hover:text-lab-ink"
-              >
-                <X className="size-3.5" aria-hidden="true" />
-              </button>
-            ) : null}
+          <div className="w-full sm:max-w-md">
+            <label htmlFor={filterInputId} className="sr-only">
+              {messages.posts.filterLabel}
+            </label>
+            <div className="relative flex items-center rounded-full border border-[var(--lab-rule)] bg-[var(--lab-surface-alt)] px-4 transition-colors duration-200 focus-within:border-[var(--lab-pill-border)] focus-within:bg-[var(--lab-surface)]">
+              <Search className="size-4 shrink-0 text-[var(--lab-ink-muted)]" aria-hidden="true" />
+              <input
+                id={filterInputId}
+                type="text"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder={messages.posts.filterPlaceholder}
+                className="h-10 w-full bg-transparent px-3 font-sans text-[14px] text-[var(--lab-ink)] placeholder:text-[var(--lab-ink-muted)] focus:outline-none"
+              />
+              {query ? (
+                <button
+                  type="button"
+                  onClick={() => setQuery('')}
+                  aria-label={messages.search.clear}
+                  className="lab-focus-ring inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-[var(--lab-ink-muted)] transition-colors duration-150 hover:bg-[var(--lab-sand)] hover:text-[var(--lab-ink)]"
+                >
+                  <X className="size-3.5" aria-hidden="true" />
+                </button>
+              ) : null}
+            </div>
           </div>
 
-          <div className="flex items-center gap-4 text-xs text-lab-ink-3">
-            <output aria-live="polite" className="font-mono tabular-nums">
+          <div className="flex items-center gap-3">
+            <output
+              aria-live="polite"
+              className="rounded-full border border-[var(--lab-rule)] bg-[var(--lab-surface-alt)] px-3 py-1 font-sans text-[13px] text-[var(--lab-ink-muted)] tabular-nums"
+            >
               {filteredPosts.length} / {posts.length}
             </output>
             {hasActiveFilters ? (
               <button
                 type="button"
                 onClick={handleReset}
-                className="lab-focus-ring inline-flex min-h-7 cursor-pointer items-center gap-1.5 font-medium text-lab-accent-ink hover:underline"
+                className="mai-pill-outline lab-focus-ring h-8 cursor-pointer gap-1.5 px-3.5 font-sans text-[13px] font-normal"
               >
                 <RotateCcw className="size-3" aria-hidden="true" />
                 <span>{messages.posts.reset}</span>
@@ -111,24 +117,22 @@ export function PostFilterGrid({
           </div>
         </div>
 
-        <fieldset className="m-0 flex flex-wrap-balanced items-center gap-x-5 gap-y-1.5 border-0 border-t border-lab-rule pt-2.5 p-0">
-          <legend className="sr-only">{messages.posts.filterRegionLabel}</legend>
-
+        {/* Rounded-full Pill Tag Filters */}
+        <fieldset
+          aria-label={messages.posts.filterRegionLabel}
+          className="m-0 flex flex-wrap items-center gap-2 border-0 border-t border-[var(--lab-rule)] p-0 pt-4"
+        >
           <button
             type="button"
             aria-pressed={selectedTagSlug === null}
             onClick={() => setSelectedTagSlug(null)}
             className={cn(
-              'lab-focus-ring inline-flex min-h-8 cursor-pointer items-center gap-1.5 border-b-2 py-1 text-[0.8125rem] transition-colors duration-150',
-              selectedTagSlug === null
-                ? 'border-lab-accent font-medium text-lab-ink'
-                : 'border-transparent text-lab-ink-3 hover:text-lab-ink',
+              'lab-focus-ring h-8 cursor-pointer gap-1.5 px-3.5 font-sans text-[13px] font-normal',
+              selectedTagSlug === null ? 'mai-pill-primary' : 'mai-pill-outline',
             )}
           >
             <span>{messages.posts.allTags}</span>
-            <span className="font-mono text-[11px] text-lab-ink-4 tabular-nums">
-              {posts.length}
-            </span>
+            <span className="text-[12px] opacity-65 tabular-nums">{posts.length}</span>
           </button>
 
           {allTags.map((tag) => {
@@ -140,45 +144,43 @@ export function PostFilterGrid({
                 aria-pressed={isSelected}
                 onClick={() => setSelectedTagSlug(isSelected ? null : tag.slug)}
                 className={cn(
-                  'lab-focus-ring inline-flex min-h-8 cursor-pointer items-center gap-1.5 border-b-2 py-1 text-[0.8125rem] transition-colors duration-150',
-                  isSelected
-                    ? 'border-lab-accent font-medium text-lab-ink'
-                    : 'border-transparent text-lab-ink-3 hover:text-lab-ink',
+                  'lab-focus-ring h-8 cursor-pointer gap-1.5 px-3.5 font-sans text-[13px] font-normal',
+                  isSelected ? 'mai-pill-primary' : 'mai-pill-outline',
                 )}
               >
                 <span>{tag.name}</span>
-                <span className="font-mono text-[11px] text-lab-ink-4 tabular-nums">
-                  {tag.count}
-                </span>
+                <span className="text-[12px] opacity-65 tabular-nums">{tag.count}</span>
               </button>
             );
           })}
         </fieldset>
       </div>
 
-      {/* Editorial Publication List or Clean Empty State */}
+      {/* Frameless Editorial Article Grid or Calm Empty State */}
       {filteredPosts.length > 0 ? (
         // oxlint-disable-next-line jsx-a11y/no-redundant-roles -- Restore Safari list semantics with list-style: none
-        <ul role="list" className="divide-y divide-lab-rule border-t border-lab-rule">
-          {filteredPosts.map((post) => (
-            <li key={post.id}>
+        <ul role="list" className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+          {filteredPosts.map((post, index) => (
+            <li key={post.id} className={index >= 6 ? 'defer-offscreen' : undefined}>
               <PostCard post={post} variant="default" locale={locale} />
             </li>
           ))}
         </ul>
       ) : (
-        <div className="flex flex-col items-center gap-4 border-t border-b border-lab-rule py-16 text-center">
-          <FolderOpen className="size-6 text-lab-ink-3" aria-hidden="true" />
-          <div className="space-y-1">
-            <h3 className="font-serif text-lg font-medium text-lab-ink">
-              {messages.posts.noResults}
-            </h3>
-            <p className="max-w-md text-sm text-lab-ink-3">{messages.posts.noResultsHint}</p>
-          </div>
+        <div className="mai-card flex flex-col items-center justify-center px-6 py-16 text-center">
+          <span className="inline-flex size-12 items-center justify-center rounded-full bg-[var(--lab-surface-alt)] text-[var(--lab-ink-muted)]">
+            <FolderOpen className="size-5" aria-hidden="true" />
+          </span>
+          <h2 className="mt-4 font-serif text-[1.5rem] font-normal tracking-[-0.03em] text-[var(--lab-ink)]">
+            {messages.posts.noResults}
+          </h2>
+          <p className="mt-2 max-w-md font-sans text-[14.5px] leading-relaxed text-[var(--lab-ink-muted)]">
+            {messages.posts.noResultsHint}
+          </p>
           <button
             type="button"
             onClick={handleReset}
-            className="lab-focus-ring inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-lg bg-lab-ink px-4 py-2 text-xs font-medium text-lab-canvas transition-opacity duration-150 hover:opacity-90"
+            className="mai-pill-primary lab-focus-ring mt-6 h-10 cursor-pointer gap-2 px-5 font-sans text-[14px] font-normal"
           >
             <RotateCcw className="size-3.5" aria-hidden="true" />
             <span>{messages.posts.reset}</span>

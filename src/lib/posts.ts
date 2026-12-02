@@ -1,5 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
+import type { Locale } from '@/i18n';
+
 export type BlogPost = CollectionEntry<'blog'>;
 
 export interface TagSummary {
@@ -22,6 +24,15 @@ export interface AdjacentPosts {
 
 export interface GetPublishedPostsOptions {
   includeDrafts?: boolean;
+  locale?: Locale;
+}
+
+/**
+ * Resolves the canonical URL slug for a post by stripping any optional
+ * locale folder prefix (`en/` or `zh/`) from `post.id`.
+ */
+export function getPostSlug(post: BlogPost): string {
+  return post.id.replace(/^(?:en|zh)\//, '');
 }
 
 /**
@@ -41,18 +52,52 @@ export function slugifyTag(tag: string): string {
 
 /**
  * Returns published blog posts sorted newest-first by `pubDate`
- * (with deterministic fallback sort by `id`).
+ * (with deterministic fallback sort by canonical slug).
+ *
+ * When `locale` is provided, paired translations sharing the same canonical
+ * slug resolve to the variant matching `locale`, while single-language posts
+ * remain visible in every locale.
  */
 export async function getPublishedPosts(
   options: GetPublishedPostsOptions = {},
 ): Promise<BlogPost[]> {
-  const { includeDrafts = false } = options;
+  const { includeDrafts = false, locale } = options;
   const posts = await getCollection('blog', ({ data }) => (includeDrafts ? true : !data.draft));
 
-  return posts.toSorted((a, b) => {
+  let resolvedPosts = posts;
+  if (locale) {
+    const bySlug = new Map<string, BlogPost[]>();
+    for (const post of posts) {
+      const slug = getPostSlug(post);
+      const group = bySlug.get(slug);
+      if (group) {
+        group.push(post);
+      } else {
+        bySlug.set(slug, [post]);
+      }
+    }
+
+    resolvedPosts = [];
+    for (const variants of bySlug.values()) {
+      const first = variants[0];
+      if (!first) continue;
+      if (variants.length === 1) {
+        resolvedPosts.push(first);
+        continue;
+      }
+      resolvedPosts.push(
+        variants.find((item) => item.data.lang === locale) ??
+          variants.find((item) => item.id.startsWith(`${locale}/`)) ??
+          variants.find((item) => item.data.lang === 'bilingual') ??
+          first,
+      );
+    }
+  }
+
+  return resolvedPosts.toSorted((a, b) => {
     const diff = b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
     if (diff !== 0) return diff;
-    return a.id.localeCompare(b.id);
+    return getPostSlug(a).localeCompare(getPostSlug(b));
   });
 }
 
@@ -132,8 +177,10 @@ export function groupPostsByYear(posts: BlogPost[]): YearGroup[] {
  * Given a newest-first sorted list of posts and a current post `id`,
  * returns the chronologically previous (older) and next (newer) posts.
  */
-export function getAdjacentPosts(posts: BlogPost[], currentId: string): AdjacentPosts {
-  const index = posts.findIndex((post) => post.id === currentId);
+export function getAdjacentPosts(posts: BlogPost[], currentIdOrSlug: string): AdjacentPosts {
+  const index = posts.findIndex(
+    (post) => post.id === currentIdOrSlug || getPostSlug(post) === currentIdOrSlug,
+  );
   if (index === -1) {
     return { prev: null, next: null };
   }

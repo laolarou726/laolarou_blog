@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <style>
-    .bg { fill: #141413; }
-    .frame { stroke: #2E2D29; }
-    .glyph { fill: #FAF9F5; }
-    .mark { fill: #5AB5A1; }
+    .bg { fill: #191919; }
+    .frame { stroke: #332E29; }
+    .glyph { fill: #FAF8F3; }
+    .mark { fill: #D9A973; }
     @media (prefers-color-scheme: dark) {
-      .bg { fill: #FAF9F5; }
-      .frame { stroke: #DFDDD4; }
-      .glyph { fill: #141413; }
-      .mark { fill: #236B5E; }
+      .bg { fill: #FAF8F3; }
+      .frame { stroke: #DDD6C9; }
+      .glyph { fill: #191919; }
+      .mark { fill: #3D5A6C; }
     }
   </style>
   <rect x="2" y="2" width="60" height="60" rx="14" class="bg" />
@@ -18,6 +18,6 @@
     class="glyph"
     d="M17.5 16.5H28.5V18.6H26.2C25 18.6 24.4 19.3 24.4 20.8V44.4H36.6C40.1 44.4 42.1 42.4 43.3 37.8H45.4L44.6 47H17.5V44.9H19.6C20.8 44.9 21.4 44.2 21.4 42.7V20.8C21.4 19.3 20.8 18.6 19.6 18.6H17.5V16.5Z"
   />
-  <!-- Quiet Pine Colophon Accent Dot -->
+  <!-- Warm Slate & Amber Colophon Accent Dot -->
   <circle cx="44" cy="21" r="3.6" class="mark" />
 </svg>

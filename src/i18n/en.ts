@@ -21,6 +21,7 @@ export const en = {
     mainNavigation: 'Main navigation',
     openMenu: 'Open navigation menu',
     closeMenu: 'Close navigation menu',
+    mobileMenuDescription: 'Navigate between pages on the blog.',
   },
   hero: {
     title: "Laolarou's Blog",
@@ -85,6 +86,11 @@ export const en = {
     subtitle: 'Software engineer, tinkerer, and visual systems enthusiast.',
     bio: 'I write about frontend architecture, design systems, mathematics, developer tooling, and occasional bilingual notes in English and Simplified Chinese.',
     github: 'GitHub',
+    bilibili: 'Bilibili',
+    team: 'Corona Studio',
+    linksKicker: 'Elsewhere & team',
+    linksHeading: 'Links',
+    colophonTeam: 'Team',
     browsePosts: 'Browse Posts',
     rssFeed: 'RSS Feed',
     writingHeading: 'Writing',
@@ -92,7 +98,7 @@ export const en = {
       'Articles focus on practical engineering clarity — combining interactive code, mathematical notation, and diagrams without unnecessary noise.',
     colophonHeading: 'Colophon',
     colophonBody:
-      'Built statically with Astro, React, MDX, Tailwind CSS, KaTeX, and Mermaid — pairing editorial serif typography with warm ivory paper and earth-tone color blocks.',
+      'Built statically with Astro, React, MDX, Tailwind CSS, KaTeX, and Mermaid — pairing regular-weight humanist serif display type (Newsreader & Noto Serif SC) with calm sans-serif prose (Inter & Noto Sans SC) on warm ivory paper and obsidian dark surfaces.',
   },
   notFound: {
     title: 'Page Not Found',
@@ -105,6 +111,7 @@ export const en = {
   },
   post: {
     backToPosts: 'Back to Posts',
+    breadcrumbAria: 'Breadcrumbs',
     updated: 'Updated',
     previous: 'Previous',
     next: 'Next',
@@ -153,11 +160,17 @@ export const en = {
     languageSwitchAria: 'Switch language to Simplified Chinese',
   },
   footer: {
-    navigation: 'Footer navigation',
+    navigation: 'Navigation',
+    resources: 'Resources',
+    connect: 'Connect',
+    externalLinks: 'External links',
+    colophon: 'Typeset in Newsreader & Inter · Static Editorial Press',
+    sitemap: 'Sitemap',
   },
   code: {
     copy: 'Copy',
     copied: 'Copied',
+    copyFailed: 'Copy failed',
     copyCode: 'Copy code',
     copySnippet: 'Copy {label} code',
     copiedSnippet: 'Copied code snippet',
@@ -176,6 +189,7 @@ export const en = {
     close: 'Close',
     reset: 'Reset',
     all: 'All',
+    dataTable: 'Data table',
   },
 };
 

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Activity, Layers, Play, RotateCcw, SlidersHorizontal } from 'lucide-react';
 
 import { useFluentReducedMotion } from '@/components/theme/theme-state';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
 import {
   FLUENT_CURVES,
@@ -77,6 +78,10 @@ const DURATION_OPTIONS: readonly DurationMeta[] = [
   { id: 'slow', cssVar: '--fluent-duration-slow' },
 ] as const;
 
+function isFeaturedCurve(value: string): value is FeaturedFluentCurve {
+  return CURVE_OPTIONS.some((option) => option.id === value);
+}
+
 function CurvePlot({ bezier }: { bezier: readonly [number, number, number, number] }) {
   const [x1, y1, x2, y2] = bezier;
   const xStart = 8;
@@ -94,43 +99,47 @@ function CurvePlot({ bezier }: { bezier: readonly [number, number, number, numbe
   return (
     <svg
       viewBox="0 0 88 64"
-      className="h-14 w-20 shrink-0 rounded-fluent-md border border-fluent-stroke-2 bg-fluent-bg-1"
+      className="h-14 w-20 shrink-0 rounded-[10px] border border-[var(--lab-rule)] bg-[var(--lab-paper)]"
       aria-hidden={true}
     >
-      {/* Subtle linear reference diagonal */}
       <line
         x1={xStart}
         y1={yStart}
         x2={xEnd}
         y2={yEnd}
-        stroke="var(--fluent-stroke-2)"
+        stroke="var(--lab-rule-strong)"
         strokeWidth="1"
         strokeDasharray="3 3"
       />
-      {/* Control handles */}
       <line
         x1={xStart}
         y1={yStart}
         x2={cx1}
         y2={cy1}
-        stroke="var(--fluent-stroke-1)"
+        stroke="var(--lab-taupe)"
+        strokeOpacity="0.65"
         strokeWidth="1"
       />
-      <line x1={xEnd} y1={yEnd} x2={cx2} y2={cy2} stroke="var(--fluent-stroke-1)" strokeWidth="1" />
-      {/* Cubic-bezier curve */}
+      <line
+        x1={xEnd}
+        y1={yEnd}
+        x2={cx2}
+        y2={cy2}
+        stroke="var(--lab-taupe)"
+        strokeOpacity="0.65"
+        strokeWidth="1"
+      />
       <path
         d={`M ${xStart} ${yStart} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${xEnd} ${yEnd}`}
         fill="none"
-        stroke="var(--fluent-compound-brand)"
+        stroke="var(--lab-accent)"
         strokeWidth="2.25"
         strokeLinecap="round"
       />
-      {/* Control points */}
-      <circle cx={cx1} cy={cy1} r="2.5" fill="var(--fluent-compound-brand)" />
-      <circle cx={cx2} cy={cy2} r="2.5" fill="var(--fluent-compound-brand)" />
-      {/* Endpoints */}
-      <circle cx={xStart} cy={yStart} r="2" fill="var(--fluent-fg-3)" />
-      <circle cx={xEnd} cy={yEnd} r="2" fill="var(--fluent-fg-3)" />
+      <circle cx={cx1} cy={cy1} r="2.5" fill="var(--lab-accent)" />
+      <circle cx={cx2} cy={cy2} r="2.5" fill="var(--lab-accent)" />
+      <circle cx={xStart} cy={yStart} r="2" fill="var(--lab-ink-muted)" />
+      <circle cx={xEnd} cy={yEnd} r="2" fill="var(--lab-ink-muted)" />
     </svg>
   );
 }
@@ -172,95 +181,78 @@ export function FluentMotionDemo({
   return (
     <section
       aria-label="Editorial Motion Curves and Durations Interactive Lab"
-      className={cn(
-        'not-prose my-7 overflow-clip rounded-xl border border-lab-rule bg-lab-canvas',
-        className,
-      )}
+      className={cn('mai-card not-prose my-7 overflow-hidden', className)}
     >
       {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-lab-rule bg-lab-surface px-4 py-3 sm:px-5">
-        <div className="flex items-center gap-2.5">
-          <span className="inline-flex size-8 items-center justify-center rounded-lg border border-lab-accent-border bg-lab-accent-soft text-lab-accent-ink">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--lab-rule)] bg-[var(--lab-surface-alt)] px-4 py-3.5 sm:px-5">
+        <div className="flex items-center gap-3">
+          <span className="inline-flex size-8 items-center justify-center rounded-full border border-[var(--lab-rule)] bg-[var(--lab-surface)] text-[var(--lab-ink-secondary)]">
             <SlidersHorizontal className="size-4" aria-hidden={true} />
           </span>
           <div>
-            <p className="font-serif text-base font-medium text-lab-ink">
+            <p className="font-serif text-[1.125rem] leading-tight font-normal tracking-[-0.02em] text-[var(--lab-ink)]">
               Motion Curves &amp; Durations Lab
             </p>
-            <p className="text-xs text-lab-ink-3">
-              Interactive React Island · GPU-composited CSS cubic-bezier tokens
+            <p className="mt-0.5 font-sans text-[12.5px] text-[var(--lab-ink-muted)]">
+              Interactive React island · GPU-composited CSS cubic-bezier tokens
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-3 font-mono text-xs">
+        <div className="flex flex-wrap items-center gap-2 font-sans text-[12.5px]">
           {prefersReducedMotion && (
-            <span className="font-semibold text-fluent-warning-fg">Reduced motion active</span>
+            <span className="rounded-full border border-[var(--fluent-status-warning-border)] bg-[var(--fluent-status-warning-bg)] px-2.5 py-0.5 text-[var(--fluent-status-warning-fg)]">
+              Reduced motion active
+            </span>
           )}
-          <span className="font-semibold text-lab-accent tabular-nums">
+          <span className="rounded-full border border-[var(--lab-rule)] bg-[var(--lab-surface)] px-3 py-1 text-[var(--lab-ink)] tabular-nums">
             {FLUENT_DURATIONS_MS[duration]}ms · {activeCurveMeta.role}
           </span>
         </div>
       </div>
 
-      {/* Curve Pivot Strip */}
-      <div className="border-b border-fluent-stroke-2 bg-fluent-bg-2 px-4 sm:px-5">
-        <fieldset
-          aria-label="Editorial motion curve selector"
-          className="m-0 flex flex-wrap items-stretch gap-1 border-0 p-0"
+      {/* Curve Selector Strip */}
+      <div className="border-b border-[var(--lab-rule)] bg-[var(--lab-surface-alt)]/50 px-4 py-2 sm:px-5">
+        <Tabs
+          value={curve}
+          onValueChange={(value) => {
+            if (isFeaturedCurve(value)) {
+              setCurve(value);
+            }
+          }}
         >
-          {CURVE_OPTIONS.map((option) => {
-            const isSelected = curve === option.id;
-            return (
-              <button
+          <TabsList
+            aria-label="Editorial motion curve selector"
+            className="items-center gap-1.5 border-b-0 py-0.5"
+          >
+            {CURVE_OPTIONS.map((option) => (
+              <TabsTrigger
                 key={option.id}
-                type="button"
-                aria-pressed={isSelected}
-                onClick={() => setCurve(option.id)}
-                className={cn(
-                  'fluent-focus-ring relative -mb-px inline-flex cursor-pointer items-center gap-1.5 rounded-t-fluent-md px-3 py-2.5 font-mono text-xs transition-colors',
-                  isSelected
-                    ? 'font-semibold text-fluent-fg-1'
-                    : 'font-medium text-fluent-fg-3 hover:bg-fluent-subtle-hover hover:text-fluent-fg-1',
-                )}
+                value={option.id}
+                className="min-h-8 gap-1.5 rounded-full border border-transparent px-3 py-1 font-mono text-[12px] text-[var(--lab-ink-muted)] after:hidden hover:bg-[var(--lab-sand)]/70 hover:text-[var(--lab-ink)] data-[state=active]:border-[var(--lab-rule)] data-[state=active]:bg-[var(--lab-surface)] data-[state=active]:text-[var(--lab-ink)]"
               >
-                <span className="relative z-10">{option.shortLabel}</span>
-                <span
-                  className={cn(
-                    'relative z-10 rounded-fluent-sm px-1.5 py-0.5 font-sans text-[10px] font-medium',
-                    isSelected
-                      ? 'bg-fluent-brand-bg-2 text-fluent-brand-fg-2'
-                      : 'bg-fluent-bg-3 text-fluent-fg-3',
-                  )}
-                >
-                  {option.role}
-                </span>
-                <span
-                  aria-hidden={true}
-                  className={cn(
-                    'pointer-events-none absolute inset-x-2 bottom-0 h-[2.5px] origin-center rounded-fluent-sm bg-fluent-compound-brand transition-transform duration-200 motion-reduce:transition-none',
-                    isSelected ? 'scale-x-100' : 'scale-x-0',
-                  )}
-                />
-              </button>
-            );
-          })}
-        </fieldset>
+                <span>{option.shortLabel}</span>
+                <span className="font-sans text-[11px] opacity-65">{option.role}</span>
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
       </div>
 
       {/* Body */}
-      <div className="space-y-4 p-4 sm:p-5">
+      <div className="space-y-5 p-4 sm:p-5">
         {/* Duration Picker & Curve Plot */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="space-y-1.5">
-            <p className="text-xs font-medium text-fluent-fg-2">{activeCurveSpec.usage}</p>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="space-y-2.5">
+            <p className="font-sans text-[13.5px] text-[var(--lab-ink-secondary)]">
+              {activeCurveSpec.usage}
+            </p>
             <fieldset
               aria-label="Editorial motion duration selector"
               className="m-0 flex flex-wrap items-center gap-1.5 border-0 p-0"
             >
               {DURATION_OPTIONS.map((option) => {
                 const isSelected = duration === option.id;
-                const ms = FLUENT_DURATIONS_MS[option.id];
                 return (
                   <button
                     key={option.id}
@@ -268,13 +260,11 @@ export function FluentMotionDemo({
                     aria-pressed={isSelected}
                     onClick={() => setDuration(option.id)}
                     className={cn(
-                      'fluent-focus-ring cursor-pointer rounded-fluent-md border px-2.5 py-1 font-mono text-xs transition-colors',
-                      isSelected
-                        ? 'border-fluent-brand-stroke-1 bg-fluent-brand-bg-2 font-semibold text-fluent-brand-fg-2'
-                        : 'border-fluent-stroke-1 bg-fluent-bg-1 font-medium text-fluent-fg-2 hover:border-fluent-stroke-1-hover hover:bg-fluent-bg-1-hover hover:text-fluent-fg-1',
+                      'lab-focus-ring h-7 cursor-pointer px-3 font-mono text-[11.5px] tabular-nums',
+                      isSelected ? 'mai-pill-primary' : 'mai-pill-outline',
                     )}
                   >
-                    {ms}ms
+                    {FLUENT_DURATIONS_MS[option.id]}ms
                   </button>
                 );
               })}
@@ -285,22 +275,25 @@ export function FluentMotionDemo({
         </div>
 
         {/* Preview Track Stage (Isolated Paint & Pure GPU Compositor Transform) */}
-        <div className="space-y-3 rounded-fluent-lg border border-fluent-stroke-2 bg-fluent-bg-2 p-4 [contain:layout_style_paint]">
+        <div className="space-y-3.5 rounded-[12px] border border-[var(--lab-rule)] bg-[var(--lab-paper)] p-4 [contain:layout_style_paint]">
           {/* Active Curve Track */}
           <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-fluent-fg-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-sans text-[12px] text-[var(--lab-ink-muted)]">
               <span className="flex items-center gap-1.5">
-                <span className="inline-block size-2 rounded-fluent-circular bg-fluent-compound-brand" />
-                Active: <strong className="text-fluent-fg-1">{activeCurveSpec.label}</strong> ·{' '}
-                {activeDurationSpec.label} ({activeDurationSpec.ms}ms)
+                <span className="inline-block size-2 rounded-full bg-[var(--lab-accent)]" />
+                Active:{' '}
+                <strong className="font-medium text-[var(--lab-ink)]">
+                  {activeCurveSpec.label}
+                </strong>{' '}
+                · {activeDurationSpec.label} ({activeDurationSpec.ms}ms)
               </span>
-              <span className="font-mono">{activeCurveSpec.css}</span>
+              <span className="font-mono text-[11px]">{activeCurveSpec.css}</span>
             </div>
 
-            <div className="relative overflow-clip rounded-fluent-lg border border-fluent-stroke-2 bg-fluent-bg-1 p-2">
+            <div className="relative overflow-hidden rounded-[10px] border border-[var(--lab-rule)] bg-[var(--lab-surface)] p-2">
               <div
                 aria-hidden={true}
-                className="pointer-events-none absolute inset-x-6 top-1/2 h-px -translate-y-1/2 border-t border-dashed border-fluent-stroke-2"
+                className="pointer-events-none absolute inset-x-6 top-1/2 h-px -translate-y-1/2 border-t border-dashed border-[var(--lab-rule-strong)]"
               />
 
               <div
@@ -319,7 +312,7 @@ export function FluentMotionDemo({
                       : `${activeDurationSpec.ms}ms, 150ms`,
                     transitionTimingFunction: `${activeCurveSpec.css}, ease`,
                   }}
-                  className="lab-focus-ring flex min-h-10 cursor-pointer items-center gap-2 rounded-lg bg-lab-accent px-4 py-2 font-sans text-xs font-semibold text-lab-on-accent select-none hover:bg-lab-accent-hover active:bg-lab-accent-pressed"
+                  className="mai-pill-primary lab-focus-ring h-9 cursor-pointer gap-2 px-4 font-sans text-[12.5px] font-medium"
                 >
                   <Activity className="size-3.5" aria-hidden={true} />
                   <span>{activeCurveSpec.label}</span>
@@ -331,19 +324,22 @@ export function FluentMotionDemo({
           {/* Linear Comparison Reference Track */}
           {compareLinear && (
             <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-fluent-fg-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 font-sans text-[12px] text-[var(--lab-ink-muted)]">
                 <span className="flex items-center gap-1.5">
-                  <span className="inline-block size-2 rounded-fluent-circular bg-fluent-stroke-accessible" />
-                  Reference: <strong className="text-fluent-fg-2">Linear</strong> ·{' '}
+                  <span className="inline-block size-2 rounded-full bg-[var(--lab-taupe)]" />
+                  Reference:{' '}
+                  <strong className="font-medium text-[var(--lab-ink-secondary)]">
+                    Linear
+                  </strong> ·{' '}
                   {activeDurationSpec.ms}ms
                 </span>
-                <span className="font-mono">{FLUENT_CURVE_SPECS.linear.css}</span>
+                <span className="font-mono text-[11px]">{FLUENT_CURVE_SPECS.linear.css}</span>
               </div>
 
-              <div className="relative overflow-clip rounded-fluent-lg border border-fluent-stroke-2 bg-fluent-bg-3/70 p-2">
+              <div className="relative overflow-hidden rounded-[10px] border border-[var(--lab-rule)] bg-[var(--lab-surface-alt)]/70 p-2">
                 <div
                   aria-hidden={true}
-                  className="pointer-events-none absolute inset-x-6 top-1/2 h-px -translate-y-1/2 border-t border-dashed border-fluent-stroke-2"
+                  className="pointer-events-none absolute inset-x-6 top-1/2 h-px -translate-y-1/2 border-t border-dashed border-[var(--lab-rule-strong)]"
                 />
 
                 <div
@@ -359,7 +355,7 @@ export function FluentMotionDemo({
                         : `${activeDurationSpec.ms}ms`,
                       transitionTimingFunction: FLUENT_CURVE_SPECS.linear.css,
                     }}
-                    className="flex min-h-9 items-center gap-2 rounded-lg border border-lab-rule bg-lab-canvas px-3.5 py-1.5 font-sans text-[11px] font-semibold text-lab-ink-2"
+                    className="flex h-9 items-center gap-2 rounded-full border border-[var(--lab-rule-strong)] bg-[var(--lab-surface)] px-4 font-sans text-[12px] font-medium text-[var(--lab-ink-secondary)]"
                   >
                     <span>Linear ({activeDurationSpec.ms}ms)</span>
                   </div>
@@ -370,15 +366,15 @@ export function FluentMotionDemo({
         </div>
 
         {/* Action Row */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={handlePlayToggle}
-              className="lab-focus-ring inline-flex cursor-pointer items-center gap-2 rounded-lg bg-lab-ink px-4 py-2 font-sans text-xs font-medium text-lab-canvas transition-opacity hover:opacity-90"
+              className="mai-pill-primary lab-focus-ring h-9 cursor-pointer gap-2 px-4 font-sans text-[13px] font-normal"
             >
-              <Play className="size-3.5 fill-current" aria-hidden={true} />
-              <span>{shifted ? 'Return' : 'Play Transition'}</span>
+              <Play className="size-3 fill-current" aria-hidden={true} />
+              <span>{shifted ? 'Return' : 'Play transition'}</span>
             </button>
 
             <button
@@ -386,10 +382,8 @@ export function FluentMotionDemo({
               aria-pressed={compareLinear}
               onClick={() => setCompareLinear((prev) => !prev)}
               className={cn(
-                'lab-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors',
-                compareLinear
-                  ? 'border-lab-accent-border bg-lab-accent-soft text-lab-accent-ink'
-                  : 'border-lab-rule bg-lab-canvas text-lab-ink-2 hover:bg-lab-surface hover:text-lab-ink',
+                'mai-pill-outline lab-focus-ring h-9 cursor-pointer gap-1.5 px-4 font-sans text-[13px] font-normal',
+                compareLinear && 'bg-[var(--lab-sand)]/70',
               )}
             >
               <Layers className="size-3.5" aria-hidden={true} />
@@ -399,58 +393,60 @@ export function FluentMotionDemo({
             <button
               type="button"
               onClick={handleReset}
-              className="lab-focus-ring inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-lab-rule bg-lab-canvas px-3 py-2 text-xs font-medium text-lab-ink-2 transition-colors hover:bg-lab-surface hover:text-lab-ink"
+              className="mai-pill-outline lab-focus-ring h-9 cursor-pointer gap-1.5 px-4 font-sans text-[13px] font-normal"
             >
               <RotateCcw className="size-3.5" aria-hidden={true} />
               <span>Reset</span>
             </button>
           </div>
 
-          <span className="font-mono text-[11px] text-fluent-fg-3">
+          <span className="font-sans text-[12.5px] text-[var(--lab-ink-muted)] tabular-nums">
             {runCount > 0
               ? `${runCount} run${runCount === 1 ? '' : 's'}`
-              : 'Click Play or the card to test'}
+              : 'Click play or the pill to compare'}
           </span>
         </div>
 
         {/* Live Token Inspector */}
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-          <div className="rounded-fluent-lg border border-fluent-stroke-2 bg-fluent-bg-2 px-3.5 py-2.5">
-            <p className="text-[11px] font-medium text-fluent-fg-3">Bezier Tuple</p>
-            <p className="mt-0.5 font-mono text-sm font-semibold text-fluent-fg-1">
+        <div className="grid grid-cols-1 gap-3 border-t border-[var(--lab-rule)] pt-4 sm:grid-cols-3">
+          <div className="rounded-[10px] border border-[var(--lab-rule)] bg-[var(--lab-paper)] px-3.5 py-2.5">
+            <p className="font-sans text-[11.5px] text-[var(--lab-ink-muted)]">Bezier tuple</p>
+            <p className="mt-1 font-mono text-[13px] font-medium text-[var(--lab-ink)]">
               [{FLUENT_CURVES[curve].join(', ')}]
             </p>
           </div>
 
-          <div className="rounded-fluent-lg border border-fluent-stroke-2 bg-fluent-bg-2 px-3.5 py-2.5">
-            <p className="text-[11px] font-medium text-fluent-fg-3">Duration Token</p>
-            <div className="mt-0.5 flex items-baseline gap-2">
-              <span className="font-mono text-sm font-semibold text-fluent-fg-1">
+          <div className="rounded-[10px] border border-[var(--lab-rule)] bg-[var(--lab-paper)] px-3.5 py-2.5">
+            <p className="font-sans text-[11.5px] text-[var(--lab-ink-muted)]">Duration token</p>
+            <div className="mt-1 flex items-center gap-2">
+              <span className="font-mono text-[13px] font-medium text-[var(--lab-ink)] tabular-nums">
                 {activeDurationSpec.ms}ms
               </span>
-              <span className="rounded-fluent-sm bg-fluent-brand-bg-2 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-fluent-brand-fg-2">
+              <span className="rounded-full border border-[var(--lab-rule)] bg-[var(--lab-surface)] px-2 py-0.5 font-mono text-[11px] text-[var(--lab-ink-muted)]">
                 {duration}
               </span>
             </div>
           </div>
 
-          <div className="rounded-fluent-lg border border-fluent-stroke-2 bg-fluent-bg-2 px-3.5 py-2.5">
-            <p className="text-[11px] font-medium text-fluent-fg-3">CSS Custom Properties</p>
-            <p className="mt-0.5 truncate font-mono text-[11px] font-medium text-fluent-brand-fg-1">
+          <div className="rounded-[10px] border border-[var(--lab-rule)] bg-[var(--lab-paper)] px-3.5 py-2.5">
+            <p className="font-sans text-[11.5px] text-[var(--lab-ink-muted)]">
+              CSS custom properties
+            </p>
+            <p className="mt-1 truncate font-mono text-[11px] text-[var(--lab-accent-ink)]">
               {activeCurveMeta.cssVar}
             </p>
-            <p className="truncate font-mono text-[10px] text-fluent-fg-3">
+            <p className="truncate font-mono text-[10.5px] text-[var(--lab-ink-muted)]">
               {activeDurationMeta.cssVar}
             </p>
           </div>
         </div>
 
         {/* Live Config Code Line */}
-        <div className="overflow-x-auto rounded-fluent-md border border-fluent-stroke-2 bg-fluent-bg-3 px-3.5 py-2 font-mono text-xs text-fluent-fg-2">
+        <div className="overflow-x-auto rounded-[10px] border border-[var(--lab-rule)] bg-[var(--lab-surface-alt)] px-3.5 py-2.5 font-mono text-[12px] text-[var(--lab-ink-secondary)]">
           <code className="whitespace-nowrap">
-            <span className="font-semibold text-fluent-brand-fg-1">getFluentTransition</span>(
-            <span className="text-fluent-important-fg">&apos;{duration}&apos;</span>,{' '}
-            <span className="text-fluent-important-fg">&apos;{curve}&apos;</span>) →{' '}
+            <span className="font-medium text-[var(--lab-accent-ink)]">getFluentTransition</span>(
+            <span className="text-[var(--lab-ink)]">&apos;{duration}&apos;</span>,{' '}
+            <span className="text-[var(--lab-ink)]">&apos;{curve}&apos;</span>) →{' '}
             {`{ duration: ${FLUENT_DURATIONS[duration]}, ease: [${FLUENT_CURVES[curve].join(', ')}] }`}
           </code>
         </div>

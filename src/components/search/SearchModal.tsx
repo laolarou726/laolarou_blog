@@ -1,4 +1,3 @@
-import * as Dialog from '@radix-ui/react-dialog';
 import {
   AlertCircle,
   ArrowUpRight,
@@ -13,6 +12,7 @@ import {
 import {
   useCallback,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
@@ -20,7 +20,25 @@ import {
   type MouseEvent as ReactMouseEvent,
 } from 'react';
 
-import { useFluentReducedMotion } from '@/components/theme/theme-state';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from '@/components/ui/dialog';
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from '@/components/ui/empty';
+import { Input } from '@/components/ui/input';
+import { Kbd, KbdGroup } from '@/components/ui/kbd';
+import { Skeleton } from '@/components/ui/skeleton';
 import {
   DEFAULT_LOCALE,
   formatDate,
@@ -159,7 +177,7 @@ function HighlightedText({ text, terms }: { text: string; terms: readonly string
         segment.highlighted ? (
           <mark
             key={`${idx}-${segment.text}`}
-            className="rounded-md bg-lab-accent-soft px-0.5 font-medium text-lab-accent-ink"
+            className="rounded-[4px] bg-[var(--lab-sand)] px-0.5 font-medium text-[var(--lab-ink)]"
           >
             {segment.text}
           </mark>
@@ -184,7 +202,7 @@ export function SearchModal({
   defaultOpen = false,
   locale,
 }: SearchModalProps) {
-  const reduced = useFluentReducedMotion();
+  const searchInputId = useId();
   const [activeLocale, setActiveLocale] = useState<Locale>(
     () =>
       locale ??
@@ -206,6 +224,7 @@ export function SearchModal({
   const inputRef = useRef<HTMLInputElement>(null);
   const optionRefs = useRef<Array<HTMLAnchorElement | null>>([]);
   const keyboardNavRef = useRef(false);
+  const lastCompositionEndAtRef = useRef<number | null>(null);
 
   const t = getMessages(activeLocale);
   const resolvedPlaceholder = placeholder ?? t.search.placeholder;
@@ -386,6 +405,13 @@ export function SearchModal({
     }
 
     if (event.key === 'Enter') {
+      if (
+        lastCompositionEndAtRef.current !== null &&
+        Math.abs(event.nativeEvent.timeStamp - lastCompositionEndAtRef.current) < 50
+      ) {
+        return;
+      }
+
       const selected = displayEntries[clampedActiveIndex];
       if (!selected) return;
       event.preventDefault();
@@ -395,311 +421,331 @@ export function SearchModal({
   };
 
   return (
-    <Dialog.Root open={open} onOpenChange={handleOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       {open ? (
-        <Dialog.Portal>
-          <Dialog.Overlay
-            className={cn('fixed inset-0 z-50 bg-black/50', !reduced && 'fluent-animate-fade')}
-          />
+        <DialogContent
+          variant="command"
+          showCloseButton={false}
+          onOpenAutoFocus={(event) => {
+            event.preventDefault();
+            inputRef.current?.focus();
+          }}
+          className="rounded-[12px] border border-[var(--lab-rule-strong)] bg-[var(--lab-paper)] text-[var(--lab-ink)] shadow-fluent-28"
+        >
+          <DialogTitle className="sr-only">{t.search.title}</DialogTitle>
+          <DialogDescription className="sr-only">{t.search.emptyInitial}</DialogDescription>
 
-          <Dialog.Content
-            onOpenAutoFocus={(event) => {
-              event.preventDefault();
-              inputRef.current?.focus();
-            }}
-            className={cn(
-              'fixed inset-x-0 top-[6vh] z-50 mx-auto flex max-h-[84vh] w-[calc(100%-1.5rem)] max-w-2xl flex-col overflow-hidden rounded-2xl border border-lab-rule-control bg-lab-canvas text-lab-ink shadow-fluent-28 outline-none [contain:layout_style_paint] sm:top-[10vh]',
-              !reduced && 'fluent-animate-dialog',
-            )}
-          >
-            <Dialog.Title className="sr-only">{t.search.title}</Dialog.Title>
-            <Dialog.Description className="sr-only">{t.search.emptyInitial}</Dialog.Description>
+          {/* Top Search Input Bar */}
+          <div className="relative flex items-center gap-2 border-b border-[var(--lab-rule)] bg-[var(--lab-surface)] px-4 py-2.5 after:pointer-events-none after:absolute after:right-0 after:-bottom-px after:left-0 after:h-[1.5px] after:scale-x-0 after:bg-[var(--lab-taupe)] after:transition-transform after:duration-200 focus-within:after:scale-x-100 sm:px-5">
+            <label htmlFor={searchInputId} className="sr-only">
+              {t.search.inputLabel}
+            </label>
+            <Input
+              ref={inputRef}
+              id={searchInputId}
+              variant="ghost"
+              type="search"
+              value={query}
+              onChange={(event) => handleQueryChange(event.target.value)}
+              onCompositionEnd={(event) => {
+                lastCompositionEndAtRef.current = event.nativeEvent.timeStamp;
+              }}
+              onKeyDown={handleInputKeyDown}
+              placeholder={resolvedPlaceholder}
+              autoComplete="off"
+              spellCheck={false}
+              wrapperClassName="flex-1"
+              className="font-sans text-[0.95rem] font-normal text-[var(--lab-ink)] placeholder:text-[var(--lab-ink-muted)] [&::-webkit-search-cancel-button]:hidden"
+              startIcon={
+                status === 'loading' ? (
+                  <Loader2
+                    className="size-4 animate-spin text-[var(--lab-taupe)]"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <Search
+                    className="size-4 text-[var(--lab-ink-muted)]"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                )
+              }
+              endAction={
+                hasQuery ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      handleQueryChange('');
+                      inputRef.current?.focus();
+                    }}
+                    aria-label={t.search.clear}
+                    className="lab-focus-ring inline-flex size-7 cursor-pointer items-center justify-center rounded-full text-[var(--lab-ink-muted)] transition-colors duration-150 hover:bg-[var(--lab-surface-alt)] hover:text-[var(--lab-ink)]"
+                  >
+                    <X className="size-4" strokeWidth={1.75} aria-hidden="true" />
+                  </button>
+                ) : null
+              }
+            />
 
-            {/* Top Search Input Bar */}
-            <div className="relative flex items-center gap-3 border-b border-lab-rule bg-lab-canvas px-4 py-3.5 after:pointer-events-none after:absolute after:right-0 after:-bottom-px after:left-0 after:h-[2px] after:scale-x-0 after:bg-lab-accent after:transition-transform after:duration-200 focus-within:after:scale-x-100 sm:px-5">
-              {status === 'loading' ? (
-                <Loader2
-                  className="size-4 shrink-0 animate-spin text-lab-accent"
-                  aria-hidden="true"
-                />
-              ) : (
-                <Search className="size-4 shrink-0 text-lab-ink-3" aria-hidden="true" />
-              )}
+            <DialogClose asChild>
+              <button
+                type="button"
+                aria-label={t.common.close}
+                className="lab-focus-ring hidden h-7 shrink-0 cursor-pointer items-center rounded-full border border-[var(--lab-rule-strong)] bg-[var(--lab-surface-alt)] px-2.5 font-mono text-[10px] leading-none font-medium text-[var(--lab-ink-muted)] transition-colors duration-200 hover:border-[var(--lab-pill-border)] hover:bg-[var(--lab-sand)] hover:text-[var(--lab-ink)] sm:inline-flex"
+              >
+                ESC
+              </button>
+            </DialogClose>
+          </div>
 
-              <input
-                ref={inputRef}
-                type="search"
-                value={query}
-                onChange={(event) => handleQueryChange(event.target.value)}
-                onKeyDown={handleInputKeyDown}
-                placeholder={resolvedPlaceholder}
-                aria-label={t.search.inputLabel}
-                autoComplete="off"
-                spellCheck={false}
-                className="w-full bg-transparent text-[0.95rem] font-normal text-lab-ink placeholder:text-lab-ink-4 focus:outline-none focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
-              />
-
-              {hasQuery ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    handleQueryChange('');
-                    inputRef.current?.focus();
-                  }}
-                  aria-label={t.search.clear}
-                  className="lab-focus-ring flex min-h-7 min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-lab-ink-3 transition-colors duration-150 hover:bg-lab-surface hover:text-lab-ink"
-                >
-                  <X className="size-4" aria-hidden="true" />
-                </button>
-              ) : null}
-
-              <Dialog.Close asChild>
-                <button
-                  type="button"
-                  aria-label={t.common.close}
-                  className="lab-focus-ring hidden min-h-7 shrink-0 cursor-pointer items-center rounded-md border border-lab-rule bg-lab-surface px-2 font-mono text-[11px] font-medium text-lab-ink-3 transition-colors duration-150 hover:border-lab-rule-control hover:text-lab-ink sm:inline-flex"
-                >
-                  ESC
-                </button>
-              </Dialog.Close>
-            </div>
-
-            {/* Scrollable Results & Popular Topics */}
-            <div className="scrollbar-stable flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5">
-              {status === 'loading' && documents.length === 0 ? (
-                <div className="space-y-3 py-2" aria-live="polite" aria-label={t.search.loading}>
-                  {[0, 1, 2].map((skeletonIdx) => (
-                    <div key={skeletonIdx} className="animate-pulse border-b border-lab-rule pb-3">
-                      <div className="mb-2 h-4 w-48 bg-lab-surface-alt" />
-                      <div className="h-3 w-4/5 bg-lab-surface" />
-                    </div>
-                  ))}
-                </div>
-              ) : null}
-
-              {status === 'error' ? (
-                <div
-                  role="alert"
-                  className="flex flex-col items-center gap-3 border border-fluent-danger-border border-l-[3px] border-l-fluent-danger-accent bg-fluent-danger-bg px-5 py-7 text-center text-fluent-danger-fg"
-                >
-                  <AlertCircle className="size-5 text-fluent-danger-accent" aria-hidden="true" />
-                  <div className="space-y-1">
-                    <p className="font-serif text-base font-medium">{t.search.error}</p>
-                    {errorMessage ? <p className="text-sm opacity-90">{errorMessage}</p> : null}
+          {/* Scrollable Results & Popular Topics */}
+          <div className="scroll-shadow-y scrollbar-stable flex-1 overscroll-contain px-4 py-4 sm:px-5">
+            {status === 'loading' && documents.length === 0 ? (
+              <div className="space-y-3 py-2" aria-live="polite" aria-label={t.search.loading}>
+                {[0, 1, 2].map((skeletonIdx) => (
+                  <div
+                    key={skeletonIdx}
+                    className="space-y-2 rounded-[12px] border border-[var(--lab-rule)] bg-[var(--lab-surface)] p-3.5"
+                  >
+                    <Skeleton className="h-4 w-48" />
+                    <Skeleton className="h-3 w-4/5" />
                   </div>
+                ))}
+              </div>
+            ) : null}
+
+            {status === 'error' ? (
+              <Alert variant="caution" role="alert" className="my-2 rounded-[12px] text-center">
+                <AlertTitle className="justify-center">
+                  <AlertCircle aria-hidden="true" />
+                  <span>{t.search.error}</span>
+                </AlertTitle>
+                <AlertDescription className="flex flex-col items-center gap-3">
+                  {errorMessage ? <p className="text-sm opacity-90">{errorMessage}</p> : null}
                   <button
                     type="button"
                     onClick={loadIndex}
-                    className="lab-focus-ring inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-lg bg-lab-ink px-4 py-2 text-xs font-medium text-lab-canvas transition-opacity duration-150 hover:opacity-90"
+                    className="mai-pill-primary lab-focus-ring cursor-pointer gap-1.5 px-4 py-1.5 font-sans text-[13px] font-normal"
                   >
                     <RefreshCw className="size-3.5" aria-hidden="true" />
-                    {activeLocale === 'zh' ? '重试' : 'Retry'}
+                    <span>{activeLocale === 'zh' ? '重试' : 'Retry'}</span>
                   </button>
-                </div>
-              ) : null}
+                </AlertDescription>
+              </Alert>
+            ) : null}
 
-              {status === 'ready' ? (
-                <>
-                  {!hasQuery && popularTags.length > 0 ? (
-                    <section
-                      aria-label={activeLocale === 'zh' ? '热门标签' : 'Popular topics'}
-                      className="mb-5"
-                    >
-                      <p className="mb-2.5 font-mono text-[11px] font-semibold tracking-wider text-lab-ink-3 uppercase">
-                        {activeLocale === 'zh' ? '热门标签' : 'Popular Topics'}
-                      </p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {popularTags.map((tag) => (
+            {status === 'ready' ? (
+              <>
+                {!hasQuery && popularTags.length > 0 ? (
+                  <section
+                    aria-label={activeLocale === 'zh' ? '热门标签' : 'Popular topics'}
+                    className="mb-5"
+                  >
+                    <p className="mb-2.5 font-sans text-[13px] font-normal text-[var(--lab-ink-muted)]">
+                      {activeLocale === 'zh' ? '热门标签' : 'Popular topics'}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {popularTags.map((tag) => (
+                        <button
+                          key={tag.name}
+                          type="button"
+                          onClick={() => handleTagShortcutClick(tag.name)}
+                          className="lab-focus-ring inline-flex min-h-[var(--target-size)] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--lab-rule-strong)] bg-[var(--lab-surface)] px-3 py-1 font-sans text-[13px] font-normal text-[var(--lab-ink-secondary)] transition-colors duration-200 hover:border-[var(--lab-pill-border)] hover:bg-[var(--lab-sand)] hover:text-[var(--lab-ink)]"
+                        >
+                          <span>#{tag.name}</span>
+                          <span className="text-[12px] text-[var(--lab-ink-muted)] tabular-nums">
+                            {tag.count}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  </section>
+                ) : null}
+
+                {displayEntries.length > 0 ? (
+                  <div className="mb-2.5 flex items-center justify-between border-b border-[var(--lab-rule)] pb-2">
+                    <span className="font-sans text-[13px] font-normal text-[var(--lab-ink-muted)]">
+                      {hasQuery
+                        ? interpolate(t.search.resultsCount, { count: displayEntries.length })
+                        : t.home.latest}
+                    </span>
+                  </div>
+                ) : null}
+
+                {displayEntries.length > 0 ? (
+                  <ul
+                    aria-label={hasQuery ? t.search.title : t.home.latest}
+                    aria-live="polite"
+                    className="space-y-1.5"
+                  >
+                    {displayEntries.map((entry, index) => {
+                      const { doc, matchedTerms, matchedHeading, matchedExcerpt } = entry;
+                      const isActive = index === clampedActiveIndex;
+                      const localizedUrl = localizePath(doc.url, activeLocale);
+                      const formattedDate = formatDate(doc.pubDate, activeLocale);
+                      const formattedReadTime = formatReadingTime(
+                        parseReadingTimeMinutes(doc.readingTime),
+                        activeLocale,
+                      );
+
+                      return (
+                        <li key={doc.id}>
+                          <a
+                            ref={(node) => {
+                              optionRefs.current[index] = node;
+                            }}
+                            href={localizedUrl}
+                            aria-label={doc.title}
+                            aria-current={isActive ? 'true' : undefined}
+                            data-active={isActive ? 'true' : 'false'}
+                            onMouseEnter={() => setActiveIndex(index)}
+                            onClick={(event) => handleResultClick(event, localizedUrl)}
+                            className={cn(
+                              'lab-focus-ring group relative flex flex-col gap-1.5 rounded-[12px] border px-4 py-3 transition-colors duration-150',
+                              isActive
+                                ? 'border-[var(--lab-rule-strong)] bg-[var(--lab-surface)]'
+                                : 'border-transparent hover:bg-[var(--lab-surface)]/70',
+                            )}
+                          >
+                            <div className="flex items-start justify-between gap-3">
+                              <div className="min-w-0 flex-1">
+                                <span className="font-serif text-[1.0625rem] font-normal tracking-[-0.02em] text-[var(--lab-ink)] sm:text-[1.125rem]">
+                                  <HighlightedText text={doc.title} terms={matchedTerms} />
+                                </span>
+
+                                <p className="mt-1 line-clamp-2 font-sans text-[13px] leading-[1.55] text-[var(--lab-ink-secondary)]">
+                                  <HighlightedText
+                                    text={matchedExcerpt ?? doc.description}
+                                    terms={matchedTerms}
+                                  />
+                                </p>
+
+                                {matchedHeading ? (
+                                  <div className="mt-1.5 inline-flex max-w-full items-center gap-1 font-sans text-[12px] font-medium text-[var(--lab-taupe)]">
+                                    <Hash className="size-3 shrink-0" aria-hidden="true" />
+                                    <span className="truncate">
+                                      <HighlightedText text={matchedHeading} terms={matchedTerms} />
+                                    </span>
+                                  </div>
+                                ) : null}
+                              </div>
+
+                              <span
+                                className={cn(
+                                  'mt-0.5 shrink-0 transition-colors duration-150',
+                                  isActive
+                                    ? 'text-[var(--lab-ink)]'
+                                    : 'text-[var(--lab-ink-muted)]/60',
+                                )}
+                                aria-hidden="true"
+                              >
+                                {isActive ? (
+                                  <CornerDownLeft className="size-3.5" strokeWidth={1.75} />
+                                ) : (
+                                  <ArrowUpRight className="size-3.5" strokeWidth={1.75} />
+                                )}
+                              </span>
+                            </div>
+
+                            <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 font-sans text-[12px] text-[var(--lab-ink-muted)]">
+                              <div className="flex flex-wrap items-center gap-2">
+                                {doc.tags.slice(0, 3).map((tag) => (
+                                  <span key={tag}>
+                                    #<HighlightedText text={tag} terms={matchedTerms} />
+                                  </span>
+                                ))}
+                              </div>
+                              <div className="flex shrink-0 items-center gap-1.5 tabular-nums">
+                                <span>{formattedDate}</span>
+                                <span aria-hidden="true" className="opacity-45">
+                                  ·
+                                </span>
+                                <span>{formattedReadTime}</span>
+                                <span aria-hidden="true" className="opacity-45">
+                                  ·
+                                </span>
+                                <span>{getLangLabel(doc.lang, t)}</span>
+                              </div>
+                            </div>
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ) : hasQuery ? (
+                  <Empty className="border-0 py-8">
+                    <EmptyHeader>
+                      <EmptyMedia className="rounded-full border-[var(--lab-rule-strong)] bg-[var(--lab-surface)] text-[var(--lab-ink-muted)]">
+                        <FileText className="size-5" strokeWidth={1.65} aria-hidden="true" />
+                      </EmptyMedia>
+                      <EmptyTitle className="font-serif text-[1.25rem] font-normal tracking-[-0.02em] text-[var(--lab-ink)]">
+                        {interpolate(t.search.noResults, { query: trimmedQuery })}
+                      </EmptyTitle>
+                      <EmptyDescription className="font-sans text-[14px] text-[var(--lab-ink-muted)]">
+                        {t.search.noResultsHint}
+                      </EmptyDescription>
+                    </EmptyHeader>
+                    {popularTags.length > 0 ? (
+                      <EmptyContent>
+                        {popularTags.slice(0, 5).map((tag) => (
                           <button
                             key={tag.name}
                             type="button"
                             onClick={() => handleTagShortcutClick(tag.name)}
-                            className="lab-focus-ring inline-flex min-h-7 cursor-pointer items-center gap-1.5 rounded-md bg-lab-surface px-2.5 py-1 font-mono text-xs text-lab-ink-2 transition-colors duration-150 hover:bg-lab-accent-soft hover:text-lab-accent-ink"
+                            className="lab-focus-ring inline-flex min-h-[var(--target-size)] cursor-pointer items-center rounded-full border border-[var(--lab-rule-strong)] bg-[var(--lab-surface)] px-3 py-1 font-sans text-[13px] font-normal text-[var(--lab-ink-secondary)] transition-colors duration-200 hover:border-[var(--lab-pill-border)] hover:bg-[var(--lab-sand)] hover:text-[var(--lab-ink)]"
                           >
-                            <span>#{tag.name}</span>
-                            <span className="text-lab-ink-4 tabular-nums">{tag.count}</span>
+                            #{tag.name}
                           </button>
                         ))}
-                      </div>
-                    </section>
-                  ) : null}
+                      </EmptyContent>
+                    ) : null}
+                  </Empty>
+                ) : (
+                  <Empty className="border-0 py-8">
+                    <EmptyHeader>
+                      <EmptyTitle className="font-serif text-[1.25rem] font-normal text-[var(--lab-ink)]">
+                        {t.home.emptyTitle}
+                      </EmptyTitle>
+                    </EmptyHeader>
+                  </Empty>
+                )}
+              </>
+            ) : null}
+          </div>
 
-                  {displayEntries.length > 0 ? (
-                    <div className="mb-2 flex items-center justify-between border-b border-lab-rule pb-2">
-                      <span className="font-mono text-[11px] font-semibold tracking-wider text-lab-ink-3 uppercase">
-                        {hasQuery
-                          ? interpolate(t.search.resultsCount, { count: displayEntries.length })
-                          : t.home.latest}
-                      </span>
-                    </div>
-                  ) : null}
-
-                  {displayEntries.length > 0 ? (
-                    <ul
-                      aria-label={hasQuery ? t.search.title : t.home.latest}
-                      aria-live="polite"
-                      className="divide-y divide-lab-rule"
-                    >
-                      {displayEntries.map((entry, index) => {
-                        const { doc, matchedTerms, matchedHeading, matchedExcerpt } = entry;
-                        const isActive = index === clampedActiveIndex;
-                        const localizedUrl = localizePath(doc.url, activeLocale);
-                        const formattedDate = formatDate(doc.pubDate, activeLocale);
-                        const formattedReadTime = formatReadingTime(
-                          parseReadingTimeMinutes(doc.readingTime),
-                          activeLocale,
-                        );
-
-                        return (
-                          <li key={doc.id}>
-                            <a
-                              ref={(node) => {
-                                optionRefs.current[index] = node;
-                              }}
-                              href={localizedUrl}
-                              aria-current={isActive ? 'true' : undefined}
-                              data-active={isActive ? 'true' : 'false'}
-                              onMouseEnter={() => setActiveIndex(index)}
-                              onClick={(event) => handleResultClick(event, localizedUrl)}
-                              className={cn(
-                                'lab-focus-ring group relative flex flex-col gap-1.5 rounded-lg px-3.5 py-3 transition-colors duration-150',
-                                isActive ? 'bg-lab-surface' : 'hover:bg-lab-surface/75',
-                              )}
-                            >
-                              {isActive && (
-                                <span
-                                  aria-hidden="true"
-                                  className="absolute top-2.5 bottom-2.5 left-0 w-[2.5px] rounded-full bg-lab-accent"
-                                />
-                              )}
-
-                              <div className="flex items-start justify-between gap-3">
-                                <div className="min-w-0 flex-1">
-                                  <span className="font-serif text-base font-medium tracking-tight text-lab-ink sm:text-[1.0625rem]">
-                                    <HighlightedText text={doc.title} terms={matchedTerms} />
-                                  </span>
-
-                                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-lab-ink-2 sm:text-[13px]">
-                                    <HighlightedText
-                                      text={matchedExcerpt ?? doc.description}
-                                      terms={matchedTerms}
-                                    />
-                                  </p>
-
-                                  {matchedHeading ? (
-                                    <div className="mt-1.5 inline-flex max-w-full items-center gap-1 font-mono text-[11px] font-medium text-lab-accent">
-                                      <Hash className="size-3 shrink-0" aria-hidden="true" />
-                                      <span className="truncate">
-                                        <HighlightedText
-                                          text={matchedHeading}
-                                          terms={matchedTerms}
-                                        />
-                                      </span>
-                                    </div>
-                                  ) : null}
-                                </div>
-
-                                <span
-                                  className={cn(
-                                    'mt-0.5 shrink-0 transition-colors duration-150',
-                                    isActive ? 'text-lab-accent' : 'text-lab-ink-4',
-                                  )}
-                                  aria-hidden="true"
-                                >
-                                  {isActive ? (
-                                    <CornerDownLeft className="size-3.5" />
-                                  ) : (
-                                    <ArrowUpRight className="size-3.5" />
-                                  )}
-                                </span>
-                              </div>
-
-                              <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 font-mono text-[11px] text-lab-ink-3">
-                                <div className="flex flex-wrap items-center gap-2.5">
-                                  {doc.tags.slice(0, 3).map((tag) => (
-                                    <span key={tag}>
-                                      #<HighlightedText text={tag} terms={matchedTerms} />
-                                    </span>
-                                  ))}
-                                </div>
-                                <div className="flex shrink-0 items-center gap-1.5 tabular-nums">
-                                  <span>{formattedDate}</span>
-                                  <span aria-hidden="true">·</span>
-                                  <span>{formattedReadTime}</span>
-                                  <span aria-hidden="true">·</span>
-                                  <span>{getLangLabel(doc.lang, t)}</span>
-                                </div>
-                              </div>
-                            </a>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  ) : hasQuery ? (
-                    <div className="flex flex-col items-center gap-3 px-6 py-10 text-center">
-                      <FileText className="size-5 text-lab-ink-3" aria-hidden="true" />
-                      <div className="space-y-1">
-                        <p className="font-serif text-base font-medium text-lab-ink">
-                          {interpolate(t.search.noResults, { query: trimmedQuery })}
-                        </p>
-                        <p className="text-sm text-lab-ink-3">{t.search.noResultsHint}</p>
-                      </div>
-                      {popularTags.length > 0 ? (
-                        <div className="mt-1 flex flex-wrap justify-center gap-1.5">
-                          {popularTags.slice(0, 5).map((tag) => (
-                            <button
-                              key={tag.name}
-                              type="button"
-                              onClick={() => handleTagShortcutClick(tag.name)}
-                              className="lab-focus-ring cursor-pointer rounded-md bg-lab-surface px-2.5 py-1 font-mono text-xs font-medium text-lab-ink-2 transition-colors duration-150 hover:bg-lab-accent-soft hover:text-lab-accent-ink"
-                            >
-                              #{tag.name}
-                            </button>
-                          ))}
-                        </div>
-                      ) : null}
-                    </div>
-                  ) : (
-                    <div className="px-6 py-8 text-center text-sm text-lab-ink-3">
-                      {t.home.emptyTitle}
-                    </div>
-                  )}
-                </>
-              ) : null}
-            </div>
-
-            {/* Keyboard Legend Footer */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-lab-rule bg-lab-surface px-4 py-2.5 font-mono text-[11px] text-lab-ink-3 sm:px-5">
-              <div className="flex flex-wrap items-center gap-4">
-                <span className="inline-flex items-center gap-1">
-                  <kbd className="rounded-md border border-lab-rule bg-lab-canvas px-1.5 py-0.5 text-[10px] font-semibold text-lab-ink-2">
+          {/* Keyboard Legend Footer */}
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--lab-rule)] bg-[var(--lab-surface-alt)]/75 px-4 py-2.5 font-sans text-[12px] text-[var(--lab-ink-muted)] sm:px-5">
+            <div className="flex flex-wrap items-center gap-4">
+              <span className="inline-flex items-center gap-1.5">
+                <KbdGroup>
+                  <Kbd className="rounded-full border-[var(--lab-rule-strong)] bg-[var(--lab-surface)] text-[var(--lab-ink-secondary)]">
                     ↑
-                  </kbd>
-                  <kbd className="rounded-md border border-lab-rule bg-lab-canvas px-1.5 py-0.5 text-[10px] font-semibold text-lab-ink-2">
+                  </Kbd>
+                  <Kbd className="rounded-full border-[var(--lab-rule-strong)] bg-[var(--lab-surface)] text-[var(--lab-ink-secondary)]">
                     ↓
-                  </kbd>
-                  <span>{t.search.navigate}</span>
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <kbd className="rounded-md border border-lab-rule bg-lab-canvas px-1.5 py-0.5 text-[10px] font-semibold text-lab-ink-2">
-                    ↵
-                  </kbd>
-                  <span>{t.search.open}</span>
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <kbd className="rounded-md border border-lab-rule bg-lab-canvas px-1.5 py-0.5 text-[10px] font-semibold text-lab-ink-2">
-                    Esc
-                  </kbd>
-                  <span>{t.search.close}</span>
-                </span>
-              </div>
-              <span className="tabular-nums">
-                {interpolate(t.search.indexedCount, { count: documents.length })}
+                  </Kbd>
+                </KbdGroup>
+                <span>{t.search.navigate}</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Kbd className="rounded-full border-[var(--lab-rule-strong)] bg-[var(--lab-surface)] text-[var(--lab-ink-secondary)]">
+                  ↵
+                </Kbd>
+                <span>{t.search.open}</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Kbd className="rounded-full border-[var(--lab-rule-strong)] bg-[var(--lab-surface)] px-2 text-[var(--lab-ink-secondary)]">
+                  Esc
+                </Kbd>
+                <span>{t.search.close}</span>
               </span>
             </div>
-          </Dialog.Content>
-        </Dialog.Portal>
+            <span className="tabular-nums">
+              {interpolate(t.search.indexedCount, { count: documents.length })}
+            </span>
+          </div>
+        </DialogContent>
       ) : null}
-    </Dialog.Root>
+    </Dialog>
   );
 }

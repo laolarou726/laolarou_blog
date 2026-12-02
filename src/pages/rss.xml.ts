@@ -1,11 +1,11 @@
 import rss from '@astrojs/rss';
 import type { APIRoute } from 'astro';
 
-import { getPublishedPosts } from '@/lib/posts';
+import { getPostSlug, getPublishedPosts } from '@/lib/posts';
 import { siteConfig } from '@/theme/theme.config';
 
 export const GET: APIRoute = async (context) => {
-  const posts = await getPublishedPosts();
+  const posts = await getPublishedPosts({ locale: 'en' });
 
   return rss({
     title: siteConfig.title,
@@ -16,7 +16,7 @@ export const GET: APIRoute = async (context) => {
       title: post.data.title,
       pubDate: post.data.pubDate,
       description: post.data.description,
-      link: `/posts/${post.id}/`,
+      link: `/posts/${getPostSlug(post)}/`,
       categories: post.data.tags,
     })),
   });

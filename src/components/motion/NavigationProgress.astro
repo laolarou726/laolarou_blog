@@ -25,31 +25,31 @@ const zhLoading = getMessages('zh').common.loading;
   <!-- Top Progress Track -->
   <div
     aria-hidden="true"
-    class="fluent-nav-track relative h-[2px] w-full overflow-hidden bg-lab-accent/15 opacity-0 transition-opacity duration-150"
+    class="fluent-nav-track relative h-[2px] w-full overflow-hidden bg-[var(--lab-rule)] opacity-0 transition-opacity duration-150"
   >
     <div
       data-nav-progress-bar
-      class="fluent-nav-bar h-full w-full origin-left bg-lab-accent"
+      class="fluent-nav-bar h-full w-full origin-left bg-[var(--lab-accent)]"
       style="transform: scaleX(0);"
     >
       <span class="fluent-nav-shimmer absolute inset-0 block"></span>
     </div>
   </div>
 
-  <!-- Minimal Solid Loading Hint -->
-  <div class="flex justify-center px-4 pt-16">
+  <!-- Minimal Floating Ivory / Obsidian Loading Pill -->
+  <div class="flex justify-center px-4 pt-[82px] sm:pt-[84px]">
     <div
       data-nav-loading-pill
       role="status"
       aria-live="polite"
       aria-atomic="true"
-      class="fluent-nav-pill inline-flex items-center gap-2 rounded-lg border border-lab-rule bg-lab-canvas px-3 py-1.5 font-mono text-xs font-medium text-lab-ink"
+      class="fluent-nav-pill inline-flex items-center gap-2 rounded-full border border-[var(--lab-rule-strong)] bg-[var(--lab-nav-bg)] px-3.5 py-1.5 font-sans text-[13px] font-normal text-[var(--lab-ink)] shadow-[0_4px_20px_rgba(93,82,75,0.14)] backdrop-blur-md dark:shadow-[0_4px_20px_rgba(0,0,0,0.42)]"
     >
       <svg
         aria-hidden="true"
         viewBox="0 0 24 24"
         fill="none"
-        class="fluent-nav-spinner h-3.5 w-3.5 shrink-0 text-lab-accent"
+        class="fluent-nav-spinner h-3.5 w-3.5 shrink-0 text-[var(--lab-accent)]"
       >
         <circle
           cx="12"

@@ -1,5 +1,8 @@
 ---
-import { PostCard } from '@/components/blog/PostCard';
+import { BookOpen, ChevronRight, Search } from 'lucide-react';
+import HeroAtmosphere from '@/components/background/HeroAtmosphere.astro';
+import { EditorialCover } from '@/components/blog/EditorialCover';
+import { slugifyTag } from '@/components/blog/slugify';
 import {
   formatDate,
   formatReadingTime,
@@ -11,7 +14,7 @@ import {
 } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { toPostCardItems } from '@/lib/post-cards';
-import { getAllTags, getPublishedPosts } from '@/lib/posts';
+import { getAllTags, getPublishedPosts, groupPostsByYear } from '@/lib/posts';
 import { siteConfig } from '@/theme/theme.config';
 
 interface Props {
@@ -21,372 +24,686 @@ interface Props {
 const { locale } = Astro.props;
 const t = getMessages(locale);
 
-const posts = await getPublishedPosts();
+const posts = await getPublishedPosts({ locale });
 const allTags = getAllTags(posts);
+const yearGroups = groupPostsByYear(posts);
 const postItems = await toPostCardItems(posts, locale);
-const featuredPost = postItems.find((post) => post.featured) ?? postItems[0] ?? null;
 
 const latestYear = posts[0]?.data.pubDate.getUTCFullYear() ?? new Date().getUTCFullYear();
-const paddedCount = String(posts.length).padStart(2, '0');
+
+// Hero surfaces the newest dispatch; Section 2A spotlights a distinct featured flagship matching locale when available
+const latestDispatch = postItems[0] ?? null;
+const showcasePost =
+  postItems.find(
+    (post) =>
+      post.featured &&
+      post.id !== latestDispatch?.id &&
+      (locale === 'zh' ? post.lang === 'zh' : post.lang !== 'zh'),
+  ) ??
+  postItems.find((post) => post.featured && post.id !== latestDispatch?.id) ??
+  postItems.find((post) => post.featured) ??
+  latestDispatch;
+
+const remainingAfterShowcase = postItems.filter((post) => post.id !== showcasePost?.id);
+const mosaicPosts = remainingAfterShowcase.slice(0, 2);
+const ledgerPosts = remainingAfterShowcase.slice(2, 7);
+const atlasTags = allTags.slice(0, 10);
+
+// Chronological micro-bar pulse: per-year when multi-year, per-month when single-year
+const monthFormatter = new Intl.DateTimeFormat(locale === 'zh' ? 'zh-CN' : 'en-US', {
+  year: 'numeric',
+  month: 'short',
+  timeZone: 'UTC',
+});
+
+interface PulseBar {
+  label: string;
+  count: number;
+  percent: number;
+}
+
+const pulseBars: PulseBar[] = (() => {
+  if (yearGroups.length >= 2) {
+    const slice = yearGroups.slice(0, 4);
+    const maxCount = Math.max(1, ...slice.map((g) => g.posts.length));
+    return slice.map((g) => ({
+      label: String(g.year),
+      count: g.posts.length,
+      percent: Math.max(14, Math.round((g.posts.length / maxCount) * 100)),
+    }));
+  }
+
+  const byMonth = new Map<string, { label: string; count: number }>();
+  for (const post of posts) {
+    const d = post.data.pubDate;
+    const key = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+    const existing = byMonth.get(key);
+    if (existing) {
+      existing.count += 1;
+    } else {
+      byMonth.set(key, { label: monthFormatter.format(d), count: 1 });
+    }
+  }
+  const entries = Array.from(byMonth.values()).slice(0, 4);
+  const maxCount = Math.max(1, ...entries.map((entry) => entry.count));
+  return entries.map((entry) => ({
+    label: entry.label,
+    count: entry.count,
+    percent: Math.max(16, Math.round((entry.count / maxCount) * 100)),
+  }));
+})();
 
 const articlesLabel =
   posts.length === 1 && locale === 'en'
     ? t.tags.postCountSingular
     : interpolate(t.posts.articlesCount, { count: posts.length });
-const topicsLabel = interpolate(t.posts.topicsCount, { count: allTags.length });
-const eyebrowLabel =
-  locale === 'zh'
-    ? `${siteConfig.author.handle} · 工程与设计研究随笔`
-    : `${siteConfig.author.handle} · ENGINEERING & DESIGN ESSAYS`;
-const folioLabel =
-  locale === 'zh'
-    ? `${latestYear} 卷 · ${articlesLabel}`
-    : `VOL. ${latestYear} · NO. ${paddedCount}`;
-const editorsNoteLabel = locale === 'zh' ? '编者注' : "EDITOR'S NOTE";
-const latestKickerLabel = locale === 'zh' ? '近期随笔' : 'RECENT DISPATCHES';
-const indexLabel = locale === 'zh' ? '目录索引' : 'INDEX';
 
-const featuredLangLabel =
-  featuredPost?.lang === 'bilingual'
-    ? t.posts.langBilingual
-    : locale === 'en' && featuredPost?.lang === 'zh'
-      ? t.posts.langZh
-      : locale === 'zh' && featuredPost?.lang === 'en'
-        ? t.posts.langEn
-        : null;
+const editionPillLabel =
+  locale === 'zh'
+    ? `${siteConfig.author.handle} · 中英双语笔记 · ${latestYear} · ${articlesLabel}`
+    : `${siteConfig.author.handle} · Bilingual Monograph · ${latestYear} · ${articlesLabel}`;
+
+const latestDispatchLabel = locale === 'zh' ? '最新刊载' : 'Latest dispatch';
+const readEssayLabel = locale === 'zh' ? '阅读全文' : 'Read essay';
+const selectedEyebrow = locale === 'zh' ? '精选与近期随笔' : 'Selected writing';
+const showcaseHeading = locale === 'zh' ? '编辑室索引' : 'Editorial showcase';
+const viewAllPostsLabel = locale === 'zh' ? '浏览全部文章' : 'View all posts';
+const continueReadingLabel = locale === 'zh' ? '继续阅读' : 'Continue reading';
+const notebookHeading = locale === 'zh' ? '笔记目录' : 'From the notebook';
+const viewFullArchiveLabel = locale === 'zh' ? '查看完整归档' : 'View full archive';
+const aboutStatement =
+  locale === 'zh'
+    ? '以克制清晰的写作，记录工程架构、视觉系统与中英双语思考'
+    : 'Thoughtful notes on software craft, visual systems, and engineering clarity';
+const aboutMeLabel = locale === 'zh' ? '关于我' : 'About me';
+const topicAtlasLabel = locale === 'zh' ? '主题图谱' : 'Topic atlas';
+const archivePulseLabel = locale === 'zh' ? '写作脉搏' : 'Archive pulse';
+const archivePulseHeadline =
+  yearGroups.length >= 2
+    ? interpolate(t.archive.summary, { posts: posts.length, years: yearGroups.length })
+    : locale === 'zh'
+      ? `${latestYear} 年时间线 · 共 ${posts.length} 篇`
+      : `${latestYear} timeline · ${articlesLabel}`;
+const bilingualCardTitle =
+  locale === 'zh' ? '中英双语工程随笔' : 'Bilingual engineering notes';
+const bilingualCardDesc =
+  locale === 'zh'
+    ? '涵盖深度连载、数学公式与架构图示，支持随时切换中英文阅读视图。'
+    : 'Multi-part systems deep dives, math notation, and visual diagrams — readable in English and Simplified Chinese.';
+const browseSeriesLabel = locale === 'zh' ? '浏览全部随笔' : 'Browse essays';
+const switchLocaleLabel = locale === 'zh' ? 'Switch to EN' : '切换中文';
+const switchLocaleHref = locale === 'zh' ? '/' : '/zh/';
+
+function getQuietLangLabel(lang: 'en' | 'zh' | 'bilingual'): string | null {
+  if (lang === 'bilingual') return t.posts.langBilingual;
+  if (locale === 'en' && lang === 'zh') return t.posts.langZh;
+  if (locale === 'zh' && lang === 'en') return t.posts.langEn;
+  return null;
+}
+
+const showcaseLangLabel = showcasePost ? getQuietLangLabel(showcasePost.lang) : null;
 ---
 
 <BaseLayout title={t.site.title} description={t.site.description} locale={locale}>
-  <!-- 1. Press Editorial Front-Page Hero -->
+  <!-- Section 1: Asymmetric Living Studio Hero over Dynamic Painterly Atmosphere -->
   <section
     aria-labelledby="hero-heading"
-    class="mx-auto max-w-[1160px] px-5 pt-8 pb-12 sm:px-8 sm:pt-12 sm:pb-16 lg:px-10 lg:pt-14 lg:pb-18"
+    class="mai-hero-atmosphere relative -mt-24 flex min-h-[82vh] items-center overflow-hidden pt-32 pb-24 sm:-mt-28 sm:pt-40 sm:pb-32"
   >
-    <!-- Quiet Publication Folio Strip -->
-    <div
-      class="flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5 border-b border-lab-rule pb-3.5 font-mono text-[11px] font-medium tracking-[0.09em] text-lab-ink-3 uppercase"
-    >
-      <span>{eyebrowLabel}</span>
-      <span class="tabular-nums">{folioLabel}</span>
-    </div>
+    <HeroAtmosphere />
 
-    <!-- 12-Column Editorial Lead -->
-    <div class="mt-9 grid grid-cols-1 gap-8 lg:mt-12 lg:grid-cols-12 lg:items-end lg:gap-10">
-      <div class="lg:col-span-8">
-        <h1
-          id="hero-heading"
-          class="max-w-3xl font-serif text-[clamp(2.5rem,1.5rem+3.1vw,4.25rem)] leading-[1.04] font-normal tracking-[-0.025em] text-lab-ink"
-        >
-          {t.hero.title}
-        </h1>
-
-        <p
-          class="mt-5 max-w-[44ch] font-serif text-xl leading-[1.45] font-normal text-lab-ink-2 sm:text-[1.375rem]"
-        >
-          {t.hero.subtitle}
-        </p>
-
-        <div class="mt-8 flex flex-wrap items-center gap-3">
-          <a
-            href={localizePath('/posts', locale)}
-            class="lab-focus-ring group inline-flex min-h-10 items-center gap-2 rounded-lg bg-lab-ink px-5 py-2.5 text-sm font-medium text-lab-canvas transition-opacity duration-150 hover:opacity-90"
-          >
-            <span>{t.hero.browsePosts}</span>
-            <span
-              aria-hidden="true"
-              class="transition-transform duration-150 group-hover:translate-x-0.5"
-            >
-              →
-            </span>
-          </a>
-
-          <button
-            type="button"
-            data-open-search
-            class="lab-focus-ring inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-lab-rule-control bg-lab-surface px-4 py-2.5 text-sm font-medium text-lab-ink transition-colors duration-150 hover:bg-lab-surface-alt"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.85"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-              class="text-lab-ink-3"
-            >
-              <circle cx="11" cy="11" r="8"></circle>
-              <path d="m21 21-4.3-4.3"></path>
-            </svg>
-            <span>{t.hero.search}</span>
-            <kbd
-              class="rounded border border-lab-rule bg-lab-canvas px-1.5 py-0.5 font-mono text-[10px] leading-none text-lab-ink-3"
-            >
-              ⌘K
-            </kbd>
-          </button>
-        </div>
-      </div>
-
+    <div class="mai-container relative z-10 w-full">
       <div
-        class="border-t border-lab-rule pt-6 lg:col-span-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pb-1 lg:pl-8"
+        class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-12"
       >
-        <p class="font-mono text-[11px] font-medium tracking-[0.1em] text-lab-ink-4 uppercase">
-          {editorsNoteLabel}
-        </p>
-        <p class="mt-2.5 text-sm leading-[1.72] text-lab-ink-2">
-          {t.hero.bio}
-        </p>
-        <a
-          href={localizePath('/about', locale)}
-          class="lab-focus-ring group mt-4 inline-flex min-h-8 items-center gap-1.5 text-sm font-medium text-lab-accent-ink transition-colors duration-150 hover:text-lab-ink"
-        >
-          <span>{t.hero.about}</span>
-          <span
-            aria-hidden="true"
-            class="transition-transform duration-150 group-hover:translate-x-0.5"
+        {/* Left: Personal Editorial Masthead */}
+        <div>
+          <p
+            class="inline-flex items-center gap-2 rounded-full border border-[var(--lab-hero-ink)]/28 bg-[var(--lab-hero-ink)]/10 px-3.5 py-1.5 font-sans text-[13px] text-[var(--lab-hero-ink)]/92 backdrop-blur-sm tabular-nums"
           >
-            →
-          </span>
-        </a>
+            <span aria-hidden="true" class="size-1.5 rounded-full bg-[#F2C98A]" />
+            <span>{editionPillLabel}</span>
+          </p>
+
+          <h1
+            id="hero-heading"
+            class:list={[
+              'mt-5 font-serif text-[clamp(2.85rem,5.8vw,4.75rem)] leading-[1.03] font-normal text-[var(--lab-hero-ink)] [text-shadow:0_1px_22px_rgba(18,22,28,0.16)]',
+              locale === 'zh' ? 'tracking-[-0.02em]' : 'tracking-[-0.045em]',
+            ]}
+          >
+            {t.hero.title}
+          </h1>
+
+          <p
+            class="mt-5 max-w-[34rem] font-sans text-[1.0625rem] leading-[1.64] font-normal text-[var(--lab-hero-ink)]/92 [text-shadow:0_1px_16px_rgba(18,22,28,0.14)] sm:text-[1.125rem]"
+          >
+            {t.site.description}
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href={localizePath('/posts', locale)}
+              class="mai-pill-inverse lab-focus-ring group h-11 px-6 font-sans text-[14px] font-normal"
+            >
+              <span>{t.hero.browsePosts}</span>
+              <span aria-hidden="true" class="mai-pill-arrow">→</span>
+            </a>
+
+            <button
+              type="button"
+              data-open-search
+              class="lab-focus-ring inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-[var(--lab-hero-ink)]/40 bg-[var(--lab-hero-ink)]/10 px-5 font-sans text-[14px] font-normal text-[var(--lab-hero-ink)] backdrop-blur-sm transition-colors duration-200 hover:border-[var(--lab-hero-ink)]/70 hover:bg-[var(--lab-hero-ink)]/18"
+            >
+              <Search className="size-3.5 opacity-85" aria-hidden="true" />
+              <span>{t.hero.search}</span>
+              <kbd
+                class="ml-0.5 rounded-full border border-[var(--lab-hero-ink)]/25 bg-[var(--lab-hero-ink)]/10 px-1.5 py-0.5 font-mono text-[11px] leading-none text-[var(--lab-hero-ink)]/90"
+              >
+                ⌘K
+              </kbd>
+            </button>
+          </div>
+        </div>
+
+        {/* Right: Frosted Warm-Glass Latest Dispatch Monograph Card */}
+        {
+          latestDispatch && (
+            <article class="mai-hero-glass editorial-card group p-6 sm:p-7">
+              <div class="flex flex-wrap items-center justify-between gap-2 font-sans text-[13px]">
+                <span class="opacity-70">{latestDispatchLabel}</span>
+                {latestDispatch.category && (
+                  <span class="rounded-full border border-current/15 bg-current/5 px-2.5 py-0.5 text-[12px] opacity-80">
+                    {latestDispatch.category}
+                  </span>
+                )}
+              </div>
+
+              <h2
+                class:list={[
+                  'mt-3 font-serif text-[1.35rem] leading-[1.24] font-normal transition-opacity duration-200 group-hover:opacity-80 sm:text-[1.525rem]',
+                  locale === 'zh' ? 'tracking-[-0.015em]' : 'tracking-[-0.028em]',
+                ]}
+              >
+                <a href={localizePath(latestDispatch.url, locale)} class="card-link">
+                  {latestDispatch.title}
+                </a>
+              </h2>
+
+              <p class="mt-2.5 line-clamp-2 font-sans text-[14px] leading-[1.64] opacity-80">
+                {latestDispatch.description}
+              </p>
+
+              <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-current/12 pt-4 font-sans text-[13.5px]">
+                <div class="flex items-center gap-2 opacity-70 tabular-nums">
+                  <time datetime={latestDispatch.pubDate}>
+                    {formatDate(latestDispatch.pubDate, locale)}
+                  </time>
+                  <span aria-hidden="true" class="opacity-50">
+                    ·
+                  </span>
+                  <span>
+                    {formatReadingTime(
+                      latestDispatch.readingTimeMinutes ??
+                        parseReadingTimeMinutes(latestDispatch.readingTime),
+                      locale,
+                    )}
+                  </span>
+                </div>
+
+                <span aria-hidden="true" class="inline-flex items-center gap-1 font-medium">
+                  <span>{readEssayLabel}</span>
+                  <ChevronRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </span>
+              </div>
+            </article>
+          )
+        }
       </div>
     </div>
   </section>
 
-  <!-- 2. Signature Earth-Tone & Slate Carbon Color Blocks -->
-  <section
-    aria-label={t.posts.featured}
-    class="mx-auto max-w-[1160px] px-5 pb-16 sm:px-8 sm:pb-20 lg:px-10"
-  >
-    <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
-      {/* Left: Soft Pine / Accent Feature Block */}
-      {
-        featuredPost && (
-          <article class="group relative flex flex-col justify-between overflow-clip rounded-2xl border border-lab-accent-border/80 bg-lab-accent-soft p-7 transition-colors duration-150 hover:bg-lab-accent-soft-hover focus-within:bg-lab-accent-soft-hover sm:p-9 lg:col-span-8 lg:p-10">
-            {/* Subtle Press Geometric Plate Ornament */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 240 240"
-              fill="none"
-              class="pointer-events-none absolute -top-10 -right-10 size-56 text-lab-accent-ink opacity-[0.14]"
-            >
-              <circle cx="120" cy="120" r="106" stroke="currentColor" stroke-width="1" />
-              <circle
-                cx="120"
-                cy="120"
-                r="72"
-                stroke="currentColor"
-                stroke-width="1"
-                stroke-dasharray="3 4"
+  <!-- Section 2: Original Editorial Showcase + Asymmetric 8/4 Mosaic & Reading Ledger -->
+  <section aria-labelledby="showcase-heading" class="mai-container py-16 sm:py-24">
+    <div class="mb-10 flex flex-wrap items-end justify-between gap-4 sm:mb-12">
+      <div>
+        <p class="font-sans text-[14px] text-[var(--lab-ink-muted)]">
+          {selectedEyebrow}
+        </p>
+        <h2
+          id="showcase-heading"
+          class:list={[
+            'mt-1.5 font-serif text-[1.75rem] leading-[1.16] font-normal text-[var(--lab-ink)] sm:text-[2.125rem]',
+            locale === 'zh' ? 'tracking-[-0.015em]' : 'tracking-[-0.035em]',
+          ]}
+        >
+          {showcaseHeading}
+        </h2>
+      </div>
+
+      <a
+        href={localizePath('/posts', locale)}
+        class="mai-pill-outline lab-focus-ring group h-9 px-4 font-sans text-[14px] font-normal"
+      >
+        <span>{viewAllPostsLabel}</span>
+        <span aria-hidden="true" class="mai-pill-arrow">→</span>
+      </a>
+    </div>
+
+    {
+      showcasePost ? (
+        <>
+          {/* 2A: Wide Featured Essay Horizontal Showcase (7/5 split — generous title room) */}
+          <article class="editorial-card group grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
+            <div class="mai-cover-zoom aspect-[16/10] w-full">
+              <EditorialCover
+                slug={showcasePost.slug ?? showcasePost.id}
+                category={showcasePost.category}
+                title={showcasePost.title}
+                variant="featured"
+                className="h-full w-full rounded-none"
               />
-              <circle cx="120" cy="120" r="38" stroke="currentColor" stroke-width="1" />
-              <line x1="120" y1="6" x2="120" y2="234" stroke="currentColor" stroke-width="0.75" />
-              <line x1="6" y1="120" x2="234" y2="120" stroke="currentColor" stroke-width="0.75" />
-            </svg>
-
-            <div class="relative flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] font-medium tracking-[0.09em] text-lab-accent-ink uppercase">
-              <span class="inline-flex items-center gap-2">
-                <span aria-hidden="true" class="inline-block h-[2px] w-3.5 bg-lab-accent" />
-                <span>{t.posts.featured}</span>
-              </span>
-              {featuredPost.category && <span>{featuredPost.category}</span>}
             </div>
 
-            <div class="relative my-7 space-y-3.5">
-              <h2 class="max-w-2xl font-serif text-[1.6rem] leading-[1.16] font-normal tracking-[-0.02em] text-lab-ink transition-colors duration-150 group-hover:text-lab-accent-ink sm:text-[2.1rem]">
-                <a
-                  href={localizePath(featuredPost.url, locale)}
-                  class="after:absolute after:inset-0 after:z-0 after:rounded-2xl after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-lab-accent"
-                >
-                  {featuredPost.title}
-                </a>
-              </h2>
-              <p class="line-clamp-3 max-w-[58ch] text-sm leading-[1.68] text-lab-ink-2 sm:text-[0.96875rem]">
-                {featuredPost.description}
-              </p>
-            </div>
-
-            <div class="relative flex flex-wrap items-center justify-between gap-3 border-t border-lab-accent-border pt-4 text-xs text-lab-accent-ink">
-              <div class="flex flex-wrap items-center gap-2 font-mono text-[11.5px] tabular-nums">
-                <time datetime={featuredPost.pubDate}>
-                  {formatDate(featuredPost.pubDate, locale)}
-                </time>
-                <span aria-hidden="true" class="opacity-50">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-[13.5px] text-[var(--lab-ink-muted)]">
+                <span class="text-[var(--lab-ink-secondary)]">{t.posts.featured}</span>
+                <span aria-hidden="true" class="opacity-45">
                   ·
                 </span>
-                <span>
+                <time datetime={showcasePost.pubDate} class="tabular-nums">
+                  {formatDate(showcasePost.pubDate, locale)}
+                </time>
+                <span aria-hidden="true" class="opacity-45">
+                  ·
+                </span>
+                <span class="tabular-nums">
                   {formatReadingTime(
-                    featuredPost.readingTimeMinutes ??
-                      parseReadingTimeMinutes(featuredPost.readingTime),
+                    showcasePost.readingTimeMinutes ??
+                      parseReadingTimeMinutes(showcasePost.readingTime),
                     locale,
                   )}
                 </span>
-                {featuredLangLabel && (
+                {showcaseLangLabel && (
                   <>
-                    <span aria-hidden="true" class="opacity-50">
+                    <span aria-hidden="true" class="opacity-45">
                       ·
                     </span>
-                    <span>{featuredLangLabel}</span>
+                    <span>{showcaseLangLabel}</span>
                   </>
                 )}
               </div>
-              <span
-                class="inline-flex items-center gap-1.5 font-medium transition-colors duration-150 group-hover:text-lab-ink"
-                aria-hidden="true"
-              >
-                <span>{t.posts.readArticle}</span>
-                <span class="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
-              </span>
-            </div>
-          </article>
-        )
-      }
 
-      {/* Right: Slate Carbon Directory Block */}
-      <aside
-        aria-label={t.nav.mainNavigation}
-        class:list={[
-          'flex flex-col justify-between rounded-2xl border border-transparent bg-lab-band-dark p-7 text-lab-band-dark-ink sm:p-8 lg:p-9 dark:border-lab-rule',
-          featuredPost ? 'lg:col-span-4' : 'lg:col-span-12',
-        ]}
-      >
-        <div>
-          <p class="font-mono text-[11px] font-medium tracking-[0.1em] text-lab-band-dark-muted uppercase">
-            {indexLabel}
-          </p>
+              <h3
+                class:list={[
+                  'mt-3 font-serif text-[1.75rem] leading-[1.18] font-normal text-[var(--lab-ink)] transition-colors duration-200 group-hover:text-[var(--lab-accent-ink)] sm:text-[2.15rem]',
+                  locale === 'zh' ? 'tracking-[-0.015em]' : 'tracking-[-0.03em]',
+                ]}
+              >
+                <a href={localizePath(showcasePost.url, locale)} class="card-link">
+                  {showcasePost.title}
+                </a>
+              </h3>
 
-          <ul role="list" class="mt-4 divide-y divide-white/10">
-            <li>
-              <a
-                href={localizePath('/posts', locale)}
-                class="lab-focus-ring group flex items-baseline justify-between gap-4 py-3.5 transition-colors duration-150"
-              >
-                <span class="flex items-baseline gap-3">
-                  <span class="font-mono text-[11px] text-lab-band-dark-muted/70 tabular-nums">
-                    01
-                  </span>
-                  <span class="font-serif text-lg font-normal text-lab-band-dark-ink transition-colors duration-150 group-hover:text-lab-accent-fill">
-                    {t.nav.posts}
-                  </span>
-                </span>
-                <span class="font-mono text-xs text-lab-band-dark-muted tabular-nums">
-                  {articlesLabel}
-                </span>
-              </a>
-            </li>
-            <li>
-              <a
-                href={localizePath('/archive', locale)}
-                class="lab-focus-ring group flex items-baseline justify-between gap-4 py-3.5 transition-colors duration-150"
-              >
-                <span class="flex items-baseline gap-3">
-                  <span class="font-mono text-[11px] text-lab-band-dark-muted/70 tabular-nums">
-                    02
-                  </span>
-                  <span class="font-serif text-lg font-normal text-lab-band-dark-ink transition-colors duration-150 group-hover:text-lab-accent-fill">
-                    {t.nav.archive}
-                  </span>
-                </span>
+              <p class="mt-3.5 line-clamp-3 font-sans text-[15px] leading-[1.7] text-[var(--lab-ink-secondary)]">
+                {showcasePost.description}
+              </p>
+
+              {showcasePost.tags.length > 0 && (
+                <div class="mt-5 flex flex-wrap items-center gap-1.5">
+                  {showcasePost.tags.slice(0, 4).map((tag) => (
+                    <a
+                      href={localizePath(`/tags/${slugifyTag(tag)}`, locale)}
+                      class="lab-focus-ring inline-flex min-h-[26px] items-center rounded-full border border-[var(--lab-rule)] bg-[var(--lab-surface)] px-2.5 py-0.5 font-sans text-[12px] text-[var(--lab-ink-muted)] transition-colors duration-150 hover:border-[var(--lab-rule-strong)] hover:text-[var(--lab-ink)]"
+                    >
+                      {tag}
+                    </a>
+                  ))}
+                </div>
+              )}
+
+              <div class="mt-6">
                 <span
                   aria-hidden="true"
-                  class="font-mono text-xs text-lab-band-dark-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-lab-accent-fill"
+                  class="inline-flex items-center gap-1 font-sans text-[14.5px] font-medium text-[var(--lab-ink-secondary)] transition-colors duration-200 group-hover:text-[var(--lab-ink)]"
                 >
-                  →
+                  <span>{continueReadingLabel}</span>
+                  <ChevronRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </span>
-              </a>
-            </li>
-            <li>
-              <a
-                href={localizePath('/tags', locale)}
-                class="lab-focus-ring group flex items-baseline justify-between gap-4 py-3.5 transition-colors duration-150"
-              >
-                <span class="flex items-baseline gap-3">
-                  <span class="font-mono text-[11px] text-lab-band-dark-muted/70 tabular-nums">
-                    03
-                  </span>
-                  <span class="font-serif text-lg font-normal text-lab-band-dark-ink transition-colors duration-150 group-hover:text-lab-accent-fill">
-                    {t.nav.tags}
-                  </span>
-                </span>
-                <span class="font-mono text-xs text-lab-band-dark-muted tabular-nums">
-                  {topicsLabel}
-                </span>
-              </a>
-            </li>
-          </ul>
-        </div>
+              </div>
+            </div>
+          </article>
 
-        <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
-          <a
-            href="/rss.xml"
-            class="lab-focus-ring group inline-flex items-center gap-1.5 font-mono text-xs text-lab-band-dark-muted transition-colors duration-150 hover:text-lab-band-dark-ink"
-          >
-            <span>{t.about.rssFeed}</span>
-            <span
-              aria-hidden="true"
-              class="transition-transform duration-150 group-hover:translate-x-0.5"
-            >
-              →
-            </span>
-          </a>
-          <span class="font-mono text-[11px] text-lab-band-dark-muted/75">EN / 中文</span>
+          {/* 2B: Asymmetric 8/4 Mosaic + Frameless Notebook Ledger */}
+          {(mosaicPosts.length > 0 || ledgerPosts.length > 0) && (
+            <div class="mt-14 grid grid-cols-1 gap-10 border-t border-[var(--lab-rule)] pt-14 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-12">
+              {/* Left 8 cols: 2-column editorial mosaic */}
+              <div class="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2">
+                {mosaicPosts.map((post) => (
+                  <article class="editorial-card group flex flex-col">
+                    <div class="mai-cover-zoom aspect-[8/5] w-full">
+                      <EditorialCover
+                        slug={post.slug ?? post.id}
+                        category={post.category}
+                        title={post.title}
+                        variant="card"
+                        className="h-full w-full rounded-none"
+                      />
+                    </div>
+
+                    <div class="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-[13.5px] text-[var(--lab-ink-muted)]">
+                      <time datetime={post.pubDate} class="tabular-nums">
+                        {formatDate(post.pubDate, locale)}
+                      </time>
+                      <span aria-hidden="true" class="opacity-45">
+                        ·
+                      </span>
+                      <span class="tabular-nums">
+                        {formatReadingTime(
+                          post.readingTimeMinutes ?? parseReadingTimeMinutes(post.readingTime),
+                          locale,
+                        )}
+                      </span>
+                      {post.category && (
+                        <>
+                          <span aria-hidden="true" class="opacity-45">
+                            ·
+                          </span>
+                          <span>{post.category}</span>
+                        </>
+                      )}
+                    </div>
+
+                    <h3
+                      class:list={[
+                        'mt-2 font-serif text-[1.35rem] leading-[1.24] font-normal text-[var(--lab-ink)] transition-colors duration-200 group-hover:text-[var(--lab-accent-ink)] sm:text-[1.45rem]',
+                        locale === 'zh' ? 'tracking-[-0.015em]' : 'tracking-[-0.028em]',
+                      ]}
+                    >
+                      <a href={localizePath(post.url, locale)} class="card-link">
+                        {post.title}
+                      </a>
+                    </h3>
+
+                    <p class="mt-2.5 line-clamp-2 font-sans text-[14px] leading-[1.65] text-[var(--lab-ink-secondary)]">
+                      {post.description}
+                    </p>
+                  </article>
+                ))}
+              </div>
+
+              {/* Right 4 cols: Frameless "From the notebook" Scannable Reading Ledger */}
+              <aside aria-labelledby="notebook-ledger-heading" class="flex flex-col justify-between">
+                <div>
+                  <div class="flex items-baseline justify-between gap-3">
+                    <h3
+                      id="notebook-ledger-heading"
+                      class="font-sans text-[14px] font-medium text-[var(--lab-ink-muted)]"
+                    >
+                      {notebookHeading}
+                    </h3>
+                    <span class="font-sans text-[13px] text-[var(--lab-ink-muted)] tabular-nums">
+                      {articlesLabel}
+                    </span>
+                  </div>
+
+                  {ledgerPosts.length > 0 && (
+                    <ol
+                      role="list"
+                      class="mt-4 divide-y divide-[var(--lab-rule)] border-t border-b border-[var(--lab-rule)]"
+                    >
+                      {ledgerPosts.map((post) => (
+                        <li>
+                          <a
+                            href={localizePath(post.url, locale)}
+                            class="lab-focus-ring group block py-3.5 transition-colors duration-150"
+                          >
+                            <p class="font-serif text-[1.0625rem] leading-[1.34] font-normal tracking-[-0.015em] text-[var(--lab-ink)] transition-colors duration-200 group-hover:text-[var(--lab-accent-ink)]">
+                              {post.title}
+                            </p>
+                            <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-sans text-[13px] text-[var(--lab-ink-muted)]">
+                              <time datetime={post.pubDate} class="tabular-nums">
+                                {formatDate(post.pubDate, locale)}
+                              </time>
+                              {(post.category || post.tags[0]) && (
+                                <>
+                                  <span aria-hidden="true" class="opacity-45">
+                                    ·
+                                  </span>
+                                  <span>{post.category ?? post.tags[0]}</span>
+                                </>
+                              )}
+                            </div>
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                </div>
+
+                <div class="mt-5">
+                  <a
+                    href={localizePath('/archive', locale)}
+                    class="mai-link-underline lab-focus-ring group inline-flex items-center gap-1 font-sans text-[14px] text-[var(--lab-ink-secondary)] hover:text-[var(--lab-ink)]"
+                  >
+                    <span>{viewFullArchiveLabel}</span>
+                    <ChevronRight
+                      aria-hidden="true"
+                      className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                    />
+                  </a>
+                </div>
+              </aside>
+            </div>
+          )}
+        </>
+      ) : (
+        <div class="mai-card flex flex-col items-center justify-center px-6 py-16 text-center">
+          <span class="inline-flex size-12 items-center justify-center rounded-full bg-[var(--lab-surface-alt)] text-[var(--lab-ink-muted)]">
+            <BookOpen className="size-5" aria-hidden="true" />
+          </span>
+          <h3 class="mt-4 font-serif text-[1.5rem] font-normal tracking-[-0.03em] text-[var(--lab-ink)]">
+            {t.home.emptyTitle}
+          </h3>
+          <p class="mt-2 max-w-md font-sans text-[14.5px] text-[var(--lab-ink-muted)]">
+            {t.home.emptyDescription}
+          </p>
         </div>
-      </aside>
-    </div>
+      )
+    }
   </section>
 
-  <!-- 3. Latest Writing List -->
-  <section
-    aria-labelledby="recent-heading"
-    class="mx-auto max-w-[1160px] px-5 pb-16 sm:px-8 sm:pb-20 lg:px-10"
-  >
-    <div class="editorial-section-rule pt-8 sm:pt-10">
-      <div class="flex flex-wrap items-end justify-between gap-4">
+  <!-- Section 3: Asymmetric Studio & Topic Atlas Bento (7/5 Split) -->
+  <section aria-labelledby="studio-bento-heading" class="mai-container pb-20 sm:pb-28">
+    <div class="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+      {/* Left 7 cols: About & Interactive Topic Atlas */}
+      <div class="mai-card flex flex-col justify-between p-7 sm:p-9">
         <div>
-          <p class="font-mono text-[11px] font-medium tracking-[0.1em] text-lab-ink-3 uppercase">
-            {latestKickerLabel}
+          <p class="font-sans text-[14px] text-[var(--lab-ink-muted)]">
+            {siteConfig.author.handle}
           </p>
+
           <h2
-            id="recent-heading"
-            class="mt-1.5 font-serif text-2xl font-normal tracking-[-0.02em] text-lab-ink sm:text-[2rem]"
+            id="studio-bento-heading"
+            class:list={[
+              'mt-2.5 font-serif text-[1.85rem] leading-[1.16] font-normal text-[var(--lab-ink)] sm:text-[2.15rem]',
+              locale === 'zh' ? 'tracking-[-0.015em]' : 'tracking-[-0.03em]',
+            ]}
           >
-            {t.home.latest}
+            {aboutStatement}
           </h2>
+
+          <p class="mt-4 max-w-[54ch] font-sans text-[15px] leading-[1.7] text-[var(--lab-ink-secondary)]">
+            {t.about.bio}
+          </p>
+
+          <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a
+              href={localizePath('/about', locale)}
+              class="mai-pill-outline lab-focus-ring group h-10 px-5 font-sans text-[14px] font-normal"
+            >
+              <span>{aboutMeLabel}</span>
+              <span aria-hidden="true" class="mai-pill-arrow">→</span>
+            </a>
+
+            <ul role="list" class="flex flex-wrap items-center gap-x-5 gap-y-2">
+              {
+                siteConfig.author.links.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="mai-link-underline lab-focus-ring inline-flex min-h-[var(--target-size)] items-center gap-1 font-sans text-[14px] text-[var(--lab-ink-muted)] transition-colors duration-150 hover:text-[var(--lab-ink)]"
+                    >
+                      <span>{locale === 'zh' ? link.labelZh : link.label}</span>
+                      <span aria-hidden="true" class="text-[11px] opacity-70">
+                        ↗
+                      </span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
         </div>
 
-        <a
-          href={localizePath('/posts', locale)}
-          class="lab-focus-ring group inline-flex items-center gap-1.5 text-sm font-medium text-lab-ink-2 transition-colors duration-150 hover:text-lab-accent-ink"
-        >
-          <span>{t.home.allPosts}</span>
-          <span
-            aria-hidden="true"
-            class="transition-transform duration-150 group-hover:translate-x-0.5"
-          >
-            →
-          </span>
-        </a>
+        {/* Warm-Stone Topic Atlas Tray */}
+        {
+          atlasTags.length > 0 && (
+            <div class="mt-8 rounded-[12px] border border-[var(--lab-rule)] bg-[var(--lab-surface-alt)]/75 p-5">
+              <div class="flex items-center justify-between gap-3">
+                <p class="font-sans text-[13.5px] font-medium text-[var(--lab-ink-muted)]">
+                  {topicAtlasLabel}
+                </p>
+                <a
+                  href={localizePath('/tags', locale)}
+                  class="mai-link-underline lab-focus-ring inline-flex items-center gap-0.5 font-sans text-[13px] text-[var(--lab-ink-muted)] hover:text-[var(--lab-ink)]"
+                >
+                  <span>{t.tags.allTags}</span>
+                  <ChevronRight className="size-3.5" aria-hidden="true" />
+                </a>
+              </div>
+
+              <ul role="list" class="mt-3.5 flex flex-wrap gap-2">
+                {atlasTags.map((tag) => (
+                  <li>
+                    <a
+                      href={localizePath(`/tags/${tag.slug}`, locale)}
+                      class="lab-focus-ring inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--lab-rule)] bg-[var(--lab-surface)] px-3.5 font-sans text-[13px] text-[var(--lab-ink-secondary)] transition-colors duration-150 hover:border-[var(--lab-pill-border)] hover:bg-[var(--lab-sand)] hover:text-[var(--lab-ink)]"
+                    >
+                      <span>{tag.name}</span>
+                      <span class="text-[11.5px] text-[var(--lab-ink-muted)] tabular-nums">
+                        {tag.count}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
       </div>
 
-      {
-        postItems.length > 0 ? (
-          <ul role="list" class="mt-6 divide-y divide-lab-rule border-t border-lab-rule">
-            {postItems.map((post) => (
-              <li>
-                <PostCard post={post} variant="default" locale={locale} />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <div class="mt-6 border-t border-lab-rule py-12 text-center">
-            <p class="font-serif text-base font-medium text-lab-ink">{t.home.emptyTitle}</p>
-            <p class="mt-1 text-sm text-lab-ink-2">{t.home.emptyDescription}</p>
+      {/* Right 5 cols: Stacked Contrasting Editorial Tiles */}
+      <div class="flex flex-col gap-5">
+        {/* Top Tile: Archive Pulse with Pure CSS Chronological Micro-Bars */}
+        <article
+          class="mai-card editorial-card group p-6 transition-colors duration-200 hover:border-[var(--lab-rule-strong)] sm:p-7"
+        >
+          <div class="flex items-center justify-between gap-3">
+            <p class="font-sans text-[13.5px] text-[var(--lab-ink-muted)]">{archivePulseLabel}</p>
+            <span class="rounded-full border border-[var(--lab-rule)] bg-[var(--lab-surface-alt)] px-2.5 py-0.5 font-sans text-[12px] text-[var(--lab-ink-muted)] tabular-nums">
+              {articlesLabel}
+            </span>
           </div>
-        )
-      }
+
+          <h3 class="mt-2 font-serif text-[1.45rem] leading-[1.24] font-normal tracking-[-0.025em] text-[var(--lab-ink)] transition-colors duration-200 group-hover:text-[var(--lab-accent-ink)]">
+            <a href={localizePath('/archive', locale)} class="card-link">
+              {archivePulseHeadline}
+            </a>
+          </h3>
+
+          {
+            pulseBars.length > 0 && (
+              <div class="mt-5 space-y-2.5" aria-hidden="true">
+                {pulseBars.map((bar) => (
+                  <div class="grid grid-cols-[5.5rem_minmax(0,1fr)_2rem] items-center gap-3 font-sans text-[12.5px]">
+                    <span class="truncate text-[var(--lab-ink-muted)] tabular-nums">
+                      {bar.label}
+                    </span>
+                    <div class="h-2 overflow-hidden rounded-full bg-[var(--lab-surface-alt)]">
+                      <div
+                        class="h-full rounded-full bg-[var(--lab-accent)]/75 transition-all duration-300 group-hover:bg-[var(--lab-accent)]"
+                        style={`width: ${bar.percent}%`}
+                      />
+                    </div>
+                    <span class="text-right text-[var(--lab-ink-secondary)] tabular-nums">
+                      {bar.count}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )
+          }
+
+          <div class="mt-5 flex items-center justify-between border-t border-[var(--lab-rule)] pt-4">
+            <span class="font-sans text-[13px] text-[var(--lab-ink-muted)]">
+              {t.archive.description}
+            </span>
+            <ChevronRight
+              aria-hidden="true"
+              className="size-4 shrink-0 text-[var(--lab-ink-muted)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[var(--lab-ink)]"
+            />
+          </div>
+        </article>
+
+        {/* Bottom Tile: Warm Tonal Bilingual Engineering Notes + Bespoke Procedural Banner */}
+        <article
+          class="mai-card editorial-card group flex flex-1 flex-col overflow-hidden bg-[var(--lab-sand)]/40 transition-colors duration-200 hover:border-[var(--lab-rule-strong)] dark:bg-[var(--lab-surface)]"
+        >
+          <div class="mai-cover-zoom aspect-[24/8] w-full rounded-none">
+            <EditorialCover
+              slug="laolarou-bilingual-garden"
+              category="bilingual-engineering"
+              title="Bilingual Engineering Notes"
+              variant="banner"
+              className="h-full w-full rounded-none"
+            />
+          </div>
+
+          <div class="flex flex-1 flex-col justify-between p-6 sm:p-7">
+            <div>
+              <p class="font-sans text-[13px] text-[var(--lab-ink-muted)]">EN / 中文</p>
+              <h3 class="mt-1.5 font-serif text-[1.45rem] leading-[1.24] font-normal tracking-[-0.025em] text-[var(--lab-ink)] transition-colors duration-200 group-hover:text-[var(--lab-accent-ink)]">
+                <a href={localizePath('/posts', locale)} class="card-link">
+                  {bilingualCardTitle}
+                </a>
+              </h3>
+              <p class="mt-2 font-sans text-[14px] leading-[1.64] text-[var(--lab-ink-secondary)]">
+                {bilingualCardDesc}
+              </p>
+            </div>
+
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-3 pt-1">
+              <span
+                aria-hidden="true"
+                class="inline-flex items-center gap-1 font-sans text-[14px] font-medium text-[var(--lab-ink-secondary)] transition-colors duration-200 group-hover:text-[var(--lab-ink)]"
+              >
+                <span>{browseSeriesLabel}</span>
+                <ChevronRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+              </span>
+
+              <a
+                href={switchLocaleHref}
+                class="mai-pill-outline lab-focus-ring h-8 px-3.5 font-sans text-[12.5px] font-normal"
+              >
+                {switchLocaleLabel}
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 

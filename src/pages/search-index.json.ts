@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { render } from 'astro:content';
 
 import type { SearchDocument } from '@/components/search/types';
-import { formatDate, getPublishedPosts } from '@/lib/posts';
+import { formatDate, getPostSlug, getPublishedPosts } from '@/lib/posts';
 
 const MAX_EXCERPT_LENGTH = 1200;
 
@@ -74,6 +74,11 @@ function extractSearchableExcerpt(body: string | undefined): string {
 
 export const GET: APIRoute = async () => {
   const posts = await getPublishedPosts();
+  const slugCounts = new Map<string, number>();
+  for (const post of posts) {
+    const slug = getPostSlug(post);
+    slugCounts.set(slug, (slugCounts.get(slug) ?? 0) + 1);
+  }
 
   const documents: SearchDocument[] = await Promise.all(
     posts.map(async (post): Promise<SearchDocument> => {
@@ -90,11 +95,14 @@ export const GET: APIRoute = async () => {
         .filter((text) => text.length > 0);
 
       const formattedDate = formatDate(post.data.pubDate, post.data.lang === 'zh' ? 'zh' : 'en');
+      const slug = getPostSlug(post);
+      const isPaired = (slugCounts.get(slug) ?? 0) > 1;
+      const url = isPaired && post.data.lang === 'zh' ? `/zh/posts/${slug}` : `/posts/${slug}`;
 
       return {
         id: post.id,
-        slug: post.id,
-        url: `/posts/${post.id}`,
+        slug,
+        url,
         title: post.data.title,
         description: post.data.description,
         pubDate: post.data.pubDate.toISOString(),

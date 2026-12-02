@@ -2,7 +2,6 @@ import { ChevronDown, PanelRightClose, PanelRightOpen } from 'lucide-react';
 import {
   useCallback,
   useEffect,
-  useId,
   useMemo,
   useRef,
   useState,
@@ -11,6 +10,8 @@ import {
 } from 'react';
 
 import { useFluentReducedMotion } from '@/components/theme/theme-state';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { DEFAULT_LOCALE, getDocumentLocale, getMessages, type Locale } from '@/i18n';
 import { cn } from '@/lib/utils';
 
@@ -38,7 +39,7 @@ function subscribeDocumentLocale(onStoreChange: () => void) {
   };
 }
 
-const HEADING_TOP_OFFSET_PX = 120;
+const HEADING_TOP_OFFSET_PX = 128;
 
 export function TableOfContents({
   headings,
@@ -66,8 +67,6 @@ export function TableOfContents({
   const [desktopCollapsed, setDesktopCollapsed] = useState(false);
 
   const navRef = useRef<HTMLElement | null>(null);
-  const mobilePanelId = useId();
-  const sidebarPanelId = useId();
 
   useEffect(() => {
     if (variant !== 'sidebar') return;
@@ -84,13 +83,29 @@ export function TableOfContents({
   useEffect(() => {
     if (tocHeadings.length === 0) return undefined;
 
+    const supportsScrollTargetGroup =
+      typeof CSS !== 'undefined' && CSS.supports('scroll-target-group: auto');
+
+    const syncFromNativeScrollspy = () => {
+      if (!supportsScrollTargetGroup) return;
+      const currentLink = navRef.current?.querySelector<HTMLAnchorElement>(
+        'a.toc-link:target-current',
+      );
+      const href = currentLink?.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        const slug = href.slice(1);
+        if (slug) {
+          setActiveSlug((prev) => (prev === slug ? prev : slug));
+        }
+      }
+    };
+
     let headingOffsets: Array<{ slug: string; top: number }> = [];
     let maxScrollY = 0;
     let rafId = 0;
     let measureRafId = 0;
     let resizeObserver: ResizeObserver | null = null;
 
-    // Batch all DOM geometry reads once on mount/resize/content-growth rather than per scroll frame
     const measureHeadings = () => {
       measureRafId = 0;
       const scrollY = window.scrollY;
@@ -115,7 +130,6 @@ export function TableOfContents({
       measureRafId = window.requestAnimationFrame(measureHeadings);
     };
 
-    // Pure numeric lookup — zero DOM reads or layout reflows during scroll
     const computeActiveHeading = () => {
       if (headingOffsets.length === 0) return;
 
@@ -154,6 +168,7 @@ export function TableOfContents({
     const bindObservers = () => {
       resizeObserver?.disconnect();
       measureHeadings();
+      syncFromNativeScrollspy();
 
       const proseRoot = document.querySelector('.prose-fluent');
       if (typeof ResizeObserver !== 'undefined' && proseRoot instanceof HTMLElement) {
@@ -165,12 +180,14 @@ export function TableOfContents({
     bindObservers();
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', scheduleMeasure, { passive: true });
+    document.addEventListener('scrollend', syncFromNativeScrollspy, { passive: true });
     document.addEventListener('astro:page-load', bindObservers);
 
     return () => {
       resizeObserver?.disconnect();
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', scheduleMeasure);
+      document.removeEventListener('scrollend', syncFromNativeScrollspy);
       document.removeEventListener('astro:page-load', bindObservers);
       if (rafId !== 0) {
         window.cancelAnimationFrame(rafId);
@@ -189,10 +206,15 @@ export function TableOfContents({
       event.preventDefault();
       setActiveSlug(slug);
 
+      if (!target.hasAttribute('tabindex')) {
+        target.tabIndex = -1;
+      }
+
       target.scrollIntoView({
         behavior: reduced ? 'auto' : 'smooth',
         block: 'start',
       });
+      target.focus({ preventScroll: true });
       window.history.replaceState(window.history.state, '', `#${slug}`);
 
       if (closeMobile) {
@@ -210,166 +232,159 @@ export function TableOfContents({
 
   if (variant === 'mobile') {
     return (
-      <nav
-        aria-label={messages.toc.ariaLabel}
-        className={cn('overflow-clip rounded-xl border border-lab-rule bg-lab-surface', className)}
-      >
-        <button
-          type="button"
-          aria-expanded={mobileOpen}
-          aria-controls={mobilePanelId}
-          onClick={() => setMobileOpen((prev) => !prev)}
-          className="lab-focus-ring flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left transition-colors duration-150 hover:bg-lab-surface-alt"
-        >
-          <div className="min-w-0">
-            <span className="block font-mono text-[11px] font-semibold tracking-wider text-lab-ink-3 uppercase">
-              {resolvedTitle}
-            </span>
-            {activeHeading ? (
-              <span className="mt-0.5 block truncate text-sm font-medium text-lab-ink">
-                {activeHeading.text}
-              </span>
-            ) : null}
-          </div>
+      <nav ref={navRef} aria-label={messages.toc.ariaLabel} className={className}>
+        <div className="mai-card overflow-hidden">
+          <Collapsible open={mobileOpen} onOpenChange={setMobileOpen}>
+            <CollapsibleTrigger asChild>
+              <button
+                type="button"
+                className="lab-focus-ring flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors duration-150 hover:bg-[var(--lab-surface-alt)]/70"
+              >
+                <div className="min-w-0">
+                  <span className="block font-sans text-[12.5px] font-medium text-[var(--lab-ink-muted)]">
+                    {resolvedTitle}
+                  </span>
+                  {activeHeading ? (
+                    <span className="mt-0.5 block truncate font-sans text-[14px] font-medium text-[var(--lab-ink)]">
+                      {activeHeading.text}
+                    </span>
+                  ) : null}
+                </div>
 
-          <ChevronDown
-            aria-hidden="true"
-            className={cn(
-              'size-4 shrink-0 text-lab-ink-3 transition-transform duration-200',
-              mobileOpen && 'rotate-180',
-            )}
-          />
-        </button>
+                <ChevronDown
+                  aria-hidden="true"
+                  className={cn(
+                    'size-4 shrink-0 text-[var(--lab-ink-muted)] transition-transform duration-200',
+                    mobileOpen && 'rotate-180',
+                  )}
+                />
+              </button>
+            </CollapsibleTrigger>
 
-        {mobileOpen ? (
-          <div
-            id={mobilePanelId}
-            className={cn(
-              'border-t border-lab-rule bg-lab-canvas',
-              !reduced && 'fluent-animate-panel',
-            )}
-          >
-            <ul className="scrollbar-stable max-h-72 space-y-0.5 overflow-y-auto overscroll-contain px-3 py-2.5">
-              {tocHeadings.map((heading) => {
-                const isActive = heading.slug === resolvedActiveSlug;
-                return (
-                  <li key={heading.slug} className="relative">
-                    {isActive ? (
-                      <span
-                        aria-hidden="true"
-                        className="absolute top-1.5 bottom-1.5 left-0 w-[2px] rounded-full bg-lab-accent forced-colors:bg-[Highlight]"
-                      />
-                    ) : null}
-                    <a
-                      href={`#${heading.slug}`}
-                      aria-current={isActive ? 'location' : undefined}
-                      onClick={(event) => handleHeadingClick(event, heading.slug, true)}
-                      className={cn(
-                        'lab-focus-ring block py-1.5 pr-2 transition-colors duration-150',
-                        heading.depth === 3 ? 'pl-5 text-[13px]' : 'pl-3 text-sm',
-                        isActive ? 'font-medium text-lab-ink' : 'text-lab-ink-2 hover:text-lab-ink',
-                      )}
-                    >
-                      {heading.text}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ) : null}
+            <CollapsibleContent className="border-t border-[var(--lab-rule)] bg-[var(--lab-surface)]">
+              <ul className="toc-scrollspy scroll-shadow-y scrollbar-stable max-h-72 space-y-0.5 px-3 py-2.5">
+                {tocHeadings.map((heading) => {
+                  const isActive = heading.slug === resolvedActiveSlug;
+                  return (
+                    <li key={heading.slug} className="relative">
+                      <a
+                        href={`#${heading.slug}`}
+                        aria-current={isActive ? 'location' : undefined}
+                        data-active={isActive ? 'true' : 'false'}
+                        onClick={(event) => handleHeadingClick(event, heading.slug, true)}
+                        className={cn(
+                          'toc-link lab-focus-ring block rounded-md py-1.5 pr-2 font-sans transition-colors duration-150',
+                          heading.depth === 3 ? 'pl-5 text-[13px]' : 'pl-3 text-[13.5px]',
+                          isActive
+                            ? 'font-medium text-[var(--lab-ink)]'
+                            : 'text-[var(--lab-ink-muted)] hover:text-[var(--lab-ink)]',
+                        )}
+                      >
+                        {heading.text}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </CollapsibleContent>
+          </Collapsible>
+        </div>
       </nav>
     );
   }
 
-  // Desktop: Frameless Editorial Sticky Rail (compositor-only opacity + transform transitions)
+  // Desktop: Frameless Editorial Sticky Rail
   return (
-    <nav
-      ref={navRef}
-      aria-label={messages.toc.ariaLabel}
-      className={cn('sticky top-20', className)}
-    >
-      <div className="relative min-h-9">
-        <button
-          type="button"
-          aria-expanded={!desktopCollapsed}
-          aria-controls={sidebarPanelId}
-          aria-label={messages.toc.expandAria}
-          title={messages.toc.expand}
-          tabIndex={desktopCollapsed ? 0 : -1}
-          aria-hidden={!desktopCollapsed}
-          onClick={() => setDesktopCollapsed(false)}
-          className={cn(
-            'lab-focus-ring absolute top-0 right-0 z-10 flex size-9 cursor-pointer items-center justify-center rounded-lg border border-lab-rule-control bg-lab-canvas text-lab-ink-3 transition-[opacity,transform,color,background-color,border-color] duration-200 hover:border-lab-ink hover:bg-lab-surface hover:text-lab-ink motion-reduce:transition-none',
-            desktopCollapsed
-              ? 'pointer-events-auto scale-100 opacity-100'
-              : 'pointer-events-none scale-95 opacity-0',
-          )}
-        >
-          <PanelRightOpen className="size-4" aria-hidden="true" />
-        </button>
-
-        <div className="flex justify-end">
-          <div
-            id={sidebarPanelId}
-            aria-hidden={desktopCollapsed}
-            className={cn(
-              'w-[15.5rem] shrink-0 transition-[opacity,transform,visibility] duration-200 xl:w-[16.5rem] motion-reduce:transition-none',
-              desktopCollapsed
-                ? 'pointer-events-none invisible translate-x-2 opacity-0'
-                : 'pointer-events-auto visible translate-x-0 opacity-100',
-            )}
-          >
-            <div className="flex items-center justify-between gap-2 pb-3 pl-4">
-              <span className="truncate font-mono text-[11px] font-medium tracking-[0.09em] text-lab-ink-3 uppercase">
-                {resolvedTitle}
-              </span>
-
+    <TooltipProvider>
+      <nav
+        ref={navRef}
+        aria-label={messages.toc.ariaLabel}
+        className={cn('sticky top-24', className)}
+      >
+        <div className="relative min-h-9">
+          <Tooltip>
+            <TooltipTrigger asChild>
               <button
                 type="button"
                 aria-expanded={!desktopCollapsed}
-                aria-controls={sidebarPanelId}
-                aria-label={messages.toc.collapseAria}
-                title={messages.toc.collapse}
-                tabIndex={desktopCollapsed ? -1 : 0}
-                onClick={() => setDesktopCollapsed(true)}
-                className="lab-focus-ring flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-lg text-lab-ink-3 transition-colors duration-150 hover:bg-lab-surface hover:text-lab-ink"
+                aria-label={messages.toc.expandAria}
+                tabIndex={desktopCollapsed ? 0 : -1}
+                aria-hidden={!desktopCollapsed}
+                onClick={() => setDesktopCollapsed(false)}
+                className={cn(
+                  'lab-focus-ring absolute top-0 right-0 z-10 inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-[var(--lab-rule-strong)] bg-[var(--lab-surface)] text-[var(--lab-ink-muted)] transition-[opacity,transform,color,background-color,border-color] duration-200 hover:bg-[var(--lab-sand)] hover:text-[var(--lab-ink)] motion-reduce:transition-none',
+                  desktopCollapsed
+                    ? 'pointer-events-auto scale-100 opacity-100'
+                    : 'pointer-events-none scale-95 opacity-0',
+                )}
               >
-                <PanelRightClose className="size-3.5" aria-hidden="true" />
+                <PanelRightOpen className="size-4" aria-hidden="true" />
               </button>
-            </div>
+            </TooltipTrigger>
+            <TooltipContent side="left">{messages.toc.expand}</TooltipContent>
+          </Tooltip>
 
-            <ul className="scrollbar-stable relative max-h-[calc(100vh-11rem)] space-y-0.5 overflow-y-auto overscroll-contain border-l border-lab-rule pr-1">
-              {tocHeadings.map((heading) => {
-                const isActive = heading.slug === resolvedActiveSlug;
-                return (
-                  <li key={heading.slug} className="relative pl-4">
-                    {isActive ? (
-                      <span
-                        aria-hidden="true"
-                        className="absolute top-1 bottom-1 left-0 w-[2px] bg-lab-accent forced-colors:bg-[Highlight]"
-                      />
-                    ) : null}
-                    <a
-                      href={`#${heading.slug}`}
-                      aria-current={isActive ? 'location' : undefined}
-                      tabIndex={desktopCollapsed ? -1 : undefined}
-                      onClick={(event) => handleHeadingClick(event, heading.slug, false)}
-                      className={cn(
-                        'lab-focus-ring block py-1 leading-snug transition-colors duration-150',
-                        heading.depth === 3 ? 'pl-3 text-[12.5px]' : 'text-[13px]',
-                        isActive ? 'font-medium text-lab-ink' : 'text-lab-ink-3 hover:text-lab-ink',
-                      )}
+          <div className="flex justify-end">
+            <div
+              aria-hidden={desktopCollapsed}
+              className={cn(
+                'w-[15.5rem] shrink-0 transition-[opacity,transform,visibility] duration-200 xl:w-[16.5rem] motion-reduce:transition-none',
+                desktopCollapsed
+                  ? 'pointer-events-none invisible translate-x-2 opacity-0'
+                  : 'pointer-events-auto visible translate-x-0 opacity-100',
+              )}
+            >
+              <div className="flex items-center justify-between gap-2 pb-3 pl-4">
+                <span className="truncate font-sans text-[13.5px] font-medium text-[var(--lab-ink-muted)]">
+                  {resolvedTitle}
+                </span>
+
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <button
+                      type="button"
+                      aria-expanded={!desktopCollapsed}
+                      aria-label={messages.toc.collapseAria}
+                      tabIndex={desktopCollapsed ? -1 : 0}
+                      onClick={() => setDesktopCollapsed(true)}
+                      className="lab-focus-ring inline-flex size-7 cursor-pointer items-center justify-center rounded-full text-[var(--lab-ink-muted)] transition-colors duration-150 hover:bg-[var(--lab-sand)] hover:text-[var(--lab-ink)]"
                     >
-                      {heading.text}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
+                      <PanelRightClose className="size-3.5" aria-hidden="true" />
+                    </button>
+                  </TooltipTrigger>
+                  <TooltipContent side="left">{messages.toc.collapse}</TooltipContent>
+                </Tooltip>
+              </div>
+
+              <ul className="toc-scrollspy scroll-shadow-y scrollbar-stable relative max-h-[calc(100vh-12rem)] space-y-0.5 border-l border-[var(--lab-rule)] pr-1">
+                {tocHeadings.map((heading) => {
+                  const isActive = heading.slug === resolvedActiveSlug;
+                  return (
+                    <li key={heading.slug} className="relative pl-4">
+                      <a
+                        href={`#${heading.slug}`}
+                        aria-current={isActive ? 'location' : undefined}
+                        data-active={isActive ? 'true' : 'false'}
+                        tabIndex={desktopCollapsed ? -1 : undefined}
+                        onClick={(event) => handleHeadingClick(event, heading.slug, false)}
+                        className={cn(
+                          'toc-link lab-focus-ring block py-1.5 pl-2.5 font-sans leading-snug transition-colors duration-150',
+                          heading.depth === 3 ? 'ml-2 text-[12.5px]' : 'text-[13.5px]',
+                          isActive
+                            ? 'font-medium text-[var(--lab-ink)]'
+                            : 'text-[var(--lab-ink-muted)] hover:text-[var(--lab-ink)]',
+                        )}
+                      >
+                        {heading.text}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </div>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </TooltipProvider>
   );
 }

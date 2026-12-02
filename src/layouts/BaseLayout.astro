@@ -22,6 +22,7 @@ export interface Props {
   description?: string;
   ogImage?: string;
   showReadingProgress?: boolean;
+  heroBleed?: boolean;
   locale?: Locale;
   lang?: string;
 }
@@ -34,6 +35,7 @@ const {
   description = messages.site.description,
   ogImage,
   showReadingProgress = false,
+  heroBleed = false,
   lang = getHtmlLang(resolvedLocale),
 } = Astro.props;
 
@@ -62,7 +64,9 @@ const validPalettes = FLUENT_PALETTE_IDS;
 >
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="text-scale" content="scale" />
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
@@ -143,7 +147,7 @@ const validPalettes = FLUENT_PALETTE_IDS;
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Noto+Serif+SC:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500&display=swap"
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title={siteTitle} href="/rss.xml" />
@@ -162,10 +166,10 @@ const validPalettes = FLUENT_PALETTE_IDS;
     {resolvedOgImage && <meta name="twitter:image" content={resolvedOgImage} />}
   </head>
 
-  <body class="relative flex min-h-dvh flex-col bg-lab-canvas text-lab-ink antialiased">
+  <body class="relative flex min-h-dvh flex-col bg-[var(--lab-paper)] text-[var(--lab-ink)] antialiased">
     <a
       href="#main-content"
-      class="lab-focus-ring sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-[70] focus:bg-lab-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-lab-canvas"
+      class="lab-focus-ring sr-only focus:not-sr-only focus:fixed focus:top-[max(0.75rem,env(safe-area-inset-top))] focus:left-[max(1rem,env(safe-area-inset-left))] focus:z-[70] focus:rounded-full focus:bg-[var(--lab-pill-bg)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--lab-pill-fg)]"
     >
       {messages.site.skipToContent}
     </a>
@@ -180,7 +184,11 @@ const validPalettes = FLUENT_PALETTE_IDS;
       transition:persist="lab-header"
     />
 
-    <main id="main-content" tabindex="-1" class="w-full flex-1 focus:outline-none">
+    <main
+      id="main-content"
+      tabindex="-1"
+      class:list={['w-full flex-1 focus:outline-none', !heroBleed && 'pt-24 sm:pt-28']}
+    >
       <slot />
     </main>
 
@@ -189,6 +197,22 @@ const validPalettes = FLUENT_PALETTE_IDS;
     <BackToTop locale={resolvedLocale} />
     <SearchModalLauncher client:idle transition:persist="fluent-search-modal" />
     <slot name="portal" />
+
+    <script>
+      import { initEditorialCovers } from '../scripts/editorial-cover-engine';
+
+      function syncEditorialCovers() {
+        initEditorialCovers();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncEditorialCovers, { once: true });
+      } else {
+        syncEditorialCovers();
+      }
+
+      document.addEventListener('astro:page-load', syncEditorialCovers);
+    </script>
 
     <script>
       const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');

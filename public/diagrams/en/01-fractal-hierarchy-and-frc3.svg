@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 724" width="960" height="724" role="img" aria-label="FirstFractal Five-Module Control Hierarchy and FRC2-to-FRC3 Wire Budget">
+  <title>FirstFractal Five-Module Control Hierarchy and FRC2-to-FRC3 Wire Budget</title>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#3F3A34"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#8C8275"/>
+    </marker>
+    <marker id="arrow-sand" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#A8824E"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#52769B"/>
+    </marker>
+    <marker id="arrow-pine" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#3B7A63"/>
+    </marker>
+    <marker id="arrow-terra" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#B8593B"/>
+    </marker>
+    <marker id="arrow-lavender" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#735E99"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#B84A39"/>
+    </marker>
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.2" flood-color="#1C1917" flood-opacity="0.055"/>
+    </filter>
+    <pattern id="tile-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#E5DFD5" stroke-width="0.7"/>
+    </pattern>
+  </defs>
+  <rect x="0.75" y="0.75" width="958.50" height="722.50" rx="14" fill="#FCFBF7" stroke="#E5DFD5" stroke-width="1.5"/>
+  <text x="32.0" y="34.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600" fill="#78716C" text-anchor="start" letter-spacing="0.90">FIG 01 · SYSTEM ARCHITECTURE &amp; WIRE CONTRACT</text>
+  <rect x="744.2" y="19.0" width="183.8" height="22.0" rx="11.0" fill="#D5EAE0" stroke="#4B8B74" stroke-width="1.0"/>
+  <text x="836.1" y="33.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600" fill="#164635" text-anchor="middle">v3.0.0 · FRC3 · 39,112 B</text>
+  <text x="32.0" y="58.0" font-family="'Newsreader', 'Noto Serif SC', Georgia, serif" font-size="21.5" font-weight="700" fill="#1C1917" text-anchor="start">FirstFractal Control Hierarchy &amp; FRC3 Wire Protocol</text>
+  <text x="32.0" y="77.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="400" fill="#57534E" text-anchor="start">Multi-timescale control loop (0.1 Hz → 60 Hz) and zero-copy shared-memory byte budget (FRC2 → FRC3)</text>
+  <line x1="32" y1="88" x2="928" y2="88" stroke="#E5DFD5" stroke-width="1.2"/>
+  <rect x="32.0" y="100.0" width="896.0" height="336.0" rx="10.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.25"/>
+  <rect x="698.5" y="108.0" width="217.5" height="20.0" rx="10.0" fill="#DAE6F1" stroke="#6D8FB3" stroke-width="1.0"/>
+  <text x="807.2" y="121.4" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="600" fill="#1D3C5C" text-anchor="middle">Pure-Vanilla tModLoader 1.4.4.9</text>
+  <text x="46.0" y="122.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#3F3A34" text-anchor="start">Five-Module Fractal Control Hierarchy (Timescale-Separated Loop)</text>
+  <line x1="44.0" y1="132.0" x2="916.0" y2="132.0" stroke="#DDD5C7" stroke-opacity="0.45" stroke-width="1"/>
+  <line x1="100.0" y1="168" x2="100.0" y2="394" stroke="#E5DFD5" stroke-width="2.0" stroke-dasharray="3 3"/>
+  <text x="100.0" y="152.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.5" font-weight="700" fill="#78716C" text-anchor="middle">TIMESCALE</text>
+  <rect x="52.0" y="173.0" width="96.0" height="22.0" rx="11.0" fill="#EFE2CC" stroke="#C9A97C" stroke-width="1.0"/>
+  <text x="100.0" y="187.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#694518" text-anchor="middle">0.1–1 Hz</text>
+  <line x1="150.0" y1="184.0" x2="164.0" y2="184.0" stroke="#8C8275" stroke-width="1.10" stroke-dasharray="4.5 3.5"/>
+  <rect x="166.0" y="158.0" width="478.0" height="52.0" rx="9.0" fill="#F7EFE2" stroke="#C9A97C" stroke-width="1.25" filter="url(#card-shadow)"/>
+  <rect x="167.0" y="164.0" width="3.5" height="40.0" rx="1.8" fill="#C9A97C"/>
+  <rect x="402.4" y="164.0" width="230.6" height="18.0" rx="9.0" fill="#EFE2CC" stroke="#C9A97C" stroke-width="1.0"/>
+  <text x="517.7" y="176.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#694518" text-anchor="middle">Interactions API · &lt;0.2 ms Offline</text>
+  <text x="184.0" y="177.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.4" font-weight="700" fill="#7A5320" text-anchor="start">FractalRoot</text>
+  <text x="184.0" y="193.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.4" font-weight="400" fill="#57534E" text-anchor="start">google-genai &gt;= 2.30.1 (gemini-4-argon · 3.8-flash · 4-carbon) + DEPLOY_OFFLINE</text>
+  <rect x="52.0" y="243.0" width="96.0" height="22.0" rx="11.0" fill="#D5EAE0" stroke="#4B8B74" stroke-width="1.0"/>
+  <text x="100.0" y="257.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#164635" text-anchor="middle">30 Hz</text>
+  <line x1="150.0" y1="254.0" x2="164.0" y2="254.0" stroke="#8C8275" stroke-width="1.10" stroke-dasharray="4.5 3.5"/>
+  <rect x="166.0" y="228.0" width="478.0" height="52.0" rx="9.0" fill="#E8F3EE" stroke="#4B8B74" stroke-width="1.25" filter="url(#card-shadow)"/>
+  <rect x="167.0" y="234.0" width="3.5" height="40.0" rx="1.8" fill="#4B8B74"/>
+  <rect x="491.6" y="234.0" width="141.4" height="18.0" rx="9.0" fill="#D5EAE0" stroke="#4B8B74" stroke-width="1.0"/>
+  <text x="562.3" y="246.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#164635" text-anchor="middle">PyTorch 2.15+ / ONNX</text>
+  <text x="184.0" y="247.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.4" font-weight="700" fill="#1D5642" text-anchor="start">FractalNodes</text>
+  <text x="184.0" y="263.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.4" font-weight="400" fill="#57534E" text-anchor="start">FractalNetV4 RL specialists (3.87M train / 3.38M actor · FrameSkip=2 · MoE-12)</text>
+  <rect x="47.4" y="313.0" width="105.2" height="22.0" rx="11.0" fill="#F4DAD1" stroke="#C86A4B" stroke-width="1.0"/>
+  <text x="100.0" y="327.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#7A2D15" text-anchor="middle">60 Hz · &lt;50 µs</text>
+  <line x1="150.0" y1="324.0" x2="164.0" y2="324.0" stroke="#8C8275" stroke-width="1.10" stroke-dasharray="4.5 3.5"/>
+  <rect x="166.0" y="298.0" width="478.0" height="52.0" rx="9.0" fill="#FAECE7" stroke="#C86A4B" stroke-width="1.25" filter="url(#card-shadow)"/>
+  <rect x="167.0" y="304.0" width="3.5" height="40.0" rx="1.8" fill="#C86A4B"/>
+  <rect x="472.5" y="304.0" width="160.5" height="18.0" rx="9.0" fill="#F4DAD1" stroke="#C86A4B" stroke-width="1.0"/>
+  <text x="552.7" y="316.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#7A2D15" text-anchor="middle">C# 15 + Python 1:1 Twin</text>
+  <text x="184.0" y="317.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.4" font-weight="700" fill="#8F371C" text-anchor="start">FractalReflex</text>
+  <text x="184.0" y="333.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.4" font-weight="400" fill="#57534E" text-anchor="start">0 B GC survival shield: ballistic lock, ±35° grapple snap, vanilla QuickHeal/Mana</text>
+  <rect x="52.0" y="385.0" width="96.0" height="22.0" rx="11.0" fill="#DAE6F1" stroke="#6D8FB3" stroke-width="1.0"/>
+  <text x="100.0" y="399.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#1D3C5C" text-anchor="middle">60 Hz Engine</text>
+  <line x1="150.0" y1="396.0" x2="164.0" y2="396.0" stroke="#8C8275" stroke-width="1.10" stroke-dasharray="4.5 3.5"/>
+  <rect x="166.0" y="368.0" width="478.0" height="56.0" rx="9.0" fill="#EAF0F6" stroke="#6D8FB3" stroke-width="1.25" filter="url(#card-shadow)"/>
+  <rect x="167.0" y="374.0" width="3.5" height="44.0" rx="1.8" fill="#6D8FB3"/>
+  <rect x="459.8" y="374.0" width="173.2" height="18.0" rx="9.0" fill="#DAE6F1" stroke="#6D8FB3" stroke-width="1.0"/>
+  <text x="546.4" y="386.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#1D3C5C" text-anchor="middle">.NET 11 Host + net8.0 Mod</text>
+  <text x="184.0" y="387.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.4" font-weight="700" fill="#24486E" text-anchor="start">FractalBridge</text>
+  <text x="184.0" y="403.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.3" font-weight="400" fill="#57534E" text-anchor="start">Multi-target Contracts (net8.0;net11.0) · /dev/shm MMF 256 KiB · TCP 17780..17843</text>
+  <line x1="248.0" y1="210.0" x2="248.0" y2="227.0" stroke="#A8824E" stroke-width="1.70" marker-end="url(#arrow-sand)"/>
+  <text x="258.0" y="222.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="600" fill="#A8824E" text-anchor="start">goal_vector[16] + MacroJobSpec (NodeSlayer / Delver / Architect)</text>
+  <line x1="248.0" y1="280.0" x2="248.0" y2="297.0" stroke="#3B7A63" stroke-width="1.70" marker-end="url(#arrow-pine)"/>
+  <text x="258.0" y="292.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="600" fill="#3B7A63" text-anchor="start">ActionPacket 96 B (156 logits + 4 cont + 9 reflex flags)</text>
+  <line x1="248.0" y1="350.0" x2="248.0" y2="367.0" stroke="#B8593B" stroke-width="1.70" marker-end="url(#arrow-terra)"/>
+  <text x="258.0" y="362.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="600" fill="#B8593B" text-anchor="start">60 Hz Vanilla Inputs (Aim · Move · Dash · Grapple · QuickBuff)</text>
+  <rect x="708.0" y="158.0" width="206.0" height="266.0" rx="9.0" fill="#FFFDF9" stroke="#DDD5C7" stroke-width="1.25" filter="url(#card-shadow)"/>
+  <rect x="831.7" y="165.0" width="71.3" height="18.0" rx="9.0" fill="#F3EFE6" stroke="#DDD5C7" stroke-width="1.0"/>
+  <text x="867.3" y="177.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#44403C" text-anchor="middle">Data Lake</text>
+  <text x="721.0" y="178.2" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="700" fill="#1C1917" text-anchor="start">FractalShared</text>
+  <rect x="718.0" y="196.0" width="186.0" height="66.0" rx="7.0" fill="#F7EFE2" stroke="#C9A97C" stroke-width="1.25"/>
+  <text x="727.0" y="213.2" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.8" font-weight="700" fill="#7A5320" text-anchor="start">Zero-Pickle Shards</text>
+  <text x="727.0" y="229.2" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="400" fill="#57534E" text-anchor="start">.safetensors + .parquet</text>
+  <text x="727.0" y="243.2" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.4" font-weight="400" fill="#57534E" text-anchor="start">obs, act, mask, R, done</text>
+  <rect x="718.0" y="272.0" width="186.0" height="68.0" rx="7.0" fill="#EAF0F6" stroke="#6D8FB3" stroke-width="1.25"/>
+  <text x="727.0" y="289.2" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.8" font-weight="700" fill="#24486E" text-anchor="start">SharedMemoryHeader</text>
+  <text x="727.0" y="305.2" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="400" fill="#57534E" text-anchor="start">256 B · 3-ch Reward</text>
+  <text x="727.0" y="319.2" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="400" fill="#57534E" text-anchor="start">156 B ActionMask</text>
+  <rect x="718.0" y="350.0" width="186.0" height="64.0" rx="7.0" fill="#E8F3EE" stroke="#4B8B74" stroke-width="1.25"/>
+  <text x="727.0" y="367.2" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.8" font-weight="700" fill="#1D5642" text-anchor="start">Contract Parity</text>
+  <text x="727.0" y="383.2" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="400" fill="#57534E" text-anchor="start">verify_contracts.py</text>
+  <text x="727.0" y="397.2" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.6" font-weight="400" fill="#57534E" text-anchor="start">C# ↔ Python Bit-Exact</text>
+  <path d="M 644.0 396.0 L 669.0 396.0 Q 676.0 396.0 676.0 389.0 L 676.0 191.0 Q 676.0 184.0 669.0 184.0 L 646.0 184.0" fill="none" stroke="#52769B" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-slate)"/>
+  <line x1="676.0" y1="324.0" x2="646.0" y2="324.0" stroke="#52769B" stroke-width="1.50" marker-end="url(#arrow-slate)"/>
+  <line x1="676.0" y1="254.0" x2="646.0" y2="254.0" stroke="#52769B" stroke-width="1.50" marker-end="url(#arrow-slate)"/>
+  <line x1="676.0" y1="306.0" x2="706.0" y2="306.0" stroke="#52769B" stroke-width="1.50" marker-end="url(#arrow-slate)"/>
+  <rect x="657.6" y="352.5" width="36.7" height="19.0" rx="9.5" fill="#DAE6F1" stroke="#6D8FB3" stroke-width="1.0"/>
+  <text x="676.0" y="365.2" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.5" font-weight="600" fill="#1D3C5C" text-anchor="middle">FRC3</text>
+  <rect x="32.0" y="450.0" width="896.0" height="254.0" rx="10.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.25"/>
+  <rect x="698.5" y="458.0" width="217.5" height="20.0" rx="10.0" fill="#F4DAD1" stroke="#C86A4B" stroke-width="1.0"/>
+  <text x="807.2" y="471.4" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="600" fill="#7A2D15" text-anchor="middle">+1,224 B (+3.2%) · MMF 65,536 B</text>
+  <text x="46.0" y="472.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#3F3A34" text-anchor="start">Observation Wire Byte Budget: FRC2 (37,888 B) → FRC3 (39,112 B)</text>
+  <line x1="44.0" y1="482.0" x2="916.0" y2="482.0" stroke="#DDD5C7" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="44.0" y="511.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.6" font-weight="700" fill="#1C1917" text-anchor="start">FRC2 (v2.0.0)</text>
+  <text x="44.0" y="524.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="500" fill="#78716C" text-anchor="start">37,888 B</text>
+  <text x="44.0" y="551.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.6" font-weight="700" fill="#1D5642" text-anchor="start">FRC3 (v3.0.0)</text>
+  <text x="44.0" y="564.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="700" fill="#8F371C" text-anchor="start">39,112 B</text>
+  <rect x="140.0" y="498.0" width="192.0" height="30.0" rx="4" fill="#EDE8DE" stroke="#C5BCAE" stroke-width="1.1"/>
+  <text x="236.0" y="516.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="600" fill="#1C1917" text-anchor="middle">tile_grid [6,64,64] · 24,576 B</text>
+  <rect x="334.0" y="498.0" width="96.0" height="30.0" rx="4" fill="#EAE6DF" stroke="#C5BCAE" stroke-width="1.1"/>
+  <text x="382.0" y="516.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="600" fill="#1C1917" text-anchor="middle">coarse 4,096 B</text>
+  <rect x="432.0" y="498.0" width="144.0" height="30.0" rx="4" fill="#E4ECF4" stroke="#8FAAC4" stroke-width="1.1"/>
+  <text x="504.0" y="516.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="600" fill="#24486E" text-anchor="middle">ent[128,32] · 8,192 B</text>
+  <rect x="578.0" y="498.0" width="82.0" height="30.0" rx="4" fill="#ECE8E0" stroke="#C5BCAE" stroke-width="1.1"/>
+  <text x="619.0" y="516.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="600" fill="#57534E" text-anchor="middle">mask+ids 384</text>
+  <rect x="662.0" y="498.0" width="60.0" height="30.0" rx="4" fill="#F3EADB" stroke="#C9A97C" stroke-width="1.1"/>
+  <text x="692.0" y="516.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="600" fill="#7A5320" text-anchor="middle">ps 256 B</text>
+  <rect x="724.0" y="498.0" width="48.0" height="30.0" rx="4" fill="#ECE8E0" stroke="#C5BCAE" stroke-width="1.1"/>
+  <text x="748.0" y="516.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="600" fill="#57534E" text-anchor="middle">g+p 128</text>
+  <rect x="774.0" y="498.0" width="64.0" height="30.0" rx="4" fill="#EFEBF6" stroke="#A495C2" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text x="806.0" y="516.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="600" fill="#4D3C73" text-anchor="middle">priv 256</text>
+  <rect x="844.0" y="502.0" width="66.0" height="22.0" rx="4" fill="#FAECE7" stroke="#C86A4B" stroke-width="1.0" stroke-dasharray="3 2"/>
+  <text x="877.0" y="516.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="700" fill="#8F371C" text-anchor="middle">+1,224 B</text>
+  <rect x="140.0" y="538.0" width="192.0" height="30.0" rx="4" fill="#EDE8DE" stroke="#C5BCAE" stroke-width="1.1"/>
+  <text x="236.0" y="556.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="600" fill="#1C1917" text-anchor="middle">tile_grid [6,64,64] · 24,576 B</text>
+  <rect x="334.0" y="538.0" width="96.0" height="30.0" rx="4" fill="#EAE6DF" stroke="#C5BCAE" stroke-width="1.1"/>
+  <text x="382.0" y="556.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="600" fill="#1C1917" text-anchor="middle">coarse 4,096 B</text>
+  <rect x="432.0" y="538.0" width="154.0" height="30.0" rx="4" fill="#D7ECE3" stroke="#3B7A63" stroke-width="1.5"/>
+  <text x="509.0" y="556.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="700" fill="#164635" text-anchor="middle">ent[128,36] · 9,216 B</text>
+  <rect x="588.0" y="538.0" width="82.0" height="30.0" rx="4" fill="#ECE8E0" stroke="#C5BCAE" stroke-width="1.1"/>
+  <text x="629.0" y="556.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="600" fill="#57534E" text-anchor="middle">mask+v96</text>
+  <rect x="672.0" y="538.0" width="66.0" height="30.0" rx="4" fill="#F5E4C8" stroke="#B8843B" stroke-width="1.5"/>
+  <text x="705.0" y="556.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="700" fill="#694518" text-anchor="middle">ps[80] 320</text>
+  <rect x="740.0" y="538.0" width="44.0" height="30.0" rx="4" fill="#F8DBD0" stroke="#C86A4B" stroke-width="1.5"/>
+  <text x="762.0" y="556.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="700" fill="#8F371C" text-anchor="middle">ctx 8B</text>
+  <rect x="786.0" y="538.0" width="48.0" height="30.0" rx="4" fill="#ECE8E0" stroke="#C5BCAE" stroke-width="1.1"/>
+  <text x="810.0" y="556.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="600" fill="#57534E" text-anchor="middle">g+p 128</text>
+  <rect x="836.0" y="538.0" width="74.0" height="30.0" rx="4" fill="#E8E1F5" stroke="#8270A6" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="873.0" y="556.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="700" fill="#4D3C73" text-anchor="middle">priv[96] 384</text>
+  <rect x="46.0" y="594.0" width="208.0" height="70.0" rx="7.0" fill="#E8F3EE" stroke="#4B8B74" stroke-width="1.25"/>
+  <rect x="189.7" y="599.0" width="57.8" height="18.0" rx="9.0" fill="#D5EAE0" stroke="#4B8B74" stroke-width="1.0"/>
+  <text x="218.6" y="611.1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.0" font-weight="600" fill="#164635" text-anchor="middle">+1,024 B</text>
+  <text x="54.5" y="610.1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.5" font-weight="700" fill="#1D5642" text-anchor="start">entities[128,36]</text>
+  <text x="54.5" y="626.1" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.6" font-weight="400" fill="#57534E" text-anchor="start">+4 cols: telegraph, vuln, radius, prio</text>
+  <text x="54.5" y="640.1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.4" font-weight="400" fill="#57534E" text-anchor="start">entity_type_ids vocab: 64 → 96</text>
+  <path d="M 150.0 594.0 L 150.0 586.5 Q 150.0 582.0 154.5 582.0 L 504.5 582.0 Q 509.0 582.0 509.0 577.5 L 509.0 569.0" fill="none" stroke="#3B7A63" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-pine)"/>
+  <rect x="266.0" y="594.0" width="208.0" height="70.0" rx="7.0" fill="#F7EFE2" stroke="#C9A97C" stroke-width="1.25"/>
+  <rect x="427.2" y="599.0" width="40.2" height="18.0" rx="9.0" fill="#EFE2CC" stroke="#C9A97C" stroke-width="1.0"/>
+  <text x="447.4" y="611.1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.0" font-weight="600" fill="#694518" text-anchor="middle">+64 B</text>
+  <text x="274.5" y="610.1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.5" font-weight="700" fill="#7A5320" text-anchor="start">player_state[80]</text>
+  <text x="274.5" y="626.1" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.6" font-weight="400" fill="#57534E" text-anchor="start">+16 Hardmode floats [64..79]</text>
+  <text x="274.5" y="640.1" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.6" font-weight="400" fill="#57534E" text-anchor="start">Wings, mana, buffs, dash state</text>
+  <path d="M 370.0 594.0 L 370.0 586.5 Q 370.0 582.0 374.5 582.0 L 700.5 582.0 Q 705.0 582.0 705.0 577.5 L 705.0 569.0" fill="none" stroke="#A8824E" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-sand)"/>
+  <rect x="486.0" y="594.0" width="208.0" height="70.0" rx="7.0" fill="#FAECE7" stroke="#C86A4B" stroke-width="1.25"/>
+  <rect x="653.1" y="599.0" width="34.4" height="18.0" rx="9.0" fill="#F4DAD1" stroke="#C86A4B" stroke-width="1.0"/>
+  <text x="670.3" y="611.1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.0" font-weight="600" fill="#7A2D15" text-anchor="middle">+8 B</text>
+  <text x="494.5" y="610.1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.5" font-weight="700" fill="#8F371C" text-anchor="start">boss_context_ids[4]</text>
+  <text x="494.5" y="626.1" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.6" font-weight="400" fill="#57534E" text-anchor="start">NEW: 4 uint16 regime IDs (actor)</text>
+  <text x="494.5" y="640.1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.4" font-weight="400" fill="#57534E" text-anchor="start">[boss, mobility, diff, evil]</text>
+  <path d="M 590.0 594.0 L 590.0 586.5 Q 590.0 582.0 594.5 582.0 L 757.5 582.0 Q 762.0 582.0 762.0 577.5 L 762.0 569.0" fill="none" stroke="#B8593B" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-terra)"/>
+  <rect x="706.0" y="594.0" width="208.0" height="70.0" rx="7.0" fill="#F2EEF8" stroke="#8270A6" stroke-width="1.25" stroke-dasharray="6 4"/>
+  <rect x="861.4" y="599.0" width="46.1" height="18.0" rx="9.0" fill="#E5DEF2" stroke="#8270A6" stroke-width="1.0"/>
+  <text x="884.5" y="611.1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.0" font-weight="600" fill="#3F3060" text-anchor="middle">+128 B</text>
+  <text x="714.5" y="610.1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.5" font-weight="700" fill="#4D3C73" text-anchor="start">privileged_state[96]</text>
+  <text x="714.5" y="626.1" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.6" font-weight="400" fill="#57534E" text-anchor="start">Train-only (actor_visible = false)</text>
+  <text x="714.5" y="640.1" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.6" font-weight="400" fill="#57534E" text-anchor="start">[64..83] Mech · [84..95] Post-Mech</text>
+  <path d="M 810.0 594.0 L 810.0 586.5 Q 810.0 582.0 814.5 582.0 L 868.5 582.0 Q 873.0 582.0 873.0 577.5 L 873.0 569.0" fill="none" stroke="#735E99" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-lavender)"/>
+  <text x="480.0" y="686.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="400" fill="#78716C" text-anchor="middle" font-style="italic">TCP full frame: 38,144 B → 39,368 B · Compact tail magnified for legibility (exact byte offsets verified in contracts/observation_space.json)</text>
+</svg>

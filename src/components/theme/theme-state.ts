@@ -249,11 +249,13 @@ function subscribeTheme(onStoreChange: () => void): () => void {
 
   window.addEventListener(FLUENT_THEME_CHANGE_EVENT, handleThemeChange);
   window.addEventListener('storage', handleStorage);
+  document.addEventListener('astro:after-swap', handleThemeChange);
   mediaQuery.addEventListener('change', handleMediaChange);
 
   return () => {
     window.removeEventListener(FLUENT_THEME_CHANGE_EVENT, handleThemeChange);
     window.removeEventListener('storage', handleStorage);
+    document.removeEventListener('astro:after-swap', handleThemeChange);
     mediaQuery.removeEventListener('change', handleMediaChange);
   };
 }
@@ -332,7 +334,7 @@ function getOsReducedMotionServerSnapshot(): boolean {
 
 /**
  * Combines the OS `prefers-reduced-motion` media preference with the user's
- * Fluent 2 Navigation Rail Pause/Play Animations toggle (`data-motion="reduced"`).
+ * manual Reduced Motion preference (`data-motion="reduced"`).
  */
 export function useFluentReducedMotion(): boolean {
   const osReduced = useSyncExternalStore(

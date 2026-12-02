@@ -1,14 +1,15 @@
 ---
-import { getAdjacentPosts, getPublishedPosts, type BlogPost } from '@/lib/posts';
+import { getAdjacentPosts, getPostSlug, getPublishedPosts, type BlogPost } from '@/lib/posts';
 import PostDetailView from '@/views/PostDetailView.astro';
 
 export async function getStaticPaths() {
-  const posts = await getPublishedPosts();
+  const posts = await getPublishedPosts({ locale: 'en' });
 
   return posts.map((post) => {
-    const { prev, next } = getAdjacentPosts(posts, post.id);
+    const slug = getPostSlug(post);
+    const { prev, next } = getAdjacentPosts(posts, slug);
     return {
-      params: { slug: post.id },
+      params: { slug },
       props: { post, prevPost: prev, nextPost: next },
     };
   });

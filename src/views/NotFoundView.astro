@@ -1,4 +1,6 @@
 ---
+import { Search } from 'lucide-react';
+import { EditorialCover } from '@/components/blog/EditorialCover';
 import { getMessages, localizePath, type Locale } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
@@ -8,7 +10,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getMessages(locale);
-const erratumLabel = locale === 'zh' ? '勘误 · 页面缺失' : 'ERRATUM · MISSING FOLIO';
+const statusLabel = locale === 'zh' ? '错误 404 · 页面缺失' : 'Error 404 · Missing page';
 ---
 
 <BaseLayout
@@ -18,60 +20,67 @@ const erratumLabel = locale === 'zh' ? '勘误 · 页面缺失' : 'ERRATUM · MI
 >
   <section
     aria-labelledby="not-found-heading"
-    class="mx-auto flex min-h-[65vh] max-w-[1160px] flex-col items-start justify-center px-5 py-16 sm:px-8 lg:px-10"
+    class="mai-container flex min-h-[68vh] items-center justify-center py-12 sm:py-20"
   >
-    <p class="font-mono text-[11px] font-medium tracking-[0.1em] text-lab-ink-3 uppercase">
-      {erratumLabel}
-    </p>
+    <div class="mai-card w-full max-w-[760px] overflow-hidden">
+      <EditorialCover
+        slug="not-found-horizon"
+        category="archive"
+        title={t.notFound.title}
+        variant="banner"
+        className="aspect-[21/6] w-full rounded-none"
+      />
 
-    <p
-      class="mt-3 font-serif text-6xl leading-none font-normal tracking-tight text-lab-accent tabular-nums sm:text-7xl"
-    >
-      404
-    </p>
+      <div class="flex flex-col items-center px-6 py-10 text-center sm:px-12 sm:py-14">
+        <p class="font-sans text-[14px] text-[var(--lab-ink-muted)] tabular-nums">
+          {statusLabel}
+        </p>
 
-    <div class="editorial-section-rule mt-6 w-full max-w-xl pt-6">
-      <h1
-        id="not-found-heading"
-        class="font-serif text-2xl font-normal tracking-tight text-lab-ink sm:text-3xl"
-      >
-        {t.notFound.heading}
-      </h1>
-      <p class="mt-2.5 text-sm leading-relaxed text-lab-ink-2 sm:text-base">
-        {t.notFound.description}
-      </p>
-
-      <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-        <a
-          href={localizePath('/', locale)}
-          class="lab-focus-ring inline-flex min-h-10 items-center rounded-lg bg-lab-ink px-5 py-2.5 text-sm font-medium text-lab-canvas transition-opacity duration-150 hover:opacity-90"
+        <h1
+          id="not-found-heading"
+          class:list={[
+            'mt-3 font-serif text-[clamp(2rem,4vw,2.85rem)] leading-[1.1] font-normal text-[var(--lab-ink)]',
+            locale === 'zh' ? 'tracking-[-0.015em]' : 'tracking-[-0.035em]',
+          ]}
         >
-          {t.notFound.backHome}
-        </a>
-        <a
-          href={localizePath('/posts', locale)}
-          class="lab-focus-ring group inline-flex min-h-10 items-center gap-1 text-sm font-medium text-lab-ink-2 transition-colors duration-150 hover:text-lab-accent-ink"
-        >
-          <span>{t.notFound.browsePosts}</span>
-          <span
-            aria-hidden="true"
-            class="transition-transform duration-150 group-hover:translate-x-0.5"
+          {t.notFound.heading}
+        </h1>
+
+        <p class="mt-3 max-w-md font-sans text-[15px] leading-[1.68] text-[var(--lab-ink-secondary)]">
+          {t.notFound.description}
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href={localizePath('/', locale)}
+            class="mai-pill-primary lab-focus-ring group h-10 px-5 font-sans text-[14px] font-normal"
           >
-            →
-          </span>
-        </a>
-        <button
-          type="button"
-          data-open-search
-          class="lab-focus-ring inline-flex min-h-10 cursor-pointer items-center gap-2 text-sm font-medium text-lab-ink-2 transition-colors duration-150 hover:text-lab-ink"
-        >
-          <span>{t.notFound.search}</span>
-          <kbd
-            class="rounded border border-lab-rule bg-lab-surface px-1.5 py-0.5 font-mono text-[10px] leading-none text-lab-ink-3"
+            <span>{t.notFound.backHome}</span>
+            <span aria-hidden="true" class="mai-pill-arrow">→</span>
+          </a>
+
+          <a
+            href={localizePath('/posts', locale)}
+            class="mai-pill-outline lab-focus-ring group h-10 px-5 font-sans text-[14px] font-normal"
           >
-            ⌘K
-          </kbd>
-        </button>
+            <span>{t.notFound.browsePosts}</span>
+            <span aria-hidden="true" class="mai-pill-arrow">→</span>
+          </a>
+
+          <button
+            type="button"
+            data-open-search
+            class="mai-pill-outline lab-focus-ring h-10 cursor-pointer gap-2 px-5 font-sans text-[14px] font-normal"
+          >
+            <Search className="size-3.5 text-[var(--lab-ink-muted)]" aria-hidden="true" />
+            <span>{t.notFound.search}</span>
+            <kbd
+              class="rounded-full border border-[var(--lab-rule-strong)] bg-[var(--lab-surface-alt)] px-1.5 py-0.5 font-mono text-[11px] leading-none text-[var(--lab-ink-muted)]"
+            >
+              ⌘K
+            </kbd>
+          </button>
+        </div>
       </div>
     </div>
   </section>

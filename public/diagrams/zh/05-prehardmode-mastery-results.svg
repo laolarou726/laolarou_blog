@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 636" width="960" height="636" role="img" aria-label="Phase 1 至 Stage 3 肉前全通里程碑演进与 Holdout-170 分 Boss 胜率">
+  <title>Phase 1 至 Stage 3 肉前全通里程碑演进与 Holdout-170 分 Boss 胜率</title>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#3F3A34"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#8C8275"/>
+    </marker>
+    <marker id="arrow-sand" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#A8824E"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#52769B"/>
+    </marker>
+    <marker id="arrow-pine" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#3B7A63"/>
+    </marker>
+    <marker id="arrow-terra" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#B8593B"/>
+    </marker>
+    <marker id="arrow-lavender" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#735E99"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#B84A39"/>
+    </marker>
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.2" flood-color="#1C1917" flood-opacity="0.055"/>
+    </filter>
+    <pattern id="tile-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#E5DFD5" stroke-width="0.7"/>
+    </pattern>
+  </defs>
+  <rect x="0.75" y="0.75" width="958.50" height="634.50" rx="14" fill="#FCFBF7" stroke="#E5DFD5" stroke-width="1.5"/>
+  <text x="32.0" y="34.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600" fill="#78716C" text-anchor="start" letter-spacing="0.90">图 05 · 肉前全通里程碑与 Holdout-170 胜率基准</text>
+  <rect x="723.7" y="19.0" width="204.3" height="22.0" rx="11.0" fill="#D5EAE0" stroke="#4B8B74" stroke-width="1.0"/>
+  <text x="825.9" y="33.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600" fill="#164635" text-anchor="middle">26 / 26 PASS · 94.12% All-6</text>
+  <text x="32.0" y="58.0" font-family="'Newsreader', 'Noto Serif SC', Georgia, serif" font-size="21.5" font-weight="700" fill="#1C1917" text-anchor="start">Phase 1 → Stage 3 肉前全通演进与 Holdout-170 成绩</text>
+  <text x="32.0" y="77.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="400" fill="#57534E" text-anchor="start">从 442k 到 185.28M 纯 RL 步数扩展，AB_50_50 同盆地 SWA 实现 26/26 项发布门控全通</text>
+  <line x1="32" y1="88" x2="928" y2="88" stroke="#E5DFD5" stroke-width="1.2"/>
+  <rect x="32.0" y="100.0" width="414.0" height="512.0" rx="10.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.25"/>
+  <rect x="320.5" y="108.0" width="113.5" height="20.0" rx="10.0" fill="#EFE2CC" stroke="#C9A97C" stroke-width="1.0"/>
+  <text x="377.2" y="121.4" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="600" fill="#694518" text-anchor="middle">0 Teacher Calls</text>
+  <text x="46.0" y="122.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#3F3A34" text-anchor="start">纯 RL 阶段演进轨迹（bc_weight = 0.0）</text>
+  <line x1="44.0" y1="132.0" x2="434.0" y2="132.0" stroke="#DDD5C7" stroke-opacity="0.45" stroke-width="1"/>
+  <line x1="62" y1="176" x2="62" y2="480" stroke="#C9A97C" stroke-width="2.2"/>
+  <circle cx="62" cy="201.0" r="7.5" fill="#A8824E" stroke="#FCFBF7" stroke-width="2.5"/>
+  <line x1="70.0" y1="201.0" x2="82.0" y2="201.0" stroke="#8C8275" stroke-width="1.20"/>
+  <rect x="82.0" y="148.0" width="350.0" height="106.0" rx="9.0" fill="#F7EFE2" stroke="#C9A97C" stroke-width="1.25" filter="url(#card-shadow)"/>
+  <rect x="83.0" y="154.0" width="3.5" height="94.0" rx="1.8" fill="#C9A97C"/>
+  <rect x="346.3" y="154.5" width="77.7" height="18.0" rx="9.0" fill="#EFE2CC" stroke="#C9A97C" stroke-width="1.0"/>
+  <text x="385.1" y="166.8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#694518" text-anchor="middle">442k steps</text>
+  <text x="97.0" y="167.1" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.3" font-weight="700" fill="#7A5320" text-anchor="start">阶段 1 · 克苏鲁之眼 (EoC)</text>
+  <text x="97.0" y="188.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.1" font-weight="400" fill="#78716C" text-anchor="start">FractalNetV2 · 10 Workers (Colab L4) · 2026-11-18</text>
+  <text x="97.0" y="208.1" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.6" font-weight="600" fill="#7A5320" text-anchor="start">Holdout-50 胜率：90.0% (45/50)</text>
+  <text x="97.0" y="227.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="400" fill="#57534E" text-anchor="start">腐化 92.0% · 猩红 88.0% · Gate-0 0/24 (0.0%)</text>
+  <circle cx="62" cy="323.0" r="7.5" fill="#52769B" stroke="#FCFBF7" stroke-width="2.5"/>
+  <line x1="70.0" y1="323.0" x2="82.0" y2="323.0" stroke="#8C8275" stroke-width="1.20"/>
+  <rect x="82.0" y="268.0" width="350.0" height="110.0" rx="9.0" fill="#EAF0F6" stroke="#6D8FB3" stroke-width="1.25" filter="url(#card-shadow)"/>
+  <rect x="83.0" y="274.0" width="3.5" height="98.0" rx="1.8" fill="#6D8FB3"/>
+  <rect x="333.6" y="274.5" width="90.4" height="18.0" rx="9.0" fill="#DAE6F1" stroke="#6D8FB3" stroke-width="1.0"/>
+  <text x="378.8" y="286.8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#1D3C5C" text-anchor="middle">22.03M steps</text>
+  <text x="97.0" y="287.1" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.3" font-weight="700" fill="#24486E" text-anchor="start">阶段 2 · 邪恶双王 + 克眼保持</text>
+  <text x="97.0" y="308.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.0" font-weight="400" fill="#78716C" text-anchor="start">FractalNetV3 (FRC2, 2.90M) · 11/14 Gates · 2026-11-24</text>
+  <text x="97.0" y="328.1" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.4" font-weight="600" fill="#24486E" text-anchor="start">邪恶 60 局：90.0% (54/60) · 克眼保持：95.0%</text>
+  <text x="97.0" y="347.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.1" font-weight="400" fill="#57534E" text-anchor="start">克脑 100% · 世吞 80% · ONNX12 91.7% · 经典零冲刺</text>
+  <circle cx="62" cy="458.0" r="7.5" fill="#2F6F5E" stroke="#FCFBF7" stroke-width="2.5"/>
+  <line x1="70.0" y1="458.0" x2="82.0" y2="458.0" stroke="#8C8275" stroke-width="1.20"/>
+  <rect x="82.0" y="392.0" width="350.0" height="132.0" rx="9.0" fill="#E8F3EE" stroke="#4B8B74" stroke-width="1.25" filter="url(#card-shadow)"/>
+  <rect x="83.0" y="398.0" width="3.5" height="120.0" rx="1.8" fill="#4B8B74"/>
+  <rect x="327.2" y="398.5" width="96.8" height="18.0" rx="9.0" fill="#D5EAE0" stroke="#4B8B74" stroke-width="1.0"/>
+  <text x="375.6" y="410.8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#164635" text-anchor="middle">185.28M steps</text>
+  <text x="97.0" y="411.1" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.3" font-weight="700" fill="#1D5642" text-anchor="start">阶段 3 · 肉前 6 Boss 全面通关</text>
+  <text x="97.0" y="432.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.0" font-weight="400" fill="#78716C" text-anchor="start">AB_50_50 Same-Basin SWA (rel_L2 ≤ 0.018) · 2026-11-28</text>
+  <text x="97.0" y="452.1" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="600" fill="#164635" text-anchor="start">阶段三 (90)：97.78%  |  全六王 (170)：94.12%</text>
+  <text x="97.0" y="471.6" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.8" font-weight="600" fill="#2F6F5E" text-anchor="start">26 / 26 发布门控全通 · 64 进程 Colab G4</text>
+  <text x="97.0" y="491.1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.1" font-weight="400" fill="#57534E" text-anchor="start">Gate-0: 0/270 (0.00%) @ 4,020.1 SPS · 2,012.8 E2E</text>
+  <rect x="46.0" y="538.0" width="386.0" height="60.0" rx="7.5" fill="#FFFDF9" stroke="#DDD5C7" stroke-width="1.25"/>
+  <text x="56.0" y="553.7" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.2" font-weight="700" fill="#1C1917" text-anchor="start">阶段三难度与合规细分（Holdout-170）</text>
+  <text x="56.0" y="570.7" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.3" font-weight="600" fill="#1D5642" text-anchor="start">Classic 98.8% (84/85) · Expert 90.3% (56/62) · Master 87.0%</text>
+  <text x="56.0" y="585.7" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="400" fill="#57534E" text-anchor="start">崎岖自然地形 93.3% (14/15) · 经典/克眼零冲刺</text>
+  <rect x="466.0" y="100.0" width="462.0" height="512.0" rx="10.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.25"/>
+  <rect x="848.0" y="108.0" width="68.0" height="20.0" rx="10.0" fill="#D5EAE0" stroke="#4B8B74" stroke-width="1.0"/>
+  <text x="882.0" y="121.4" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="600" fill="#164635" text-anchor="middle">AB_50_50</text>
+  <text x="480.0" y="122.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#3F3A34" text-anchor="start">未见测试集 Holdout-170 分 Boss 胜率</text>
+  <line x1="478.0" y1="132.0" x2="916.0" y2="132.0" stroke="#DDD5C7" stroke-opacity="0.45" stroke-width="1"/>
+  <line x1="618.0" y1="158.0" x2="618.0" y2="494.0" stroke="#C9C1B5" stroke-width="1"/>
+  <text x="618.0" y="152.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="600" fill="#78716C" text-anchor="middle">0%</text>
+  <line x1="677.0" y1="158.0" x2="677.0" y2="494.0" stroke="#E5DFD5" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="677.0" y="152.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="600" fill="#78716C" text-anchor="middle">25%</text>
+  <line x1="736.0" y1="158.0" x2="736.0" y2="494.0" stroke="#E5DFD5" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="736.0" y="152.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="600" fill="#78716C" text-anchor="middle">50%</text>
+  <line x1="795.0" y1="158.0" x2="795.0" y2="494.0" stroke="#E5DFD5" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="795.0" y="152.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="600" fill="#78716C" text-anchor="middle">75%</text>
+  <line x1="854.0" y1="158.0" x2="854.0" y2="494.0" stroke="#C9C1B5" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="854.0" y="152.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="600" fill="#78716C" text-anchor="middle">100%</text>
+  <text x="608.0" y="183.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.8" font-weight="700" fill="#1C1917" text-anchor="end">蜂王 (QB)</text>
+  <text x="608.0" y="195.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.1" font-weight="500" fill="#78716C" text-anchor="end">(30/30)</text>
+  <rect x="618.0" y="172.0" width="236.0" height="24.0" rx="4" fill="#EFECE4"/>
+  <rect x="618.0" y="172.0" width="236.0" height="24.0" rx="4" fill="#2F6F5E"/>
+  <text x="626.0" y="187.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.6" font-weight="500" fill="#F7FBF9" text-anchor="start">Cls 100 · Exp 100 · Mas 100</text>
+  <line x1="825.7" y1="168.5" x2="825.7" y2="199.5" stroke="#1C1917" stroke-width="2.0"/>
+  <text x="862.0" y="188.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.8" font-weight="700" fill="#2F6F5E" text-anchor="start">100.0%</text>
+  <text x="608.0" y="227.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.8" font-weight="700" fill="#1C1917" text-anchor="end">骷髅王</text>
+  <text x="608.0" y="239.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.1" font-weight="500" fill="#78716C" text-anchor="end">(29/30)</text>
+  <rect x="618.0" y="216.0" width="236.0" height="24.0" rx="4" fill="#EFECE4"/>
+  <rect x="618.0" y="216.0" width="228.1" height="24.0" rx="4" fill="#2F6F5E"/>
+  <text x="626.0" y="231.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.6" font-weight="500" fill="#F7FBF9" text-anchor="start">Cls 100 · Exp 100 · Mas 75</text>
+  <line x1="825.7" y1="212.5" x2="825.7" y2="243.5" stroke="#1C1917" stroke-width="2.0"/>
+  <text x="862.0" y="232.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.8" font-weight="700" fill="#2F6F5E" text-anchor="start">96.7%</text>
+  <text x="608.0" y="271.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.8" font-weight="700" fill="#1C1917" text-anchor="end">血肉墙 (WoF)</text>
+  <text x="608.0" y="283.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.1" font-weight="500" fill="#78716C" text-anchor="end">(29/30)</text>
+  <rect x="618.0" y="260.0" width="236.0" height="24.0" rx="4" fill="#EFECE4"/>
+  <rect x="618.0" y="260.0" width="228.1" height="24.0" rx="4" fill="#2F6F5E"/>
+  <text x="626.0" y="275.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.6" font-weight="500" fill="#F7FBF9" text-anchor="start">Cls 100 · Exp 100 · Mas 75</text>
+  <line x1="825.7" y1="256.5" x2="825.7" y2="287.5" stroke="#1C1917" stroke-width="2.0"/>
+  <text x="862.0" y="276.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.8" font-weight="700" fill="#2F6F5E" text-anchor="start">96.7%</text>
+  <text x="608.0" y="315.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.8" font-weight="700" fill="#1C1917" text-anchor="end">克苏鲁之脑</text>
+  <text x="608.0" y="327.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.1" font-weight="500" fill="#78716C" text-anchor="end">(29/30)</text>
+  <rect x="618.0" y="304.0" width="236.0" height="24.0" rx="4" fill="#EFECE4"/>
+  <rect x="618.0" y="304.0" width="228.1" height="24.0" rx="4" fill="#4B8B74"/>
+  <text x="626.0" y="319.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.6" font-weight="500" fill="#F7FBF9" text-anchor="start">Ret gate ≥93% · Mas 100</text>
+  <line x1="837.5" y1="300.5" x2="837.5" y2="331.5" stroke="#1C1917" stroke-width="2.0"/>
+  <text x="862.0" y="320.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.8" font-weight="700" fill="#4B8B74" text-anchor="start">96.7%</text>
+  <text x="608.0" y="359.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.8" font-weight="700" fill="#1C1917" text-anchor="end">克苏鲁之眼</text>
+  <text x="608.0" y="371.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.1" font-weight="500" fill="#78716C" text-anchor="end">(18/20)</text>
+  <rect x="618.0" y="348.0" width="236.0" height="24.0" rx="4" fill="#EFECE4"/>
+  <rect x="618.0" y="348.0" width="212.4" height="24.0" rx="4" fill="#4B8B74"/>
+  <text x="626.0" y="363.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.6" font-weight="500" fill="#F7FBF9" text-anchor="start">Ret gate ≥90% · Mas 100</text>
+  <line x1="830.4" y1="344.5" x2="830.4" y2="375.5" stroke="#1C1917" stroke-width="2.0"/>
+  <text x="862.0" y="364.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.8" font-weight="700" fill="#4B8B74" text-anchor="start">90.0%</text>
+  <text x="608.0" y="403.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.8" font-weight="700" fill="#1C1917" text-anchor="end">世界吞噬怪</text>
+  <text x="608.0" y="415.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.1" font-weight="500" fill="#78716C" text-anchor="end">(25/30)</text>
+  <rect x="618.0" y="392.0" width="236.0" height="24.0" rx="4" fill="#EFECE4"/>
+  <rect x="618.0" y="392.0" width="196.7" height="24.0" rx="4" fill="#4B8B74"/>
+  <text x="626.0" y="407.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.6" font-weight="500" fill="#F7FBF9" text-anchor="start">Ret gate ≥80% · Cls 100</text>
+  <line x1="806.8" y1="388.5" x2="806.8" y2="419.5" stroke="#1C1917" stroke-width="2.0"/>
+  <text x="862.0" y="408.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.8" font-weight="700" fill="#4B8B74" text-anchor="start">83.3%</text>
+  <line x1="480" y1="434.0" x2="914" y2="434.0" stroke="#E5DFD5" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="608.0" y="458.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.0" font-weight="700" fill="#164635" text-anchor="end">全部 6 Boss 汇总</text>
+  <text x="608.0" y="470.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="600" fill="#1D5642" text-anchor="end">(160/170)</text>
+  <rect x="618.0" y="446.0" width="236.0" height="26" rx="4.5" fill="#EFECE4"/>
+  <rect x="618.0" y="446.0" width="222.1" height="26" rx="4.5" fill="#1D5642"/>
+  <text x="626.0" y="462.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.6" font-weight="600" fill="#E8F3EE" text-anchor="start">阶段三三王：97.78% (88/90) · 26/26 全通</text>
+  <text x="862.0" y="463.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="11.2" font-weight="700" fill="#164635" text-anchor="start">94.1%</text>
+  <line x1="486" y1="518" x2="486" y2="530" stroke="#1C1917" stroke-width="2.0"/>
+  <text x="494.0" y="527.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.3" font-weight="500" fill="#78716C" text-anchor="start">竖线为发布门控阈值（阶段三 ≥88% · 克脑 ≥93% · 克眼 ≥90% · 世吞 ≥80%）</text>
+  <rect x="480.0" y="538.0" width="434.0" height="60.0" rx="7.5" fill="#FAECE7" stroke="#C86A4B" stroke-width="1.25"/>
+  <rect x="807.2" y="542.0" width="98.8" height="18.0" rx="9.0" fill="#F4DAD1" stroke="#C86A4B" stroke-width="1.0"/>
+  <text x="856.6" y="554.1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.0" font-weight="600" fill="#7A2D15" text-anchor="middle">0.9056 ms Local</text>
+  <text x="490.0" y="553.7" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.2" font-weight="700" fill="#8F371C" text-anchor="start">导出 Opset-18 ONNX 本地与云端部署验真</text>
+  <text x="490.0" y="570.7" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.1" font-weight="600" fill="#8F371C" text-anchor="start">Local CPU: 0.9056 ms (p95 1.08 ms) · G4: 0.7508 ms · Δ 5.72e-6</text>
+  <text x="490.0" y="585.7" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.3" font-weight="400" fill="#57534E" text-anchor="start">本地 Win11 真机 18 局校验：ONNX 15/18 vs PT 14/18 · 零特权泄漏</text>
+</svg>

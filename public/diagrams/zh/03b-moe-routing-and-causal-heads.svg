@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 704" width="960" height="704" role="img" aria-label="TacticalMoEActorTrunkV4 稀疏专家路由与四阶段战斗因果自回归动作头">
+  <title>TacticalMoEActorTrunkV4 稀疏专家路由与四阶段战斗因果自回归动作头</title>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#3F3A34"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#8C8275"/>
+    </marker>
+    <marker id="arrow-sand" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#A8824E"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#52769B"/>
+    </marker>
+    <marker id="arrow-pine" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#3B7A63"/>
+    </marker>
+    <marker id="arrow-terra" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#B8593B"/>
+    </marker>
+    <marker id="arrow-lavender" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#735E99"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#B84A39"/>
+    </marker>
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.2" flood-color="#1C1917" flood-opacity="0.055"/>
+    </filter>
+    <pattern id="tile-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#E5DFD5" stroke-width="0.7"/>
+    </pattern>
+  </defs>
+  <rect x="0.75" y="0.75" width="958.50" height="702.50" rx="14" fill="#FCFBF7" stroke="#E5DFD5" stroke-width="1.5"/>
+  <text x="32.0" y="34.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600" fill="#78716C" text-anchor="start" letter-spacing="0.90">图 03B · 稀疏 MoE 专家路由与因果自回归动作头</text>
+  <rect x="744.2" y="19.0" width="183.8" height="22.0" rx="11.0" fill="#D5EAE0" stroke="#4B8B74" stroke-width="1.0"/>
+  <text x="836.1" y="33.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600" fill="#164635" text-anchor="middle">810,188 MoE + 113,581 AR</text>
+  <text x="32.0" y="58.0" font-family="'Newsreader', 'Noto Serif SC', Georgia, serif" font-size="21.5" font-weight="700" fill="#1C1917" text-anchor="start">稀疏 MoE-12 策略主干与四阶段战斗因果自回归头</text>
+  <text x="32.0" y="77.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="400" fill="#57534E" text-anchor="start">CPU/ONNX 与 GPU 比特等价双路径稀疏专家执行，衔接 触发 → 指针 → 机动 → 连续瞄准 四级因果链</text>
+  <line x1="32" y1="88" x2="928" y2="88" stroke="#E5DFD5" stroke-width="1.2"/>
+  <rect x="32.0" y="100.0" width="436.0" height="580.0" rx="10.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.25"/>
+  <rect x="349.0" y="108.0" width="107.0" height="20.0" rx="10.0" fill="#D5EAE0" stroke="#4B8B74" stroke-width="1.0"/>
+  <text x="402.5" y="121.4" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="600" fill="#164635" text-anchor="middle">810,188 Params</text>
+  <text x="46.0" y="122.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#3F3A34" text-anchor="start">TacticalMoEActorTrunkV4</text>
+  <line x1="44.0" y1="132.0" x2="456.0" y2="132.0" stroke="#DDD5C7" stroke-opacity="0.45" stroke-width="1"/>
+  <rect x="46.0" y="148.0" width="408.0" height="36.0" rx="7.0" fill="#F7EFE2" stroke="#C9A97C" stroke-width="1.25"/>
+  <text x="250.0" y="167.9" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="700" fill="#7A5320" text-anchor="middle">[mod_latent 512,  ctx 64,  ps 80]  →  656d</text>
+  <line x1="112.0" y1="184.0" x2="112.0" y2="204.0" stroke="#52769B" stroke-width="1.50" marker-end="url(#arrow-slate)"/>
+  <line x1="310.0" y1="184.0" x2="310.0" y2="204.0" stroke="#3B7A63" stroke-width="1.60" marker-end="url(#arrow-pine)"/>
+  <rect x="46.0" y="206.0" width="118.0" height="244.0" rx="9.0" fill="#EAF0F6" stroke="#6D8FB3" stroke-width="1.25"/>
+  <text x="55.0" y="225.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.6" font-weight="700" fill="#24486E" text-anchor="start">共享残差直连</text>
+  <text x="55.0" y="247.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.4" font-weight="600" fill="#1C1917" text-anchor="start">shared_base</text>
+  <text x="55.0" y="267.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.4" font-weight="400" fill="#57534E" text-anchor="start">512 → 256</text>
+  <text x="55.0" y="287.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.3" font-weight="400" fill="#57534E" text-anchor="start">+ LayerNorm</text>
+  <text x="55.0" y="307.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="6.0" font-weight="400" fill="#57534E" text-anchor="start"></text>
+  <text x="55.0" y="327.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.4" font-weight="600" fill="#1C1917" text-anchor="start">cond_skip</text>
+  <text x="55.0" y="347.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.4" font-weight="400" fill="#57534E" text-anchor="start">160 → 256</text>
+  <text x="55.0" y="367.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="6.0" font-weight="400" fill="#57534E" text-anchor="start"></text>
+  <text x="55.0" y="387.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.5" font-weight="600" fill="#24486E" text-anchor="start">→ base_h[256]</text>
+  <rect x="176.0" y="206.0" width="278.0" height="66.0" rx="9.0" fill="#E8F3EE" stroke="#4B8B74" stroke-width="1.25"/>
+  <text x="186.0" y="223.8" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.0" font-weight="700" fill="#1D5642" text-anchor="start">Top-2 稀疏路由门控</text>
+  <text x="186.0" y="242.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="600" fill="#1D5642" text-anchor="start">656 → 64 (SiLU) → 12 → Softmax</text>
+  <text x="186.0" y="258.9" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="400" fill="#57534E" text-anchor="start">每步选 2/12 专家 · Switch 均衡损失 (0.01×)</text>
+  <rect x="176" y="290" width="278" height="160" rx="8" fill="#FFFDF9" stroke="#4B8B74" stroke-width="1.1"/>
+  <text x="315.0" y="306.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.1" font-weight="700" fill="#1D5642" text-anchor="middle">12 个稀疏专家（256→H=96→256, SiLU）</text>
+  <line x1="315.0" y1="272.0" x2="315.0" y2="290.0" stroke="#3B7A63" stroke-width="1.60" marker-end="url(#arrow-pine)"/>
+  <rect x="185.0" y="318.0" width="40.0" height="52.0" rx="5.5" fill="#F3F7F5" stroke="#A8C6B8" stroke-width="1.0" stroke-dasharray="3 2"/>
+  <text x="205.0" y="336.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.2" font-weight="700" fill="#4A6E60" text-anchor="middle">E0</text>
+  <text x="205.0" y="350.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.3" font-weight="500" fill="#7B988C" text-anchor="middle">H=96</text>
+  <rect x="229.8" y="318.0" width="40.0" height="52.0" rx="5.5" fill="#F3F7F5" stroke="#A8C6B8" stroke-width="1.0" stroke-dasharray="3 2"/>
+  <text x="249.8" y="336.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.2" font-weight="700" fill="#4A6E60" text-anchor="middle">E1</text>
+  <text x="249.8" y="350.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.3" font-weight="500" fill="#7B988C" text-anchor="middle">H=96</text>
+  <rect x="274.6" y="318.0" width="40.0" height="52.0" rx="5.5" fill="#1D5642" stroke="#164635" stroke-width="1.6"/>
+  <text x="294.6" y="336.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">E2</text>
+  <text x="294.6" y="350.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.3" font-weight="500" fill="#D5EAE0" text-anchor="middle">H=96</text>
+  <text x="294.6" y="363.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="700" fill="#F7EFE2" text-anchor="middle">g₁</text>
+  <rect x="319.4" y="318.0" width="40.0" height="52.0" rx="5.5" fill="#F3F7F5" stroke="#A8C6B8" stroke-width="1.0" stroke-dasharray="3 2"/>
+  <text x="339.4" y="336.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.2" font-weight="700" fill="#4A6E60" text-anchor="middle">E3</text>
+  <text x="339.4" y="350.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.3" font-weight="500" fill="#7B988C" text-anchor="middle">H=96</text>
+  <rect x="364.2" y="318.0" width="40.0" height="52.0" rx="5.5" fill="#F3F7F5" stroke="#A8C6B8" stroke-width="1.0" stroke-dasharray="3 2"/>
+  <text x="384.2" y="336.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.2" font-weight="700" fill="#4A6E60" text-anchor="middle">E4</text>
+  <text x="384.2" y="350.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.3" font-weight="500" fill="#7B988C" text-anchor="middle">H=96</text>
+  <rect x="409.0" y="318.0" width="40.0" height="52.0" rx="5.5" fill="#F3F7F5" stroke="#A8C6B8" stroke-width="1.0" stroke-dasharray="3 2"/>
+  <text x="429.0" y="336.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.2" font-weight="700" fill="#4A6E60" text-anchor="middle">E5</text>
+  <text x="429.0" y="350.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.3" font-weight="500" fill="#7B988C" text-anchor="middle">H=96</text>
+  <rect x="185.0" y="382.0" width="40.0" height="52.0" rx="5.5" fill="#F3F7F5" stroke="#A8C6B8" stroke-width="1.0" stroke-dasharray="3 2"/>
+  <text x="205.0" y="400.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.2" font-weight="700" fill="#4A6E60" text-anchor="middle">E6</text>
+  <text x="205.0" y="414.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.3" font-weight="500" fill="#7B988C" text-anchor="middle">H=96</text>
+  <rect x="229.8" y="382.0" width="40.0" height="52.0" rx="5.5" fill="#1D5642" stroke="#164635" stroke-width="1.6"/>
+  <text x="249.8" y="400.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">E7</text>
+  <text x="249.8" y="414.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.3" font-weight="500" fill="#D5EAE0" text-anchor="middle">H=96</text>
+  <text x="249.8" y="427.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="700" fill="#F7EFE2" text-anchor="middle">g₂</text>
+  <rect x="274.6" y="382.0" width="40.0" height="52.0" rx="5.5" fill="#F3F7F5" stroke="#A8C6B8" stroke-width="1.0" stroke-dasharray="3 2"/>
+  <text x="294.6" y="400.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.2" font-weight="700" fill="#4A6E60" text-anchor="middle">E8</text>
+  <text x="294.6" y="414.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.3" font-weight="500" fill="#7B988C" text-anchor="middle">H=96</text>
+  <rect x="319.4" y="382.0" width="40.0" height="52.0" rx="5.5" fill="#F3F7F5" stroke="#A8C6B8" stroke-width="1.0" stroke-dasharray="3 2"/>
+  <text x="339.4" y="400.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.2" font-weight="700" fill="#4A6E60" text-anchor="middle">E9</text>
+  <text x="339.4" y="414.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.3" font-weight="500" fill="#7B988C" text-anchor="middle">H=96</text>
+  <rect x="364.2" y="382.0" width="40.0" height="52.0" rx="5.5" fill="#F3F7F5" stroke="#A8C6B8" stroke-width="1.0" stroke-dasharray="3 2"/>
+  <text x="384.2" y="400.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.2" font-weight="700" fill="#4A6E60" text-anchor="middle">E10</text>
+  <text x="384.2" y="414.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.3" font-weight="500" fill="#7B988C" text-anchor="middle">H=96</text>
+  <rect x="409.0" y="382.0" width="40.0" height="52.0" rx="5.5" fill="#F3F7F5" stroke="#A8C6B8" stroke-width="1.0" stroke-dasharray="3 2"/>
+  <text x="429.0" y="400.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.2" font-weight="700" fill="#4A6E60" text-anchor="middle">E11</text>
+  <text x="429.0" y="414.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.3" font-weight="500" fill="#7B988C" text-anchor="middle">H=96</text>
+  <line x1="105.0" y1="450.0" x2="105.0" y2="473.0" stroke="#52769B" stroke-width="1.60" marker-end="url(#arrow-slate)"/>
+  <line x1="315.0" y1="450.0" x2="315.0" y2="473.0" stroke="#3B7A63" stroke-width="1.70" marker-end="url(#arrow-pine)"/>
+  <rect x="46.0" y="474.0" width="408.0" height="50.0" rx="7.5" fill="#E8F3EE" stroke="#4B8B74" stroke-width="1.25"/>
+  <text x="250.0" y="490.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.6" font-weight="700" fill="#1D5642" text-anchor="middle">加权残差融合输出 · trunk_h[256]</text>
+  <text x="250.0" y="509.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#1D5642" text-anchor="middle">trunk_h = base_h + g₁·E₂(base_h) + g₂·E₇(base_h)</text>
+  <rect x="46.0" y="544.0" width="408.0" height="120.0" rx="10.0" fill="#FFFDF9" stroke="#DDD5C7" stroke-width="1.25"/>
+  <rect x="361.7" y="552.0" width="80.3" height="20.0" rx="10.0" fill="#EFE2CC" stroke="#C9A97C" stroke-width="1.0"/>
+  <text x="401.9" y="565.4" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="600" fill="#694518" text-anchor="middle">数学完全一致</text>
+  <text x="60.0" y="566.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#1C1917" text-anchor="start">比特等价双路径稀疏执行</text>
+  <line x1="58.0" y1="576.0" x2="442.0" y2="576.0" stroke="#DDD5C7" stroke-opacity="0.45" stroke-width="1"/>
+  <rect x="58.0" y="588.0" width="186.0" height="64.0" rx="6.5" fill="#FAECE7" stroke="#C86A4B" stroke-width="1.25"/>
+  <text x="66.0" y="604.1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.1" font-weight="700" fill="#8F371C" text-anchor="start">CPU / ONNX (B ≤ 8)</text>
+  <text x="66.0" y="620.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="600" fill="#8F371C" text-anchor="start">index_select sparse gather</text>
+  <text x="66.0" y="635.1" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="400" fill="#57534E" text-anchor="start">仅实际计算 2/12 个活跃专家</text>
+  <rect x="256.0" y="588.0" width="186.0" height="64.0" rx="6.5" fill="#E8F3EE" stroke="#4B8B74" stroke-width="1.25"/>
+  <text x="264.0" y="604.1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.1" font-weight="700" fill="#1D5642" text-anchor="start">GPU Train (B &gt; 8)</text>
+  <text x="264.0" y="620.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="600" fill="#1D5642" text-anchor="start">Sync-free batched GEMM</text>
+  <text x="264.0" y="635.1" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="400" fill="#57534E" text-anchor="start">零宿主同步开销 · 全张量并算</text>
+  <path d="M 454.0 499.0 L 472.0 499.0 Q 480.0 499.0 480.0 491.0 L 480.0 194.0 Q 480.0 186.0 488.0 186.0 L 506.0 186.0" fill="none" stroke="#B8593B" stroke-width="1.90" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-terra)"/>
+  <rect x="492.0" y="100.0" width="436.0" height="580.0" rx="10.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.25"/>
+  <rect x="809.0" y="108.0" width="107.0" height="20.0" rx="10.0" fill="#F4DAD1" stroke="#C86A4B" stroke-width="1.0"/>
+  <text x="862.5" y="121.4" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="600" fill="#7A2D15" text-anchor="middle">113,581 Params</text>
+  <text x="506.0" y="122.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#3F3A34" text-anchor="start">四阶段战斗因果自回归动作级联</text>
+  <line x1="504.0" y1="132.0" x2="916.0" y2="132.0" stroke="#DDD5C7" stroke-opacity="0.45" stroke-width="1"/>
+  <rect x="508.0" y="148.0" width="404.0" height="88.0" rx="9.0" fill="#F7EFE2" stroke="#C9A97C" stroke-width="1.25" filter="url(#card-shadow)"/>
+  <rect x="509.0" y="154.0" width="3.5" height="76.0" rx="1.8" fill="#C9A97C"/>
+  <rect x="831.7" y="154.0" width="71.3" height="18.0" rx="9.0" fill="#EFE2CC" stroke="#C9A97C" stroke-width="1.0"/>
+  <text x="867.3" y="166.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#694518" text-anchor="middle">13 logits</text>
+  <text x="524.0" y="166.7" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.4" font-weight="700" fill="#7A5320" text-anchor="start">阶段 1 · 触发与快捷栏切换</text>
+  <text x="524.0" y="185.7" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="600" fill="#7A5320" text-anchor="start">item_action[3]  +  hotbar_slot[10]</text>
+  <text x="524.0" y="202.7" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.8" font-weight="400" fill="#57534E" text-anchor="start">以 trunk_h[256] + player_state[80] 为条件</text>
+  <text x="524.0" y="219.7" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.7" font-weight="400" fill="#78716C" text-anchor="start">先决策武器与攻击意图，再决定瞄准目标</text>
+  <line x1="710.0" y1="236.0" x2="710.0" y2="266.0" stroke="#B8593B" stroke-width="1.70" marker-end="url(#arrow-terra)"/>
+  <rect x="669.1" y="242.0" width="81.8" height="18.0" rx="9.0" fill="#EFE2CC" stroke="#C9A97C" stroke-width="1.0"/>
+  <text x="710.0" y="254.1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="600" fill="#694518" text-anchor="middle">trigger_emb</text>
+  <rect x="508.0" y="268.0" width="404.0" height="122.0" rx="9.0" fill="#FAECE7" stroke="#C86A4B" stroke-width="1.25" filter="url(#card-shadow)"/>
+  <rect x="509.0" y="274.0" width="3.5" height="110.0" rx="1.8" fill="#C86A4B"/>
+  <rect x="825.3" y="274.5" width="77.7" height="18.0" rx="9.0" fill="#F4DAD1" stroke="#C86A4B" stroke-width="1.0"/>
+  <text x="864.1" y="286.8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#7A2D15" text-anchor="middle">129 logits</text>
+  <text x="524.0" y="287.2" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.4" font-weight="700" fill="#8F371C" text-anchor="start">阶段 2 · 分解式实体指针锁定</text>
+  <text x="524.0" y="308.2" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.9" font-weight="600" fill="#8F371C" text-anchor="start">二路锁定/自由门控 (0..127 vs 128) + 96d 实体点积</text>
+  <text x="524.0" y="327.2" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.7" font-weight="400" fill="#57534E" text-anchor="start">score_i = q·tokens[i] + kin_bias(36→1)</text>
+  <text x="524.0" y="346.2" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.9" font-weight="600" fill="#1C1917" text-anchor="start">提取选中目标 Token[96] + 7 维运动学特征</text>
+  <text x="524.0" y="365.2" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="400" fill="#78716C" text-anchor="start">（相对位移、相对速度、攻击前摇、威胁半径）</text>
+  <line x1="710.0" y1="390.0" x2="710.0" y2="420.0" stroke="#3B7A63" stroke-width="1.70" marker-end="url(#arrow-pine)"/>
+  <rect x="633.2" y="396.0" width="153.5" height="18.0" rx="9.0" fill="#F4DAD1" stroke="#C86A4B" stroke-width="1.0"/>
+  <text x="710.0" y="408.1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="600" fill="#7A2D15" text-anchor="middle">target_tok[96] + 7d kin</text>
+  <rect x="508.0" y="422.0" width="404.0" height="108.0" rx="9.0" fill="#E8F3EE" stroke="#4B8B74" stroke-width="1.25" filter="url(#card-shadow)"/>
+  <rect x="509.0" y="428.0" width="3.5" height="96.0" rx="1.8" fill="#4B8B74"/>
+  <rect x="806.2" y="428.5" width="96.8" height="18.0" rx="9.0" fill="#D5EAE0" stroke="#4B8B74" stroke-width="1.0"/>
+  <text x="854.6" y="440.8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#164635" text-anchor="middle">14 + 8 logits</text>
+  <text x="524.0" y="441.2" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.4" font-weight="700" fill="#1D5642" text-anchor="start">阶段 3 · 机动闪避与八向爪钩</text>
+  <text x="524.0" y="462.2" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.7" font-weight="600" fill="#1D5642" text-anchor="start">move_x/y, jump[9] → dash, grapple[5] → dir[8]</text>
+  <text x="524.0" y="481.2" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.9" font-weight="400" fill="#57534E" text-anchor="start">融合目标上下文 + 局部地形直连 ego_terrain_feat[64]</text>
+  <text x="524.0" y="500.2" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.7" font-weight="400" fill="#78716C" text-anchor="start">紧贴锁定 Boss 的攻击前摇与周边平台执行闪避</text>
+  <line x1="710.0" y1="530.0" x2="710.0" y2="560.0" stroke="#B84A39" stroke-width="1.70" marker-end="url(#arrow-crimson)"/>
+  <rect x="666.1" y="536.0" width="87.8" height="18.0" rx="9.0" fill="#D5EAE0" stroke="#4B8B74" stroke-width="1.0"/>
+  <text x="710.0" y="548.1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="600" fill="#164635" text-anchor="middle">mobility_emb</text>
+  <rect x="508.0" y="562.0" width="404.0" height="102.0" rx="9.0" fill="#FBEAE7" stroke="#B84A39" stroke-width="1.25" filter="url(#card-shadow)"/>
+  <rect x="509.0" y="568.0" width="3.5" height="90.0" rx="1.8" fill="#B84A39"/>
+  <rect x="850.8" y="568.0" width="52.2" height="18.0" rx="9.0" fill="#F5D5D0" stroke="#B84A39" stroke-width="1.0"/>
+  <text x="876.9" y="580.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#7D281B" text-anchor="middle">2 cont</text>
+  <text x="524.0" y="580.7" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.4" font-weight="700" fill="#8A2E20" text-anchor="start">阶段 4 · 连续自由瞄准</text>
+  <text x="524.0" y="599.7" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.5" font-weight="400" fill="#57534E" text-anchor="start">tanh Gaussian: aim_mean[2] + log_std ∈ [-1.75, -0.30]</text>
+  <text x="524.0" y="616.7" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.8" font-weight="400" fill="#57534E" text-anchor="start">输出连续瞄准向量 (aim_dx, aim_dy) 用于自由扫射</text>
+  <rect x="592.2" y="634.5" width="235.5" height="21.0" rx="10.5" fill="#F5D5D0" stroke="#B84A39" stroke-width="1.0"/>
+  <text x="710.0" y="648.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="600" fill="#7D281B" text-anchor="middle">严格仅在 pointer_target == 128 时激活</text>
+</svg>

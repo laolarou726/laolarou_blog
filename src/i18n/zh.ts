@@ -21,6 +21,7 @@ export const zh: Messages = {
     mainNavigation: '主导航',
     openMenu: '打开导航菜单',
     closeMenu: '关闭导航菜单',
+    mobileMenuDescription: '在博客各页面间快速导航。',
   },
   hero: {
     title: '老腊肉的博客',
@@ -85,6 +86,11 @@ export const zh: Messages = {
     subtitle: '软件工程师、折腾爱好者与视觉系统探索者。',
     bio: '这里记录我在前端架构、设计系统、数学工具、开发者体验方面的实践与思考，以中英双语呈现。',
     github: 'GitHub',
+    bilibili: '哔哩哔哩',
+    team: '日冕工作室',
+    linksKicker: '外部链接与团队',
+    linksHeading: '相关链接',
+    colophonTeam: '团队',
     browsePosts: '浏览文章',
     rssFeed: 'RSS 订阅',
     writingHeading: '写作理念',
@@ -92,7 +98,7 @@ export const zh: Messages = {
       '追求清晰克制的工程表达——结合代码示例、数学公式与图表，让复杂主题更易于阅读与复盘。',
     colophonHeading: '构建信息',
     colophonBody:
-      '基于 Astro、React、MDX、Tailwind CSS、KaTeX 与 Mermaid 静态构建，采用暖象牙纸质感、衬线编辑排版与大地色块系统。',
+      '基于 Astro、React、MDX、Tailwind CSS、KaTeX 与 Mermaid 静态构建，以常规字重人文衬线标题（Newsreader 与思源宋体）搭配清朗无衬线正文（Inter 与思源黑体），辅以暖象牙纸面与深邃暖曜石夜间主题。',
   },
   notFound: {
     title: '页面未找到',
@@ -105,6 +111,7 @@ export const zh: Messages = {
   },
   post: {
     backToPosts: '返回文章列表',
+    breadcrumbAria: '面包屑导航',
     updated: '更新于',
     previous: '上一篇',
     next: '下一篇',
@@ -153,11 +160,17 @@ export const zh: Messages = {
     languageSwitchAria: '切换界面语言为英文',
   },
   footer: {
-    navigation: '页脚导航',
+    navigation: '导航',
+    resources: '资源',
+    connect: '联系',
+    externalLinks: '外部链接',
+    colophon: 'Newsreader & Inter 排版 · 静态编辑站点',
+    sitemap: '站点地图',
   },
   code: {
     copy: '复制',
     copied: '已复制',
+    copyFailed: '复制失败',
     copyCode: '复制代码',
     copySnippet: '复制 {label} 代码',
     copiedSnippet: '已复制代码片段',
@@ -176,5 +189,6 @@ export const zh: Messages = {
     close: '关闭',
     reset: '重置',
     all: '全部',
+    dataTable: '数据表格',
   },
 };

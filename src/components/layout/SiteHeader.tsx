@@ -1,8 +1,16 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
-import { Menu, Search, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Globe, Menu, Search } from 'lucide-react';
 import { ThemeControls } from '@/components/theme/ThemeControls';
-import { useFluentTheme } from '@/components/theme/theme-state';
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/ui/sheet';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import {
   LOCALE_STORAGE_KEY,
   getLocaleFromPath,
@@ -58,27 +66,10 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
   );
   const [activePath, setActivePath] = useState(() => normalizePath(stripLocalePrefix(currentPath)));
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(null);
-  const [mobileDrawerTop, setMobileDrawerTop] = useState(65);
-
-  const headerRef = useRef<HTMLElement>(null);
-  const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
-  const mobileDrawerRef = useRef<HTMLElement>(null);
-
-  const { mounted } = useFluentTheme();
 
   const t = getMessages(activeLocale);
   const activeNavIndex = siteConfig.nav.findIndex((item) => isNavItemActive(activePath, item.href));
   const homeHref = localizePath('/', activeLocale);
-  const portalTarget =
-    portalContainer ?? (mounted && typeof document !== 'undefined' ? document.body : null);
-
-  const updateMobileDrawerPos = useCallback(() => {
-    const el = headerRef.current;
-    if (!el) return;
-    const nextTop = Math.round(el.getBoundingClientRect().bottom);
-    setMobileDrawerTop((prev) => (prev === nextTop ? prev : nextTop));
-  }, []);
 
   useEffect(() => {
     const handleBeforePreparation = (event: Event) => {
@@ -94,7 +85,6 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
       const { pathname } = window.location;
       setActivePath(normalizePath(stripLocalePrefix(pathname)));
       setActiveLocale(getLocaleFromPath(pathname));
-      setPortalContainer(document.body);
       setMobileOpen(false);
     };
 
@@ -110,60 +100,9 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
     };
   }, []);
 
-  useEffect(() => {
-    if (!mobileOpen) return undefined;
-
-    updateMobileDrawerPos();
-    let resizeRaf = 0;
-
-    const handleResize = () => {
-      if (resizeRaf !== 0) return;
-      resizeRaf = window.requestAnimationFrame(() => {
-        resizeRaf = 0;
-        updateMobileDrawerPos();
-      });
-    };
-
-    const handlePointerDown = (event: PointerEvent) => {
-      const target = event.target;
-      if (!(target instanceof Node)) return;
-      const insideHeader = headerRef.current?.contains(target) ?? false;
-      const insideDrawer = mobileDrawerRef.current?.contains(target) ?? false;
-      if (!insideHeader && !insideDrawer) {
-        setMobileOpen(false);
-      }
-    };
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setMobileOpen(false);
-        mobileMenuButtonRef.current?.focus();
-      }
-    };
-
-    document.addEventListener('pointerdown', handlePointerDown);
-    document.addEventListener('keydown', handleKeyDown);
-    window.addEventListener('resize', handleResize, { passive: true });
-    return () => {
-      if (resizeRaf !== 0) {
-        window.cancelAnimationFrame(resizeRaf);
-      }
-      document.removeEventListener('pointerdown', handlePointerDown);
-      document.removeEventListener('keydown', handleKeyDown);
-      window.removeEventListener('resize', handleResize);
-    };
-  }, [mobileOpen, updateMobileDrawerPos]);
-
   const handleOpenSearch = () => {
     setMobileOpen(false);
     window.dispatchEvent(new CustomEvent('open-search-modal'));
-  };
-
-  const handleToggleMobile = () => {
-    if (!mobileOpen) {
-      updateMobileDrawerPos();
-    }
-    setMobileOpen((prev) => !prev);
   };
 
   const handleSwitchLocale = () => {
@@ -185,171 +124,263 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
   };
 
   return (
-    <>
-      <header
-        ref={headerRef}
-        style={{ viewTransitionName: 'lab-header' }}
-        className="sticky top-0 z-40 w-full border-b border-lab-rule bg-lab-canvas"
+    <header className="pointer-events-none fixed inset-x-0 top-3.5 z-40 pt-[env(safe-area-inset-top)] pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] sm:top-4 sm:pr-[max(1.5rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))]">
+      <div
+        style={{
+          viewTransitionName: 'lab-header',
+          backdropFilter: 'blur(24px) saturate(165%)',
+          WebkitBackdropFilter: 'blur(24px) saturate(165%)',
+        }}
+        className="pointer-events-auto mx-auto flex h-[56px] max-w-[1178px] items-center justify-between gap-3 rounded-[12px] border border-[var(--lab-rule)] bg-[var(--lab-nav-bg)] px-4 shadow-[0_8px_30px_-12px_rgba(25,25,25,0.16)] backdrop-blur-xl backdrop-saturate-150 sm:px-5 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] dark:shadow-[0_10px_32px_-12px_rgba(0,0,0,0.45)]"
       >
-        <div className="mx-auto flex min-h-16 max-w-[1160px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
-          {/* Left: Press Editorial Masthead Wordmark + Nav */}
-          <div className="flex min-w-0 items-center gap-6 lg:gap-8">
-            <a
-              href={homeHref}
-              onClick={() => setActivePath('/')}
-              className="lab-focus-ring inline-flex shrink-0 items-center py-1 transition-opacity duration-150 hover:opacity-80"
+        {/* Left: Clean Minimal Wordmark */}
+        <div className="flex h-full min-w-0 items-center lg:justify-self-start">
+          <a
+            href={homeHref}
+            onClick={() => setActivePath('/')}
+            className="lab-focus-ring inline-flex h-full shrink-0 items-center rounded-full px-1 transition-opacity duration-200 hover:opacity-75"
+          >
+            <span
+              style={
+                activeLocale === 'zh'
+                  ? { fontFamily: "'Noto Serif SC', 'Newsreader', Georgia, serif" }
+                  : undefined
+              }
+              className={cn(
+                'inline-block font-serif text-[1.0625rem] leading-none font-normal text-[var(--lab-ink)]',
+                activeLocale === 'zh'
+                  ? 'tracking-[0.01em] [text-box-edge:text] [text-box-trim:trim-both]'
+                  : 'text-box-trim tracking-[0.08em]',
+              )}
             >
-              <span
+              {activeLocale === 'zh' ? t.site.title : 'LAOLAROU'}
+            </span>
+          </a>
+        </div>
+
+        {/* Center: Sentence-Case Navigation */}
+        <nav
+          aria-label={t.nav.mainNavigation}
+          className="hidden h-full items-center gap-1 md:flex lg:justify-self-center"
+        >
+          {siteConfig.nav.map((item, index) => {
+            const active = index === activeNavIndex;
+            const label = getLocalizedNavLabel(item, activeLocale, t);
+            const localizedHref = localizePath(item.href, activeLocale);
+
+            return (
+              <a
+                key={item.href}
+                href={localizedHref}
+                onClick={() => setActivePath(normalizePath(item.href))}
+                aria-current={active ? 'page' : undefined}
+                style={
+                  activeLocale === 'zh'
+                    ? { fontFamily: "'Noto Sans SC', 'Inter', system-ui, sans-serif" }
+                    : undefined
+                }
                 className={cn(
-                  'font-serif text-[1.0625rem] font-medium text-lab-ink',
-                  activeLocale === 'zh' ? 'tracking-[0.02em]' : 'tracking-[0.12em]',
+                  'lab-focus-ring inline-flex h-8 items-center justify-center rounded-full px-3.5 font-sans text-[14px] leading-none transition-colors duration-200',
+                  active
+                    ? 'bg-[var(--lab-sand)] font-medium text-[var(--lab-ink)]'
+                    : 'font-normal text-[var(--lab-ink-muted)] hover:bg-[var(--lab-surface-alt)] hover:text-[var(--lab-ink)]',
                 )}
               >
-                {activeLocale === 'zh' ? t.site.title : 'LAOLAROU'}
-              </span>
-            </a>
+                <span
+                  className={cn(
+                    'leading-none',
+                    activeLocale === 'zh' && '[text-box-edge:text] [text-box-trim:trim-both]',
+                  )}
+                >
+                  {label}
+                </span>
+              </a>
+            );
+          })}
+        </nav>
 
-            <span aria-hidden="true" className="hidden h-4 w-px shrink-0 bg-lab-rule md:block" />
-
-            <nav aria-label={t.nav.mainNavigation} className="hidden items-center gap-7 md:flex">
-              {siteConfig.nav.map((item, index) => {
-                const active = index === activeNavIndex;
-                const label = getLocalizedNavLabel(item, activeLocale, t);
-                const localizedHref = localizePath(item.href, activeLocale);
-
-                return (
-                  <a
-                    key={item.href}
-                    href={localizedHref}
-                    onClick={() => setActivePath(normalizePath(item.href))}
-                    aria-current={active ? 'page' : undefined}
+        {/* Right: Pill Utilities & Mobile Drawer */}
+        <TooltipProvider>
+          <div className="flex h-full shrink-0 items-center gap-1.5 sm:gap-2 lg:justify-self-end">
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  type="button"
+                  onClick={handleOpenSearch}
+                  aria-label={t.nav.searchShortcut}
+                  className="lab-focus-ring inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-[var(--lab-rule-strong)] bg-[var(--lab-surface)]/80 px-2.5 text-[13px] leading-none font-normal text-[var(--lab-ink-muted)] transition-colors duration-200 hover:border-[var(--lab-pill-border)] hover:bg-[var(--lab-sand)] hover:text-[var(--lab-ink)] sm:px-3"
+                >
+                  <Search className="size-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  <span
+                    style={
+                      activeLocale === 'zh'
+                        ? { fontFamily: "'Noto Sans SC', 'Inter', system-ui, sans-serif" }
+                        : undefined
+                    }
                     className={cn(
-                      'lab-focus-ring relative inline-flex min-h-16 items-center text-[0.875rem] transition-colors duration-150',
-                      active
-                        ? 'font-medium text-lab-ink after:absolute after:inset-x-0 after:-bottom-px after:h-[2px] after:bg-lab-accent'
-                        : 'font-normal text-lab-ink-3 hover:text-lab-ink',
+                      'hidden font-sans leading-none sm:inline',
+                      activeLocale === 'zh' && '[text-box-edge:text] [text-box-trim:trim-both]',
                     )}
                   >
-                    {label}
-                  </a>
-                );
-              })}
-            </nav>
-          </div>
+                    {t.nav.search}
+                  </span>
+                  <kbd className="text-box-trim hidden items-center rounded-full bg-[var(--lab-surface-alt)] px-1.5 py-0.5 font-mono text-[10px] leading-none text-[var(--lab-ink-muted)] sm:inline-flex">
+                    ⌘K
+                  </kbd>
+                </button>
+              </TooltipTrigger>
+              <TooltipContent className="rounded-full border-[var(--lab-rule)] bg-[var(--lab-pill-bg)] px-3 py-1 text-[12px] font-normal text-[var(--lab-pill-fg)]">
+                {t.nav.searchShortcut}
+              </TooltipContent>
+            </Tooltip>
 
-          {/* Right: Quiet Utilities */}
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <button
-              type="button"
-              onClick={handleOpenSearch}
-              title={t.nav.searchShortcut}
-              aria-label={t.nav.searchShortcut}
-              className="lab-focus-ring inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-lg border border-transparent px-2.5 text-xs font-medium text-lab-ink-2 transition-colors duration-150 hover:border-lab-rule hover:bg-lab-surface hover:text-lab-ink sm:border-lab-rule sm:bg-lab-surface/65 sm:px-3 sm:hover:border-lab-rule-control sm:hover:bg-lab-surface"
-            >
-              <Search
-                className="size-3.5 shrink-0 text-lab-ink-3"
-                strokeWidth={1.85}
-                aria-hidden="true"
-              />
-              <span className="hidden sm:inline">{t.nav.search}</span>
-              <kbd className="hidden rounded border border-lab-rule bg-lab-canvas px-1.5 py-0.5 font-mono text-[10px] leading-none text-lab-ink-3 sm:inline-block">
-                ⌘K
-              </kbd>
-            </button>
-
-            <span aria-hidden="true" className="hidden h-4 w-px bg-lab-rule sm:block" />
-
-            <button
-              type="button"
-              onClick={handleSwitchLocale}
-              data-locale-switcher="desktop"
-              aria-label={t.controls.languageSwitchAria}
-              title={t.controls.languageSwitchTitle}
-              className="lab-focus-ring inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center rounded-lg px-2 font-mono text-xs font-medium text-lab-ink-2 transition-colors duration-150 hover:bg-lab-surface hover:text-lab-ink"
-            >
-              {t.controls.languageSwitchBadge}
-            </button>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  type="button"
+                  onClick={handleSwitchLocale}
+                  data-locale-switcher="desktop"
+                  aria-label={t.controls.languageSwitchAria}
+                  className="lab-focus-ring inline-flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-full border border-[var(--lab-rule-strong)] bg-transparent px-2.5 font-sans text-[12px] leading-none font-medium text-[var(--lab-ink-secondary)] transition-colors duration-200 hover:border-[var(--lab-pill-border)] hover:bg-[var(--lab-sand)] hover:text-[var(--lab-ink)]"
+                >
+                  <span
+                    style={
+                      activeLocale === 'en'
+                        ? { fontFamily: "'Noto Sans SC', 'Inter', system-ui, sans-serif" }
+                        : undefined
+                    }
+                    className={cn(
+                      'leading-none',
+                      activeLocale === 'en'
+                        ? '[text-box-edge:text] [text-box-trim:trim-both]'
+                        : 'text-box-trim',
+                    )}
+                  >
+                    {t.controls.languageSwitchBadge}
+                  </span>
+                </button>
+              </TooltipTrigger>
+              <TooltipContent className="rounded-full border-[var(--lab-rule)] bg-[var(--lab-pill-bg)] px-3 py-1 text-[12px] font-normal text-[var(--lab-pill-fg)]">
+                {t.controls.languageSwitchTitle}
+              </TooltipContent>
+            </Tooltip>
 
             <ThemeControls locale={activeLocale} />
 
-            <button
-              ref={mobileMenuButtonRef}
-              type="button"
-              onClick={handleToggleMobile}
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-navigation-drawer"
-              aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
-              className="lab-focus-ring inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center rounded-lg text-lab-ink transition-colors duration-150 hover:bg-lab-surface md:hidden"
-            >
-              {mobileOpen ? (
-                <X className="size-4" aria-hidden="true" />
-              ) : (
-                <Menu className="size-4" aria-hidden="true" />
-              )}
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* Mobile Warm Ivory Slide-Down Drawer */}
-      {portalTarget
-        ? createPortal(
-            mobileOpen ? (
-              <>
-                <div
-                  aria-hidden="true"
-                  style={{ top: mobileDrawerTop }}
-                  onClick={() => setMobileOpen(false)}
-                  className="fluent-animate-fade fixed inset-x-0 bottom-0 z-30 bg-black/25 md:hidden"
-                />
-                <nav
-                  ref={mobileDrawerRef}
-                  id="mobile-navigation-drawer"
-                  aria-label={t.nav.mainNavigation}
-                  style={{ top: mobileDrawerTop }}
-                  className="fluent-animate-panel fixed inset-x-0 z-40 border-b border-lab-rule bg-lab-canvas shadow-fluent-16 [contain:layout_style_paint] md:hidden"
+            {/* Mobile Floating Rounded-12px Drawer */}
+            <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+              <SheetTrigger asChild>
+                <button
+                  type="button"
+                  aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
+                  className="lab-focus-ring inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-[var(--lab-rule-strong)] bg-transparent text-[var(--lab-ink)] transition-colors duration-200 hover:border-[var(--lab-pill-border)] hover:bg-[var(--lab-sand)] md:hidden"
                 >
-                  <div className="divide-y divide-lab-rule px-5 py-1">
+                  <Menu className="size-4" strokeWidth={1.75} aria-hidden="true" />
+                </button>
+              </SheetTrigger>
+
+              <SheetContent
+                side="right"
+                closeLabel={t.nav.closeMenu}
+                style={{
+                  backdropFilter: 'blur(20px) saturate(150%)',
+                  WebkitBackdropFilter: 'blur(20px) saturate(150%)',
+                }}
+                className="inset-y-3.5 right-3.5 left-auto h-auto w-[min(20rem,calc(100vw-1.75rem))] max-w-none rounded-[12px] border border-[var(--lab-rule-strong)] bg-[var(--lab-nav-bg)] p-0 text-[var(--lab-ink)] shadow-fluent-28 backdrop-blur-xl backdrop-saturate-150"
+              >
+                <SheetHeader className="border-b border-[var(--lab-rule)] px-5 py-4 pr-12">
+                  <SheetTitle
+                    className={cn(
+                      'font-serif text-[1.0625rem] font-normal text-[var(--lab-ink)]',
+                      activeLocale === 'zh' ? 'tracking-[0.01em]' : 'tracking-[0.08em]',
+                    )}
+                  >
+                    {activeLocale === 'zh' ? t.site.title : 'LAOLAROU'}
+                  </SheetTitle>
+                  <SheetDescription className="sr-only">
+                    {t.nav.mobileMenuDescription}
+                  </SheetDescription>
+                </SheetHeader>
+
+                <nav aria-label={t.nav.mainNavigation} className="flex-1 overflow-y-auto px-3 py-3">
+                  <ul className="space-y-1">
                     {siteConfig.nav.map((item) => {
                       const active = isNavItemActive(activePath, item.href);
                       const label = getLocalizedNavLabel(item, activeLocale, t);
                       const localizedHref = localizePath(item.href, activeLocale);
 
                       return (
-                        <a
-                          key={item.href}
-                          href={localizedHref}
-                          aria-current={active ? 'page' : undefined}
-                          onClick={() => {
-                            setActivePath(normalizePath(item.href));
-                            setMobileOpen(false);
-                          }}
-                          className={cn(
-                            'lab-focus-ring relative flex min-h-12 items-center justify-between py-3 text-[0.9375rem] transition-colors duration-150',
-                            active
-                              ? 'pl-3 font-medium text-lab-ink before:absolute before:top-3 before:bottom-3 before:left-0 before:w-[2px] before:bg-lab-accent'
-                              : 'font-normal text-lab-ink-2 hover:text-lab-ink',
-                          )}
-                        >
-                          <span className={active ? 'font-serif' : undefined}>{label}</span>
-                          {active ? (
-                            <span
-                              aria-hidden="true"
-                              className="font-mono text-[10px] tracking-wider text-lab-accent-ink uppercase"
-                            >
-                              ●
-                            </span>
-                          ) : null}
-                        </a>
+                        <li key={item.href}>
+                          <a
+                            href={localizedHref}
+                            aria-current={active ? 'page' : undefined}
+                            onClick={() => {
+                              setActivePath(normalizePath(item.href));
+                              setMobileOpen(false);
+                            }}
+                            className={cn(
+                              'lab-focus-ring flex min-h-11 items-center justify-between rounded-[10px] px-3.5 py-2.5 font-sans text-[15px] transition-colors duration-200',
+                              active
+                                ? 'bg-[var(--lab-sand)] font-medium text-[var(--lab-ink)]'
+                                : 'font-normal text-[var(--lab-ink-secondary)] hover:bg-[var(--lab-surface-alt)] hover:text-[var(--lab-ink)]',
+                            )}
+                          >
+                            <span>{label}</span>
+                            {active ? (
+                              <span
+                                aria-hidden="true"
+                                className="size-1.5 rounded-full bg-[var(--lab-ink)]"
+                              />
+                            ) : null}
+                          </a>
+                        </li>
                       );
                     })}
-                  </div>
+                  </ul>
                 </nav>
-              </>
-            ) : null,
-            portalTarget,
-          )
-        : null}
-    </>
+
+                <SheetFooter className="gap-2 border-t border-[var(--lab-rule)] px-4 py-4">
+                  <button
+                    type="button"
+                    onClick={handleOpenSearch}
+                    className="mai-pill-outline lab-focus-ring w-full cursor-pointer justify-between bg-[var(--lab-surface)]/80 px-4 py-2.5 font-sans text-[14px]"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <Search
+                        className="size-4 text-[var(--lab-ink-muted)]"
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                      <span>{t.nav.search}</span>
+                    </span>
+                    <kbd className="rounded-full bg-[var(--lab-surface-alt)] px-2 py-0.5 font-mono text-[11px] text-[var(--lab-ink-muted)]">
+                      ⌘K
+                    </kbd>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleSwitchLocale}
+                    className="mai-pill-outline lab-focus-ring w-full cursor-pointer justify-between bg-transparent px-4 py-2.5 font-sans text-[14px]"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <Globe
+                        className="size-4 text-[var(--lab-ink-muted)]"
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                      <span>{t.controls.languageLabel}</span>
+                    </span>
+                    <span className="font-sans text-[13px] font-medium text-[var(--lab-ink-muted)]">
+                      {t.controls.languageSwitchText}
+                    </span>
+                  </button>
+                </SheetFooter>
+              </SheetContent>
+            </Sheet>
+          </div>
+        </TooltipProvider>
+      </div>
+    </header>
   );
 }

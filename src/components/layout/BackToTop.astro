@@ -1,4 +1,5 @@
 ---
+import { ArrowUp } from 'lucide-react';
 import { getLocaleFromPath, getMessages, type Locale } from '@/i18n';
 
 export interface Props {
@@ -9,32 +10,20 @@ const resolvedLocale = Astro.props.locale ?? getLocaleFromPath(Astro.url.pathnam
 const messages = getMessages(resolvedLocale);
 ---
 
-<div class="pointer-events-none fixed right-5 bottom-6 z-40 sm:right-8">
+<div
+  class="pointer-events-none fixed right-[max(1.25rem,env(safe-area-inset-right))] bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-40 sm:right-[max(2rem,env(safe-area-inset-right))]"
+>
   <button
     id="fluent-back-to-top"
     type="button"
     data-visible="false"
     aria-label={messages.common.backToTop}
-    title={messages.common.backToTop}
     aria-hidden="true"
     tabindex="-1"
-    class="lab-focus-ring flex size-10 cursor-pointer items-center justify-center rounded-lg border border-lab-rule-control bg-lab-canvas text-lab-ink shadow-fluent-16 transition-[opacity,transform,color,background-color,border-color] duration-150 hover:border-lab-ink hover:bg-lab-ink hover:text-lab-canvas motion-reduce:transition-none data-[visible=false]:pointer-events-none data-[visible=false]:translate-y-2 data-[visible=false]:opacity-0 data-[visible=true]:pointer-events-auto data-[visible=true]:translate-y-0 data-[visible=true]:opacity-100"
+    style="backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%);"
+    class="lab-focus-ring inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-[var(--lab-rule-strong)] bg-[var(--lab-nav-bg)] text-[var(--lab-ink)] shadow-[0_4px_24px_rgba(93,82,75,0.16)] backdrop-blur-xl backdrop-saturate-150 transition-[opacity,transform,color,background-color,border-color] duration-200 hover:border-transparent hover:bg-[var(--lab-pill-bg)] hover:text-[var(--lab-pill-fg)] active:bg-[var(--lab-pill-active)] motion-reduce:transition-none dark:shadow-[0_4px_24px_rgba(0,0,0,0.45)] data-[visible=false]:pointer-events-none data-[visible=false]:translate-y-2 data-[visible=false]:opacity-0 data-[visible=true]:pointer-events-auto data-[visible=true]:translate-y-0 data-[visible=true]:opacity-100"
   >
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path d="m5 12 7-7 7 7"></path>
-      <path d="M12 19V5"></path>
-    </svg>
+    <ArrowUp className="size-4" strokeWidth={1.75} aria-hidden="true" />
   </button>
 </div>
 
@@ -53,6 +42,13 @@ const messages = getMessages(resolvedLocale);
       top: 0,
       behavior: isMotionReduced() ? 'auto' : 'smooth',
     });
+  }
+
+  function moveFocusToMainContent() {
+    const main = document.getElementById('main-content');
+    if (main instanceof HTMLElement) {
+      main.focus({ preventScroll: true });
+    }
   }
 
   function bindBackToTop() {
@@ -76,9 +72,15 @@ const messages = getMessages(resolvedLocale);
       const shouldShow = window.scrollY >= SHOW_THRESHOLD_PX;
       const nextValue = shouldShow ? 'true' : 'false';
       if (button.dataset.visible === nextValue) return;
+
+      const wasFocused = document.activeElement === button;
       button.dataset.visible = nextValue;
       button.setAttribute('aria-hidden', shouldShow ? 'false' : 'true');
       button.tabIndex = shouldShow ? 0 : -1;
+
+      if (!shouldShow && wasFocused) {
+        moveFocusToMainContent();
+      }
     };
 
     const handleScroll = () => {
@@ -86,9 +88,16 @@ const messages = getMessages(resolvedLocale);
       rafId = requestAnimationFrame(syncVisibility);
     };
 
+    const handleFocusOut = (event: FocusEvent) => {
+      if (button.dataset.visible === 'false' && event.relatedTarget === null) {
+        moveFocusToMainContent();
+      }
+    };
+
     syncVisibility();
     window.addEventListener('scroll', handleScroll, { passive: true, signal: nextController.signal });
     button.addEventListener('click', scrollToTop, { signal: nextController.signal });
+    button.addEventListener('focusout', handleFocusOut, { signal: nextController.signal });
   }
 
   if (document.readyState === 'loading') {

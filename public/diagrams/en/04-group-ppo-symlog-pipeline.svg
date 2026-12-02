@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 708" width="960" height="708" role="img" aria-label="4-Group Decoupled PPO, 3-Channel Symlog GAE, 81-Bucket Continual PLR, and Atomic Zero-Loss Loop">
+  <title>4-Group Decoupled PPO, 3-Channel Symlog GAE, 81-Bucket Continual PLR, and Atomic Zero-Loss Loop</title>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#3F3A34"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#8C8275"/>
+    </marker>
+    <marker id="arrow-sand" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#A8824E"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#52769B"/>
+    </marker>
+    <marker id="arrow-pine" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#3B7A63"/>
+    </marker>
+    <marker id="arrow-terra" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#B8593B"/>
+    </marker>
+    <marker id="arrow-lavender" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#735E99"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#B84A39"/>
+    </marker>
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.2" flood-color="#1C1917" flood-opacity="0.055"/>
+    </filter>
+    <pattern id="tile-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#E5DFD5" stroke-width="0.7"/>
+    </pattern>
+  </defs>
+  <rect x="0.75" y="0.75" width="958.50" height="706.50" rx="14" fill="#FCFBF7" stroke="#E5DFD5" stroke-width="1.5"/>
+  <text x="32.0" y="34.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600" fill="#78716C" text-anchor="start" letter-spacing="0.90">FIG 04 · RL OPTIMIZATION, STABILITY &amp; RESILIENCE PIPELINE</text>
+  <rect x="737.4" y="19.0" width="190.6" height="22.0" rx="11.0" fill="#D5EAE0" stroke="#4B8B74" stroke-width="1.0"/>
+  <text x="832.7" y="33.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600" fill="#164635" text-anchor="middle">T=1.0 · γ=0.997 · λ=0.975</text>
+  <text x="32.0" y="58.0" font-family="'Newsreader', 'Noto Serif SC', Georgia, serif" font-size="21.5" font-weight="700" fill="#1C1917" text-anchor="start">4-Group PPO, 3-Channel Symlog GAE &amp; 81-Bucket PLR Loop</text>
+  <text x="32.0" y="77.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="400" fill="#57534E" text-anchor="start">Pure on-policy stability architecture eliminating free-aim gradient hijack, scale collapse, and 9-boss forgetting</text>
+  <line x1="32" y1="88" x2="928" y2="88" stroke="#E5DFD5" stroke-width="1.2"/>
+  <rect x="32.0" y="100.0" width="280.0" height="164.0" rx="9.0" fill="#F7EFE2" stroke="#C9A97C" stroke-width="1.25" filter="url(#card-shadow)"/>
+  <rect x="33.0" y="106.0" width="3.5" height="152.0" rx="1.8" fill="#C9A97C"/>
+  <rect x="257.1" y="107.0" width="45.9" height="18.0" rx="9.0" fill="#EFE2CC" stroke="#C9A97C" stroke-width="1.0"/>
+  <text x="280.1" y="119.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#694518" text-anchor="middle">9×3×3</text>
+  <text x="48.0" y="119.7" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.4" font-weight="700" fill="#7A5320" text-anchor="start">1. 81-Bucket Continual PLR</text>
+  <text x="48.0" y="142.7" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.2" font-weight="600" fill="#1C1917" text-anchor="start">9 Bosses × 3 Diff × 3 Arenas</text>
+  <text x="48.0" y="163.7" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.0" font-weight="400" fill="#57534E" text-anchor="start">Prioritized by TD-error &amp; WR EMA</text>
+  <text x="48.0" y="184.7" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="400" fill="#7A5320" text-anchor="start">Pre-HM rehearsal: 26%–38%</text>
+  <text x="48.0" y="205.7" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="400" fill="#57534E" text-anchor="start">Master cap ≤ 22% · Solved ≥ 8%</text>
+  <text x="48.0" y="226.7" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.4" font-weight="400" fill="#78716C" text-anchor="start">Live split: 62% S4 / 38% Pre-HM</text>
+  <line x1="312.0" y1="182.0" x2="338.0" y2="182.0" stroke="#A8824E" stroke-width="1.80" marker-end="url(#arrow-sand)"/>
+  <rect x="340.0" y="100.0" width="280.0" height="164.0" rx="9.0" fill="#EAF0F6" stroke="#6D8FB3" stroke-width="1.25" filter="url(#card-shadow)"/>
+  <rect x="341.0" y="106.0" width="3.5" height="152.0" rx="1.8" fill="#6D8FB3"/>
+  <rect x="533.3" y="107.0" width="77.7" height="18.0" rx="9.0" fill="#DAE6F1" stroke="#6D8FB3" stroke-width="1.0"/>
+  <text x="572.1" y="119.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#1D3C5C" text-anchor="middle">16,384/upd</text>
+  <text x="356.0" y="119.7" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.4" font-weight="700" fill="#24486E" text-anchor="start">2. 64-Worker Rollout</text>
+  <text x="356.0" y="142.7" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#24486E" text-anchor="start">Strict T=1.0 · [32+32] Workers</text>
+  <text x="356.0" y="163.7" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="400" fill="#57534E" text-anchor="start">256 steps · TBPTT=128 (128 chunks)</text>
+  <text x="356.0" y="184.7" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.0" font-weight="400" fill="#57534E" text-anchor="start">9-Boss stratified minibatches (16)</text>
+  <text x="356.0" y="205.7" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.4" font-weight="400" fill="#57534E" text-anchor="start">Epoch-0 ratio check (±0.005 disc)</text>
+  <text x="356.0" y="226.7" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.3" font-weight="400" fill="#78716C" text-anchor="start">Grapple spam: -0.04 (90 steps/3s)</text>
+  <line x1="620.0" y1="182.0" x2="646.0" y2="182.0" stroke="#52769B" stroke-width="1.80" marker-end="url(#arrow-slate)"/>
+  <rect x="648.0" y="100.0" width="280.0" height="164.0" rx="9.0" fill="#E8F3EE" stroke="#4B8B74" stroke-width="1.25" filter="url(#card-shadow)"/>
+  <rect x="649.0" y="106.0" width="3.5" height="152.0" rx="1.8" fill="#4B8B74"/>
+  <rect x="866.8" y="107.0" width="52.2" height="18.0" rx="9.0" fill="#D5EAE0" stroke="#4B8B74" stroke-width="1.0"/>
+  <text x="892.9" y="119.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#164635" text-anchor="middle">γ=.997</text>
+  <text x="664.0" y="119.7" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.4" font-weight="700" fill="#1D5642" text-anchor="start">3. 3-Ch Symlog GAE</text>
+  <text x="664.0" y="142.7" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.4" font-weight="600" fill="#1D5642" text-anchor="start">[r_survival, r_progress, r_terminal]</text>
+  <text x="664.0" y="163.7" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="400" fill="#57534E" text-anchor="start">symlog(x) = sign(x)·ln(1 + |x|)</text>
+  <text x="664.0" y="184.7" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="400" fill="#57534E" text-anchor="start">γ = 0.997 · λ = 0.975 · clip = 0.20</text>
+  <text x="664.0" y="205.7" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="600" fill="#1D5642" text-anchor="start">Channel weights: (2.0, 2.5, 2.5)</text>
+  <text x="664.0" y="226.7" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.6" font-weight="400" fill="#78716C" text-anchor="start">Per-(boss, diff) norm + valid_mask</text>
+  <line x1="788.0" y1="264.0" x2="788.0" y2="302.0" stroke="#3B7A63" stroke-width="1.70" marker-end="url(#arrow-pine)"/>
+  <path d="M 788.0 284.0 L 476.0 284.0 Q 470.0 284.0 470.0 290.0 L 470.0 302.0" fill="none" stroke="#3B7A63" stroke-width="1.70" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-pine)"/>
+  <rect x="572.8" y="275.0" width="114.5" height="18.0" rx="9.0" fill="#D5EAE0" stroke="#4B8B74" stroke-width="1.0"/>
+  <text x="630.0" y="287.1" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.2" font-weight="600" fill="#164635" text-anchor="middle">Symlog Adv + Returns</text>
+  <line x1="172.0" y1="304.0" x2="172.0" y2="266.0" stroke="#A8824E" stroke-width="1.60" stroke-dasharray="4.5 3.5" marker-end="url(#arrow-sand)"/>
+  <rect x="117.5" y="275.0" width="108.9" height="18.0" rx="9.0" fill="#EFE2CC" stroke="#C9A97C" stroke-width="1.0"/>
+  <text x="172.0" y="287.1" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.2" font-weight="600" fill="#694518" text-anchor="middle">TD-Error &amp; WR EMA</text>
+  <rect x="32.0" y="304.0" width="606.0" height="214.0" rx="10.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.25"/>
+  <rect x="486.5" y="312.0" width="139.5" height="20.0" rx="10.0" fill="#D5EAE0" stroke="#4B8B74" stroke-width="1.0"/>
+  <text x="556.2" y="325.4" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="600" fill="#164635" text-anchor="middle">3 PPO + 2 Critic Ep</text>
+  <text x="46.0" y="326.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#3F3A34" text-anchor="start">4. Four Decoupled PPO Action Groups &amp; Schulman K3 KL Guards</text>
+  <line x1="44.0" y1="336.0" x2="626.0" y2="336.0" stroke="#DDD5C7" stroke-opacity="0.45" stroke-width="1"/>
+  <rect x="46.0" y="348.0" width="138.0" height="116.0" rx="7.5" fill="#E8F3EE" stroke="#4B8B74" stroke-width="1.25"/>
+  <text x="115.0" y="364.8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.3" font-weight="700" fill="#1D5642" text-anchor="middle">mobility</text>
+  <text x="115.0" y="383.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="400" fill="#57534E" text-anchor="middle">move, jump, dash</text>
+  <text x="115.0" y="399.8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="400" fill="#57534E" text-anchor="middle">grapple + dir[8]</text>
+  <text x="115.0" y="416.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#1D5642" text-anchor="middle">clip = 0.15</text>
+  <text x="115.0" y="432.8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.1" font-weight="400" fill="#57534E" text-anchor="middle">KL ≤ 0.015 stop</text>
+  <text x="115.0" y="449.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.9" font-weight="400" fill="#78716C" text-anchor="middle">Live: 0.00334</text>
+  <rect x="192.0" y="348.0" width="138.0" height="116.0" rx="7.5" fill="#EAF0F6" stroke="#6D8FB3" stroke-width="1.25"/>
+  <text x="261.0" y="364.8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.3" font-weight="700" fill="#24486E" text-anchor="middle">trigger</text>
+  <text x="261.0" y="383.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="400" fill="#57534E" text-anchor="middle">item_action[3]</text>
+  <text x="261.0" y="399.8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="400" fill="#57534E" text-anchor="middle">hotbar_slot[10]</text>
+  <text x="261.0" y="416.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#24486E" text-anchor="middle">clip = 0.15</text>
+  <text x="261.0" y="432.8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.1" font-weight="400" fill="#57534E" text-anchor="middle">KL ≤ 0.015 stop</text>
+  <text x="261.0" y="449.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.9" font-weight="400" fill="#78716C" text-anchor="middle">Live: 0.00244</text>
+  <rect x="338.0" y="348.0" width="138.0" height="116.0" rx="7.5" fill="#F7EFE2" stroke="#C9A97C" stroke-width="1.25"/>
+  <text x="407.0" y="364.8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.3" font-weight="700" fill="#7A5320" text-anchor="middle">aim_pointer</text>
+  <text x="407.0" y="383.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="400" fill="#57534E" text-anchor="middle">pointer_target</text>
+  <text x="407.0" y="399.8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="400" fill="#57534E" text-anchor="middle">[0..127 | 128]</text>
+  <text x="407.0" y="416.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#7A5320" text-anchor="middle">clip = 0.15</text>
+  <text x="407.0" y="432.8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.1" font-weight="400" fill="#57534E" text-anchor="middle">KL ≤ 0.015 stop</text>
+  <text x="407.0" y="449.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.9" font-weight="400" fill="#78716C" text-anchor="middle">Live: 0.00149</text>
+  <rect x="484.0" y="348.0" width="138.0" height="116.0" rx="7.5" fill="#FBEAE7" stroke="#B84A39" stroke-width="1.25"/>
+  <text x="553.0" y="364.8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.3" font-weight="700" fill="#8A2E20" text-anchor="middle">aim_continuous</text>
+  <text x="553.0" y="383.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="400" fill="#57534E" text-anchor="middle">aim_dx, aim_dy</text>
+  <text x="553.0" y="399.8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.0" font-weight="400" fill="#57534E" text-anchor="middle">masked ptr==128</text>
+  <text x="553.0" y="416.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#8A2E20" text-anchor="middle">clip = 0.20</text>
+  <text x="553.0" y="432.8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.1" font-weight="600" fill="#8A2E20" text-anchor="middle">≥16 fr · wt ≤0.25</text>
+  <text x="553.0" y="449.3" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.9" font-weight="400" fill="#78716C" text-anchor="middle">KL&gt;0.10 freeze</text>
+  <rect x="46.0" y="474.0" width="576.0" height="34.0" rx="6.5" fill="#FFFDF9" stroke="#DDD5C7" stroke-width="1.25"/>
+  <text x="334.0" y="491.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.0" font-weight="700" fill="#1C1917" text-anchor="middle">5-Group AdamW (head 2e-4 · trunk 1.5e-4 · critic 3e-4 · std 3e-5) · Dual-Clip c=3.0</text>
+  <rect x="654.0" y="304.0" width="274.0" height="214.0" rx="10.0" fill="#F2EEF8" stroke="#8270A6" stroke-width="1.25"/>
+  <rect x="861.0" y="312.0" width="55.0" height="20.0" rx="10.0" fill="#E5DEF2" stroke="#8270A6" stroke-width="1.0"/>
+  <text x="888.5" y="325.4" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="600" fill="#3F3060" text-anchor="middle">Adam α</text>
+  <text x="668.0" y="326.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#4D3C73" text-anchor="start">9-Head Dual Entropy</text>
+  <line x1="666.0" y1="336.0" x2="916.0" y2="336.0" stroke="#8270A6" stroke-opacity="0.45" stroke-width="1"/>
+  <rect x="666.0" y="348.0" width="250.0" height="96.0" rx="7.0" fill="#FFFDF9" stroke="#DDD5C7" stroke-width="1.25"/>
+  <text x="675.0" y="364.4" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.9" font-weight="700" fill="#1C1917" text-anchor="start">PerHeadDualEntropyController</text>
+  <text x="675.0" y="384.9" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="400" fill="#57534E" text-anchor="start">Target decay: 0.18 → 0.04 (9 heads)</text>
+  <text x="675.0" y="403.4" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="600" fill="#4D3C73" text-anchor="start">Adam α (3e-3) + sign-flip reset</text>
+  <text x="675.0" y="421.9" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="400" fill="#57534E" text-anchor="start">aim_excess = 0.006 · ln(4) cap</text>
+  <rect x="666.0" y="452.0" width="250.0" height="56.0" rx="7.0" fill="#FFFDF9" stroke="#DDD5C7" stroke-width="1.25"/>
+  <text x="675.0" y="467.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.0" font-weight="700" fill="#1C1917" text-anchor="start">Composite Objective</text>
+  <text x="675.0" y="483.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="600" fill="#1C1917" text-anchor="start">L = L_ppo + 0.50 L_vf + L_ent</text>
+  <text x="675.0" y="497.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="600" fill="#1D5642" text-anchor="start">  + 0.15 L_aux + 0.01 L_moe</text>
+  <line x1="250.0" y1="518.0" x2="250.0" y2="542.0" stroke="#52769B" stroke-width="1.60" marker-end="url(#arrow-slate)"/>
+  <line x1="710.0" y1="518.0" x2="710.0" y2="542.0" stroke="#3B7A63" stroke-width="1.60" marker-end="url(#arrow-pine)"/>
+  <rect x="32.0" y="544.0" width="436.0" height="142.0" rx="10.0" fill="#EAF0F6" stroke="#6D8FB3" stroke-width="1.25"/>
+  <rect x="355.5" y="552.0" width="100.5" height="20.0" rx="10.0" fill="#DAE6F1" stroke="#6D8FB3" stroke-width="1.0"/>
+  <text x="405.8" y="565.4" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="600" fill="#1D3C5C" text-anchor="middle">50 Upd / 819k</text>
+  <text x="46.0" y="566.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#24486E" text-anchor="start">5. Atomic Drive Zero-Loss Resume</text>
+  <line x1="44.0" y1="576.0" x2="456.0" y2="576.0" stroke="#6D8FB3" stroke-opacity="0.45" stroke-width="1"/>
+  <rect x="46.0" y="590.0" width="94.0" height="46.0" rx="6.0" fill="#FFFDF9" stroke="#DDD5C7" stroke-width="1.25"/>
+  <text x="93.0" y="604.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="700" fill="#1C1917" text-anchor="middle">1. .staging/</text>
+  <text x="93.0" y="620.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.9" font-weight="400" fill="#57534E" text-anchor="middle">Write 5 files</text>
+  <line x1="140.0" y1="613.0" x2="149.0" y2="613.0" stroke="#52769B" stroke-width="1.30" marker-end="url(#arrow-slate)"/>
+  <rect x="150.0" y="590.0" width="94.0" height="46.0" rx="6.0" fill="#FFFDF9" stroke="#DDD5C7" stroke-width="1.25"/>
+  <text x="197.0" y="604.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="700" fill="#1C1917" text-anchor="middle">2. SHA-256</text>
+  <text x="197.0" y="620.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.9" font-weight="400" fill="#57534E" text-anchor="middle">Checksum</text>
+  <line x1="244.0" y1="613.0" x2="253.0" y2="613.0" stroke="#52769B" stroke-width="1.30" marker-end="url(#arrow-slate)"/>
+  <rect x="254.0" y="590.0" width="94.0" height="46.0" rx="6.0" fill="#FFFDF9" stroke="#DDD5C7" stroke-width="1.25"/>
+  <text x="301.0" y="604.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="700" fill="#1C1917" text-anchor="middle">3. prev/</text>
+  <text x="301.0" y="620.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.9" font-weight="400" fill="#57534E" text-anchor="middle">Rotate backup</text>
+  <line x1="348.0" y1="613.0" x2="357.0" y2="613.0" stroke="#52769B" stroke-width="1.30" marker-end="url(#arrow-slate)"/>
+  <rect x="358.0" y="590.0" width="94.0" height="46.0" rx="6.0" fill="#FFFDF9" stroke="#DDD5C7" stroke-width="1.25"/>
+  <text x="405.0" y="604.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="700" fill="#1C1917" text-anchor="middle">4. os.replace</text>
+  <text x="405.0" y="620.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.9" font-weight="400" fill="#57534E" text-anchor="middle">Manifest last</text>
+  <text x="250.0" y="664.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="600" fill="#24486E" text-anchor="middle">Persists: model + best safetensors · 3× Optimizers · PLR-81 · Dual-α · RNG</text>
+  <rect x="492.0" y="544.0" width="436.0" height="142.0" rx="10.0" fill="#E8F3EE" stroke="#4B8B74" stroke-width="1.25"/>
+  <rect x="809.0" y="552.0" width="107.0" height="20.0" rx="10.0" fill="#D5EAE0" stroke="#4B8B74" stroke-width="1.0"/>
+  <text x="862.5" y="565.4" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="600" fill="#164635" text-anchor="middle">rel_L2 ≤ 0.018</text>
+  <text x="506.0" y="566.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#1D5642" text-anchor="start">6. Disjoint Eval &amp; Same-Basin SWA</text>
+  <line x1="504.0" y1="576.0" x2="916.0" y2="576.0" stroke="#4B8B74" stroke-opacity="0.45" stroke-width="1"/>
+  <rect x="506.0" y="590.0" width="408.0" height="82.0" rx="7.0" fill="#FFFDF9" stroke="#DDD5C7" stroke-width="1.25"/>
+  <text x="516.0" y="606.3" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.3" font-weight="700" fill="#1C1917" text-anchor="start">944 Pairwise-Disjoint Seeds · Zero Holdout Peeking</text>
+  <text x="516.0" y="624.8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.4" font-weight="600" fill="#1D5642" text-anchor="start">SANITY 405 · VAL 252 · HOLDOUT 260 · ONNX 27</text>
+  <text x="516.0" y="641.3" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.6" font-weight="400" fill="#57534E" text-anchor="start">Raw-Tensor SHA-256 Dedup + Lipschitz Cliff-Free Smooth Score</text>
+  <text x="516.0" y="657.8" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.6" font-weight="600" fill="#1C1917" text-anchor="start">FP32 Auto-SWA strictly inside same basin (rel_L2 ≤ 0.018)</text>
+</svg>

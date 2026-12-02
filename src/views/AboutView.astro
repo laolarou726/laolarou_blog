@@ -1,4 +1,5 @@
 ---
+import { EditorialCover } from '@/components/blog/EditorialCover';
 import { getMessages, localizePath, type Locale } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getAllTags, getPublishedPosts } from '@/lib/posts';
@@ -11,177 +12,263 @@ interface Props {
 const { locale } = Astro.props;
 const t = getMessages(locale);
 
-const posts = await getPublishedPosts();
+const posts = await getPublishedPosts({ locale });
 const allTags = getAllTags(posts);
+
+const colophonIndexLabel = locale === 'zh' ? '站点概况' : 'Site profile';
 ---
 
 <BaseLayout title={t.about.title} description={t.about.metaDescription} locale={locale}>
-  <!-- 12-Column Editorial Split Header -->
-  <header class="mx-auto max-w-[1160px] px-5 pt-12 pb-12 sm:px-8 sm:pt-14 lg:px-10">
-    <div
-      class="relative grid grid-cols-1 gap-10 border-b border-lab-rule pb-12 after:absolute after:bottom-[-1px] after:left-0 after:h-[2px] after:w-11 after:bg-lab-accent lg:grid-cols-12 lg:items-start"
+  <div class="mai-container pt-6 pb-20 sm:pt-10 sm:pb-28">
+    <!-- Top Editorial Split -->
+    <header
+      class="grid grid-cols-1 gap-10 border-b border-[var(--lab-rule)] pb-14 lg:grid-cols-12 lg:items-start"
     >
-      <div class="lg:col-span-8 lg:pr-6">
-        <p class="font-mono text-[11px] font-medium tracking-[0.09em] text-lab-ink-3 uppercase">
+      <div class="lg:col-span-7 lg:pr-6">
+        <p class="font-sans text-[14px] text-[var(--lab-ink-muted)]">
           {siteConfig.author.handle}
         </p>
 
         <h1
-          class="mt-3 font-serif text-[clamp(2.2rem,1.45rem+2.3vw,3.45rem)] leading-[1.06] font-normal tracking-[-0.025em] text-lab-ink"
+          class:list={[
+            'mt-2.5 font-serif text-[clamp(2.35rem,4.5vw,3.5rem)] leading-[1.06] font-normal text-[var(--lab-ink)]',
+            locale === 'zh' ? 'tracking-[-0.015em]' : 'tracking-[-0.035em]',
+          ]}
         >
           {t.about.heading}
         </h1>
 
         <p
-          class="mt-4 max-w-[46ch] font-serif text-xl leading-[1.45] font-normal text-lab-ink sm:text-[1.35rem]"
+          class="mt-4 max-w-[42ch] font-serif text-[1.25rem] leading-[1.42] font-normal tracking-[-0.02em] text-[var(--lab-ink)] sm:text-[1.4rem]"
         >
           {t.about.subtitle}
         </p>
 
-        <p class="mt-4 max-w-[58ch] text-sm leading-[1.78] text-lab-ink-2 sm:text-[0.96875rem]">
+        <p class="mt-4 max-w-[56ch] font-sans text-[15.5px] leading-[1.75] text-[var(--lab-ink-secondary)]">
           {t.about.bio}
         </p>
 
-        <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <div class="mt-8 flex flex-wrap items-center gap-2.5">
           {
-            siteConfig.author.github && (
+            siteConfig.author.links.map((link, index) => (
               <a
-                href={siteConfig.author.github}
+                href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="lab-focus-ring group inline-flex min-h-10 items-center gap-2 rounded-lg bg-lab-ink px-5 py-2.5 text-sm font-medium text-lab-canvas transition-opacity duration-150 hover:opacity-90"
+                class:list={[
+                  'lab-focus-ring group h-10 gap-1.5 px-5 font-sans text-[14px] font-normal',
+                  index === 0 ? 'mai-pill-primary' : 'mai-pill-outline',
+                ]}
               >
-                <span>{t.about.github}</span>
-                <span
-                  aria-hidden="true"
-                  class="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                >
+                <span>{locale === 'zh' ? link.labelZh : link.label}</span>
+                <span aria-hidden="true" class="text-[11px] opacity-75">
                   ↗
                 </span>
               </a>
-            )
+            ))
           }
+        </div>
 
+        <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 font-sans text-[14px]">
           <a
             href={localizePath('/posts', locale)}
-            class="lab-focus-ring inline-flex min-h-10 items-center text-sm font-medium text-lab-ink-2 transition-colors duration-150 hover:text-lab-accent-ink"
+            class="mai-link-underline lab-focus-ring text-[var(--lab-ink-secondary)] hover:text-[var(--lab-ink)]"
           >
             {t.about.browsePosts} ({posts.length})
           </a>
 
           <a
             href="/rss.xml"
-            class="lab-focus-ring group inline-flex min-h-10 items-center gap-1 text-sm font-medium text-lab-ink-2 transition-colors duration-150 hover:text-lab-accent-ink"
+            class="mai-link-underline lab-focus-ring text-[var(--lab-ink-muted)] hover:text-[var(--lab-ink)]"
           >
-            <span>{t.about.rssFeed}</span>
-            <span
-              aria-hidden="true"
-              class="transition-transform duration-150 group-hover:translate-x-0.5"
-            >
-              →
-            </span>
+            {t.about.rssFeed}
           </a>
         </div>
       </div>
 
-      {/* Right: Warm Oat Specification Block */}
-      <div class="lg:col-span-4">
-        <div class="rounded-2xl border border-lab-rule bg-lab-surface p-7 sm:p-8">
-          <p class="font-mono text-[11px] font-medium tracking-[0.09em] text-lab-ink-3 uppercase">
-            {locale === 'zh' ? '站点信息' : 'COLOPHON INDEX'}
-          </p>
-          <dl class="mt-4 divide-y divide-lab-rule text-xs">
-            <div class="flex items-baseline justify-between gap-4 py-3">
-              <dt class="font-mono text-lab-ink-3 uppercase">
-                {locale === 'zh' ? '作者' : 'Author'}
-              </dt>
-              <dd class="font-mono font-medium text-lab-ink">{siteConfig.author.handle}</dd>
-            </div>
-            <div class="flex items-baseline justify-between gap-4 py-3">
-              <dt class="font-mono text-lab-ink-3 uppercase">
-                {locale === 'zh' ? '文章' : 'Articles'}
-              </dt>
-              <dd class="font-mono font-medium text-lab-ink tabular-nums">{posts.length}</dd>
-            </div>
-            <div class="flex items-baseline justify-between gap-4 py-3">
-              <dt class="font-mono text-lab-ink-3 uppercase">
-                {locale === 'zh' ? '主题' : 'Topics'}
-              </dt>
-              <dd class="font-mono font-medium text-lab-ink tabular-nums">{allTags.length}</dd>
-            </div>
-            <div class="flex items-baseline justify-between gap-4 py-3">
-              <dt class="font-mono text-lab-ink-3 uppercase">
-                {locale === 'zh' ? '语言' : 'Languages'}
-              </dt>
-              <dd class="font-mono font-medium text-lab-ink">EN / 中文</dd>
-            </div>
-            <div class="flex items-baseline justify-between gap-4 py-3">
-              <dt class="font-mono text-lab-ink-3 uppercase">RSS</dt>
-              <dd class="font-mono font-medium text-lab-accent-ink">
-                <a href="/rss.xml" class="lab-focus-ring hover:underline">
-                  /rss.xml
-                </a>
-              </dd>
-            </div>
-          </dl>
+      {/* Right: Painterly Artwork + Crisp Colophon Card */}
+      <div class="lg:col-span-5">
+        <div class="mai-card overflow-hidden">
+          <EditorialCover
+            slug="laolarou-studio"
+            category="studio"
+            title={siteConfig.title}
+            variant="panel"
+            className="aspect-[16/9] w-full rounded-none"
+          />
+
+          <div class="p-6">
+            <p class="font-sans text-[13.5px] font-medium text-[var(--lab-ink-muted)]">
+              {colophonIndexLabel}
+            </p>
+
+            <dl class="mt-3 divide-y divide-[var(--lab-rule)] font-sans text-[14px]">
+              <div class="flex items-baseline justify-between gap-4 py-2.5">
+                <dt class="text-[var(--lab-ink-muted)]">
+                  {locale === 'zh' ? '作者' : 'Author'}
+                </dt>
+                <dd class="text-[var(--lab-ink)]">{siteConfig.author.handle}</dd>
+              </div>
+              {
+                siteConfig.author.team && (
+                  <div class="flex items-baseline justify-between gap-4 py-2.5">
+                    <dt class="text-[var(--lab-ink-muted)]">{t.about.colophonTeam}</dt>
+                    <dd>
+                      <a
+                        href={siteConfig.author.team.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="mai-link-underline lab-focus-ring text-[var(--lab-ink)]"
+                      >
+                        {locale === 'zh'
+                          ? siteConfig.author.team.nameZh
+                          : siteConfig.author.team.name}{' '}
+                        ↗
+                      </a>
+                    </dd>
+                  </div>
+                )
+              }
+              <div class="flex items-baseline justify-between gap-4 py-2.5">
+                <dt class="text-[var(--lab-ink-muted)]">
+                  {locale === 'zh' ? '文章' : 'Articles'}
+                </dt>
+                <dd class="text-[var(--lab-ink)] tabular-nums">{posts.length}</dd>
+              </div>
+              <div class="flex items-baseline justify-between gap-4 py-2.5">
+                <dt class="text-[var(--lab-ink-muted)]">
+                  {locale === 'zh' ? '主题' : 'Topics'}
+                </dt>
+                <dd class="text-[var(--lab-ink)] tabular-nums">{allTags.length}</dd>
+              </div>
+              <div class="flex items-baseline justify-between gap-4 py-2.5">
+                <dt class="text-[var(--lab-ink-muted)]">
+                  {locale === 'zh' ? '语言' : 'Languages'}
+                </dt>
+                <dd class="text-[var(--lab-ink)]">EN / 中文</dd>
+              </div>
+              <div class="flex items-baseline justify-between gap-4 py-2.5">
+                <dt class="text-[var(--lab-ink-muted)]">RSS</dt>
+                <dd>
+                  <a
+                    href="/rss.xml"
+                    class="mai-link-underline lab-focus-ring text-[var(--lab-ink)]"
+                  >
+                    /rss.xml
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- Two-Column Hairline-Divided Editorial Notes -->
-  <div class="mx-auto max-w-[1160px] px-5 pb-16 sm:px-8 sm:pb-20 lg:px-10">
-    <div
-      class="grid grid-cols-1 divide-y divide-lab-rule py-2 md:grid-cols-2 md:divide-x md:divide-y-0"
-    >
-      <section aria-labelledby="writing-heading" class="pb-8 md:pr-10 md:pb-0">
-        <p class="font-mono text-xs text-lab-accent-ink tabular-nums">01</p>
+    <!-- Links & Team Bento Cards -->
+    <section aria-labelledby="links-heading" class="border-b border-[var(--lab-rule)] py-14">
+      <p class="font-sans text-[14px] text-[var(--lab-ink-muted)]">
+        {t.about.linksKicker}
+      </p>
+      <h2
+        id="links-heading"
+        class:list={[
+          'mt-1.5 font-serif text-[1.75rem] leading-[1.2] font-normal text-[var(--lab-ink)] sm:text-[2rem]',
+          locale === 'zh' ? 'tracking-[-0.015em]' : 'tracking-[-0.03em]',
+        ]}
+      >
+        {t.about.linksHeading}
+      </h2>
+
+      <ul role="list" class="mt-7 grid grid-cols-1 gap-4 md:grid-cols-3">
+        {
+          siteConfig.author.links.map((link) => {
+            const title = locale === 'zh' ? link.labelZh : link.label;
+            const kicker = locale === 'zh' ? link.kickerZh : link.kicker;
+            const desc = locale === 'zh' ? link.descriptionZh : link.description;
+
+            return (
+              <li>
+                <article class="mai-card editorial-card group flex h-full flex-col justify-between p-6 transition-colors duration-200 hover:border-[var(--lab-rule-strong)]">
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-sans text-[13.5px] text-[var(--lab-ink-muted)]">
+                        {kicker}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        class="text-[12px] text-[var(--lab-ink-muted)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--lab-ink)]"
+                      >
+                        ↗
+                      </span>
+                    </div>
+
+                    <h3 class="mt-2 font-serif text-[1.4rem] leading-[1.24] font-normal tracking-[-0.025em] text-[var(--lab-ink)] transition-colors duration-200 group-hover:text-[var(--lab-accent-ink)]">
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="card-link"
+                      >
+                        {title}
+                      </a>
+                    </h3>
+
+                    <p class="mt-2.5 font-sans text-[14px] leading-[1.65] text-[var(--lab-ink-secondary)]">
+                      {desc}
+                    </p>
+                  </div>
+
+                  <p class="mt-5 border-t border-[var(--lab-rule)] pt-3.5 font-sans text-[13px] text-[var(--lab-ink-muted)]">
+                    {link.displayUrl}
+                  </p>
+                </article>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </section>
+
+    <!-- Two-Column Editorial Notes Cards -->
+    <div class="grid grid-cols-1 gap-4 pt-14 md:grid-cols-2">
+      <section aria-labelledby="writing-heading" class="mai-card p-7 sm:p-8">
+        <p class="font-sans text-[13.5px] text-[var(--lab-ink-muted)] tabular-nums">01</p>
         <h2
           id="writing-heading"
-          class="mt-2 font-serif text-2xl font-normal tracking-tight text-lab-ink"
+          class="mt-2 font-serif text-[1.6rem] leading-[1.2] font-normal tracking-[-0.03em] text-[var(--lab-ink)]"
         >
           {t.about.writingHeading}
         </h2>
-        <p class="mt-3 max-w-[54ch] text-sm leading-[1.78] text-lab-ink-2 sm:text-[0.96875rem]">
+        <p class="mt-3 max-w-[52ch] font-sans text-[15px] leading-[1.72] text-[var(--lab-ink-secondary)]">
           {t.about.writingBody}
         </p>
-        <div class="mt-5 flex flex-wrap items-center gap-5 text-sm font-medium text-lab-ink-2">
+        <div class="mt-6 flex flex-wrap items-center gap-2.5">
           <a
             href={localizePath('/archive', locale)}
-            class="lab-focus-ring group inline-flex items-center gap-1 transition-colors duration-150 hover:text-lab-accent-ink"
+            class="mai-pill-outline lab-focus-ring group h-9 px-4 font-sans text-[13.5px] font-normal"
           >
             <span>{t.nav.archive}</span>
-            <span
-              aria-hidden="true"
-              class="transition-transform duration-150 group-hover:translate-x-0.5"
-            >
-              →
-            </span>
+            <span aria-hidden="true" class="mai-pill-arrow">→</span>
           </a>
           <a
             href={localizePath('/tags', locale)}
-            class="lab-focus-ring group inline-flex items-center gap-1 transition-colors duration-150 hover:text-lab-accent-ink"
+            class="mai-pill-outline lab-focus-ring group h-9 px-4 font-sans text-[13.5px] font-normal"
           >
             <span>{t.nav.tags}</span>
-            <span
-              aria-hidden="true"
-              class="transition-transform duration-150 group-hover:translate-x-0.5"
-            >
-              →
-            </span>
+            <span aria-hidden="true" class="mai-pill-arrow">→</span>
           </a>
         </div>
       </section>
 
-      <section aria-labelledby="colophon-heading" class="pt-8 md:pt-0 md:pl-10">
-        <p class="font-mono text-xs text-lab-accent-ink tabular-nums">02</p>
+      <section aria-labelledby="colophon-heading" class="mai-card p-7 sm:p-8">
+        <p class="font-sans text-[13.5px] text-[var(--lab-ink-muted)] tabular-nums">02</p>
         <h2
           id="colophon-heading"
-          class="mt-2 font-serif text-2xl font-normal tracking-tight text-lab-ink"
+          class="mt-2 font-serif text-[1.6rem] leading-[1.2] font-normal tracking-[-0.03em] text-[var(--lab-ink)]"
         >
           {t.about.colophonHeading}
         </h2>
-        <p class="mt-3 max-w-[54ch] text-sm leading-[1.78] text-lab-ink-2 sm:text-[0.96875rem]">
+        <p class="mt-3 max-w-[52ch] font-sans text-[15px] leading-[1.72] text-[var(--lab-ink-secondary)]">
           {t.about.colophonBody}
         </p>
       </section>

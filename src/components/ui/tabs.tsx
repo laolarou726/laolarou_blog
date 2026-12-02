@@ -10,7 +10,7 @@ function TabsList({ className, ref, ...props }: React.ComponentProps<typeof Tabs
       ref={ref}
       data-slot="tabs-list"
       className={cn(
-        'inline-flex w-full flex-wrap items-center gap-1 border-b border-fluent-stroke-2 bg-transparent text-fluent-fg-2',
+        'scroll-fade-x flex w-full flex-nowrap items-stretch gap-1 border-b border-lab-rule bg-transparent text-lab-ink-3',
         className,
       )}
       {...props}
@@ -28,15 +28,15 @@ function TabsTrigger({
       ref={ref}
       data-slot="tabs-trigger"
       className={cn(
-        'relative inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-fluent-md px-3 py-2 text-sm font-normal text-fluent-fg-2 select-none',
-        'transition-[background-color,color] duration-150 ease-fluent-easy-ease',
-        'hover:bg-fluent-subtle-hover hover:text-fluent-fg-1 active:bg-fluent-subtle-pressed',
-        'fluent-focus-ring',
+        'relative inline-flex min-h-[max(2.25rem,var(--target-size))] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-t-md px-3 py-2 text-xs font-medium whitespace-nowrap text-lab-ink-3 select-none',
+        'transition-[background-color,color] duration-150',
+        'hover:bg-lab-surface-alt/60 hover:text-lab-ink',
+        'lab-focus-ring',
         'disabled:pointer-events-none disabled:opacity-45',
-        'data-[state=active]:font-semibold data-[state=active]:text-fluent-fg-1',
-        'after:pointer-events-none after:absolute after:right-2.5 after:-bottom-px after:left-2.5 after:h-[2.5px] after:rounded-full after:bg-fluent-stroke-1 after:opacity-0 after:scale-x-50 after:transition-[opacity,transform,background-color] after:duration-200 after:ease-fluent-easy-ease-max',
-        'hover:after:opacity-100 hover:after:scale-x-100',
-        'data-[state=active]:after:bg-fluent-compound-brand data-[state=active]:after:opacity-100 data-[state=active]:after:scale-x-100',
+        'data-[state=active]:text-lab-ink',
+        'after:pointer-events-none after:absolute after:inset-x-2 after:bottom-0 after:border-b-2 after:border-lab-accent after:opacity-0 after:transition-opacity after:duration-150',
+        'data-[state=active]:after:opacity-100',
+        'forced-colors:data-[state=active]:after:border-[Highlight]',
         className,
       )}
       {...props}
@@ -53,7 +53,7 @@ function TabsContent({
     <TabsPrimitive.Content
       ref={ref}
       data-slot="tabs-content"
-      className={cn('fluent-focus-ring mt-4 rounded-fluent-md', className)}
+      className={cn('lab-focus-ring mt-0 outline-none', className)}
       {...props}
     />
   );

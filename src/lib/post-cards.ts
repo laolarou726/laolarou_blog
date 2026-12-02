@@ -7,7 +7,7 @@ import {
   parseReadingTimeMinutes,
   type Locale,
 } from '@/i18n';
-import type { BlogPost } from '@/lib/posts';
+import { getPostSlug, type BlogPost } from '@/lib/posts';
 
 const LATIN_WPM = 220;
 const CJK_CPM = 380;
@@ -93,11 +93,12 @@ export function toPostCardItem(
   locale: Locale = DEFAULT_LOCALE,
 ): Promise<PostCardItem> {
   const { readingTime, readingTimeMinutes } = computeBodyReadingMeta(post.body, locale);
+  const slug = getPostSlug(post);
 
   return Promise.resolve({
     id: post.id,
-    slug: post.id,
-    url: localizePath(`/posts/${post.id}`, locale),
+    slug,
+    url: localizePath(`/posts/${slug}`, locale),
     title: post.data.title,
     description: post.data.description,
     pubDate: post.data.pubDate.toISOString(),

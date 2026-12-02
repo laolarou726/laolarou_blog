@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 
 import {
   DEFAULT_LOCALE,
@@ -12,6 +12,7 @@ import {
 } from '@/i18n';
 import { cn } from '@/lib/utils';
 
+import { EditorialCover } from './EditorialCover';
 import { slugifyTag } from './slugify';
 import type { PostCardItem, PostLang } from './types';
 
@@ -37,6 +38,7 @@ export function PostCard({
 }: PostCardProps) {
   const messages = getMessages(locale);
   const quietLang = getQuietLangLabel(post.lang, locale, messages);
+  const coverSlug = post.slug ?? post.id;
   const postHref = localizePath(post.slug ? `/posts/${post.slug}` : post.url, locale);
   const localizedDate = formatDate(post.pubDate, locale);
   const localizedReadingTime = formatReadingTime(
@@ -52,28 +54,25 @@ export function PostCard({
     return (
       <article
         className={cn(
-          'group relative -mx-3 flex items-baseline justify-between gap-6 rounded-lg px-3 py-3.5 transition-colors duration-150 hover:bg-lab-surface focus-within:bg-lab-surface sm:-mx-4 sm:px-4',
+          'editorial-card group -mx-3 flex items-baseline justify-between gap-6 rounded-[12px] px-3 py-3.5 transition-colors duration-200 hover:bg-[var(--lab-surface)] sm:-mx-4 sm:px-4',
           className,
         )}
       >
-        <h3 className="min-w-0 font-serif text-base font-normal tracking-tight text-lab-ink transition-colors duration-150 group-hover:text-lab-accent-ink">
-          <a
-            href={postHref}
-            className="after:absolute after:inset-0 after:z-0 after:rounded-lg after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-lab-accent"
-          >
+        <h3 className="min-w-0 font-serif text-[1.0625rem] leading-snug font-normal tracking-[-0.02em] text-[var(--lab-ink)] transition-colors duration-200 group-hover:text-[var(--lab-accent-ink)]">
+          <a href={postHref} className="card-link">
             {post.title}
           </a>
         </h3>
 
-        <div className="flex shrink-0 items-center gap-2 font-mono text-xs text-lab-ink-3 tabular-nums">
+        <div className="flex shrink-0 items-center gap-2 font-sans text-[13.5px] text-[var(--lab-ink-muted)] tabular-nums">
           <time dateTime={post.pubDate}>{localizedDate}</time>
-          <span aria-hidden="true" className="text-lab-ink-4">
+          <span aria-hidden="true" className="opacity-45">
             ·
           </span>
           <span className="hidden sm:inline">{localizedReadingTime}</span>
-          <ArrowUpRight
+          <ChevronRight
             aria-hidden="true"
-            className="size-3.5 text-lab-ink-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lab-accent-ink"
+            className="size-3.5 opacity-60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
           />
         </div>
       </article>
@@ -84,186 +83,177 @@ export function PostCard({
     return (
       <article
         className={cn(
-          'group relative rounded-2xl border border-lab-accent-border/80 bg-lab-accent-soft p-7 transition-colors duration-150 hover:bg-lab-accent-soft-hover focus-within:bg-lab-accent-soft-hover sm:p-9',
+          'mai-card editorial-card group overflow-hidden p-5 transition-colors duration-200 hover:border-[var(--lab-rule-strong)] sm:p-7',
           className,
         )}
       >
-        <div
-          className={cn(
-            coverImage
-              ? 'grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(16rem,0.7fr)]'
-              : '',
-          )}
-        >
-          <div className="flex flex-col justify-between gap-6">
-            <div className="space-y-3">
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-lab-accent-ink">
-                <span className="font-medium tracking-[0.09em] uppercase">
-                  {messages.posts.featured}
-                </span>
-                <span aria-hidden="true" className="opacity-50">
-                  ·
-                </span>
-                <time dateTime={post.pubDate} className="tabular-nums">
-                  {localizedDate}
-                </time>
-                <span aria-hidden="true" className="opacity-50">
-                  ·
-                </span>
-                <span>{localizedReadingTime}</span>
-                {quietLang ? (
-                  <>
-                    <span aria-hidden="true" className="opacity-50">
-                      ·
-                    </span>
-                    <span>{quietLang}</span>
-                  </>
-                ) : null}
-              </div>
-
-              <h3 className="font-serif text-2xl leading-[1.18] font-normal tracking-[-0.02em] text-lab-ink transition-colors duration-150 group-hover:text-lab-accent-ink sm:text-3xl">
-                <a
-                  href={postHref}
-                  className="after:absolute after:inset-0 after:z-0 after:rounded-2xl after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-lab-accent"
-                >
-                  {post.title}
-                </a>
-              </h3>
-
-              <p className="line-clamp-3 max-w-[60ch] text-sm leading-[1.68] text-lab-ink-2 sm:text-base">
-                {post.description}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-lab-accent-border pt-4">
-              <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1">
-                {post.tags.slice(0, 3).map((tag) => {
-                  const slug = slugifyTag(tag);
-                  return (
-                    <a
-                      key={tag}
-                      href={localizePath(`/tags/${slug}`, locale)}
-                      className="lab-focus-ring relative z-20 inline-flex min-h-6 items-center font-mono text-xs text-lab-accent-ink transition-colors duration-150 hover:text-lab-ink"
-                    >
-                      #{tag}
-                    </a>
-                  );
-                })}
-              </div>
-
-              <span
-                aria-hidden="true"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-lab-accent-ink transition-colors duration-150 group-hover:text-lab-ink"
-              >
-                <span>{messages.posts.readArticle}</span>
-                <ArrowRight className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
-              </span>
-            </div>
-          </div>
-
-          {coverImage ? (
-            <div className="relative min-h-[12rem] overflow-clip rounded-xl border border-lab-accent-border">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center lg:gap-9">
+          <div className="mai-cover-zoom aspect-[8/5] w-full lg:col-span-7">
+            {coverImage ? (
               <img
                 src={coverImage}
                 alt=""
                 loading="lazy"
                 decoding="async"
-                className="absolute inset-0 h-full w-full object-cover"
+                className="h-full w-full object-cover"
               />
+            ) : (
+              <EditorialCover
+                slug={coverSlug}
+                category={post.category}
+                title={post.title}
+                variant="featured"
+                className="h-full w-full rounded-none"
+              />
+            )}
+          </div>
+
+          <div className="flex flex-col justify-between gap-5 lg:col-span-5">
+            <div>
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-[13.5px] text-[var(--lab-ink-muted)]">
+                <span className="text-[var(--lab-ink-secondary)]">{messages.posts.featured}</span>
+                <span aria-hidden="true" className="opacity-45">
+                  ·
+                </span>
+                <time dateTime={post.pubDate} className="tabular-nums">
+                  {localizedDate}
+                </time>
+                <span aria-hidden="true" className="opacity-45">
+                  ·
+                </span>
+                <span className="tabular-nums">{localizedReadingTime}</span>
+                {quietLang ? (
+                  <span className="rounded-full border border-[var(--lab-rule)] bg-[var(--lab-surface-alt)] px-2 py-0.5 text-[11.5px] text-[var(--lab-ink-muted)]">
+                    {quietLang}
+                  </span>
+                ) : null}
+              </div>
+
+              <h3 className="mt-3 font-serif text-[1.75rem] leading-[1.16] font-normal tracking-[-0.03em] text-[var(--lab-ink)] transition-colors duration-200 group-hover:text-[var(--lab-accent-ink)] sm:text-[2rem]">
+                <a href={postHref} className="card-link">
+                  {post.title}
+                </a>
+              </h3>
+
+              <p className="mt-3 line-clamp-3 font-sans text-[14.5px] leading-[1.68] text-[var(--lab-ink-secondary)]">
+                {post.description}
+              </p>
             </div>
-          ) : null}
+
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--lab-rule)] pt-4">
+              {post.tags.length > 0 ? (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {post.tags.slice(0, 3).map((tag) => {
+                    const slug = slugifyTag(tag);
+                    return (
+                      <a
+                        key={tag}
+                        href={localizePath(`/tags/${slug}`, locale)}
+                        className="lab-focus-ring inline-flex min-h-[26px] items-center rounded-full border border-[var(--lab-rule)] bg-[var(--lab-surface-alt)] px-2.5 py-0.5 font-sans text-[12px] text-[var(--lab-ink-muted)] transition-colors duration-150 hover:border-[var(--lab-rule-strong)] hover:text-[var(--lab-ink)]"
+                      >
+                        {tag}
+                      </a>
+                    );
+                  })}
+                </div>
+              ) : (
+                <span />
+              )}
+
+              <span
+                aria-hidden="true"
+                className="inline-flex items-center gap-1 font-sans text-[14px] text-[var(--lab-ink-secondary)] transition-colors duration-200 group-hover:text-[var(--lab-ink)]"
+              >
+                <span>{locale === 'zh' ? '继续阅读' : 'Continue reading'}</span>
+                <ChevronRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+              </span>
+            </div>
+          </div>
         </div>
       </article>
     );
   }
 
-  // Default: Literary Editorial Post Row
+  // Default: Frameless Microsoft AI-inspired Editorial Card
   return (
-    <article
-      className={cn(
-        'group relative -mx-3 rounded-xl px-3 py-7 transition-colors duration-150 hover:bg-lab-surface/80 focus-within:bg-lab-surface/80 sm:-mx-4 sm:px-4',
-        className,
-      )}
-    >
-      <div className="grid grid-cols-1 gap-y-2.5 md:grid-cols-12 md:items-baseline md:gap-x-6">
-        {/* Left Metadata Rail (Date, Category & Quiet Featured Marker) */}
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 md:col-span-3 md:flex-col md:items-start md:gap-y-1.5">
-          <time
-            dateTime={post.pubDate}
-            className="font-mono text-xs tracking-[0.02em] text-lab-ink-3 tabular-nums"
-          >
+    <article className={cn('editorial-card group flex h-full flex-col', className)}>
+      <div className="mai-cover-zoom aspect-[8/5] w-full">
+        {coverImage ? (
+          <img
+            src={coverImage}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          <EditorialCover
+            slug={coverSlug}
+            category={post.category}
+            title={post.title}
+            variant="card"
+            className="h-full w-full rounded-none"
+          />
+        )}
+      </div>
+
+      <div className="mt-4 flex flex-1 flex-col">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-[13.5px] leading-snug text-[var(--lab-ink-muted)]">
+          <time dateTime={post.pubDate} className="tabular-nums">
             {localizedDate}
           </time>
+          <span aria-hidden="true" className="opacity-45">
+            ·
+          </span>
+          <span className="tabular-nums">{localizedReadingTime}</span>
           {post.category ? (
             <>
-              <span aria-hidden="true" className="text-lab-ink-4 md:hidden">
+              <span aria-hidden="true" className="opacity-45">
                 ·
               </span>
-              <span className="text-xs font-medium text-lab-accent-ink">{post.category}</span>
+              <span>{post.category}</span>
             </>
           ) : null}
-          {post.featured ? (
-            <>
-              <span aria-hidden="true" className="text-lab-ink-4 md:hidden">
-                ·
-              </span>
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-medium tracking-[0.08em] text-lab-ink-3 uppercase">
-                <span aria-hidden="true" className="inline-block h-[1.5px] w-2.5 bg-lab-accent" />
-                <span>{messages.posts.featured}</span>
-              </span>
-            </>
-          ) : null}
-        </div>
-
-        {/* Center Literary Serif Title, Excerpt & Inline Tags */}
-        <div className="min-w-0 md:col-span-7">
-          <h3 className="font-serif text-[1.275rem] leading-[1.24] font-normal tracking-[-0.015em] text-lab-ink transition-colors duration-150 group-hover:text-lab-accent-ink sm:text-[1.45rem]">
-            <a
-              href={postHref}
-              className="after:absolute after:inset-0 after:z-0 after:rounded-xl after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-lab-accent"
-            >
-              {post.title}
-            </a>
-          </h3>
-
-          <p className="mt-2 line-clamp-2 max-w-[58ch] text-sm leading-[1.68] text-lab-ink-2 sm:text-[0.9375rem]">
-            {post.description}
-          </p>
-
-          {post.tags.length > 0 ? (
-            <div className="mt-3 flex flex-wrap items-center gap-x-3.5 gap-y-1">
-              {post.tags.slice(0, 3).map((tag) => {
-                const slug = slugifyTag(tag);
-                return (
-                  <a
-                    key={tag}
-                    href={localizePath(`/tags/${slug}`, locale)}
-                    className="lab-focus-ring relative z-10 inline-flex min-h-6 items-center font-mono text-[11.5px] text-lab-ink-3 transition-colors duration-150 hover:text-lab-accent-ink"
-                  >
-                    #{tag}
-                  </a>
-                );
-              })}
-            </div>
-          ) : null}
-        </div>
-
-        {/* Right Reading Time, Language & Subtle Arrow */}
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-lab-ink-3 md:col-span-2 md:flex-col md:items-end md:text-right">
-          <span className="tabular-nums">{localizedReadingTime}</span>
           {quietLang ? (
-            <>
-              <span aria-hidden="true" className="text-lab-ink-4 md:hidden">
-                ·
-              </span>
-              <span className="text-[11px] text-lab-ink-4">{quietLang}</span>
-            </>
+            <span className="rounded-full border border-[var(--lab-rule)] bg-[var(--lab-surface)] px-2 py-0.5 text-[11.5px] text-[var(--lab-ink-muted)]">
+              {quietLang}
+            </span>
           ) : null}
-          <ArrowUpRight
-            aria-hidden="true"
-            className="mt-1 hidden size-4 text-lab-ink-4 opacity-0 transition-[opacity,transform,color] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lab-accent-ink group-hover:opacity-100 group-focus-within:opacity-100 md:inline-block"
-          />
         </div>
+
+        <h3
+          className={cn(
+            'mt-2 font-serif font-normal text-[var(--lab-ink)] transition-colors duration-200 group-hover:text-[var(--lab-accent-ink)]',
+            locale === 'zh'
+              ? 'text-[1.25rem] leading-[1.34] tracking-[-0.012em] sm:text-[1.35rem]'
+              : 'text-[1.325rem] leading-[1.24] tracking-[-0.026em] sm:text-[1.425rem]',
+          )}
+        >
+          <a href={postHref} className="card-link">
+            {post.title}
+          </a>
+        </h3>
+
+        <p className="mt-2.5 line-clamp-2 font-sans text-[14px] leading-[1.65] text-[var(--lab-ink-secondary)]">
+          {post.description}
+        </p>
+
+        {post.tags.length > 0 ? (
+          <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-4">
+            {post.tags.slice(0, 3).map((tag) => {
+              const slug = slugifyTag(tag);
+              return (
+                <a
+                  key={tag}
+                  href={localizePath(`/tags/${slug}`, locale)}
+                  className="lab-focus-ring inline-flex min-h-[26px] items-center rounded-full border border-[var(--lab-rule)] bg-[var(--lab-surface)] px-2.5 py-0.5 font-sans text-[12px] text-[var(--lab-ink-muted)] transition-colors duration-150 hover:border-[var(--lab-rule-strong)] hover:text-[var(--lab-ink)]"
+                >
+                  {tag}
+                </a>
+              );
+            })}
+          </div>
+        ) : null}
       </div>
     </article>
   );

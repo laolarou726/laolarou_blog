@@ -9,7 +9,7 @@ import {
 import TagDetailView from '@/views/TagDetailView.astro';
 
 export async function getStaticPaths() {
-  const posts = await getPublishedPosts();
+  const posts = await getPublishedPosts({ locale: 'en' });
   const allTags = getAllTags(posts);
 
   return allTags.map((tagSummary) => ({

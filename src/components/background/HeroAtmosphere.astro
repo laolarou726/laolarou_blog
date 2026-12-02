@@ -1,0 +1,62 @@
+---
+export interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div
+  data-hero-atmosphere-layer
+  aria-hidden="true"
+  class:list={[
+    'pointer-events-none absolute inset-0 z-0 overflow-hidden select-none',
+    className,
+  ]}
+>
+  <canvas
+    data-hero-atmosphere
+    class="h-full w-full block opacity-0 transition-opacity duration-700 motion-reduce:transition-none"
+    aria-hidden="true"
+  ></canvas>
+  <div
+    data-hero-atmosphere-scrim
+    aria-hidden="true"
+    class="hero-atmosphere-scrim pointer-events-none absolute inset-x-0 -bottom-px z-[1] h-[28%] min-h-[7rem]"
+  ></div>
+</div>
+
+<style>
+  .hero-atmosphere-scrim {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--lab-paper) 0%, transparent) 0%,
+      color-mix(in srgb, var(--lab-paper) 3%, transparent) 12.5%,
+      color-mix(in srgb, var(--lab-paper) 11%, transparent) 25%,
+      color-mix(in srgb, var(--lab-paper) 25%, transparent) 37.5%,
+      color-mix(in srgb, var(--lab-paper) 45%, transparent) 50%,
+      color-mix(in srgb, var(--lab-paper) 67%, transparent) 62.5%,
+      color-mix(in srgb, var(--lab-paper) 86%, transparent) 75%,
+      color-mix(in srgb, var(--lab-paper) 96%, transparent) 87.5%,
+      var(--lab-paper) 100%
+    );
+  }
+</style>
+
+<script>
+  import { destroyHeroAtmospheres, initHeroAtmospheres } from '@/scripts/hero-atmosphere';
+
+  const win = window as Window & { heroAtmosphereLifecycleBound?: boolean };
+
+  if (!win.heroAtmosphereLifecycleBound) {
+    win.heroAtmosphereLifecycleBound = true;
+    document.addEventListener('astro:before-swap', destroyHeroAtmospheres);
+    document.addEventListener('astro:page-load', initHeroAtmospheres);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHeroAtmospheres, { once: true });
+  } else {
+    initHeroAtmospheres();
+  }
+</script>
