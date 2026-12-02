@@ -4,28 +4,49 @@ import { getLocaleFromPath, getMessages, type Locale } from '@/i18n';
 
 export interface Props {
   locale?: Locale;
+  embedded?: boolean;
 }
 
+const { embedded = false } = Astro.props;
 const resolvedLocale = Astro.props.locale ?? getLocaleFromPath(Astro.url.pathname);
 const messages = getMessages(resolvedLocale);
+const buttonStyle =
+  'backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%);';
+const buttonClass =
+  'lab-focus-ring inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-[var(--lab-rule-strong)] bg-[var(--lab-nav-bg)] text-[var(--lab-ink)] shadow-[0_4px_24px_rgba(93,82,75,0.16)] backdrop-blur-xl backdrop-saturate-150 transition-[opacity,transform,color,background-color,border-color] duration-200 hover:border-transparent hover:bg-[var(--lab-pill-bg)] hover:text-[var(--lab-pill-fg)] active:bg-[var(--lab-pill-active)] motion-reduce:transition-none dark:shadow-[0_4px_24px_rgba(0,0,0,0.45)] data-[visible=false]:pointer-events-none data-[visible=false]:translate-y-2 data-[visible=false]:opacity-0 data-[visible=true]:pointer-events-auto data-[visible=true]:translate-y-0 data-[visible=true]:opacity-100';
 ---
 
-<div
-  class="pointer-events-none fixed right-[max(1.25rem,env(safe-area-inset-right))] bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-40 sm:right-[max(2rem,env(safe-area-inset-right))]"
->
-  <button
-    id="fluent-back-to-top"
-    type="button"
-    data-visible="false"
-    aria-label={messages.common.backToTop}
-    aria-hidden="true"
-    tabindex="-1"
-    style="backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%);"
-    class="lab-focus-ring inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-[var(--lab-rule-strong)] bg-[var(--lab-nav-bg)] text-[var(--lab-ink)] shadow-[0_4px_24px_rgba(93,82,75,0.16)] backdrop-blur-xl backdrop-saturate-150 transition-[opacity,transform,color,background-color,border-color] duration-200 hover:border-transparent hover:bg-[var(--lab-pill-bg)] hover:text-[var(--lab-pill-fg)] active:bg-[var(--lab-pill-active)] motion-reduce:transition-none dark:shadow-[0_4px_24px_rgba(0,0,0,0.45)] data-[visible=false]:pointer-events-none data-[visible=false]:translate-y-2 data-[visible=false]:opacity-0 data-[visible=true]:pointer-events-auto data-[visible=true]:translate-y-0 data-[visible=true]:opacity-100"
-  >
-    <ArrowUp className="size-4" strokeWidth={1.75} aria-hidden="true" />
-  </button>
-</div>
+{
+  embedded ? (
+    <button
+      id="fluent-back-to-top"
+      type="button"
+      data-visible="false"
+      aria-label={messages.common.backToTop}
+      aria-hidden="true"
+      tabindex="-1"
+      style={buttonStyle}
+      class={buttonClass}
+    >
+      <ArrowUp className="size-4" strokeWidth={1.75} aria-hidden="true" />
+    </button>
+  ) : (
+    <div class="pointer-events-none fixed right-[max(1.25rem,env(safe-area-inset-right))] bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-40 sm:right-[max(2rem,env(safe-area-inset-right))]">
+      <button
+        id="fluent-back-to-top"
+        type="button"
+        data-visible="false"
+        aria-label={messages.common.backToTop}
+        aria-hidden="true"
+        tabindex="-1"
+        style={buttonStyle}
+        class={buttonClass}
+      >
+        <ArrowUp className="size-4" strokeWidth={1.75} aria-hidden="true" />
+      </button>
+    </div>
+  )
+}
 
 <script>
   const SHOW_THRESHOLD_PX = 320;

@@ -1353,10 +1353,88 @@ html[data-motion='reduced'] .fluent-nav-pill {
 }
 
 /* ==========================================================================
+   Article Reading Progress Ring (<progress>)
+   ========================================================================== */
+
+@property --reading-ring-value {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+progress.reading-progress-ring::-webkit-progress-bar {
+  display: none;
+  background: none;
+}
+
+progress.reading-progress-ring::-webkit-progress-value {
+  display: none;
+  background: none;
+}
+
+progress.reading-progress-ring::-moz-progress-bar {
+  display: none;
+  background: none;
+}
+
+progress.reading-progress-ring {
+  appearance: none;
+  --ring-size: 18px;
+  --ring-thickness: 2.5px;
+  --ring-track: var(--lab-rule-strong);
+  --ring-fill: var(--lab-accent);
+  display: block;
+  flex-shrink: 0;
+  width: var(--ring-size);
+  height: var(--ring-size);
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--ring-fill) calc(var(--reading-ring-value, 0) * 1%),
+    var(--ring-track) 0
+  );
+  background-clip: border-area;
+  border: var(--ring-thickness) solid transparent;
+  background-origin: border-box;
+  transition: --reading-ring-value 0s linear;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='reduced']) progress.reading-progress-ring {
+    transition-duration: 140ms;
+    transition-timing-function: var(--mai-ease-out-quint);
+  }
+}
+
+@supports not (background-clip: border-area) {
+  progress.reading-progress-ring {
+    border: 0;
+    background-clip: border-box;
+    mask-image: radial-gradient(
+      transparent calc(50% - var(--ring-thickness)),
+      black calc(50% - var(--ring-thickness) + 0.5px)
+    );
+    -webkit-mask-image: radial-gradient(
+      transparent calc(50% - var(--ring-thickness)),
+      black calc(50% - var(--ring-thickness) + 0.5px)
+    );
+  }
+}
+
+progress.reading-progress-ring[value='100'] {
+  --ring-fill: var(--fluent-status-success-accent);
+}
+
+/* ==========================================================================
    Forced Colors Mode & Monograph Print Stylesheet
    ========================================================================== */
 
 @media (forced-colors: active) {
+  progress.reading-progress-ring {
+    forced-color-adjust: none;
+    --ring-fill: Highlight;
+    --ring-track: ButtonBorder;
+  }
+
   :focus-visible,
   .lab-focus-ring:focus-visible,
   .fluent-focus-ring:focus-visible {
@@ -1392,7 +1470,8 @@ html[data-motion='reduced'] .fluent-nav-pill {
   [data-print-hide],
   #fluent-back-to-top,
   #fluent-nav-progress,
-  [data-fluent-reading-progress] {
+  [data-fluent-reading-progress],
+  [data-reading-progress-pill] {
     display: none !important;
   }
 

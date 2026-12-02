@@ -50,8 +50,9 @@ const { title, description, pubDate, updatedDate, tags, category, heroImage, toc
 
 const formattedPubDate = formatDate(pubDate, resolvedLocale);
 const formattedUpdatedDate = updatedDate ? formatDate(updatedDate, resolvedLocale) : null;
-const localizedReadingTime = readingTime
-  ? formatReadingTime(parseReadingTimeMinutes(readingTime), resolvedLocale)
+const readingMinutes = readingTime ? parseReadingTimeMinutes(readingTime) : undefined;
+const localizedReadingTime = readingMinutes
+  ? formatReadingTime(readingMinutes, resolvedLocale)
   : null;
 const quietLangLabel =
   lang === 'bilingual'
@@ -75,6 +76,7 @@ const soloDirection = prevPost && !nextPost ? 'prev' : 'next';
   description={description}
   ogImage={heroImage}
   showReadingProgress={true}
+  readingMinutes={readingMinutes}
   locale={resolvedLocale}
 >
   <article class="w-full pb-20 sm:pb-24">
@@ -258,7 +260,7 @@ const soloDirection = prevPost && !nextPost ? 'prev' : 'next';
           : 'mt-2'}
       >
         <div class="min-w-0">
-          <div class="prose-fluent min-w-0">
+          <div data-article-reading-body class="prose-fluent min-w-0">
             <slot />
           </div>
         </div>

@@ -116,6 +116,9 @@ export const en = {
     previous: 'Previous',
     next: 'Next',
     adjacentPosts: 'Adjacent posts',
+    readingProgressAria: 'Article reading progress',
+    readingTimeLeft: '{minutes} min left',
+    readingComplete: 'Finished',
   },
   toc: {
     title: 'On this page',

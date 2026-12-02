@@ -8,9 +8,9 @@
   background-color: var(--lab-surface) !important;
   color: var(--shiki-light) !important;
   font-family: var(--font-mono);
-  font-size: 0.875rem;
-  line-height: 1.68;
-  padding: 1.15rem 1.35rem;
+  font-size: 0.84375rem;
+  line-height: 1.66;
+  padding: 1.05rem 1.25rem;
   border-radius: var(--radius-mai);
   border: 1px solid var(--lab-rule);
   overflow-x: auto;
@@ -62,7 +62,7 @@ html.dark .astro-code span[style*='--shiki-dark:#6A737D'] {
 /* Crisp Rounded-12px Editorial Code Block Wrapper */
 .code-block-wrapper {
   position: relative;
-  margin-block: 2rem;
+  margin-block: 1.85rem;
   border-radius: var(--radius-mai);
   border: 1px solid var(--lab-rule);
   background-color: var(--lab-surface);
@@ -74,11 +74,11 @@ html.dark .astro-code span[style*='--shiki-dark:#6A737D'] {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.5rem 1.05rem;
+  padding: 0.45rem 1rem;
   background-color: var(--lab-surface-alt);
   border-bottom: 1px solid var(--lab-rule);
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
+  font-size: 0.78125rem;
   color: var(--lab-ink-muted);
 }
 
@@ -89,7 +89,7 @@ html.dark .astro-code span[style*='--shiki-dark:#6A737D'] {
 }
 
 /* ==========================================================================
-   Bilingual Humanist Sans Prose & Regular-Weight Serif Headings (`.prose-fluent`)
+   Bilingual Humanist Sans Prose & Editorial Reading Column (`.prose-fluent`)
    ========================================================================== */
 
 .prose-fluent {
@@ -102,7 +102,7 @@ html.dark .astro-code span[style*='--shiki-dark:#6A737D'] {
   --tw-prose-bullets: var(--lab-taupe);
   --tw-prose-hr: var(--lab-rule-strong);
   --tw-prose-quotes: var(--lab-ink);
-  --tw-prose-quote-borders: var(--lab-taupe);
+  --tw-prose-quote-borders: var(--lab-accent-fill);
   --tw-prose-captions: var(--lab-ink-muted);
   --tw-prose-code: var(--lab-ink);
   --tw-prose-pre-code: var(--lab-ink);
@@ -119,82 +119,136 @@ html.dark .astro-code span[style*='--shiki-dark:#6A737D'] {
   font-feature-settings:
     'kern' 1,
     'liga' 1;
-  text-wrap: pretty;
   overflow-wrap: break-word;
-  max-width: none;
+  max-width: 46rem;
 }
 
-.prose-fluent :where(p):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  margin-top: 1.3em;
-  margin-bottom: 1.3em;
-  line-height: 1.78;
+[data-toc-collapsed='true'] .prose-fluent {
+  max-width: 54rem;
+}
+
+html[data-locale='zh'] .prose-fluent {
+  line-height: 1.86;
+  letter-spacing: 0.01em;
+}
+
+.prose-fluent > :first-child {
+  margin-top: 0;
+}
+
+.prose-fluent > :last-child {
+  margin-bottom: 0;
 }
 
 .prose-fluent
   :where(p, ul, ol, blockquote):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  max-width: 68ch;
+  max-width: 46rem;
 }
+
+.prose-fluent
+  :where(p, blockquote, li, figcaption):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  text-wrap: pretty;
+}
+
+.prose-fluent :where(p):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-block: 1.15em;
+  line-height: inherit;
+}
+
+/* ==========================================================================
+   Scannable Heading Hierarchy & Grouping
+   ========================================================================== */
 
 .prose-fluent
   :where(h1, h2, h3, h4, h5, h6):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
   font-family: var(--font-display);
   color: var(--lab-ink);
   scroll-margin-top: 6rem;
-  font-weight: 400;
+  text-wrap: balance;
 }
 
 .prose-fluent :where(h1):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  font-size: clamp(1.9rem, 1.45rem + 1.6vw, 2.5rem);
-  line-height: 1.12;
-  letter-spacing: -0.04em;
-  font-weight: 400;
+  font-size: clamp(1.85rem, 1.45rem + 1.4vw, 2.35rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  font-weight: 500;
   margin-top: 2.75rem;
-  margin-bottom: 1.05rem;
+  margin-bottom: 1rem;
 }
 
 .prose-fluent :where(h2):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  font-size: clamp(1.5rem, 1.24rem + 0.9vw, 1.95rem);
-  line-height: 1.2;
-  letter-spacing: -0.03em;
-  font-weight: 400;
-  margin-top: 3.15rem;
-  margin-bottom: 1rem;
-  padding-bottom: 0.6rem;
+  position: relative;
+  font-size: clamp(1.45rem, 1.2rem + 0.8vw, 1.82rem);
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+  margin-top: 3.25rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.65rem;
   border-bottom: 1px solid var(--lab-rule);
 }
 
+.prose-fluent :where(h2):not(:where([class~='not-prose'], [class~='not-prose'] *))::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 2rem;
+  height: 2px;
+  background-color: var(--lab-accent);
+}
+
 .prose-fluent :where(h3):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  font-size: 1.35rem;
-  line-height: 1.28;
-  letter-spacing: -0.03em;
-  font-weight: 400;
+  font-size: clamp(1.1875rem, 1.08rem + 0.35vw, 1.35rem);
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  font-weight: 500;
   margin-top: 2.25rem;
   margin-bottom: 0.65rem;
 }
 
 .prose-fluent :where(h4):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
   font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 1.0625rem;
-  line-height: 1.44;
+  font-weight: 600;
+  font-size: 0.96875rem;
+  line-height: 1.45;
   letter-spacing: -0.01em;
-  margin-top: 1.6rem;
+  margin-top: 1.65rem;
   margin-bottom: 0.45rem;
 }
 
 html[data-locale='zh']
   .prose-fluent
   :where(h1, h2, h3):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
 }
+
+.prose-fluent :where(h2 + h3):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-top: 1.35rem;
+}
+
+.prose-fluent :where(h3 + h4):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-top: 1.1rem;
+}
+
+.prose-fluent
+  :where(h2, h3, h4):not(:where([class~='not-prose'], [class~='not-prose'] *))
+  + :where(p, ul, ol):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-top: 0;
+}
+
+/* ==========================================================================
+   Links, Emphasis & Contextual Inline Code
+   ========================================================================== */
 
 .prose-fluent :where(a):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
   color: var(--lab-accent-ink);
   font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--lab-accent) 42%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--lab-accent) 40%, transparent);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+  overflow-wrap: break-word;
   transition:
     color var(--fluent-duration-fast) var(--mai-ease-out-cubic),
     text-decoration-color var(--fluent-duration-fast) var(--mai-ease-out-cubic);
@@ -210,16 +264,60 @@ html[data-locale='zh']
   font-weight: 600;
 }
 
-/* Quiet Warm-Stone Inline Code Chip */
+.prose-fluent :where(em):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  font-style: italic;
+  color: var(--lab-ink);
+}
+
+/* Borderless Soft Tonal Inline Code */
 .prose-fluent :where(:not(pre) > code):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
   font-family: var(--font-mono);
-  font-size: 0.85em;
-  font-weight: 450;
+  font-size: 0.855em;
+  font-weight: inherit;
   color: var(--lab-ink);
-  background-color: var(--lab-surface-alt);
-  padding: 0.14em 0.42em;
-  border-radius: 6px;
-  border: 1px solid var(--lab-rule);
+  background-color: color-mix(in srgb, var(--lab-ink) 5.5%, transparent);
+  padding: 0.12em 0.36em;
+  border-radius: 5px;
+  border: 0;
+  overflow-wrap: break-word;
+}
+
+html.dark
+  .prose-fluent
+  :where(:not(pre) > code):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  background-color: color-mix(in srgb, var(--lab-ink) 9%, transparent);
+}
+
+.prose-fluent :where(a > code):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  color: inherit;
+  background-color: color-mix(in srgb, var(--lab-accent) 11%, transparent);
+}
+
+.prose-fluent
+  :where(h1, h2, h3, h4, h5, h6)
+  :where(:not(pre) > code):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.88em;
+  font-weight: inherit;
+  color: inherit;
+}
+
+.prose-fluent
+  :where(th, td)
+  :where(:not(pre) > code):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.91em;
+  color: var(--lab-ink);
+}
+
+.prose-fluent
+  :where(.md-callout, .fluent-callout)
+  :where(:not(pre) > code):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  background-color: color-mix(in srgb, var(--callout-accent) 12%, transparent);
 }
 
 .prose-fluent :where(:not(pre) > code)::before,
@@ -227,28 +325,24 @@ html[data-locale='zh']
   content: none;
 }
 
-/* Generous Editorial Serif Pull-Quote with Warm Sand Accent */
-.prose-fluent :where(blockquote):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  margin-block: 2.25rem;
-  padding: 1.25rem 1.5rem 1.25rem 1.65rem;
-  border: 1px solid var(--lab-rule);
-  border-left: 3px solid var(--lab-taupe);
-  border-radius: var(--radius-mai);
-  background-color: color-mix(in srgb, var(--lab-sand) 48%, var(--lab-surface));
-  color: var(--lab-ink);
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 400;
-  line-height: 1.62;
-  letter-spacing: -0.015em;
-  font-style: italic;
-}
+/* ==========================================================================
+   Calm Blockquotes
+   ========================================================================== */
 
-html[data-locale='zh']
-  .prose-fluent
-  :where(blockquote):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  font-style: normal;
+.prose-fluent :where(blockquote):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-block: 1.85rem;
+  padding: 0.95rem 1.35rem;
+  border: 0;
+  border-inline-start: 3px solid var(--lab-accent-fill);
+  border-radius: 0 var(--radius-mai) var(--radius-mai) 0;
+  background-color: color-mix(in srgb, var(--lab-surface-alt) 65%, transparent);
+  color: var(--lab-ink-secondary);
+  font-family: var(--font-prose);
+  font-size: 0.985rem;
+  font-weight: 400;
+  line-height: 1.75;
   letter-spacing: 0;
+  font-style: normal;
 }
 
 .prose-fluent :where(blockquote p:first-of-type)::before,
@@ -264,25 +358,92 @@ html[data-locale='zh']
   margin-bottom: 0;
 }
 
-/* Lists */
-.prose-fluent :where(ul, ol):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  margin-block: 1.2em;
-  padding-left: 1.5em;
+/* ==========================================================================
+   Lists (Restored Disc/Decimal Markers, Nested Lists & Task Lists)
+   ========================================================================== */
+
+.prose-fluent :where(ul):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  list-style-type: disc;
+  margin-block: 1.15em;
+  padding-inline-start: 1.5em;
+}
+
+.prose-fluent :where(ul ul):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  list-style-type: circle;
+}
+
+.prose-fluent :where(ul ul ul):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  list-style-type: square;
+}
+
+.prose-fluent :where(ol):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  list-style-type: decimal;
+  margin-block: 1.15em;
+  padding-inline-start: 1.6em;
+}
+
+.prose-fluent :where(ol ol):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  list-style-type: lower-alpha;
+}
+
+.prose-fluent :where(ol ol ol):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  list-style-type: lower-roman;
+}
+
+.prose-fluent :where(li > ul, li > ol):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-block: 0.45em;
 }
 
 .prose-fluent :where(li):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-block: 0.48em;
+  padding-inline-start: 0.25em;
+  line-height: inherit;
+}
+
+.prose-fluent :where(li > p):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
   margin-block: 0.45em;
-  line-height: 1.76;
 }
 
-.prose-fluent :where(li)::marker {
+.prose-fluent :where(li > p:first-child):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-top: 0;
+}
+
+.prose-fluent :where(li > p:last-child):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-bottom: 0;
+}
+
+.prose-fluent :where(ul > li):not(:where([class~='not-prose'], [class~='not-prose'] *))::marker {
   color: var(--lab-taupe);
-  font-weight: 500;
 }
 
-/* Calm Editorial Data Tables */
+.prose-fluent :where(ol > li):not(:where([class~='not-prose'], [class~='not-prose'] *))::marker {
+  color: var(--lab-accent);
+  font-weight: 500;
+  font-size: 0.92em;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose-fluent
+  :where(ul.contains-task-list, ul:has(> li > input[type='checkbox'])):not(
+    :where([class~='not-prose'], [class~='not-prose'] *)
+  ) {
+  list-style-type: none;
+  padding-inline-start: 0;
+}
+
+.prose-fluent
+  :where(li > input[type='checkbox']):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-inline-end: 0.5rem;
+  vertical-align: middle;
+  accent-color: var(--lab-accent);
+}
+
+/* ==========================================================================
+   Responsive Editorial Data Tables
+   ========================================================================== */
+
 .table-scroll-wrapper {
-  margin-block: 2rem;
+  margin-block: 1.85rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   max-inline-size: 100%;
@@ -298,16 +459,16 @@ html[data-locale='zh']
 }
 
 .table-scroll-wrapper > table {
-  display: table !important;
-  margin-block: 0 !important;
-  min-width: 100%;
-  border-top: 0 !important;
-  border-bottom: 0 !important;
+  display: table;
+  margin-block: 0;
+  width: 100%;
+  border-top: 0;
+  border-bottom: 0;
 }
 
 .prose-fluent :where(table):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
   width: 100%;
-  margin-block: 2rem;
+  margin-block: 1.85rem;
   border-collapse: separate;
   border-spacing: 0;
   border: 0;
@@ -316,21 +477,64 @@ html[data-locale='zh']
   border-radius: 0;
   background-color: var(--lab-surface);
   font-family: var(--font-sans);
-  font-size: 0.90625rem;
-  line-height: 1.62;
+  font-size: 0.84375rem;
+  line-height: 1.55;
   display: block;
   overflow-x: auto;
 }
 
 .prose-fluent :where(thead):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  position: sticky;
-  inset-block-start: 0;
-  z-index: 1;
   background-color: var(--lab-surface-alt);
 }
 
-@container (width < 32rem) {
-  .table-scroll-wrapper {
+.prose-fluent :where(th):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  padding: 0.65rem 0.9rem;
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  text-wrap: balance;
+  color: var(--lab-ink-secondary);
+  border-bottom: 1px solid var(--lab-rule-strong);
+}
+
+.prose-fluent :where(td):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  padding: 0.625rem 0.9rem;
+  color: var(--lab-ink-secondary);
+  font-variant-numeric: tabular-nums;
+  border-bottom: 1px solid var(--lab-rule);
+  vertical-align: top;
+}
+
+.prose-fluent
+  :where(tbody td:first-child):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  color: var(--lab-ink);
+  font-weight: 500;
+}
+
+.prose-fluent
+  :where(tbody tr:nth-child(even)):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  background-color: color-mix(in srgb, var(--lab-surface-alt) 45%, transparent);
+}
+
+.prose-fluent
+  :where(tbody tr:last-child td):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  border-bottom: 0;
+}
+
+.prose-fluent :where(tbody tr:hover):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  background-color: color-mix(in srgb, var(--lab-sand) 42%, var(--lab-surface));
+}
+
+html.dark
+  .prose-fluent
+  :where(tbody tr:hover):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  background-color: var(--lab-surface-alt);
+}
+
+@container (width < 34rem) {
+  .table-scroll-wrapper:has(> table[data-stackable='true']) {
     border: 0;
     background-color: transparent;
   }
@@ -355,11 +559,15 @@ html[data-locale='zh']
   }
 
   .table-scroll-wrapper > table[data-stackable='true'] tbody tr {
-    margin-block-end: 0.9rem;
+    margin-block-end: 0.85rem;
     border: 1px solid var(--lab-rule);
     border-radius: var(--radius-mai);
     background-color: var(--lab-surface);
-    padding: 0.45rem 0.9rem;
+    padding: 0.65rem 0.95rem;
+  }
+
+  .table-scroll-wrapper > table[data-stackable='true'] tbody tr:nth-child(even) {
+    background-color: var(--lab-surface);
   }
 
   .table-scroll-wrapper > table[data-stackable='true'] tbody tr:last-child {
@@ -367,8 +575,9 @@ html[data-locale='zh']
   }
 
   .table-scroll-wrapper > table[data-stackable='true'] tbody td {
-    padding: 0.55rem 0.25rem;
+    padding: 0.5rem 0.15rem;
     border-bottom: 1px solid var(--lab-rule-subtle);
+    text-align: left !important;
   }
 
   .table-scroll-wrapper > table[data-stackable='true'] tbody td:last-child {
@@ -378,66 +587,119 @@ html[data-locale='zh']
   .table-scroll-wrapper > table[data-stackable='true'] tbody td[data-label]::before {
     content: attr(data-label);
     display: block;
-    font-size: 0.75rem;
-    font-weight: 500;
+    font-size: 0.725rem;
+    font-weight: 600;
+    letter-spacing: 0.015em;
     color: var(--lab-ink-muted);
     margin-bottom: 0.15rem;
   }
 }
 
-.prose-fluent :where(th):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  padding: 0.8rem 1rem;
-  text-align: left;
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0;
-  text-wrap: balance;
-  color: var(--lab-ink-muted);
-  border-bottom: 1px solid var(--lab-rule);
+/* ==========================================================================
+   Figures, Images, Dividers & Secondary Markdown Primitives
+   ========================================================================== */
+
+.prose-fluent :where(figure):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-block: 2.15rem;
 }
 
-.prose-fluent :where(td):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  padding: 0.78rem 1rem;
-  color: var(--lab-ink-secondary);
-  font-variant-numeric: tabular-nums;
-  border-bottom: 1px solid var(--lab-rule);
-  vertical-align: top;
-}
-
-.prose-fluent
-  :where(tbody tr:last-child td):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  border-bottom: 0;
-}
-
-.prose-fluent :where(tbody tr:hover):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  background-color: var(--lab-surface-alt);
-}
-
-/* Images, Figures, and Horizontal Rules */
 .prose-fluent :where(img):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
   display: block;
   border-radius: var(--radius-mai);
   border: 1px solid var(--lab-rule);
-  margin-block: 2rem;
+  margin-block: 1.85rem;
+}
+
+.prose-fluent :where(figure > img):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-block: 0;
+}
+
+.prose-fluent :where(img[src$='.svg']):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  border: 0;
+}
+
+html.dark
+  .prose-fluent
+  :where(img[src$='.svg']):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  filter: brightness(0.92) contrast(1.02);
 }
 
 .prose-fluent :where(figcaption):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  text-align: center;
+  margin-top: 0.7rem;
+  margin-bottom: 0;
+  padding-inline: 0.15rem;
+  text-align: left;
   font-family: var(--font-sans);
-  font-size: 0.875rem;
+  font-size: 0.84375rem;
+  line-height: 1.55;
   color: var(--lab-ink-muted);
-  margin-top: -1.15rem;
-  margin-bottom: 2rem;
 }
 
 .prose-fluent :where(hr):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  margin-block: 2.75rem;
+  margin-block: 2.65rem;
   margin-inline: auto;
-  width: 6.5rem;
+  width: 4.5rem;
   border: 0;
   height: 1px;
   background-color: var(--lab-rule-strong);
+}
+
+.prose-fluent :where(kbd):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  line-height: 1.2;
+  padding: 0.12em 0.42em;
+  border-radius: 5px;
+  border: 1px solid var(--lab-rule-strong);
+  background-color: var(--lab-surface);
+  box-shadow: inset 0 -1px 0 var(--lab-rule-strong);
+  color: var(--lab-ink);
+}
+
+.prose-fluent :where(mark):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  background-color: var(--lab-sand);
+  color: var(--lab-ink);
+  padding: 0.08em 0.25em;
+  border-radius: 4px;
+}
+
+.prose-fluent :where(del):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  color: var(--lab-ink-muted);
+  text-decoration-thickness: 1px;
+}
+
+.prose-fluent :where(sup, sub):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  font-size: 0.75em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+.prose-fluent :where(sup):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  top: -0.45em;
+}
+
+.prose-fluent :where(sub):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  bottom: -0.25em;
+}
+
+.prose-fluent :where(details):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-block: 1.5rem;
+  border: 1px solid var(--lab-rule);
+  border-radius: var(--radius-mai);
+  background-color: var(--lab-surface);
+  padding: 0.85rem 1.15rem;
+}
+
+.prose-fluent :where(summary):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--lab-ink);
+}
+
+.prose-fluent
+  :where(details > :last-child):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-bottom: 0;
 }
 
 /* ==========================================================================
@@ -445,18 +707,18 @@ html[data-locale='zh']
    ========================================================================== */
 
 .katex {
-  font-size: 1.04em;
+  font-size: 1.03em;
   color: var(--lab-ink);
 }
 
 .katex-display {
-  margin-block: 2rem !important;
-  padding: 1.35rem 1.6rem;
+  margin-block: 1.65rem !important;
+  padding: 1.05rem 1.35rem;
   overflow-x: auto;
   overflow-y: hidden;
   border-radius: var(--radius-mai);
-  background-color: var(--lab-surface);
-  border: 1px solid var(--lab-rule);
+  background-color: color-mix(in srgb, var(--lab-surface-alt) 58%, transparent);
+  border: 1px solid var(--lab-rule-subtle);
 }
 
 .katex-display > .katex {
@@ -470,7 +732,7 @@ html[data-locale='zh']
 
 .mermaid-diagram {
   margin-block: 2rem;
-  padding: 1.35rem 1.5rem;
+  padding: 1.25rem 1.35rem;
   border-radius: var(--radius-mai);
   background-color: var(--lab-surface);
   border: 1px solid var(--lab-rule);
@@ -534,8 +796,8 @@ html[data-locale='zh']
   --callout-border: var(--fluent-status-info-border);
   --callout-accent: var(--fluent-status-info-accent);
 
-  margin-block: 2rem;
-  padding: 1.15rem 1.35rem;
+  margin-block: 1.85rem;
+  padding: 1rem 1.25rem;
   border-radius: var(--radius-mai);
   background-color: var(--callout-bg);
   border: 1px solid var(--callout-border);
@@ -554,7 +816,7 @@ html[data-locale='zh']
   font-size: 0.875rem;
   letter-spacing: 0;
   color: var(--callout-fg);
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.4rem;
 }
 
 .fluent-callout-icon,
@@ -574,9 +836,21 @@ html[data-locale='zh']
 
 .fluent-callout-body,
 .md-callout-body {
-  font-size: 0.95rem;
-  line-height: 1.72;
+  font-size: 0.9375rem;
+  line-height: 1.7;
   color: var(--lab-ink-secondary);
+}
+
+.fluent-callout-body p,
+.md-callout-body p {
+  margin-block: 0.65em;
+}
+
+.fluent-callout-body ul,
+.fluent-callout-body ol,
+.md-callout-body ul,
+.md-callout-body ol {
+  margin-block: 0.65em;
 }
 
 .fluent-callout-body > :first-child,
@@ -665,7 +939,11 @@ html[data-locale='zh']
     background-color: CanvasText;
   }
 
+  .prose-fluent :where(h2):not(:where([class~='not-prose'], [class~='not-prose'] *))::after {
+    background-color: Highlight;
+  }
+
   .prose-fluent :where(blockquote) {
-    border-left-color: CanvasText;
+    border-inline-start-color: CanvasText;
   }
 }

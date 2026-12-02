@@ -6,6 +6,7 @@ import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import NavigationProgress from '@/components/motion/NavigationProgress.astro';
 import ReadingProgress from '@/components/motion/ReadingProgress.astro';
+import ReadingProgressPill from '@/components/motion/ReadingProgressPill.astro';
 import { SearchModalLauncher } from '@/components/search/SearchModalLauncher';
 import { MOTION_STORAGE_KEY } from '@/components/theme/theme-state';
 import {
@@ -22,6 +23,7 @@ export interface Props {
   description?: string;
   ogImage?: string;
   showReadingProgress?: boolean;
+  readingMinutes?: number;
   heroBleed?: boolean;
   locale?: Locale;
   lang?: string;
@@ -35,6 +37,7 @@ const {
   description = messages.site.description,
   ogImage,
   showReadingProgress = false,
+  readingMinutes,
   heroBleed = false,
   lang = getHtmlLang(resolvedLocale),
 } = Astro.props;
@@ -194,7 +197,17 @@ const validPalettes = FLUENT_PALETTE_IDS;
 
     <SiteFooter locale={resolvedLocale} />
 
-    <BackToTop locale={resolvedLocale} />
+    <div
+      data-print-hide
+      class="pointer-events-none fixed right-[max(1.25rem,env(safe-area-inset-right))] bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-40 flex items-center gap-2.5 sm:right-[max(2rem,env(safe-area-inset-right))]"
+    >
+      {
+        showReadingProgress && (
+          <ReadingProgressPill locale={resolvedLocale} readingMinutes={readingMinutes} />
+        )
+      }
+      <BackToTop locale={resolvedLocale} embedded={true} />
+    </div>
     <SearchModalLauncher client:idle transition:persist="fluent-search-modal" />
     <slot name="portal" />
 

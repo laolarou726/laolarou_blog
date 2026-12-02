@@ -8,13 +8,14 @@ const { class: className = '' } = Astro.props;
 
 <div
   aria-hidden="true"
-  style="contain: strict;"
-  class:list={['pointer-events-none fixed top-0 right-0 left-0 z-50 h-[2px] bg-transparent', className]}
+  data-print-hide
+  style="contain: layout style paint;"
+  class:list={[
+    'fluent-reading-progress-track pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] bg-[var(--lab-rule)]',
+    className,
+  ]}
 >
-  <div
-    data-fluent-reading-progress
-    class="fluent-reading-progress-bar h-full w-full origin-left bg-gradient-to-r from-[var(--lab-taupe)] via-[var(--lab-accent)] to-[var(--lab-accent)]"
-  >
+  <div data-fluent-reading-progress class="fluent-reading-progress-bar h-full w-full origin-left">
   </div>
 </div>
 
@@ -28,25 +29,54 @@ const { class: className = '' } = Astro.props;
     }
   }
 
-  .fluent-reading-progress-bar {
-    transform: scaleX(0);
+  .fluent-reading-progress-track {
+    display: none;
   }
 
-  @supports (animation-timeline: scroll()) {
+  .fluent-reading-progress-bar {
+    transform: scaleX(0);
+    background: linear-gradient(90deg, var(--lab-accent-fill), var(--lab-accent));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-motion='reduced'])) .fluent-reading-progress-track {
+      display: block;
+    }
+
+    @supports (animation-timeline: scroll()) {
+      :global(html:not([data-motion='reduced'])) .fluent-reading-progress-bar {
+        animation-name: fluent-reading-progress-grow;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root block);
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .fluent-reading-progress-track {
+      background: Canvas;
+      border-bottom: 1px solid CanvasText;
+    }
+
     .fluent-reading-progress-bar {
-      animation: fluent-reading-progress-grow linear both;
-      animation-timeline: scroll(root block);
-      /* Keep reading progress functional even when decorative animations are reduced */
-      animation-play-state: running !important;
+      forced-color-adjust: none;
+      background: Highlight;
     }
   }
 </style>
 
 <script>
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   let fallbackController: AbortController | null = null;
   let rafId = 0;
 
-  function bindReadingProgressFallback() {
+  function isMotionReduced(): boolean {
+    return reducedMotionQuery.matches || document.documentElement.dataset.motion === 'reduced';
+  }
+
+  function cleanupReadingProgressFallback() {
     if (fallbackController) {
       fallbackController.abort();
       fallbackController = null;
@@ -55,8 +85,12 @@ const { class: className = '' } = Astro.props;
       cancelAnimationFrame(rafId);
       rafId = 0;
     }
+  }
 
-    if (typeof CSS !== 'undefined' && CSS.supports('animation-timeline: scroll()')) {
+  function bindReadingProgressFallback() {
+    cleanupReadingProgressFallback();
+
+    if (typeof CSS !== 'undefined' && CSS.supports('animation-timeline', 'scroll()')) {
       return;
     }
 
@@ -74,6 +108,10 @@ const { class: className = '' } = Astro.props;
 
     const updateProgress = () => {
       rafId = 0;
+      if (isMotionReduced()) {
+        bar.style.transform = 'scaleX(0)';
+        return;
+      }
       const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
       bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     };
@@ -95,5 +133,6 @@ const { class: className = '' } = Astro.props;
   }
 
   bindReadingProgressFallback();
+  document.addEventListener('astro:before-swap', cleanupReadingProgressFallback);
   document.addEventListener('astro:page-load', bindReadingProgressFallback);
 </script>

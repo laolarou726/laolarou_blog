@@ -116,6 +116,9 @@ export const zh: Messages = {
     previous: '上一篇',
     next: '下一篇',
     adjacentPosts: '相邻文章',
+    readingProgressAria: '文章阅读进度',
+    readingTimeLeft: '剩余约 {minutes} 分钟',
+    readingComplete: '已读完',
   },
   toc: {
     title: '本页目录',
