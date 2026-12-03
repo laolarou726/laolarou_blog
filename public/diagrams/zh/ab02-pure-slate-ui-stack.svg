@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 668" width="960" height="668" role="img" aria-label="Aegis Beacon 100% Pure C++20 Slate Control UI Architecture">
+  <title>Aegis Beacon 100% Pure C++20 Slate Control UI Architecture</title>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#3F3A34"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#8C8275"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#52769B"/>
+    </marker>
+    <marker id="arrow-pine" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#3B7A63"/>
+    </marker>
+    <marker id="arrow-terra" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#B8593B"/>
+    </marker>
+    <marker id="arrow-sand" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#A8824E"/>
+    </marker>
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.2" flood-color="#1C1917" flood-opacity="0.055"/>
+    </filter>
+  </defs>
+  <rect x="0.75" y="0.75" width="958.50" height="666.50" rx="14" fill="#FCFBF7" stroke="#E5DFD5" stroke-width="1.5"/>
+  <text x="32.0" y="34.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600" fill="#78716C" text-anchor="start" letter-spacing="0.90">图 02 · 零 UMG 纯代码 C++20 SLATE UI 架构与渐进毛玻璃解剖</text>
+  <rect x="714.0" y="19.0" width="214.0" height="22.0" rx="11.0" fill="#DAE6F1" stroke="#6D8FB3" stroke-width="1.0"/>
+  <text x="821.0" y="33.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.2" font-weight="600" fill="#1D3C5C" text-anchor="middle">0 UMG · 0 CommonUI · 0 MVVM</text>
+  <text x="32.0" y="58.0" font-family="'Newsreader', 'Noto Serif SC', Georgia, serif" font-size="21.0" font-weight="700" fill="#1C1917" text-anchor="start">Pure C++20 Slate 控制面：20 Hz 差分遥测与 10 层渐进毛玻璃</text>
+  <text x="32.0" y="77.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="400" fill="#57534E" text-anchor="start">抛弃 Blueprint/UMG/MVVM，以单一视觉 Token、10 层 SBackgroundBlur 与 48 项图形描述符构建工业极简 UI</text>
+  <line x1="32" y1="88" x2="928" y2="88" stroke="#E5DFD5" stroke-width="1.2"/>
+  <rect x="32.0" y="100.0" width="896.0" height="178.0" rx="10.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.25"/>
+  <rect x="782.0" y="108.0" width="132.0" height="20.0" rx="10.0" fill="#D5EAE0" stroke="#4B8B74" stroke-width="1.0"/>
+  <text x="848.0" y="121.4" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#164635" text-anchor="middle">零每帧全量轮询</text>
+  <text x="46.0" y="122.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#3F3A34" text-anchor="start">A. 单向数据流闭环：ECS POD 快照 → 20 Hz 差分模型 → 纯 C++20 Slate → Lock-Free 指令队列</text>
+  <line x1="44.0" y1="132.0" x2="916.0" y2="132.0" stroke="#DDD5C7" stroke-opacity="0.55" stroke-width="1"/>
+  <rect x="46.0" y="144.0" width="198.0" height="114.0" rx="7.0" fill="#E8F3EE" stroke="#4B8B74" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="57.0" y="162.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#164635" text-anchor="start">1. ECS Snapshot</text>
+  <text x="57.0" y="178.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#164635" text-anchor="start">FABHudTelemetrySnapshot</text>
+  <text x="57.0" y="193.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">32x uint16 Canyon Bins</text>
+  <text x="57.0" y="208.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">8x FABDroneHudStatus</text>
+  <line x1="244.0" y1="201" x2="266.0" y2="201" stroke="#3F3A34" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+  <rect x="268.0" y="144.0" width="198.0" height="114.0" rx="7.0" fill="#EAF0F6" stroke="#6D8FB3" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="279.0" y="162.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#1D3C5C" text-anchor="start">2. FABTacticalHUDModel</text>
+  <text x="279.0" y="178.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#1D3C5C" text-anchor="start">TSharedFromThis Pump @20Hz</text>
+  <text x="279.0" y="193.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">Diff-Checked Delegates</text>
+  <text x="279.0" y="208.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">ABGraphicsSettings (48)</text>
+  <line x1="466.0" y1="201" x2="488.0" y2="201" stroke="#3F3A34" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+  <rect x="490.0" y="144.0" width="198.0" height="114.0" rx="7.0" fill="#F7EFE2" stroke="#B88B4E" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="501.0" y="162.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#694518" text-anchor="start">3. Pure Slate Widgets</text>
+  <text x="501.0" y="178.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#694518" text-anchor="start">SABGlassPanel + 7px Ticks</text>
+  <text x="501.0" y="193.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">SABKitProgressiveBlur(10)</text>
+  <text x="501.0" y="208.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">SABGorgeProfileRadar</text>
+  <line x1="688.0" y1="201" x2="710.0" y2="201" stroke="#3F3A34" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+  <rect x="712.0" y="144.0" width="198.0" height="114.0" rx="7.0" fill="#FAECE7" stroke="#C86A4B" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="723.0" y="162.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#7A2D15" text-anchor="start">4. World Commands</text>
+  <text x="723.0" y="178.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#7A2D15" text-anchor="start">EnqueueWorldCommand()</text>
+  <text x="723.0" y="193.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">Build/Repair/EMP/Wave</text>
+  <text x="723.0" y="208.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">Zero GameThread Lock</text>
+  <rect x="32.0" y="294.0" width="896.0" height="206.0" rx="10.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.25"/>
+  <rect x="772.0" y="302.0" width="142.0" height="20.0" rx="10.0" fill="#DAE6F1" stroke="#6D8FB3" stroke-width="1.0"/>
+  <text x="843.0" y="315.4" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#1D3C5C" text-anchor="middle">统一样式 Token 驱动</text>
+  <text x="46.0" y="316.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#3F3A34" text-anchor="start">B. SABKitProgressiveBlur（10 层二次方平滑雾化）与 Remedy Control 瑞士玻璃构造</text>
+  <line x1="44.0" y1="326.0" x2="916.0" y2="326.0" stroke="#DDD5C7" stroke-opacity="0.55" stroke-width="1"/>
+  <rect x="46" y="336" width="428" height="148" rx="8" fill="#FFFDF9" stroke="#DDD5C7" stroke-width="1"/>
+  <text x="58" y="355" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.0" font-weight="700" fill="#1C1917">10 层嵌套 SBackgroundBlur 渐进羽化（SABKitMedia.cpp）</text>
+  <rect x="58.0" y="454.0" width="36.4" height="16.0" rx="3" fill="#F7F5F0" stroke="#78716C" stroke-width="0.8"/>
+  <text x="76.2" y="384" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.0" font-weight="600" fill="#57534E" text-anchor="middle">1.00</text>
+  <text x="76.2" y="464" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.0" font-weight="700" fill="#1C1917" text-anchor="middle">0.04</text>
+  <rect x="98.4" y="447.6" width="36.4" height="22.4" rx="3" fill="#EFECE5" stroke="#78716C" stroke-width="0.8"/>
+  <text x="116.6" y="384" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.0" font-weight="600" fill="#57534E" text-anchor="middle">0.90</text>
+  <text x="116.6" y="464" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.0" font-weight="700" fill="#1C1917" text-anchor="middle">0.09</text>
+  <rect x="138.8" y="441.2" width="36.4" height="28.8" rx="3" fill="#E5E2DA" stroke="#78716C" stroke-width="0.8"/>
+  <text x="157.0" y="384" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.0" font-weight="600" fill="#57534E" text-anchor="middle">0.80</text>
+  <text x="157.0" y="464" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.0" font-weight="700" fill="#1C1917" text-anchor="middle">0.16</text>
+  <rect x="179.2" y="434.8" width="36.4" height="35.2" rx="3" fill="#DBD8CF" stroke="#78716C" stroke-width="0.8"/>
+  <text x="197.4" y="384" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.0" font-weight="600" fill="#57534E" text-anchor="middle">0.70</text>
+  <text x="197.4" y="464" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.0" font-weight="700" fill="#1C1917" text-anchor="middle">0.25</text>
+  <rect x="219.6" y="428.4" width="36.4" height="41.6" rx="3" fill="#D0CCC3" stroke="#78716C" stroke-width="0.8"/>
+  <text x="237.8" y="384" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.0" font-weight="600" fill="#57534E" text-anchor="middle">0.60</text>
+  <text x="237.8" y="464" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.0" font-weight="700" fill="#1C1917" text-anchor="middle">0.36</text>
+  <rect x="260.0" y="422.0" width="36.4" height="48.0" rx="3" fill="#C3BFB6" stroke="#78716C" stroke-width="0.8"/>
+  <text x="278.2" y="384" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.0" font-weight="600" fill="#57534E" text-anchor="middle">0.50</text>
+  <text x="278.2" y="464" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.0" font-weight="700" fill="#1C1917" text-anchor="middle">0.49</text>
+  <rect x="300.4" y="415.6" width="36.4" height="54.4" rx="3" fill="#B4B0A8" stroke="#78716C" stroke-width="0.8"/>
+  <text x="318.6" y="384" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.0" font-weight="600" fill="#57534E" text-anchor="middle">0.40</text>
+  <text x="318.6" y="464" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.0" font-weight="700" fill="#1C1917" text-anchor="middle">0.64</text>
+  <rect x="340.8" y="409.2" width="36.4" height="60.8" rx="3" fill="#A4A098" stroke="#78716C" stroke-width="0.8"/>
+  <text x="359.0" y="384" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.0" font-weight="600" fill="#57534E" text-anchor="middle">0.30</text>
+  <text x="359.0" y="464" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">0.78</text>
+  <rect x="381.2" y="402.8" width="36.4" height="67.2" rx="3" fill="#928F87" stroke="#78716C" stroke-width="0.8"/>
+  <text x="399.4" y="384" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.0" font-weight="600" fill="#57534E" text-anchor="middle">0.20</text>
+  <text x="399.4" y="464" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">0.90</text>
+  <rect x="421.6" y="396.4" width="36.4" height="73.6" rx="3" fill="#7F7C75" stroke="#78716C" stroke-width="0.8"/>
+  <text x="439.8" y="384" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.0" font-weight="600" fill="#57534E" text-anchor="middle">0.10</text>
+  <text x="439.8" y="464" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">1.00</text>
+  <text x="58" y="370" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.6" font-weight="500" fill="#78716C">BandFractions (Edge -> Core) &amp; Quadratic BandBlurScale:</text>
+  <rect x="490" y="336" width="424" height="148" rx="8" fill="#181A1F" stroke="#3F3A34" stroke-width="1.2"/>
+  <line x1="491" y1="337" x2="913" y2="337" stroke="#FFFFFF" stroke-opacity="0.30" stroke-width="1.2"/>
+  <rect x="498" y="344" width="3.5" height="132" fill="#E43026"/>
+  <path d="M 498 349 L 498 342 L 505 342 M 901 342 L 908 342 L 908 349 M 498 471 L 498 478 L 505 478 M 901 478 L 908 478 L 908 471" fill="none" stroke="#EDEDEA" stroke-opacity="0.55" stroke-width="1.3"/>
+  <text x="514" y="362" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.2" font-weight="700" fill="#EDEDEA">SABGlassChromeOverlay · Palette Tokens</text>
+  <text x="514" y="384.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.4" font-weight="500" fill="#8FA3B0">GlassFill:       sRGB(10, 11, 13) @ alpha 0.64 / Dense 0.82</text>
+  <text x="514" y="403.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.4" font-weight="500" fill="#EDEDEA">Primary Ink:     sRGB(237, 237, 234)  |  SelectionFill @ 0.94</text>
+  <text x="514" y="423.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.4" font-weight="500" fill="#FF6B60">Beacon Accent:   sRGB(228, 48, 38)    |  3px Emergency Rail</text>
+  <text x="514" y="442.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.4" font-weight="500" fill="#A8B0BA">Sheen &amp; Hair:    1px White @ 0.14 Top Sheen + 7px L-Corner Ticks</text>
+  <text x="514" y="462.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.4" font-weight="500" fill="#8FA3B0">Sharp Geometry:  Zero Border Radius · Tight Tabular Tracking</text>
+  <rect x="32.0" y="516.0" width="896.0" height="136.0" rx="10.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.25"/>
+  <rect x="760.0" y="524.0" width="154.0" height="20.0" rx="10.0" fill="#D5EAE0" stroke="#4B8B74" stroke-width="1.0"/>
+  <text x="837.0" y="537.4" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#164635" text-anchor="middle">48 项图形与控制设置</text>
+  <text x="46.0" y="538.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#3F3A34" text-anchor="start">C. 全量纯 C++20 界面矩阵（UI.KitSettingsAndFrontEnd 278 项断言全通过）</text>
+  <line x1="44.0" y1="548.0" x2="916.0" y2="548.0" stroke="#DDD5C7" stroke-opacity="0.55" stroke-width="1"/>
+  <rect x="46.0" y="558.0" width="208.0" height="78.0" rx="7.0" fill="#EAF0F6" stroke="#6D8FB3" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="57.0" y="576.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#1D3C5C" text-anchor="start">L_FrontEnd Gallery</text>
+  <text x="57.0" y="592.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#1D3C5C" text-anchor="start">bDisableWorldRendering=true</text>
+  <text x="57.0" y="607.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.3" font-weight="500" fill="#57534E" text-anchor="start">16:9 Art Card Gallery</text>
+  <rect x="266.0" y="558.0" width="208.0" height="78.0" rx="7.0" fill="#E8F3EE" stroke="#4B8B74" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="277.0" y="576.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#164635" text-anchor="start">ABGraphicsSettings</text>
+  <text x="277.0" y="592.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#164635" text-anchor="start">6 Display · 38 Gfx · 4 UI</text>
+  <text x="277.0" y="607.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">HasSavedUserSettings()</text>
+  <rect x="486.0" y="558.0" width="208.0" height="78.0" rx="7.0" fill="#F7EFE2" stroke="#B88B4E" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="497.0" y="576.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#694518" text-anchor="start">[F9] Perf Telemetry</text>
+  <text x="497.0" y="592.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#694518" text-anchor="start">SABPerformanceDebugPanel</text>
+  <text x="497.0" y="607.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">Glaze 173 KB / 1.06 ms</text>
+  <rect x="706.0" y="558.0" width="208.0" height="78.0" rx="7.0" fill="#FAECE7" stroke="#C86A4B" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="717.0" y="576.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#7A2D15" text-anchor="start">[F10 / H] Modals</text>
+  <text x="717.0" y="592.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.3" font-weight="500" fill="#7A2D15" text-anchor="start">System Menu &amp; Manual</text>
+  <text x="717.0" y="607.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.3" font-weight="500" fill="#57534E" text-anchor="start">5-Tab 1240x740 Dossier</text>
+</svg>

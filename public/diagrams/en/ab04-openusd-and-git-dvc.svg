@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 686" width="960" height="686" role="img" aria-label="OpenUSD Pipeline &amp; Git + DVC Dual-Repo Architecture">
+  <title>OpenUSD Pipeline &amp; Git + DVC Dual-Repo Architecture</title>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#3F3A34"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#8C8275"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#52769B"/>
+    </marker>
+    <marker id="arrow-pine" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#3B7A63"/>
+    </marker>
+    <marker id="arrow-terra" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#B8593B"/>
+    </marker>
+    <marker id="arrow-sand" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#A8824E"/>
+    </marker>
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.2" flood-color="#1C1917" flood-opacity="0.055"/>
+    </filter>
+  </defs>
+  <rect x="0.75" y="0.75" width="958.50" height="684.50" rx="14" fill="#FCFBF7" stroke="#E5DFD5" stroke-width="1.5"/>
+  <text x="32.0" y="34.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600" fill="#78716C" text-anchor="start" letter-spacing="0.90">FIG 04 · OPENUSD-FIRST PIPELINE, ASCII UV TRAP &amp; GIT + DVC ENGINEERING</text>
+  <rect x="676.0" y="19.0" width="252.0" height="22.0" rx="11.0" fill="#DAE6F1" stroke="#6D8FB3" stroke-width="1.0"/>
+  <text x="802.0" y="33.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.2" font-weight="600" fill="#1D3C5C" text-anchor="middle">Blender 5.3.0 -&gt; Crate .usdc -&gt; UE 5.8.4</text>
+  <text x="32.0" y="58.0" font-family="'Newsreader', 'Noto Serif SC', Georgia, serif" font-size="21.0" font-weight="700" fill="#1C1917" text-anchor="start">Deprecating FBX: Blender -&gt; OpenUSD Pipeline &amp; Git + DVC Split</text>
+  <text x="32.0" y="77.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="400" fill="#57534E" text-anchor="start">Unified OpenUSD path for 38 Sector assets, 5 Niagara weapons &amp; RTX 5090 sculpted Terminids + 18 MB / 4 GB repo split</text>
+  <line x1="32" y1="88" x2="928" y2="88" stroke="#E5DFD5" stroke-width="1.2"/>
+  <rect x="32.0" y="100.0" width="896.0" height="186.0" rx="10.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.25"/>
+  <rect x="750.0" y="108.0" width="164.0" height="20.0" rx="10.0" fill="#D5EAE0" stroke="#4B8B74" stroke-width="1.0"/>
+  <text x="832.0" y="121.4" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#164635" text-anchor="middle">PXR-USDC Binary Crate</text>
+  <text x="46.0" y="122.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#3F3A34" text-anchor="start">A. Zero-FBX Export Track &amp; UE 5.8 USDConversionUtils ASCII UV Sorting Fix</text>
+  <line x1="44.0" y1="132.0" x2="916.0" y2="132.0" stroke="#DDD5C7" stroke-opacity="0.55" stroke-width="1"/>
+  <rect x="46.0" y="144.0" width="272.0" height="124.0" rx="7.0" fill="#EAF0F6" stroke="#6D8FB3" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="57.0" y="162.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#1D3C5C" text-anchor="start">1. Blender 5.3.0 Headless</text>
+  <text x="57.0" y="178.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#1D3C5C" text-anchor="start">ab_blender_lib / rig_anim</text>
+  <text x="57.0" y="193.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">RTX 5090 OPTIX 4K Cage Bake</text>
+  <text x="57.0" y="208.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">Rz(+90 deg) Forward +X Export</text>
+  <line x1="318.0" y1="206" x2="342.0" y2="206" stroke="#3F3A34" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+  <rect x="344.0" y="144.0" width="272.0" height="124.0" rx="7.0" fill="#FFF5F3" stroke="#C86A4B" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="355.0" y="162.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#8F371C" text-anchor="start">2. ASCII UV Trap &amp; Fix</text>
+  <text x="355.0" y="178.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#8F371C" text-anchor="start">USDConversionUtils.cpp:999</text>
+  <text x="355.0" y="193.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#7A2D15" text-anchor="start">ASCII sort: &#x27;U&#x27; (85) &lt; &#x27;s&#x27; (115)</text>
+  <text x="355.0" y="208.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#164635" text-anchor="start">UVMap-&gt;st &amp; st1 | Purge UV.001</text>
+  <line x1="616.0" y1="206" x2="640.0" y2="206" stroke="#3F3A34" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+  <rect x="642.0" y="144.0" width="272.0" height="124.0" rx="7.0" fill="#E8F3EE" stroke="#4B8B74" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="653.0" y="162.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#164635" text-anchor="start">3. UE 5.8 InterchangeOpenUSD</text>
+  <text x="653.0" y="178.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#164635" text-anchor="start">UInterchangeUsdPipeline</text>
+  <text x="653.0" y="193.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">Bake Primvars · MikkTSpace</text>
+  <text x="653.0" y="208.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">Auto-Bind /root/_materials</text>
+  <rect x="32.0" y="302.0" width="896.0" height="174.0" rx="10.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.25"/>
+  <rect x="748.0" y="310.0" width="166.0" height="20.0" rx="10.0" fill="#DAE6F1" stroke="#6D8FB3" stroke-width="1.0"/>
+  <text x="831.0" y="323.4" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#1D3C5C" text-anchor="middle">100% Manifest-Verified</text>
+  <text x="46.0" y="324.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#3F3A34" text-anchor="start">B. Three Automated OpenUSD Production Lines: Sector 01, Weapons &amp; Terminids</text>
+  <line x1="44.0" y1="334.0" x2="916.0" y2="334.0" stroke="#DDD5C7" stroke-opacity="0.55" stroke-width="1"/>
+  <rect x="46.0" y="344.0" width="280.0" height="114.0" rx="7.0" fill="#EAF0F6" stroke="#6D8FB3" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="57.0" y="362.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#1D3C5C" text-anchor="start">Sector 01 (38 Assets)</text>
+  <text x="57.0" y="378.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#1D3C5C" text-anchor="start">Twin 44.6m Towers (-5.4m anchor)</text>
+  <text x="57.0" y="393.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">Gantry, Barrier, Laser Mount, Drone</text>
+  <text x="57.0" y="408.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#164635" text-anchor="start">SwarmVAT UV0(st) + UV1(st1) Dual-UV</text>
+  <rect x="340.0" y="344.0" width="280.0" height="114.0" rx="7.0" fill="#F7EFE2" stroke="#B88B4E" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="351.0" y="362.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#694518" text-anchor="start">Weapons Batch-1 (9 .usdc)</text>
+  <text x="351.0" y="378.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#694518" text-anchor="start">Drone · Autocannon · Laser · Tesla · Flame</text>
+  <text x="351.0" y="393.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">5 Niagara + HLSL 34/48Hz Arc Jitter</text>
+  <text x="351.0" y="408.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#164635" text-anchor="start">6 Tests (15,401 ZeroNaN asserts)</text>
+  <rect x="634.0" y="344.0" width="280.0" height="114.0" rx="7.0" fill="#FAECE7" stroke="#C86A4B" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="645.0" y="362.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#7A2D15" text-anchor="start">Creatures Terminids (5 Species)</text>
+  <text x="645.0" y="378.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#7A2D15" text-anchor="start">Hunter(39) Warrior(35) Bile(30)</text>
+  <text x="645.0" y="393.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">Charger(28) Stalker(39) · ~38k Tris</text>
+  <text x="645.0" y="408.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#164635" text-anchor="start">Walk / Climb / Attack / Death UsdSkel</text>
+  <rect x="32.0" y="492.0" width="896.0" height="178.0" rx="10.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.25"/>
+  <rect x="762.0" y="500.0" width="152.0" height="20.0" rx="10.0" fill="#D5EAE0" stroke="#4B8B74" stroke-width="1.0"/>
+  <text x="838.0" y="513.4" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#164635" text-anchor="middle">1,082 DVC Objects</text>
+  <text x="46.0" y="514.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#3F3A34" text-anchor="start">C. Repository Engineering: GitHub (~17.7 MiB Code) vs DVC / Google Drive (4.01 GB Binary Cache)</text>
+  <line x1="44.0" y1="524.0" x2="916.0" y2="524.0" stroke="#DDD5C7" stroke-opacity="0.55" stroke-width="1"/>
+  <rect x="46.0" y="534.0" width="342.0" height="120.0" rx="7.0" fill="#EAF0F6" stroke="#6D8FB3" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="57.0" y="552.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#1D3C5C" text-anchor="start">GitHub Code Repo (git ls-files = 17.69 MiB)</text>
+  <text x="57.0" y="568.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#1D3C5C" text-anchor="start">Source/ (C++20 / C++23 + Flecs/Glaze/Tracy)</text>
+  <text x="57.0" y="583.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">scripts/ (.py headless Blender &amp; VAT bakers)</text>
+  <text x="57.0" y="598.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">docs/ &amp; manifest.json + tiny .dvc pointers</text>
+  <text x="57.0" y="613.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.3" font-weight="500" fill="#164635" text-anchor="start">Fast CI clone · Zero LFS quota bloat</text>
+  <rect x="404.0" y="534.0" width="510.0" height="120.0" rx="7.0" fill="#F7EFE2" stroke="#B88B4E" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="415.0" y="552.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#694518" text-anchor="start">DVC 3.x + Google Drive Binary Cache (.dvc/cache = 4.01 GB / 1,082 files)</text>
+  <text x="415.0" y="568.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#694518" text-anchor="start">RawAssets.dvc (472 files):     1.89 GB  |  Content/Megascans (221):  1.17 GB</text>
+  <text x="415.0" y="583.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#7A2D15" text-anchor="start">ArtSource/Blender/Creatures:   537 MB   |  Content/Creatures (104):   328 MB</text>
+  <text x="415.0" y="598.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">ArtSource/Blender/Sector01:   32.7 MB   |  Meshes/Maps/FF_Sector01:  36.4 MB</text>
+  <text x="415.0" y="613.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#164635" text-anchor="start">Weapons Blender + UE Assets:  21.3 MB   -&gt; Exact MD5 pin inside every .dvc</text>
+</svg>

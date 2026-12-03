@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 678" width="960" height="678" role="img" aria-label="Sub-Arctic Gorge Rendering &amp; Engine Autopsies">
+  <title>Sub-Arctic Gorge Rendering &amp; Engine Autopsies</title>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#3F3A34"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#8C8275"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#52769B"/>
+    </marker>
+    <marker id="arrow-pine" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#3B7A63"/>
+    </marker>
+    <marker id="arrow-terra" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#B8593B"/>
+    </marker>
+    <marker id="arrow-sand" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#A8824E"/>
+    </marker>
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.2" flood-color="#1C1917" flood-opacity="0.055"/>
+    </filter>
+  </defs>
+  <rect x="0.75" y="0.75" width="958.50" height="676.50" rx="14" fill="#FCFBF7" stroke="#E5DFD5" stroke-width="1.5"/>
+  <text x="32.0" y="34.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600" fill="#78716C" text-anchor="start" letter-spacing="0.90">图 03 · 寒带裂谷写实管线、三层 VSM 防抖动与 LOCALFOGVOLUME 排坑</text>
+  <rect x="692.0" y="19.0" width="236.0" height="22.0" rx="11.0" fill="#DAE6F1" stroke="#6D8FB3" stroke-width="1.0"/>
+  <text x="810.0" y="33.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.2" font-weight="600" fill="#1D3C5C" text-anchor="middle">Sector 01 · 84.48s Procedural Build</text>
+  <text x="32.0" y="58.0" font-family="'Newsreader', 'Noto Serif SC', Georgia, serif" font-size="21.0" font-weight="700" fill="#1C1917" text-anchor="start">水力侵蚀裂谷、三层 VSM 安全分级与 UE 5.8 雾效 Proxy 时序修复</text>
+  <text x="32.0" y="77.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="400" fill="#57534E" text-anchor="start">1024x1024 地形与 202 套 4K Megascans 自动化组装，以及 Bilberry 红通道粗糙度与局部体积雾源码级排坑</text>
+  <line x1="32" y1="88" x2="928" y2="88" stroke="#E5DFD5" stroke-width="1.2"/>
+  <rect x="32.0" y="100.0" width="896.0" height="178.0" rx="10.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.25"/>
+  <rect x="776.0" y="108.0" width="138.0" height="20.0" rx="10.0" fill="#D5EAE0" stroke="#4B8B74" stroke-width="1.0"/>
+  <text x="845.0" y="121.4" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#164635" text-anchor="middle">全代码确定性重建</text>
+  <text x="46.0" y="122.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#3F3A34" text-anchor="start">A. ABSetupSector01Commandlet (Milestone 3.9): 84.48 秒全自动裂谷场景重建</text>
+  <line x1="44.0" y1="132.0" x2="916.0" y2="132.0" stroke="#DDD5C7" stroke-opacity="0.55" stroke-width="1"/>
+  <rect x="46.0" y="144.0" width="200.0" height="116.0" rx="7.0" fill="#EAF0F6" stroke="#6D8FB3" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="57.0" y="162.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#1D3C5C" text-anchor="start">1. Gaea Erosion Map</text>
+  <text x="57.0" y="178.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#1D3C5C" text-anchor="start">1024x1024 R16 Height</text>
+  <text x="57.0" y="193.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">5-Channel SplatMap</text>
+  <text x="57.0" y="208.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.3" font-weight="500" fill="#57534E" text-anchor="start">Twin 44.6m Cold-War</text>
+  <line x1="246.0" y1="202" x2="265.0" y2="202" stroke="#3F3A34" stroke-width="1.3" marker-end="url(#arrow-ink)"/>
+  <rect x="266.0" y="144.0" width="200.0" height="116.0" rx="7.0" fill="#F7EFE2" stroke="#B88B4E" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="277.0" y="162.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#694518" text-anchor="start">2. Nanite Cliff &amp; Rock</text>
+  <text x="277.0" y="178.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#694518" text-anchor="start">6 Playable + 40 Endless</text>
+  <text x="277.0" y="193.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">328 Six-Scan Fab Cliffs</text>
+  <text x="277.0" y="208.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">857 Nanite Boulders</text>
+  <line x1="466.0" y1="202" x2="485.0" y2="202" stroke="#3F3A34" stroke-width="1.3" marker-end="url(#arrow-ink)"/>
+  <rect x="486.0" y="144.0" width="200.0" height="116.0" rx="7.0" fill="#E8F3EE" stroke="#4B8B74" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="497.0" y="162.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#164635" text-anchor="start">3. 1:1 Flora &amp; Bilberry</text>
+  <text x="497.0" y="178.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#164635" text-anchor="start">6,211 7-Species Conifers</text>
+  <text x="497.0" y="193.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">461 Logs · 26,115 Plants</text>
+  <text x="497.0" y="208.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#7A2D15" text-anchor="start">R-Ch Roughness [0.64,0.92]</text>
+  <line x1="686.0" y1="202" x2="705.0" y2="202" stroke="#3F3A34" stroke-width="1.3" marker-end="url(#arrow-ink)"/>
+  <rect x="706.0" y="144.0" width="200.0" height="116.0" rx="7.0" fill="#FFFDF9" stroke="#B5ACA0" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="717.0" y="162.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#3F3A34" text-anchor="start">4. Taubin -&gt; FlowField</text>
+  <text x="717.0" y="178.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">Taubin Smoothing Proxy</text>
+  <text x="717.0" y="193.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#164635" text-anchor="start">49,191 Cliff Cells Baked</text>
+  <text x="717.0" y="208.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">FF_Sector01 (10.83 MB)</text>
+  <rect x="32.0" y="294.0" width="896.0" height="178.0" rx="10.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.25"/>
+  <rect x="778.0" y="302.0" width="136.0" height="20.0" rx="10.0" fill="#F4E7D3" stroke="#B88B4E" stroke-width="1.0"/>
+  <text x="846.0" y="315.4" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#694518" text-anchor="middle">零静态页反复失效</text>
+  <text x="46.0" y="316.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#3F3A34" text-anchor="start">B. 三层 Virtual Shadow Maps (VSM) 阴影防抖动协议：彻底消除 WPO 阴影页雪崩</text>
+  <line x1="44.0" y1="326.0" x2="916.0" y2="326.0" stroke="#DDD5C7" stroke-opacity="0.55" stroke-width="1"/>
+  <rect x="46.0" y="338.0" width="280.0" height="116.0" rx="7.0" fill="#EAF0F6" stroke="#6D8FB3" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="57.0" y="356.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#1D3C5C" text-anchor="start">Tier 1 · Static Non-WPO Cache</text>
+  <text x="57.0" y="372.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#1D3C5C" text-anchor="start">328 Cliffs · 857 Boulders · 6,211 Trees</text>
+  <text x="57.0" y="387.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">WPO Disabled on Static HISMs</text>
+  <text x="57.0" y="402.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#164635" text-anchor="start">Cached ONCE in VSM Pages (0 thrash)</text>
+  <rect x="340.0" y="338.0" width="280.0" height="116.0" rx="7.0" fill="#E8F3EE" stroke="#4B8B74" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="351.0" y="356.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#164635" text-anchor="start">Tier 2 · Undergrowth &amp; Scree PCG</text>
+  <text x="351.0" y="372.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#164635" text-anchor="start">26,115 Ferns / Grass / 3D Bilberry</text>
+  <text x="351.0" y="387.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">CastShadow=false · ContactShadow=true</text>
+  <text x="351.0" y="402.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">WPODisableDistance = 8000 cm</text>
+  <rect x="634.0" y="338.0" width="280.0" height="116.0" rx="7.0" fill="#FAECE7" stroke="#C86A4B" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="645.0" y="356.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#7A2D15" text-anchor="start">Tier 3 · 10k VAT &amp; Elite Bounds</text>
+  <text x="645.0" y="372.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#7A2D15" text-anchor="start">Bulk: ContactShadowOnly + MaxWPO=45cm</text>
+  <text x="645.0" y="387.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">Elite &lt;=1%: RigidBounds + WPOCull</text>
+  <text x="645.0" y="402.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.3" font-weight="500" fill="#57534E" text-anchor="start">Zero moving-vertex VSM page churn</text>
+  <rect x="32.0" y="488.0" width="896.0" height="174.0" rx="10.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.25"/>
+  <rect x="774.0" y="496.0" width="140.0" height="20.0" rx="10.0" fill="#FAECE7" stroke="#C86A4B" stroke-width="1.0"/>
+  <text x="844.0" y="509.4" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.8" font-weight="600" fill="#7A2D15" text-anchor="middle">引擎球体基准 500cm</text>
+  <text x="46.0" y="510.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#3F3A34" text-anchor="start">C. UE 5.8 ULocalFogVolumeComponent 源码级排坑：属性修改与 Mobility::Static 时序陷阱</text>
+  <line x1="44.0" y1="520.0" x2="916.0" y2="520.0" stroke="#DDD5C7" stroke-opacity="0.55" stroke-width="1"/>
+  <rect x="46.0" y="532.0" width="422.0" height="112.0" rx="7.0" fill="#FFF5F3" stroke="#C86A4B" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="57.0" y="550.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#8F371C" text-anchor="start">故障路径：过早设为 Static 导致雾效参数冻结丢失</text>
+  <text x="57.0" y="566.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">1. Create Component (Default Mobility = Movable / Static)</text>
+  <text x="57.0" y="581.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#7A2D15" text-anchor="start">2. SetMobility(EComponentMobility::Static) commits Proxy</text>
+  <text x="57.0" y="596.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#7A2D15" text-anchor="start">3. RadialFogExtinction / HeightFog / Albedo assigned AFTER</text>
+  <text x="57.0" y="611.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">4. Non-uniform Scale breaks FSphere BaseVolumeSize=500cm</text>
+  <line x1="470" y1="588" x2="494" y2="588" stroke="#3B7A63" stroke-width="1.6" marker-end="url(#arrow-pine)"/>
+  <rect x="496.0" y="532.0" width="418.0" height="112.0" rx="7.0" fill="#E8F3EE" stroke="#4B8B74" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="507.0" y="550.5" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#164635" text-anchor="start">正确时序（ABSetupSector01Commandlet.cpp:3795）</text>
+  <text x="507.0" y="566.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#164635" text-anchor="start">1. Configure FogStart, RadialExtinction, HeightFalloff</text>
+  <text x="507.0" y="581.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#164635" text-anchor="start">2. Apply uniform FVector(Scale 3.8..6.6) -&gt; 19m-33m</text>
+  <text x="507.0" y="596.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#1D3C5C" text-anchor="start">3. RegisterComponent -&gt; SetMobility(Static)</text>
+  <text x="507.0" y="611.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="500" fill="#164635" text-anchor="start">4. MarkRenderStateDirty() commits valid SceneProxy</text>
+</svg>
