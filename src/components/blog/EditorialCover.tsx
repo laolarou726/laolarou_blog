@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 import {
   getEditorialCoverFallbackStyle,
   paintEditorialCover,
+  type EditorialCoverStyle,
   type EditorialCoverVariant,
 } from '../../scripts/editorial-cover-engine';
 
@@ -14,6 +15,7 @@ export interface EditorialCoverProps {
   category?: string;
   title?: string;
   variant?: EditorialCoverVariant;
+  coverStyle?: EditorialCoverStyle;
   className?: string;
 }
 
@@ -22,6 +24,7 @@ export function EditorialCover({
   category,
   title,
   variant = 'card',
+  coverStyle,
   className,
 }: EditorialCoverProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -30,6 +33,7 @@ export function EditorialCover({
     category,
     title,
     variant,
+    style: coverStyle,
   });
 
   useEffect(() => {
@@ -42,6 +46,7 @@ export function EditorialCover({
         category,
         title,
         variant,
+        style: coverStyle,
         isDark: document.documentElement.classList.contains('dark'),
       });
     };
@@ -68,7 +73,7 @@ export function EditorialCover({
       window.removeEventListener(FLUENT_THEME_CHANGE_EVENT, handleThemeChange);
       observer.disconnect();
     };
-  }, [slug, category, title, variant]);
+  }, [slug, category, title, variant, coverStyle]);
 
   return (
     <div
@@ -92,6 +97,7 @@ export function EditorialCover({
         data-cover-category={category ?? ''}
         data-cover-title={title ?? ''}
         data-cover-variant={variant}
+        data-cover-style-override={coverStyle ?? ''}
         aria-hidden="true"
         className="relative block h-full w-full scale-[1.02] object-cover transition-opacity duration-500"
       />
