@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import cloudflare from '@astrojs/cloudflare';
 import react from '@astrojs/react';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
@@ -13,6 +14,10 @@ import remarkMermaid from './src/plugins/remark-mermaid.mjs';
 
 export default defineConfig({
   site: 'https://laolarou.dev',
+  adapter: cloudflare({
+    imageService: 'compile',
+  }),
+  session: false,
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'zh'],

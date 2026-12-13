@@ -1,5 +1,7 @@
 # Build output
 dist/
+.cloudflare/
+.wrangler/
 
 # Generated types
 .astro/
@@ -17,6 +19,7 @@ pnpm-debug.log*
 .env
 .env.*
 !.env.example
+.dev.vars*
 
 # macOS
 .DS_Store

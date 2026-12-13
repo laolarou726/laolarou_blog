@@ -7,5 +7,12 @@
   "singleQuote": true,
   "trailingComma": "all",
   "endOfLine": "lf",
-  "ignorePatterns": ["dist/**", ".astro/**", "node_modules/**", "pnpm-lock.yaml", "src/content/**"]
+  "ignorePatterns": [
+    "dist/**",
+    ".astro/**",
+    ".cloudflare/**",
+    "node_modules/**",
+    "pnpm-lock.yaml",
+    "src/content/**"
+  ]
 }

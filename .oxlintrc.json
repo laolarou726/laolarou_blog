@@ -10,7 +10,7 @@
     "node": true,
     "es2024": true
   },
-  "ignorePatterns": ["dist/**", ".astro/**", "node_modules/**"],
+  "ignorePatterns": ["dist/**", ".astro/**", ".cloudflare/**", "node_modules/**"],
   "rules": {
     "react/react-in-jsx-scope": "off",
     "import/no-unassigned-import": ["warn", { "allow": ["**/*.css"] }]
