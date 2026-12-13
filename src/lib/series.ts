@@ -49,6 +49,7 @@ const TITLE_SERIES_PATTERN = /^(.+?)\s*[（(]\s*(\d+)\s*\/\s*(\d+)\s*[）)]\s*[:
 const SERIES_FALLBACK_NAMES: Record<string, { en: string; zh: string }> = {
   aegisbeacon: { en: 'Aegis Beacon', zh: '铁幕信标' },
   firstfractal: { en: 'FirstFractal', zh: 'FirstFractal' },
+  runner00: { en: 'RUNNER // 00', zh: 'RUNNER // 00' },
 };
 
 export interface ParsedSeriesMeta {

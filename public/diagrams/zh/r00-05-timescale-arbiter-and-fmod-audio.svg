@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680" width="960" height="680" role="img" aria-label="RUNNER // 00 时间尺度仲裁器与 FMOD x Gemini 音频管线">
+  <title>RUNNER // 00 时间尺度仲裁器与 FMOD x Gemini 音频管线</title>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#3F3A34"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#8C8275"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#52769B"/>
+    </marker>
+    <marker id="arrow-pine" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#3B7A63"/>
+    </marker>
+    <marker id="arrow-terra" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#B8593B"/>
+    </marker>
+    <marker id="arrow-sand" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#A8824E"/>
+    </marker>
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.2" flood-color="#1C1917" flood-opacity="0.055"/>
+    </filter>
+  </defs>
+  <rect x="0.75" y="0.75" width="958.50" height="678.50" rx="14" fill="#FCFBF7" stroke="#E5DFD5" stroke-width="1.5"/>
+  <text x="32.0" y="34.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600" fill="#78716C" text-anchor="start" letter-spacing="0.80">图 05 · 唯一时间仲裁器与 FMOD × GEMINI 并行音频管线</text>
+  <rect x="688.0" y="19.0" width="240.0" height="22.0" rx="11.0" fill="#DAE6F1" stroke="#6D8FB3" stroke-width="1.0"/>
+  <text x="808.0" y="33.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="600" fill="#1D3C5C" text-anchor="middle">Dec 13 Live · Wave 1+2 &amp; Audio</text>
+  <text x="32.0" y="58.0" font-family="'Newsreader', 'Noto Serif SC', Georgia, serif" font-size="20.5" font-weight="700" fill="#1C1917" text-anchor="start">2026-12-13 实时推进：TimeScaleArbiter 与 FMOD 声学架构</text>
+  <text x="32.0" y="77.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="400" fill="#57534E" text-anchor="start">用 6 层 0-GC 租约表终结 9 处时间竞态，并行推进 5-Bank FMOD 混音拓扑与 230 条 AI/DSP 音频</text>
+  <line x1="32" y1="88" x2="928" y2="88" stroke="#E5DFD5" stroke-width="1.2"/>
+  <rect x="32.0" y="100.0" width="424.0" height="552.0" rx="10.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.2"/>
+  <text x="48.0" y="123.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#3F3A34" text-anchor="start">A. ITimeScaleArbiter 6 层优先级租约表 (0 B GC)</text>
+  <line x1="46" y1="133" x2="442" y2="133" stroke="#DDD5C7" stroke-opacity="0.6" stroke-width="1"/>
+  <text x="48.0" y="154.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.4" font-weight="600" fill="#57534E" text-anchor="start">严格裁决序：HardPause == Modal &gt; HitStop &gt; SlowMo &gt; Dev &gt; Normal</text>
+  <rect x="48.0" y="168.0" width="392.0" height="56.0" rx="7.0" fill="#FAECE7" stroke="#C86A4B" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="60.0" y="189.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.6" font-weight="700" fill="#7A2D15" text-anchor="start">5 · HardPause (0.00x)</text>
+  <text x="60.0" y="208.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.6" font-weight="500" fill="#1C1917" text-anchor="start">ESC 暂停 / 设置 / 结算</text>
+  <text x="428.0" y="199.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.0" font-weight="600" fill="#57534E" text-anchor="end">冻结所有战斗计时器</text>
+  <rect x="48.0" y="236.0" width="392.0" height="56.0" rx="7.0" fill="#FAECE7" stroke="#C86A4B" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="60.0" y="257.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.6" font-weight="700" fill="#7A2D15" text-anchor="start">4 · Modal (0.00x)</text>
+  <text x="60.0" y="276.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.6" font-weight="500" fill="#1C1917" text-anchor="start">工作台 / 黑市 / 3 选 1 / Boss 门</text>
+  <text x="428.0" y="267.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.0" font-weight="600" fill="#57534E" text-anchor="end">关闭时动态重算现存租约</text>
+  <rect x="48.0" y="304.0" width="392.0" height="56.0" rx="7.0" fill="#F7EFE2" stroke="#B88B4E" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="60.0" y="325.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.6" font-weight="700" fill="#694518" text-anchor="start">3 · HitStop (0.05x)</text>
+  <text x="60.0" y="344.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.6" font-weight="500" fill="#1C1917" text-anchor="start">打击顿帧 (上限 0.18s)</text>
+  <text x="428.0" y="335.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.0" font-weight="600" fill="#57534E" text-anchor="end">0.16s 连击衰减至 0.30x</text>
+  <rect x="48.0" y="372.0" width="392.0" height="56.0" rx="7.0" fill="#EAF0F6" stroke="#6D8FB3" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="60.0" y="393.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.6" font-weight="700" fill="#1D3C5C" text-anchor="start">2 · TacticalSlowMo</text>
+  <text x="60.0" y="412.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.6" font-weight="500" fill="#1C1917" text-anchor="start">Deadeye 2.5s / Boss 1.85s</text>
+  <text x="428.0" y="403.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.0" font-weight="600" fill="#57534E" text-anchor="end">Hold + Smoothstep 缓出</text>
+  <rect x="48.0" y="440.0" width="392.0" height="56.0" rx="7.0" fill="#FFFDF9" stroke="#B5ACA0" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="60.0" y="461.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.6" font-weight="700" fill="#3F3A34" text-anchor="start">1 · DevOverride</text>
+  <text x="60.0" y="480.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.6" font-weight="500" fill="#1C1917" text-anchor="start">调试台 timescale 覆盖 [0..4x]</text>
+  <text x="428.0" y="471.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.0" font-weight="600" fill="#57534E" text-anchor="end">DEBUG 程序集专属</text>
+  <rect x="48.0" y="508.0" width="392.0" height="56.0" rx="7.0" fill="#E8F3EE" stroke="#4B8B74" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="60.0" y="529.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.6" font-weight="700" fill="#164635" text-anchor="start">0 · Normal (1.00x)</text>
+  <text x="60.0" y="548.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.6" font-weight="500" fill="#1C1917" text-anchor="start">默认基线 · fixedDeltaTime 同步</text>
+  <text x="428.0" y="539.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.0" font-weight="600" fill="#57534E" text-anchor="end">LeaseEntry[32] 值类型池</text>
+  <rect x="48.0" y="582.0" width="392.0" height="54.0" rx="6.0" fill="#FFFDF9" stroke="#4B8B74" stroke-width="1.2"/>
+  <text x="244.0" y="604.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.6" font-weight="700" fill="#164635" text-anchor="middle">彻底根治“暂停背后战斗放行”与“慢动作关闭后永久卡死”</text>
+  <text x="244.0" y="622.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.0" font-weight="500" fill="#57534E" text-anchor="middle">UnscaledGameplayDeltaTime 在 IsHardPaused 时严格返回 0f</text>
+  <rect x="472.0" y="100.0" width="456.0" height="552.0" rx="10.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.2"/>
+  <text x="488.0" y="123.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#3F3A34" text-anchor="start">B. FMOD 5-Bank 拓扑、频段留白与 AI 资产管线</text>
+  <line x1="486" y1="133" x2="914" y2="133" stroke="#DDD5C7" stroke-opacity="0.6" stroke-width="1"/>
+  <rect x="488.0" y="148.0" width="424.0" height="40.0" rx="6.0" fill="#FFFDF9" stroke="#6D8FB3" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="500.0" y="165.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="700" fill="#1D3C5C" text-anchor="start">Master (.bank + strings)</text>
+  <text x="500.0" y="180.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.2" font-weight="500" fill="#57534E" text-anchor="start">Bus / VCA / 8 Params / 4 Snapshots</text>
+  <text x="900.0" y="172.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.0" font-weight="700" fill="#3B7A63" text-anchor="end">&lt; 0.5 MB · Boot</text>
+  <rect x="488.0" y="196.0" width="424.0" height="40.0" rx="6.0" fill="#FFFDF9" stroke="#6D8FB3" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="500.0" y="213.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="700" fill="#1D3C5C" text-anchor="start">UI_And_VO.bank (26)</text>
+  <text x="500.0" y="228.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.2" font-weight="500" fill="#57534E" text-anchor="start">14 UI + 12 Gemini TTS 系统播报</text>
+  <text x="900.0" y="220.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.0" font-weight="700" fill="#3B7A63" text-anchor="end">&lt;= 6.0 MB · Boot</text>
+  <rect x="488.0" y="244.0" width="424.0" height="40.0" rx="6.0" fill="#FFFDF9" stroke="#6D8FB3" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="500.0" y="261.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="700" fill="#1D3C5C" text-anchor="start">Core_Combat.bank (92)</text>
+  <text x="500.0" y="276.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.2" font-weight="500" fill="#57534E" text-anchor="start">3C / 武器 / 触发链 / 打击 (FADPCM)</text>
+  <text x="900.0" y="268.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.0" font-weight="700" fill="#3B7A63" text-anchor="end">&lt;= 28 MB · Run</text>
+  <rect x="488.0" y="292.0" width="424.0" height="40.0" rx="6.0" fill="#FFFDF9" stroke="#6D8FB3" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="500.0" y="309.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="700" fill="#1D3C5C" text-anchor="start">Chapter01_Factory (28)</text>
+  <text x="500.0" y="324.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.2" font-weight="500" fill="#57534E" text-anchor="start">底噪 / 13 怪技能 / EXECUTOR / 机关</text>
+  <text x="900.0" y="316.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.0" font-weight="700" fill="#3B7A63" text-anchor="end">&lt;= 18 MB · Ch01</text>
+  <rect x="488.0" y="340.0" width="424.0" height="40.0" rx="6.0" fill="#FFFDF9" stroke="#6D8FB3" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="500.0" y="357.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="700" fill="#1D3C5C" text-anchor="start">Music_Chapter01 (15)</text>
+  <text x="500.0" y="372.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.2" font-weight="500" fill="#57534E" text-anchor="start">9 D-minor Lyria BGM (Stream) + 6 Stinger</text>
+  <text x="900.0" y="364.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.0" font-weight="700" fill="#3B7A63" text-anchor="end">&lt;= 5.5 MB · Stream</text>
+  <rect x="488.0" y="396.0" width="424.0" height="118.0" rx="7.0" fill="#FAECE7" stroke="#C86A4B" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="502.0" y="418.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.6" font-weight="700" fill="#7A2D15" text-anchor="start">混音可读性硬红线 · 2.2 - 4.8 kHz 战术走廊</text>
+  <text x="502.0" y="440.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.6" font-weight="500" fill="#1C1917" text-anchor="start">• BGM 静态留白：3.2 kHz (Q=1.0) 主动衰减 -4.0 dB，让出预警频段</text>
+  <text x="502.0" y="460.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.6" font-weight="500" fill="#1C1917" text-anchor="start">• SC-01 三阶预警穿透：bus:/SFX/Telegraphs (-10 LUFS) -&gt; bus:/Music</text>
+  <text x="502.0" y="480.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="700" fill="#7A2D15" text-anchor="start">  Ratio 4.5:1 · Attack 6 ms · Release 160 ms · Max GR -6.5 dB</text>
+  <text x="502.0" y="498.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.6" font-weight="500" fill="#3F3A34" text-anchor="start">• SC-02 AI 语音清晰：bus:/VO (-14 LUFS) -&gt; -5.5 dB (Attack 12 ms)</text>
+  <rect x="488.0" y="526.0" width="424.0" height="110.0" rx="7.0" fill="#E8F3EE" stroke="#4B8B74" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="502.0" y="548.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.6" font-weight="700" fill="#164635" text-anchor="start">已生成离线资产 (230 文件) + 实时并行状态 (2026-12-13)</text>
+  <text x="502.0" y="570.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.2" font-weight="500" fill="#1C1917" text-anchor="start">Lyria 3.5 BGM (9+39缓存) · DSP+Veo SFX (160) · TTS VO (12) · Stinger (6)</text>
+  <text x="502.0" y="592.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.6" font-weight="700" fill="#164635" text-anchor="start">Wave 1 已合入 67efa3f (141 文件) · Wave 2 正清零 14 P0 + 11 P1</text>
+  <text x="502.0" y="614.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.4" font-weight="500" fill="#57534E" text-anchor="start">下一站：Audio Stage 4/5 母带 (-1.0 dBTP) 与 FmodAudioService C# 桥</text>
+</svg>

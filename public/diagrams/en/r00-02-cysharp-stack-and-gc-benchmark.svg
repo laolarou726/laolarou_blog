@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 700" width="960" height="700" role="img" aria-label="RUNNER // 00 Zero-GC Cysharp Stack, 8-Assembly DAG &amp; Benchmarks">
+  <title>RUNNER // 00 Zero-GC Cysharp Stack, 8-Assembly DAG &amp; Benchmarks</title>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#3F3A34"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#8C8275"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#52769B"/>
+    </marker>
+    <marker id="arrow-pine" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#3B7A63"/>
+    </marker>
+    <marker id="arrow-terra" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#B8593B"/>
+    </marker>
+    <marker id="arrow-sand" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#A8824E"/>
+    </marker>
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.2" flood-color="#1C1917" flood-opacity="0.055"/>
+    </filter>
+  </defs>
+  <rect x="0.75" y="0.75" width="958.50" height="698.50" rx="14" fill="#FCFBF7" stroke="#E5DFD5" stroke-width="1.5"/>
+  <text x="32.0" y="34.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600" fill="#78716C" text-anchor="start" letter-spacing="0.80">FIG 02 · ASSEMBLY DAG, 19-LIBRARY STACK &amp; GC AUTOPSY</text>
+  <rect x="688.0" y="19.0" width="240.0" height="22.0" rx="11.0" fill="#DAE6F1" stroke="#6D8FB3" stroke-width="1.0"/>
+  <text x="808.0" y="33.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="600" fill="#1D3C5C" text-anchor="middle">Conv #07-08 · RTX 5090 DX12</text>
+  <text x="32.0" y="58.0" font-family="'Newsreader', 'Noto Serif SC', Georgia, serif" font-size="20.5" font-weight="700" fill="#1C1917" text-anchor="start">Zero-GC Foundation: 8-Assembly DAG &amp; -93.7% P99 GC Telemetry</text>
+  <text x="32.0" y="77.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="400" fill="#57534E" text-anchor="start">18-&gt;0 singletons (701 call sites), 178.65 MB native leaks fixed, 0B/tick UnityHFSM, and empirical GRD rollback</text>
+  <line x1="32" y1="88" x2="928" y2="88" stroke="#E5DFD5" stroke-width="1.2"/>
+  <rect x="32.0" y="100.0" width="440.0" height="290.0" rx="10.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.2"/>
+  <text x="48.0" y="123.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#3F3A34" text-anchor="start">A. Strict 8-Assembly Acyclic DAG</text>
+  <line x1="46" y1="133" x2="458" y2="133" stroke="#DDD5C7" stroke-opacity="0.6" stroke-width="1"/>
+  <rect x="48.0" y="146.0" width="190.0" height="56.0" rx="6.0" fill="#E8F3EE" stroke="#4B8B74" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="58.0" y="166.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="11.0" font-weight="700" fill="#164635" text-anchor="start">Runner00.Core</text>
+  <text x="58.0" y="184.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="500" fill="#3F3A34" text-anchor="start">R3, UniTask, VContainer, ZLogger</text>
+  <rect x="264.0" y="146.0" width="192.0" height="56.0" rx="6.0" fill="#EAF0F6" stroke="#6D8FB3" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="274.0" y="166.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="11.0" font-weight="700" fill="#1D3C5C" text-anchor="start">Runner00.Rendering</text>
+  <text x="274.0" y="184.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="500" fill="#3F3A34" text-anchor="start">URP 17.7, VFX Graph, Burst</text>
+  <rect x="48.0" y="224.0" width="190.0" height="56.0" rx="6.0" fill="#F7EFE2" stroke="#B88B4E" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="58.0" y="244.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="11.0" font-weight="700" fill="#694518" text-anchor="start">Runner00.Combat</text>
+  <text x="58.0" y="262.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="500" fill="#3F3A34" text-anchor="start">Weapons, Deck, Drones, Alchemy</text>
+  <rect x="264.0" y="224.0" width="192.0" height="56.0" rx="6.0" fill="#F7EFE2" stroke="#B88B4E" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="274.0" y="244.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="11.0" font-weight="700" fill="#694518" text-anchor="start">Runner00.Progression</text>
+  <text x="274.0" y="262.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="500" fill="#3F3A34" text-anchor="start">14x UnityHFSM, Rooms, NavMesh</text>
+  <rect x="48.0" y="304.0" width="190.0" height="62.0" rx="6.0" fill="#FFFDF9" stroke="#B5ACA0" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="58.0" y="324.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="11.0" font-weight="700" fill="#1C1917" text-anchor="start">Runner00.UI</text>
+  <text x="58.0" y="342.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="500" fill="#57534E" text-anchor="start">RunnerUIShape, LitMotion, SDF</text>
+  <rect x="264.0" y="304.0" width="192.0" height="62.0" rx="6.0" fill="#FAECE7" stroke="#C86A4B" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="274.0" y="324.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.6" font-weight="700" fill="#7A2D15" text-anchor="start">DevTools (DEBUG only)</text>
+  <text x="274.0" y="342.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.6" font-weight="500" fill="#7A2D15" text-anchor="start">Graphy + DebugConsole · 0B Rel</text>
+  <line x1="238" y1="174" x2="263" y2="174" stroke="#3B7A63" stroke-width="1.3" marker-end="url(#arrow-pine)"/>
+  <line x1="143" y1="202" x2="143" y2="223" stroke="#A8824E" stroke-width="1.3" marker-end="url(#arrow-sand)"/>
+  <line x1="238" y1="252" x2="263" y2="252" stroke="#A8824E" stroke-width="1.3" marker-end="url(#arrow-sand)"/>
+  <line x1="360" y1="280" x2="239" y2="318" stroke="#3F3A34" stroke-width="1.2" marker-end="url(#arrow-ink)"/>
+  <rect x="488.0" y="100.0" width="440.0" height="290.0" rx="10.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.2"/>
+  <text x="504.0" y="123.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#3F3A34" text-anchor="start">B. Phase 0 Baseline vs Stage 3 Final (RTX 5090)</text>
+  <line x1="502" y1="133" x2="914" y2="133" stroke="#DDD5C7" stroke-opacity="0.6" stroke-width="1"/>
+  <text x="504.0" y="160.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.0" font-weight="700" fill="#3F3A34" text-anchor="start">Combat P99 GC (B/fr)</text>
+  <text x="912.0" y="160.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="600" fill="#164635" text-anchor="end">539,444 -&gt; 34k-47k (-91%~-94%)</text>
+  <rect x="504" y="166" width="408.0" height="8" rx="4" fill="#E6D5CE"/>
+  <rect x="504" y="177" width="35.9" height="8" rx="4" fill="#3B7A63"/>
+  <text x="504.0" y="205.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.0" font-weight="700" fill="#3F3A34" text-anchor="start">Alloc Count P99 (/fr)</text>
+  <text x="912.0" y="205.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="600" fill="#164635" text-anchor="end">13,374 -&gt; 280-466 (-96.5%)</text>
+  <rect x="504" y="211" width="408.0" height="8" rx="4" fill="#E6D5CE"/>
+  <rect x="504" y="222" width="14.3" height="8" rx="4" fill="#3B7A63"/>
+  <text x="504.0" y="250.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.0" font-weight="700" fill="#3F3A34" text-anchor="start">Heap Growth (MB/s)</text>
+  <text x="912.0" y="250.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="600" fill="#164635" text-anchor="end">+2.69 -&gt; +0.25 (-90.7%)</text>
+  <rect x="504" y="256" width="408.0" height="8" rx="4" fill="#E6D5CE"/>
+  <rect x="504" y="267" width="37.9" height="8" rx="4" fill="#3B7A63"/>
+  <text x="504.0" y="295.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.0" font-weight="700" fill="#3F3A34" text-anchor="start">OnGUI P50 Delta (B)</text>
+  <text x="912.0" y="295.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="600" fill="#164635" text-anchor="end">16,054 -&gt; 1,232 (-92.3%)</text>
+  <rect x="504" y="301" width="408.0" height="8" rx="4" fill="#E6D5CE"/>
+  <rect x="504" y="312" width="31.4" height="8" rx="4" fill="#3B7A63"/>
+  <text x="504.0" y="340.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.0" font-weight="700" fill="#3F3A34" text-anchor="start">Runtime Singletons</text>
+  <text x="912.0" y="340.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="600" fill="#164635" text-anchor="end">18 (701 calls) -&gt; 0 (-100%)</text>
+  <rect x="504" y="346" width="408.0" height="8" rx="4" fill="#E6D5CE"/>
+  <rect x="504" y="357" width="6.0" height="8" rx="4" fill="#3B7A63"/>
+  <rect x="32.0" y="406.0" width="512.0" height="266.0" rx="10.0" fill="#FFFDF9" stroke="#DDD5C7" stroke-width="1.2"/>
+  <text x="48.0" y="429.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#3F3A34" text-anchor="start">C. Cysharp Guardrails &amp; Stack Summary (890-line Guide)</text>
+  <line x1="46" y1="439" x2="530" y2="439" stroke="#DDD5C7" stroke-opacity="0.6" stroke-width="1"/>
+  <rect x="48.0" y="456.0" width="210.0" height="26.0" rx="5.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.2"/>
+  <text x="58.0" y="473.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="700" fill="#1D3C5C" text-anchor="start">ZLogger 2.6.2 + ZString 2.6</text>
+  <text x="268.0" y="473.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.0" font-weight="500" fill="#3F3A34" text-anchor="start">0 Debug.Log* left · stripped in Release</text>
+  <rect x="48.0" y="490.0" width="210.0" height="26.0" rx="5.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.2"/>
+  <text x="58.0" y="507.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="700" fill="#1D3C5C" text-anchor="start">ZLinq 1.6.1 + Cecil + RS0030</text>
+  <text x="268.0" y="507.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.0" font-weight="500" fill="#3F3A34" text-anchor="start">Dual IL + Roslyn runtime System.Linq ban</text>
+  <rect x="48.0" y="524.0" width="210.0" height="26.0" rx="5.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.2"/>
+  <text x="58.0" y="541.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="700" fill="#1D3C5C" text-anchor="start">UniTask + R3 + MessagePipe</text>
+  <text x="268.0" y="541.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.0" font-weight="500" fill="#3F3A34" text-anchor="start">0 coroutines · 0B/pub · 0 post-exit leaks</text>
+  <rect x="48.0" y="558.0" width="210.0" height="26.0" rx="5.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.2"/>
+  <text x="58.0" y="575.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="700" fill="#1D3C5C" text-anchor="start">VContainer 1.19 + SourceGen</text>
+  <text x="268.0" y="575.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.0" font-weight="500" fill="#3F3A34" text-anchor="start">54 reflection-free injectors · 4 factories</text>
+  <rect x="48.0" y="592.0" width="210.0" height="26.0" rx="5.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.2"/>
+  <text x="58.0" y="609.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="700" fill="#1D3C5C" text-anchor="start">UnityHFSM 2.3 + RunRng</text>
+  <text x="268.0" y="609.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.0" font-weight="500" fill="#3F3A34" text-anchor="start">14/14 enemies 0B GC/120fr · 6 RNG streams</text>
+  <rect x="48.0" y="626.0" width="210.0" height="26.0" rx="5.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.2"/>
+  <text x="58.0" y="643.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="700" fill="#1D3C5C" text-anchor="start">Memory + Project Auditor</text>
+  <text x="268.0" y="643.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.0" font-weight="500" fill="#3F3A34" text-anchor="start">178.65 MB reload leaks fixed · 0 warnings</text>
+  <rect x="560.0" y="406.0" width="368.0" height="266.0" rx="10.0" fill="#FAECE7" stroke="#C86A4B" stroke-width="1.2"/>
+  <text x="576.0" y="429.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#7A2D15" text-anchor="start">D. Why We Reverted GPU Resident Drawer (GRD)</text>
+  <line x1="574" y1="439" x2="914" y2="439" stroke="#C86A4B" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="576.0" y="464.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.4" font-weight="600" fill="#1C1917" text-anchor="start">Upgraded 4 shaders (97.4% of 3,177 MeshRenderers)</text>
+  <text x="576.0" y="482.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.4" font-weight="600" fill="#1C1917" text-anchor="start">to DOTS Instancing and benchmarked:</text>
+  <text x="576.0" y="512.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="600" fill="#164635" text-anchor="start">+ Draw Calls dropped: -40.5% Idle / -21.3% Combat</text>
+  <text x="576.0" y="534.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="700" fill="#7A2D15" text-anchor="start">x CPU Regressed: +6.8% Idle / +4.9% Combat</text>
+  <text x="576.0" y="554.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.4" font-weight="500" fill="#57534E" text-anchor="start">   (BRG overhead &gt; SRP Batcher 1.32ms RT cost)</text>
+  <text x="576.0" y="582.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="700" fill="#7A2D15" text-anchor="start">x Visual Diff: GRD ignored URP Unlit MPB,</text>
+  <text x="576.0" y="602.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.4" font-weight="500" fill="#57534E" text-anchor="start">   vanishing portal discs &amp; rings (MaxDiff=207)</text>
+  <rect x="576.0" y="622.0" width="336.0" height="34.0" rx="6.0" fill="#FFFDF9" stroke="#C86A4B" stroke-width="1.2"/>
+  <text x="744.0" y="643.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.8" font-weight="700" fill="#7A2D15" text-anchor="middle">Decision: Reverted cleanly to SRP Batcher + RenderGraph</text>
+</svg>

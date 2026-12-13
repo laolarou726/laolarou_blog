@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680" width="960" height="680" role="img" aria-label="RUNNER // 00 Noita Trigger-Chain Deck &amp; 4-Layer Procedural Factory">
+  <title>RUNNER // 00 Noita Trigger-Chain Deck &amp; 4-Layer Procedural Factory</title>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#3F3A34"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#8C8275"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#52769B"/>
+    </marker>
+    <marker id="arrow-pine" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#3B7A63"/>
+    </marker>
+    <marker id="arrow-terra" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#B8593B"/>
+    </marker>
+    <marker id="arrow-sand" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#A8824E"/>
+    </marker>
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.2" flood-color="#1C1917" flood-opacity="0.055"/>
+    </filter>
+  </defs>
+  <rect x="0.75" y="0.75" width="958.50" height="678.50" rx="14" fill="#FCFBF7" stroke="#E5DFD5" stroke-width="1.5"/>
+  <text x="32.0" y="34.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600" fill="#78716C" text-anchor="start" letter-spacing="0.80">FIG 04 · TRIGGER-CHAIN DECK &amp; PROCEDURAL CHAPTER 01</text>
+  <rect x="688.0" y="19.0" width="240.0" height="22.0" rx="11.0" fill="#DAE6F1" stroke="#6D8FB3" stroke-width="1.0"/>
+  <text x="808.0" y="33.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="600" fill="#1D3C5C" text-anchor="middle">Conv #12,14,15 · 108 SOs</text>
+  <text x="32.0" y="58.0" font-family="'Newsreader', 'Noto Serif SC', Georgia, serif" font-size="20.5" font-weight="700" fill="#1C1917" text-anchor="start">Zero-GC Noita Trigger-Chain Deck &amp; 4-Layer Procedural Factory</text>
+  <text x="32.0" y="77.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="400" fill="#57534E" text-anchor="start">3 generic weapon classes power 30 weapons + 9 heroes via VisualRoot swaps across Layers 1-1 to 1-4</text>
+  <line x1="32" y1="88" x2="928" y2="88" stroke="#E5DFD5" stroke-width="1.2"/>
+  <rect x="32.0" y="100.0" width="896.0" height="260.0" rx="10.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.2"/>
+  <text x="48.0" y="123.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#3F3A34" text-anchor="start">A. TriggerChainEvaluator.EvaluatePull() Zero-Alloc Execution Flow</text>
+  <line x1="46" y1="133" x2="914" y2="133" stroke="#DDD5C7" stroke-opacity="0.6" stroke-width="1"/>
+  <rect x="46.0" y="148.0" width="164.0" height="130.0" rx="7.0" fill="#E8F3EE" stroke="#4B8B74" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="56.0" y="168.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="700" fill="#164635" text-anchor="start">SHOT 0 (INVARIANT)</text>
+  <text x="56.0" y="194.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#1C1917" text-anchor="start">Base Attack Always Fires</text>
+  <line x1="56" y1="204" x2="200" y2="204" stroke="#4B8B74" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="56.0" y="228.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.4" font-weight="500" fill="#57534E" text-anchor="start">Never starved · receives top mods</text>
+  <line x1="210" y1="213" x2="221" y2="213" stroke="#3F3A34" stroke-width="1.3" marker-end="url(#arrow-ink)"/>
+  <rect x="222.0" y="148.0" width="164.0" height="130.0" rx="7.0" fill="#EAF0F6" stroke="#6D8FB3" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="232.0" y="168.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="700" fill="#1D3C5C" text-anchor="start">SLOT 01 · MULTICAST</text>
+  <text x="232.0" y="194.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#1C1917" text-anchor="start">C08 Prism / C25 Swarm</text>
+  <line x1="232" y1="204" x2="376" y2="204" stroke="#6D8FB3" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="232.0" y="228.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.4" font-weight="500" fill="#57534E" text-anchor="start">Draws multiple downstream slots</text>
+  <line x1="386" y1="213" x2="397" y2="213" stroke="#3F3A34" stroke-width="1.3" marker-end="url(#arrow-ink)"/>
+  <rect x="398.0" y="148.0" width="164.0" height="130.0" rx="7.0" fill="#FFFDF9" stroke="#B5ACA0" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="408.0" y="168.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="700" fill="#3F3A34" text-anchor="start">SLOT 02 · ACTION</text>
+  <text x="408.0" y="194.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#1C1917" text-anchor="start">C01 Spark Bolt / Arc</text>
+  <line x1="408" y1="204" x2="552" y2="204" stroke="#B5ACA0" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="408.0" y="228.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.4" font-weight="500" fill="#57534E" text-anchor="start">Emits extra projectile / arc</text>
+  <line x1="562" y1="213" x2="573" y2="213" stroke="#3F3A34" stroke-width="1.3" marker-end="url(#arrow-ink)"/>
+  <rect x="574.0" y="148.0" width="164.0" height="130.0" rx="7.0" fill="#FAECE7" stroke="#C86A4B" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="584.0" y="168.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="700" fill="#7A2D15" text-anchor="start">SLOT 03 · TRIGGER</text>
+  <text x="584.0" y="194.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#1C1917" text-anchor="start">C11 On-Hit / On-Kill</text>
+  <line x1="584" y1="204" x2="728" y2="204" stroke="#C86A4B" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="584.0" y="228.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.4" font-weight="500" fill="#57534E" text-anchor="start">Recurses (Depth&lt;=4) on Hit/Kill</text>
+  <line x1="738" y1="213" x2="749" y2="213" stroke="#3F3A34" stroke-width="1.3" marker-end="url(#arrow-ink)"/>
+  <rect x="750.0" y="148.0" width="164.0" height="130.0" rx="7.0" fill="#F7EFE2" stroke="#B88B4E" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="760.0" y="168.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="700" fill="#694518" text-anchor="start">SLOT 04 · MODIFIER</text>
+  <text x="760.0" y="194.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.2" font-weight="700" fill="#1C1917" text-anchor="start">C06 Crit / C07 Therm</text>
+  <line x1="760" y1="204" x2="904" y2="204" stroke="#B88B4E" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="760.0" y="228.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.4" font-weight="500" fill="#57534E" text-anchor="start">Stacks crit, pierce &amp; burn zone</text>
+  <rect x="46.0" y="294.0" width="868.0" height="50.0" rx="7.0" fill="#FFFDF9" stroke="#DDD5C7" stroke-width="1.2"/>
+  <text x="62.0" y="316.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.0" font-weight="600" fill="#3F3A34" text-anchor="start">Heat Atomicity: If TotalHeat &gt; availableHeat, _cursor &amp; _rng revert cleanly; wrap RechargeTime applies only on multi-pull cycles.</text>
+  <text x="62.0" y="334.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.8" font-weight="500" fill="#57534E" text-anchor="start">3-Click Dismantle (1.2s window, crack overlay) refunds round(price x 0.35) PTS and safely returns slotted cards to stash first.</text>
+  <rect x="32.0" y="376.0" width="560.0" height="276.0" rx="10.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.2"/>
+  <text x="48.0" y="399.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#3F3A34" text-anchor="start">B. Chapter 01 · 4-Layer Procedural Factory &amp; Decoupled Scaling</text>
+  <line x1="46" y1="409" x2="578" y2="409" stroke="#DDD5C7" stroke-opacity="0.6" stroke-width="1"/>
+  <rect x="48.0" y="424.0" width="528.0" height="44.0" rx="6.0" fill="#E8F3EE" stroke="#4B8B74" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="62.0" y="444.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.6" font-weight="700" fill="#1C1917" text-anchor="start">1-1 INTAKE DECK</text>
+  <text x="62.0" y="459.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.2" font-weight="500" fill="#57534E" text-anchor="start">5 Rooms · Mini Supply</text>
+  <text x="280.0" y="444.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="700" fill="#1D3C5C" text-anchor="start">HP 1.00x · Dmg 1.00x</text>
+  <text x="280.0" y="459.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.4" font-weight="500" fill="#3F3A34" text-anchor="start">0% Elite · 2-card starter active</text>
+  <rect x="48.0" y="478.0" width="528.0" height="44.0" rx="6.0" fill="#EAF0F6" stroke="#6D8FB3" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="62.0" y="498.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.6" font-weight="700" fill="#1C1917" text-anchor="start">1-2 PRODUCTION</text>
+  <text x="62.0" y="513.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.2" font-weight="500" fill="#57534E" text-anchor="start">7 Rooms · Black Market</text>
+  <text x="280.0" y="498.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="700" fill="#1D3C5C" text-anchor="start">HP 1.38x · Dmg 1.08x</text>
+  <text x="280.0" y="513.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.4" font-weight="500" fill="#3F3A34" text-anchor="start">12% Elite (&lt;=1) · Elevator transit</text>
+  <rect x="48.0" y="532.0" width="528.0" height="44.0" rx="6.0" fill="#F7EFE2" stroke="#B88B4E" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="62.0" y="552.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.6" font-weight="700" fill="#1C1917" text-anchor="start">1-3 HEAVY FOUNDRY</text>
+  <text x="62.0" y="567.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.2" font-weight="500" fill="#57534E" text-anchor="start">9 Rooms · Black Market</text>
+  <text x="280.0" y="552.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="700" fill="#1D3C5C" text-anchor="start">HP 1.85x · Dmg 1.18x</text>
+  <text x="280.0" y="567.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.4" font-weight="500" fill="#3F3A34" text-anchor="start">22% Elite (&lt;=2) · Dense encounters</text>
+  <rect x="48.0" y="586.0" width="528.0" height="44.0" rx="6.0" fill="#FAECE7" stroke="#C86A4B" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="62.0" y="606.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.6" font-weight="700" fill="#1C1917" text-anchor="start">1-4 OVERSEER CORE</text>
+  <text x="62.0" y="621.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.2" font-weight="500" fill="#57534E" text-anchor="start">11 Rooms · Market + Boss</text>
+  <text x="280.0" y="606.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="700" fill="#1D3C5C" text-anchor="start">HP 2.40x · Dmg &lt;=1.35x</text>
+  <text x="280.0" y="621.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.4" font-weight="500" fill="#3F3A34" text-anchor="start">EXECUTOR 13,000 HP (50-70s)</text>
+  <rect x="606.0" y="376.0" width="322.0" height="276.0" rx="10.0" fill="#FFFDF9" stroke="#DDD5C7" stroke-width="1.2"/>
+  <text x="622.0" y="399.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#3F3A34" text-anchor="start">C. 9 Operatives &amp; 108 SO Roster</text>
+  <line x1="620" y1="409" x2="914" y2="409" stroke="#DDD5C7" stroke-opacity="0.6" stroke-width="1"/>
+  <rect x="622.0" y="424.0" width="290.0" height="52.0" rx="6.0" fill="#FAECE7" stroke="#C86A4B" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="634.0" y="442.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.4" font-weight="700" fill="#1C1917" text-anchor="start">MELEE (M01-M10)</text>
+  <text x="634.0" y="457.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.2" font-weight="700" fill="#1C1917" text-anchor="start">KAGE · BASTION · VIPER</text>
+  <text x="634.0" y="470.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="600" fill="#57534E" text-anchor="start">1-1: C13+C14 / C04+C15 / C05+C07</text>
+  <rect x="622.0" y="486.0" width="290.0" height="52.0" rx="6.0" fill="#EAF0F6" stroke="#6D8FB3" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="634.0" y="504.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.4" font-weight="700" fill="#1C1917" text-anchor="start">RANGED (R01-R10)</text>
+  <text x="634.0" y="519.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.2" font-weight="700" fill="#1C1917" text-anchor="start">HALCYON · RIOT · NOVA</text>
+  <text x="634.0" y="532.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="600" fill="#57534E" text-anchor="start">1-1: C06+C21 / C19+C24 / C11+C01</text>
+  <rect x="622.0" y="548.0" width="290.0" height="52.0" rx="6.0" fill="#E8F3EE" stroke="#4B8B74" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="634.0" y="566.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.4" font-weight="700" fill="#1C1917" text-anchor="start">SUMMON (S01-S10)</text>
+  <text x="634.0" y="581.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.2" font-weight="700" fill="#1C1917" text-anchor="start">ORACLE · FORGE · WRAITH</text>
+  <text x="634.0" y="594.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="8.8" font-weight="600" fill="#57534E" text-anchor="start">1-1: C25+C28 / C27+C29 / C11+C02</text>
+  <text x="767.0" y="626.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.0" font-weight="700" fill="#3F3A34" text-anchor="middle">9 Heroes + 30 Weapons + 30 Comps + 30 Modules + 9 = 108 SOs</text>
+</svg>

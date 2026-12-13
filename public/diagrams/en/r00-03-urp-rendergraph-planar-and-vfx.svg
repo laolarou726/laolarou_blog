@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680" width="960" height="680" role="img" aria-label="RUNNER // 00 URP 17.7 RenderGraph Pipeline &amp; Planar Reflection Fix">
+  <title>RUNNER // 00 URP 17.7 RenderGraph Pipeline &amp; Planar Reflection Fix</title>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#3F3A34"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#8C8275"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#52769B"/>
+    </marker>
+    <marker id="arrow-pine" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#3B7A63"/>
+    </marker>
+    <marker id="arrow-terra" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#B8593B"/>
+    </marker>
+    <marker id="arrow-sand" viewBox="0 0 10 8" refX="8.6" refY="4" markerWidth="7.5" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0.5 0.8 L 9 4 L 0.5 7.2 L 2.3 4 Z" fill="#A8824E"/>
+    </marker>
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.2" flood-color="#1C1917" flood-opacity="0.055"/>
+    </filter>
+  </defs>
+  <rect x="0.75" y="0.75" width="958.50" height="678.50" rx="14" fill="#FCFBF7" stroke="#E5DFD5" stroke-width="1.5"/>
+  <text x="32.0" y="34.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600" fill="#78716C" text-anchor="start" letter-spacing="0.80">FIG 03 · URP 17 RENDERGRAPH FRAME &amp; REFLECTION AUTOPSY</text>
+  <rect x="688.0" y="19.0" width="240.0" height="22.0" rx="11.0" fill="#DAE6F1" stroke="#6D8FB3" stroke-width="1.0"/>
+  <text x="808.0" y="33.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="600" fill="#1D3C5C" text-anchor="middle">URP 17.7 · VFX Graph 17 · 9.11/10</text>
+  <text x="32.0" y="58.0" font-family="'Newsreader', 'Noto Serif SC', Georgia, serif" font-size="20.5" font-weight="700" fill="#1C1917" text-anchor="start">URP 17 RenderGraph: Planar Reflections, Tube Lights &amp; Frosted UI</text>
+  <text x="32.0" y="77.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="400" fill="#57534E" text-anchor="start">4-layer GPU VFX + 16-slot Karis line-segment lights, and fixing RenderGraph AccessFlags.WriteAll ghosting</text>
+  <line x1="32" y1="88" x2="928" y2="88" stroke="#E5DFD5" stroke-width="1.2"/>
+  <rect x="32.0" y="100.0" width="896.0" height="254.0" rx="10.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.2"/>
+  <text x="48.0" y="123.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#3F3A34" text-anchor="start">A. Single-Frame URP 17 RenderGraph Pipeline (Zero Extra Scene Cameras)</text>
+  <line x1="46" y1="133" x2="914" y2="133" stroke="#DDD5C7" stroke-opacity="0.6" stroke-width="1"/>
+  <rect x="46.0" y="148.0" width="206.0" height="188.0" rx="8.0" fill="#EAF0F6" stroke="#6D8FB3" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="58.0" y="170.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.5" font-weight="700" fill="#1D3C5C" text-anchor="start">PASS 01</text>
+  <text x="58.0" y="188.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="600" fill="#78716C" text-anchor="start">BeforeRenderingOpaques</text>
+  <text x="58.0" y="214.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="700" fill="#1C1917" text-anchor="start">PlanarFloorReflection</text>
+  <line x1="58" y1="226" x2="240" y2="226" stroke="#6D8FB3" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="58.0" y="250.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.8" font-weight="500" fill="#3F3A34" text-anchor="start">Mirrored frustum CullContextData</text>
+  <text x="58.0" y="274.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">0.5x HDR R16G16B16A16 + 5-tap Kawase</text>
+  <line x1="252" y1="242" x2="266" y2="242" stroke="#52769B" stroke-width="1.4" marker-end="url(#arrow-slate)"/>
+  <rect x="267.0" y="148.0" width="206.0" height="188.0" rx="8.0" fill="#E8F3EE" stroke="#4B8B74" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="279.0" y="170.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.5" font-weight="700" fill="#164635" text-anchor="start">PASS 02</text>
+  <text x="279.0" y="188.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="600" fill="#78716C" text-anchor="start">Opaques + Transparents</text>
+  <text x="279.0" y="214.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="700" fill="#1C1917" text-anchor="start">Cel-PBR + Karis Lasers</text>
+  <line x1="279" y1="226" x2="461" y2="226" stroke="#4B8B74" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="279.0" y="250.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.8" font-weight="500" fill="#3F3A34" text-anchor="start">70/20/10 Chalk Lab + URP SSAO</text>
+  <text x="279.0" y="274.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">16-slot analytical laser lights + fade</text>
+  <line x1="473" y1="242" x2="487" y2="242" stroke="#52769B" stroke-width="1.4" marker-end="url(#arrow-slate)"/>
+  <rect x="488.0" y="148.0" width="206.0" height="188.0" rx="8.0" fill="#F7EFE2" stroke="#B88B4E" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="500.0" y="170.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.5" font-weight="700" fill="#694518" text-anchor="start">PASS 03</text>
+  <text x="500.0" y="188.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="600" fill="#78716C" text-anchor="start">GPU Compute VFX</text>
+  <text x="500.0" y="214.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="700" fill="#1C1917" text-anchor="start">4-Layer VFX Graph (x8)</text>
+  <line x1="500" y1="226" x2="682" y2="226" stroke="#B88B4E" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="500.0" y="250.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.8" font-weight="500" fill="#3F3A34" text-anchor="start">0B GC Pooled VFXEventAttribute</text>
+  <text x="500.0" y="274.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">Bloom 1.15 keeps chalk floors crisp</text>
+  <line x1="694" y1="242" x2="708" y2="242" stroke="#52769B" stroke-width="1.4" marker-end="url(#arrow-slate)"/>
+  <rect x="709.0" y="148.0" width="206.0" height="188.0" rx="8.0" fill="#FFFDF9" stroke="#B5ACA0" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="721.0" y="170.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.5" font-weight="700" fill="#3F3A34" text-anchor="start">PASS 04</text>
+  <text x="721.0" y="188.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.2" font-weight="600" fill="#78716C" text-anchor="start">AfterPostProcessing</text>
+  <text x="721.0" y="214.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.0" font-weight="700" fill="#1C1917" text-anchor="start">FrostedBlur -&gt; UI Cam</text>
+  <line x1="721" y1="226" x2="903" y2="226" stroke="#B5ACA0" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="721.0" y="250.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.8" font-weight="500" fill="#3F3A34" text-anchor="start">1/4-res _GlobalDualKawaseBlurTex</text>
+  <text x="721.0" y="274.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.6" font-weight="500" fill="#57534E" text-anchor="start">Overlay UI Camera AllowPassCulling(false)</text>
+  <rect x="32.0" y="372.0" width="520.0" height="280.0" rx="10.0" fill="#FFFDF9" stroke="#DDD5C7" stroke-width="1.2"/>
+  <text x="48.0" y="395.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#3F3A34" text-anchor="start">B. Planar Reflection Burn-In Autopsy (NativePassCompiler)</text>
+  <line x1="46" y1="405" x2="538" y2="405" stroke="#DDD5C7" stroke-opacity="0.6" stroke-width="1"/>
+  <rect x="48.0" y="420.0" width="488.0" height="96.0" rx="7.0" fill="#FAECE7" stroke="#C86A4B" stroke-width="1.2"/>
+  <text x="62.0" y="442.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.6" font-weight="700" fill="#7A2D15" text-anchor="start">BUG: AccessFlags.WriteAll (Write | Discard)</text>
+  <text x="62.0" y="464.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.2" font-weight="500" fill="#1C1917" text-anchor="start">Forced RenderBufferLoadAction.DontCare on pooled RT,</text>
+  <text x="62.0" y="484.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.0" font-weight="600" fill="#7A2D15" text-anchor="start">skipping clear between frames -&gt; old slashes &amp; lasers burned in VRAM!</text>
+  <rect x="48.0" y="532.0" width="488.0" height="104.0" rx="7.0" fill="#E8F3EE" stroke="#4B8B74" stroke-width="1.2"/>
+  <text x="62.0" y="554.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.4" font-weight="700" fill="#164635" text-anchor="start">FIX: AccessFlags.Write + AccessFlags.ReadWrite + ClearRT</text>
+  <text x="62.0" y="576.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.2" font-weight="500" fill="#1C1917" text-anchor="start">Explicit Reversed-Z ClearRenderTarget + ScaleBias UV clamping</text>
+  <text x="62.0" y="598.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.8" font-weight="600" fill="#164635" text-anchor="start">Satin calibration: intensity=0.45 · Y contact fade 0.18m..2.15m</text>
+  <text x="62.0" y="618.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="9.6" font-weight="600" fill="#3F3A34" text-anchor="start">Verified ghost-free in both Free Aspect &amp; 1920x1080</text>
+  <rect x="568.0" y="372.0" width="360.0" height="280.0" rx="10.0" fill="#F6F3EC" stroke="#DDD5C7" stroke-width="1.2"/>
+  <text x="584.0" y="395.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.0" font-weight="700" fill="#3F3A34" text-anchor="start">C. Phase 2 Visual QA (4 Critique Loops)</text>
+  <line x1="582" y1="405" x2="914" y2="405" stroke="#DDD5C7" stroke-opacity="0.6" stroke-width="1"/>
+  <text x="584.0" y="432.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.0" font-weight="600" fill="#3F3A34" text-anchor="start">P1 Zero-Void Arena</text>
+  <text x="912.0" y="432.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="700" fill="#164635" text-anchor="end">8.2 -&gt; 9.3</text>
+  <line x1="584" y1="439" x2="912" y2="439" stroke="#E5DFD5" stroke-width="1"/>
+  <text x="584.0" y="458.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.0" font-weight="600" fill="#3F3A34" text-anchor="start">P2 Diegetic Perimeter</text>
+  <text x="912.0" y="458.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="700" fill="#164635" text-anchor="end">7.8 -&gt; 9.2</text>
+  <line x1="584" y1="465" x2="912" y2="465" stroke="#E5DFD5" stroke-width="1"/>
+  <text x="584.0" y="484.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.0" font-weight="600" fill="#3F3A34" text-anchor="start">P3 Marathon Tactility</text>
+  <text x="912.0" y="484.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="700" fill="#164635" text-anchor="end">7.6 -&gt; 9.0</text>
+  <line x1="584" y1="491" x2="912" y2="491" stroke="#E5DFD5" stroke-width="1"/>
+  <text x="584.0" y="510.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.0" font-weight="600" fill="#3F3A34" text-anchor="start">P4 Anime Cel Lighting</text>
+  <text x="912.0" y="510.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="700" fill="#164635" text-anchor="end">8.0 -&gt; 9.1</text>
+  <line x1="584" y1="517" x2="912" y2="517" stroke="#E5DFD5" stroke-width="1"/>
+  <text x="584.0" y="536.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.0" font-weight="600" fill="#3F3A34" text-anchor="start">P5 Mecha &amp; Grayscale</text>
+  <text x="912.0" y="536.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="700" fill="#164635" text-anchor="end">6.8 -&gt; 8.7</text>
+  <line x1="584" y1="543" x2="912" y2="543" stroke="#E5DFD5" stroke-width="1"/>
+  <text x="584.0" y="562.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.0" font-weight="600" fill="#3F3A34" text-anchor="start">P6 Crisp Sakuga VFX</text>
+  <text x="912.0" y="562.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="700" fill="#164635" text-anchor="end">8.1 -&gt; 9.0</text>
+  <line x1="584" y1="569" x2="912" y2="569" stroke="#E5DFD5" stroke-width="1"/>
+  <text x="584.0" y="588.0" font-family="'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.0" font-weight="600" fill="#3F3A34" text-anchor="start">P7 Spatial HUD &amp; Modal</text>
+  <text x="912.0" y="588.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.0" font-weight="700" fill="#164635" text-anchor="end">2.0 -&gt; 9.4</text>
+  <line x1="584" y1="595" x2="912" y2="595" stroke="#E5DFD5" stroke-width="1"/>
+  <rect x="584.0" y="606.0" width="328.0" height="32.0" rx="6.0" fill="#D5EAE0" stroke="#4B8B74" stroke-width="1.2"/>
+  <text x="748.0" y="626.0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.2" font-weight="700" fill="#164635" text-anchor="middle">COMPOSITE: 6.88 -&gt; 9.11 / 10.0 (APPROVED)</text>
+</svg>
