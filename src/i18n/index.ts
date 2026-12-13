@@ -10,7 +10,13 @@ export const LOCALE_STORAGE_KEY = 'laolarou-locale';
 
 const MESSAGES: Record<Locale, Messages> = { en, zh };
 
-const UNLOCALIZED_PATHS = new Set(['/rss.xml', '/search-index.json', '/sitemap-index.xml']);
+const UNLOCALIZED_PATHS = new Set([
+  '/robots.txt',
+  '/rss.xml',
+  '/search-index.json',
+  '/sitemap-index.xml',
+  '/sitemap.xml',
+]);
 
 export function isValidLocale(value: unknown): value is Locale {
   return value === 'en' || value === 'zh';

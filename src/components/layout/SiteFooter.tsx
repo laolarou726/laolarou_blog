@@ -20,12 +20,13 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: SiteFooterProps) {
   ] as const;
 
   const resourceLinks = [
-    { label: t.nav.about, href: localizePath('/about', locale) },
-    { label: t.about.rssFeed, href: '/rss.xml' },
-    { label: t.footer.sitemap, href: '/sitemap-index.xml' },
+    { label: t.nav.about, href: localizePath('/about', locale), reload: false },
+    { label: t.about.rssFeed, href: '/rss.xml', reload: true },
+    { label: t.footer.sitemap, href: '/sitemap-index.xml', reload: true },
     {
       label: t.controls.languageSwitchText,
       href: localizePath('/', oppositeLocale),
+      reload: false,
     },
   ] as const;
 
@@ -85,6 +86,7 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: SiteFooterProps) {
                   <li key={link.href}>
                     <a
                       href={link.href}
+                      data-astro-reload={link.reload ? '' : undefined}
                       className="lab-focus-ring mai-link-underline inline-block font-sans text-[14px] leading-[30px] text-[var(--lab-ink)] transition-colors duration-150 hover:text-[var(--lab-ink-secondary)]"
                     >
                       {link.label}
@@ -131,6 +133,7 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: SiteFooterProps) {
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             <a
               href="/rss.xml"
+              data-astro-reload
               className="lab-focus-ring mai-link-underline text-[var(--lab-ink-muted)] transition-colors duration-150 hover:text-[var(--lab-ink)]"
             >
               {t.nav.rss}

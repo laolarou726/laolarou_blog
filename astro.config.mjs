@@ -13,7 +13,13 @@ import remarkCallouts from './src/plugins/remark-callouts.mjs';
 import remarkMermaid from './src/plugins/remark-mermaid.mjs';
 
 export default defineConfig({
-  site: 'https://laolarou.dev',
+  site: 'https://larou.io',
+  redirects: {
+    '/sitemap.xml': {
+      status: 301,
+      destination: '/sitemap-index.xml',
+    },
+  },
   adapter: cloudflare({
     imageService: 'compile',
   }),
@@ -25,7 +31,19 @@ export default defineConfig({
       prefixDefaultLocale: false,
     },
   },
-  integrations: [react(), mdx(), sitemap()],
+  integrations: [
+    react(),
+    mdx(),
+    sitemap({
+      i18n: {
+        defaultLocale: 'en',
+        locales: {
+          en: 'en',
+          zh: 'zh-CN',
+        },
+      },
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

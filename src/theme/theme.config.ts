@@ -173,7 +173,7 @@ export const siteConfig: SiteConfig = {
   subtitle: 'Engineering, Design Systems, and Bilingual Notes',
   description:
     'A personal blog by laolarou exploring software engineering, math, visual systems, and bilingual thoughts in English & 中文.',
-  url: 'https://laolarou.dev',
+  url: 'https://larou.io',
   author: {
     name: 'laolarou',
     handle: '@laolarou',
