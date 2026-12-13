@@ -3118,6 +3118,9 @@ export function initEditorialCovers(root?: ParentNode): void {
   let immediateCount = 0;
 
   for (const canvas of canvases) {
+    // React islands manage their own EditorialCover painting in useEffect; mutating
+    // canvas attributes inside astro-island before hydration causes React 19 mismatches.
+    if (canvas.closest('astro-island')) continue;
     const seed = readCanvasSeed(canvas);
     const resolved = resolveSeed(seed);
     const cacheKey = `${resolved.hash.toString(36)}|${resolved.style}|${resolved.paletteIndex}|${resolved.subModeIndex}|${resolved.variant}|${isDark ? 'd' : 'l'}`;

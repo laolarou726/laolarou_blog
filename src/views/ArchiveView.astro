@@ -88,13 +88,19 @@ function getLangLabel(lang: 'en' | 'zh' | 'bilingual'): string | null {
                 ]}
               >
                 <div class="md:sticky md:top-28 md:col-span-3">
-                  <h2
-                    id={`year-${group.year}`}
-                    class="font-serif text-[2.25rem] leading-none font-normal tracking-[-0.03em] text-[var(--lab-ink)] tabular-nums sm:text-[2.75rem]"
-                  >
-                    {group.year}
-                  </h2>
-                  <p class="mt-2 font-sans text-[14px] text-[var(--lab-ink-muted)] tabular-nums">
+                  <div class="flex items-center gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      class="size-2 shrink-0 rounded-full bg-[var(--lab-accent)]"
+                    />
+                    <h2
+                      id={`year-${group.year}`}
+                      class="font-serif text-[2.25rem] leading-none font-normal tracking-[-0.03em] text-[var(--lab-ink)] tabular-nums sm:text-[2.75rem]"
+                    >
+                      {group.year}
+                    </h2>
+                  </div>
+                  <p class="mt-2 border-l border-[var(--lab-rule-strong)] pl-4 font-sans text-[14px] text-[var(--lab-ink-muted)] tabular-nums">
                     {interpolate(t.archive.yearCount, { count: group.posts.length })}
                   </p>
                 </div>
@@ -115,28 +121,47 @@ function getLangLabel(lang: 'en' | 'zh' | 'bilingual'): string | null {
                         <li>
                           <a
                             href={localizePath(item.url, locale)}
-                            class="lab-focus-ring group flex min-h-[var(--target-size)] flex-col justify-between gap-2 px-5 py-4.5 transition-colors duration-150 hover:bg-[var(--lab-surface-alt)]/75 sm:flex-row sm:items-baseline sm:gap-6 sm:px-6"
+                            class="lab-focus-ring group flex min-h-[var(--target-size)] items-center justify-between gap-4 px-5 py-4.5 transition-colors duration-150 hover:bg-[var(--lab-surface-alt)]/75 sm:gap-6 sm:px-6"
                           >
-                            <span class="min-w-0 font-serif text-[1.125rem] leading-snug font-normal tracking-[-0.02em] text-[var(--lab-ink)] transition-colors duration-200 group-hover:text-[var(--lab-accent-ink)] sm:text-[1.2rem]">
-                              {item.title}
-                            </span>
-
-                            <span class="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1 font-sans text-[13.5px] text-[var(--lab-ink-muted)] tabular-nums">
-                              <time datetime={item.pubDate}>{localizedDate}</time>
-                              <span aria-hidden="true" class="opacity-45">
-                                ·
-                              </span>
-                              <span>{localizedReadingTime}</span>
-                              {langLabel && (
-                                <span class="rounded-full border border-[var(--lab-rule)] bg-[var(--lab-surface-alt)] px-2 py-0.5 text-[11.5px] text-[var(--lab-ink-muted)]">
-                                  {langLabel}
+                            <div class="min-w-0 flex-1">
+                              <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-[12.5px] text-[var(--lab-ink-muted)] tabular-nums">
+                                <time datetime={item.pubDate}>{localizedDate}</time>
+                                <span aria-hidden="true" class="opacity-45">
+                                  ·
                                 </span>
-                              )}
-                              <ChevronRight
-                                aria-hidden="true"
-                                className="hidden size-3.5 opacity-45 transition-[transform,opacity] duration-200 group-hover:translate-x-0.5 group-hover:opacity-100 sm:inline-block"
-                              />
-                            </span>
+                                <span>{localizedReadingTime}</span>
+                                {item.series ? (
+                                  <span class="rounded-full border border-[var(--lab-accent-border)] bg-[var(--lab-accent-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--lab-accent-ink)]">
+                                    {item.series.name} · {item.series.part}/{item.series.total}
+                                  </span>
+                                ) : item.category ? (
+                                  <>
+                                    <span aria-hidden="true" class="opacity-45">
+                                      ·
+                                    </span>
+                                    <span>{item.category}</span>
+                                  </>
+                                ) : null}
+                                {langLabel && (
+                                  <span class="rounded-full border border-[var(--lab-rule)] bg-[var(--lab-surface-alt)] px-2 py-0.5 text-[11px] text-[var(--lab-ink-muted)]">
+                                    {langLabel}
+                                  </span>
+                                )}
+                              </div>
+
+                              <span class="mt-1.5 block min-w-0 font-serif text-[1.15rem] leading-snug font-normal tracking-[-0.02em] text-[var(--lab-ink)] transition-colors duration-200 group-hover:text-[var(--lab-accent-ink)] sm:text-[1.225rem]">
+                                {item.title}
+                              </span>
+
+                              <p class="mt-1 line-clamp-1 font-sans text-[13.5px] text-[var(--lab-ink-secondary)]">
+                                {item.description}
+                              </p>
+                            </div>
+
+                            <ChevronRight
+                              aria-hidden="true"
+                              className="hidden size-4 shrink-0 text-[var(--lab-ink-muted)] opacity-45 transition-[transform,opacity,color] duration-200 group-hover:translate-x-0.5 group-hover:text-[var(--lab-ink)] group-hover:opacity-100 sm:inline-block"
+                            />
                           </a>
                         </li>
                       );

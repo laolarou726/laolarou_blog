@@ -54,27 +54,56 @@ export function PostCard({
     return (
       <article
         className={cn(
-          'editorial-card group -mx-3 flex items-baseline justify-between gap-6 rounded-[12px] px-3 py-3.5 transition-colors duration-200 hover:bg-[var(--lab-surface)] sm:-mx-4 sm:px-4',
+          'editorial-card group flex flex-col justify-between gap-2.5 px-5 py-4.5 transition-colors duration-150 hover:bg-[var(--lab-surface-alt)]/65 sm:flex-row sm:items-center sm:gap-6 sm:px-6',
           className,
         )}
       >
-        <h3 className="min-w-0 font-serif text-[1.0625rem] leading-snug font-normal tracking-[-0.02em] text-[var(--lab-ink)] transition-colors duration-200 group-hover:text-[var(--lab-accent-ink)]">
-          <a href={postHref} className="card-link">
-            {post.title}
-          </a>
-        </h3>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-[12.5px] text-[var(--lab-ink-muted)] tabular-nums">
+            <time dateTime={post.pubDate}>{localizedDate}</time>
+            <span aria-hidden="true" className="opacity-45">
+              ·
+            </span>
+            <span>{localizedReadingTime}</span>
+            {post.series ? (
+              <>
+                <span aria-hidden="true" className="opacity-45">
+                  ·
+                </span>
+                <span className="rounded-full border border-[var(--lab-accent-border)] bg-[var(--lab-accent-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--lab-accent-ink)]">
+                  {post.series.name} · {post.series.part}/{post.series.total}
+                </span>
+              </>
+            ) : post.category ? (
+              <>
+                <span aria-hidden="true" className="opacity-45">
+                  ·
+                </span>
+                <span>{post.category}</span>
+              </>
+            ) : null}
+            {quietLang ? (
+              <span className="rounded-full border border-[var(--lab-rule)] bg-[var(--lab-surface-alt)] px-2 py-0.5 text-[11px] text-[var(--lab-ink-muted)]">
+                {quietLang}
+              </span>
+            ) : null}
+          </div>
 
-        <div className="flex shrink-0 items-center gap-2 font-sans text-[13.5px] text-[var(--lab-ink-muted)] tabular-nums">
-          <time dateTime={post.pubDate}>{localizedDate}</time>
-          <span aria-hidden="true" className="opacity-45">
-            ·
-          </span>
-          <span className="hidden sm:inline">{localizedReadingTime}</span>
-          <ChevronRight
-            aria-hidden="true"
-            className="size-3.5 opacity-60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
-          />
+          <h3 className="mt-1.5 min-w-0 font-serif text-[1.15rem] leading-snug font-normal tracking-[-0.02em] text-[var(--lab-ink)] transition-colors duration-200 group-hover:text-[var(--lab-accent-ink)] sm:text-[1.225rem]">
+            <a href={postHref} className="card-link">
+              {post.title}
+            </a>
+          </h3>
+
+          <p className="mt-1 hidden line-clamp-1 font-sans text-[13.5px] text-[var(--lab-ink-secondary)] md:block">
+            {post.description}
+          </p>
         </div>
+
+        <ChevronRight
+          aria-hidden="true"
+          className="hidden size-4 shrink-0 text-[var(--lab-ink-muted)] opacity-50 transition-[transform,opacity,color] duration-200 group-hover:translate-x-0.5 group-hover:text-[var(--lab-ink)] group-hover:opacity-100 sm:block"
+        />
       </article>
     );
   }
@@ -111,7 +140,13 @@ export function PostCard({
           <div className="flex flex-col justify-between gap-5 lg:col-span-5">
             <div>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-[13.5px] text-[var(--lab-ink-muted)]">
-                <span className="text-[var(--lab-ink-secondary)]">{messages.posts.featured}</span>
+                {post.series ? (
+                  <span className="rounded-full border border-[var(--lab-accent-border)] bg-[var(--lab-accent-soft)] px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--lab-accent-ink)] tabular-nums">
+                    {post.series.name} · {post.series.part}/{post.series.total}
+                  </span>
+                ) : (
+                  <span className="text-[var(--lab-ink-secondary)]">{messages.posts.featured}</span>
+                )}
                 <span aria-hidden="true" className="opacity-45">
                   ·
                 </span>
@@ -198,7 +233,7 @@ export function PostCard({
       </div>
 
       <div className="mt-4 flex flex-1 flex-col">
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-[13.5px] leading-snug text-[var(--lab-ink-muted)]">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-[13px] leading-snug text-[var(--lab-ink-muted)]">
           <time dateTime={post.pubDate} className="tabular-nums">
             {localizedDate}
           </time>
@@ -206,7 +241,11 @@ export function PostCard({
             ·
           </span>
           <span className="tabular-nums">{localizedReadingTime}</span>
-          {post.category ? (
+          {post.series ? (
+            <span className="rounded-full border border-[var(--lab-accent-border)] bg-[var(--lab-accent-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--lab-accent-ink)] tabular-nums">
+              {post.series.name} · {post.series.part}/{post.series.total}
+            </span>
+          ) : post.category ? (
             <>
               <span aria-hidden="true" className="opacity-45">
                 ·

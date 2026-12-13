@@ -98,7 +98,7 @@ export const FLUENT_PALETTES: readonly FluentPaletteDefinition[] = [
     darkAccentHex: '#D9A973',
     preview: ['#3D5A6C', '#D9A973', '#E9EFF3'],
     heroStops: {
-      light: ['#738B9C', '#DFB584', '#C99D7A', '#566F82'],
+      light: ['#4E677A', '#DFB17B', '#B98968', '#33485A'],
       dark: ['#1B2732', '#B88A5A', '#8F6B4E', '#131B24'],
     },
   },
@@ -112,7 +112,7 @@ export const FLUENT_PALETTES: readonly FluentPaletteDefinition[] = [
     darkAccentHex: '#8CB7E3',
     preview: ['#2F5580', '#8CB7E3', '#E5ECF6'],
     heroStops: {
-      light: ['#627FA1', '#E5C39C', '#A8B7D4', '#456080'],
+      light: ['#446285', '#E0B98C', '#8A9EC2', '#2C4361'],
       dark: ['#192538', '#7B9EC7', '#A98972', '#111927'],
     },
   },
@@ -126,7 +126,7 @@ export const FLUENT_PALETTES: readonly FluentPaletteDefinition[] = [
     darkAccentHex: '#8CC2AC',
     preview: ['#356352', '#8CC2AC', '#E6EFE9'],
     heroStops: {
-      light: ['#607F76', '#DFD09E', '#8FB4A3', '#436158'],
+      light: ['#436259', '#D9C68E', '#769C8B', '#2B453E'],
       dark: ['#182824', '#94A876', '#527C6E', '#111C19'],
     },
   },
@@ -140,7 +140,7 @@ export const FLUENT_PALETTES: readonly FluentPaletteDefinition[] = [
     darkAccentHex: '#C5A3D4',
     preview: ['#684B73', '#C5A3D4', '#EFEAF3'],
     heroStops: {
-      light: ['#766A85', '#E0B996', '#B494B8', '#554B66'],
+      light: ['#594D6B', '#DCB088', '#9B7CA3', '#3B324C'],
       dark: ['#221D2D', '#B58D74', '#7B608C', '#171320'],
     },
   },
@@ -154,7 +154,7 @@ export const FLUENT_PALETTES: readonly FluentPaletteDefinition[] = [
     darkAccentHex: '#DF9B80',
     preview: ['#944B35', '#DF9B80', '#F5EAE4'],
     heroStops: {
-      light: ['#8A6D62', '#E5BE8A', '#C98F73', '#664D44'],
+      light: ['#6E5249', '#E0B278', '#B87C60', '#4D362F'],
       dark: ['#291E1A', '#C28E5C', '#945D4A', '#1C1412'],
     },
   },

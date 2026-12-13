@@ -1,5 +1,6 @@
 ---
 import { getAdjacentPosts, getPostSlug, getPublishedPosts, type BlogPost } from '@/lib/posts';
+import { getPostSeriesContext, type PostSeriesContext } from '@/lib/series';
 import PostDetailView from '@/views/PostDetailView.astro';
 
 export async function getStaticPaths() {
@@ -8,9 +9,10 @@ export async function getStaticPaths() {
   return posts.map((post) => {
     const slug = getPostSlug(post);
     const { prev, next } = getAdjacentPosts(posts, slug);
+    const seriesContext = getPostSeriesContext(posts, slug, 'en');
     return {
       params: { slug },
-      props: { post, prevPost: prev, nextPost: next },
+      props: { post, prevPost: prev, nextPost: next, seriesContext },
     };
   });
 }
@@ -19,9 +21,16 @@ interface Props {
   post: BlogPost;
   prevPost: BlogPost | null;
   nextPost: BlogPost | null;
+  seriesContext: PostSeriesContext | null;
 }
 
-const { post, prevPost, nextPost } = Astro.props;
+const { post, prevPost, nextPost, seriesContext } = Astro.props;
 ---
 
-<PostDetailView locale="en" post={post} prevPost={prevPost} nextPost={nextPost} />
+<PostDetailView
+  locale="en"
+  post={post}
+  prevPost={prevPost}
+  nextPost={nextPost}
+  seriesContext={seriesContext}
+/>

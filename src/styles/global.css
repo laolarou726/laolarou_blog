@@ -358,6 +358,19 @@
     color: var(--lab-ink);
     border: 1px solid var(--lab-rule);
     border-radius: var(--radius-mai);
+    box-shadow: var(--lab-shadow-card);
+  }
+
+  .mai-card-interactive {
+    transition:
+      border-color 200ms var(--mai-ease-out-cubic),
+      box-shadow 240ms var(--mai-ease-out-cubic),
+      background-color 200ms var(--mai-ease-out-cubic);
+  }
+
+  .mai-card-interactive:hover {
+    border-color: var(--lab-rule-strong);
+    box-shadow: var(--lab-shadow-card-hover);
   }
 
   /* Primary solid pill button (charcoal -> warm umber in light; warm cream in dark) */
@@ -504,23 +517,41 @@
     text-underline-offset: 3px;
   }
 
-  /* Editorial cover artwork wrapper with smooth hover scale */
+  /* Editorial cover artwork wrapper with smooth hover scale & archival matted frame */
   .mai-cover-zoom {
+    position: relative;
     overflow: hidden;
     border-radius: var(--radius-mai);
+    box-shadow: var(--lab-shadow-card);
+    transition: box-shadow 260ms var(--mai-ease-out-cubic);
+  }
+
+  .mai-cover-zoom::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--lab-cover-ring);
+    pointer-events: none;
+    z-index: 2;
   }
 
   .mai-cover-zoom > * {
     display: block;
     width: 100%;
     height: 100%;
-    transition: transform 400ms var(--mai-ease-out-cubic);
+    transition: transform 420ms var(--mai-ease-out-cubic);
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion='reduced']) .group:hover .mai-cover-zoom,
+    html:not([data-motion='reduced']) .mai-cover-zoom:hover {
+      box-shadow: var(--lab-shadow-card-hover);
+    }
+
     html:not([data-motion='reduced']) .group:hover .mai-cover-zoom > *,
     html:not([data-motion='reduced']) .mai-cover-zoom:hover > * {
-      transform: scale(1.025);
+      transform: scale(1.03);
     }
   }
 
@@ -654,24 +685,73 @@
 
   /* Frosted warm-ivory / obsidian monograph glass card over atmospheric hero */
   .mai-hero-glass {
-    background-color: rgba(250, 248, 243, 0.78);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    border-radius: 14px;
+    background-color: rgba(250, 248, 243, 0.84);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.56);
+    border-radius: 16px;
     color: #191919;
-    box-shadow: 0 12px 40px -16px rgba(25, 25, 25, 0.18);
+    box-shadow:
+      inset 0 1px 0 var(--lab-glass-specular),
+      0 16px 44px -18px rgba(20, 18, 16, 0.24);
     transition:
       background-color 220ms var(--mai-ease-out-cubic),
       border-color 220ms var(--mai-ease-out-cubic),
-      box-shadow 220ms var(--mai-ease-out-cubic);
+      box-shadow 240ms var(--mai-ease-out-cubic),
+      transform 240ms var(--mai-ease-out-quint);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion='reduced']) .mai-hero-glass:hover {
+      transform: translate3d(0, -2px, 0);
+      box-shadow:
+        inset 0 1px 0 var(--lab-glass-specular),
+        0 22px 52px -18px rgba(20, 18, 16, 0.3);
+    }
   }
 
   .dark .mai-hero-glass {
-    background-color: rgba(20, 18, 16, 0.62);
+    background-color: rgba(20, 18, 16, 0.68);
     border-color: rgba(250, 248, 243, 0.14);
     color: #faf8f3;
-    box-shadow: 0 16px 44px -16px rgba(0, 0, 0, 0.52);
+    box-shadow:
+      inset 0 1px 0 var(--lab-glass-specular),
+      0 18px 48px -16px rgba(0, 0, 0, 0.56);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion='reduced']) .dark .mai-hero-glass:hover {
+      box-shadow:
+        inset 0 1px 0 var(--lab-glass-specular),
+        0 24px 58px -16px rgba(0, 0, 0, 0.68);
+    }
+  }
+
+  /* High-contrast frosted dark-tinted pills over atmospheric hero canvas */
+  .mai-hero-badge {
+    background-color: rgba(20, 18, 16, 0.34);
+    border: 1px solid rgba(250, 248, 243, 0.26);
+    color: #faf8f3;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+
+  .mai-hero-ghost-btn {
+    background-color: rgba(20, 18, 16, 0.32);
+    border: 1px solid rgba(250, 248, 243, 0.34);
+    color: #faf8f3;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transition:
+      background-color 200ms var(--mai-ease-out-cubic),
+      border-color 200ms var(--mai-ease-out-cubic);
+  }
+
+  .mai-hero-ghost-btn:hover {
+    background-color: rgba(20, 18, 16, 0.48);
+    border-color: rgba(250, 248, 243, 0.62);
   }
 
   @supports not (backdrop-filter: blur(1px)) {
@@ -887,26 +967,86 @@
     --fade-end-pos: 0;
   }
 
-  /* Native CSS Scrollspy for Table of Contents */
+  /* Authoritative JS Scrollspy for Table of Contents (single active item) */
   .toc-scrollspy {
-    scroll-target-group: auto;
+    position: relative;
   }
 
   .toc-link {
     position: relative;
+    border-radius: 6px;
   }
 
-  .toc-link:is(:target-current, [data-active='true']) {
+  .toc-link[data-active='true'] {
     font-weight: 500;
-    color: var(--lab-ink);
+    color: var(--lab-accent-ink);
+    background-color: color-mix(in srgb, var(--lab-accent-soft) 72%, transparent);
   }
 
-  .toc-link:is(:target-current, [data-active='true'])::before {
+  .toc-link[data-active='true']::before {
     content: '';
     position: absolute;
-    inset-block: 0.25rem;
+    inset-block: 0.3rem;
     inset-inline-start: 0;
     border-inline-start: 2px solid var(--lab-accent);
+  }
+
+  /* Progressive Editorial Scroll-Reveal */
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-reveal-ready='true']:not([data-motion='reduced']) .editorial-reveal {
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+      transition:
+        opacity 380ms var(--mai-ease-out-quint) var(--reveal-delay, 0ms),
+        transform 380ms var(--mai-ease-out-quint) var(--reveal-delay, 0ms);
+    }
+
+    html[data-reveal-ready='true']:not([data-motion='reduced'])
+      .editorial-reveal[data-revealed='true'] {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  /* Native Editorial Media Lightbox (<dialog>) */
+  dialog.media-lightbox {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    max-width: min(94vw, 1240px);
+    max-height: 92dvh;
+    width: auto;
+    color: #faf8f3;
+    overflow: visible;
+    opacity: 1;
+    transition: opacity 180ms var(--mai-ease-out-cubic);
+  }
+
+  dialog.media-lightbox::backdrop {
+    background: rgba(16, 14, 12, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  @starting-style {
+    dialog.media-lightbox[open] {
+      opacity: 0;
+    }
+  }
+
+  .media-lightbox-stage {
+    background-color: var(--lab-surface);
+    border: 1px solid var(--lab-rule-strong);
+    border-radius: 16px;
+    box-shadow: var(--fluent-shadow-64);
+    overflow: hidden;
+  }
+
+  .media-lightbox-svg-frame {
+    background-color: #faf8f3;
+    border-radius: 10px;
+    padding: 1rem;
   }
 
   /* Intrinsic-size animation for Radix Collapsible */
@@ -1451,7 +1591,7 @@ progress.reading-progress-ring[value='100'] {
     background-color: CanvasText;
   }
 
-  .toc-link:is(:target-current, [data-active='true'])::before {
+  .toc-link[data-active='true']::before {
     border-inline-start-color: Highlight;
   }
 

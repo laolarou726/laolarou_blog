@@ -74,12 +74,51 @@ html.dark .astro-code span[style*='--shiki-dark:#6A737D'] {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.45rem 1rem;
+  padding: 0.45rem 0.85rem 0.45rem 1rem;
   background-color: var(--lab-surface-alt);
   border-bottom: 1px solid var(--lab-rule);
   font-family: var(--font-sans);
   font-size: 0.78125rem;
   color: var(--lab-ink-muted);
+}
+
+.code-block-scroll-frame {
+  position: relative;
+}
+
+.code-block-scroll-frame::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: 2.5rem;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--lab-surface) 0%, transparent),
+    var(--lab-surface) 92%
+  );
+  transition: opacity 180ms var(--mai-ease-out-cubic);
+}
+
+.code-block-scroll-frame[data-overflow-right='true']::after {
+  opacity: 1;
+}
+
+.code-block-wrapper[data-wrapped='true'] .code-block-scroll-frame::after {
+  opacity: 0;
+}
+
+.code-block-wrapper[data-wrapped='true'] .astro-code {
+  overflow-x: hidden;
+}
+
+.code-block-wrapper[data-wrapped='true'] .astro-code code {
+  width: 100%;
+  min-width: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .code-block-wrapper .astro-code {
@@ -296,12 +335,71 @@ html.dark
 .prose-fluent
   :where(h1, h2, h3, h4, h5, h6)
   :where(:not(pre) > code):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  background-color: transparent;
-  padding: 0;
-  border-radius: 0;
-  font-size: 0.88em;
-  font-weight: inherit;
+  font-family: var(--font-mono);
+  background-color: color-mix(in srgb, var(--lab-ink) 5.5%, transparent);
+  padding: 0.08em 0.34em;
+  border-radius: 6px;
+  border: 1px solid var(--lab-rule);
+  font-size: 0.82em;
+  font-weight: 450;
+  letter-spacing: 0;
+  vertical-align: 0.03em;
   color: inherit;
+}
+
+html.dark
+  .prose-fluent
+  :where(h1, h2, h3, h4, h5, h6)
+  :where(:not(pre) > code):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  background-color: color-mix(in srgb, var(--lab-ink) 9%, transparent);
+}
+
+/* Heading Hover Deep-Link Anchor Button */
+.prose-fluent :where(h2[id], h3[id]):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  position: relative;
+}
+
+.heading-anchor-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline-start: 0.42rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--lab-ink-muted);
+  vertical-align: middle;
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 160ms var(--mai-ease-out-cubic),
+    color 160ms var(--mai-ease-out-cubic),
+    background-color 160ms var(--mai-ease-out-cubic),
+    border-color 160ms var(--mai-ease-out-cubic);
+}
+
+.prose-fluent :where(h2[id], h3[id]):hover .heading-anchor-btn,
+.heading-anchor-btn:focus-visible,
+.heading-anchor-btn[data-copied='true'] {
+  opacity: 1;
+}
+
+.heading-anchor-btn:hover {
+  border-color: var(--lab-rule-strong);
+  background-color: var(--lab-surface-alt);
+  color: var(--lab-ink);
+}
+
+.heading-anchor-btn[data-copied='true'] {
+  color: var(--lab-accent);
+}
+
+@media (hover: none) {
+  .heading-anchor-btn {
+    opacity: 0.65;
+  }
 }
 
 .prose-fluent
@@ -610,6 +708,20 @@ html.dark
   margin-block: 1.85rem;
 }
 
+.prose-fluent
+  :where(img[data-lightbox-bound='true']):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  cursor: zoom-in;
+  transition:
+    border-color 200ms var(--mai-ease-out-cubic),
+    box-shadow 220ms var(--mai-ease-out-cubic);
+}
+
+.prose-fluent
+  :where(img[data-lightbox-bound='true']):hover:not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  border-color: var(--lab-rule-strong);
+  box-shadow: var(--lab-shadow-card);
+}
+
 .prose-fluent :where(figure > img):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
   margin-block: 0;
 }
@@ -636,12 +748,32 @@ html.dark
 }
 
 .prose-fluent :where(hr):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  margin-block: 2.65rem;
+  position: relative;
+  margin-block: 2.85rem;
   margin-inline: auto;
-  width: 4.5rem;
+  width: 6.5rem;
   border: 0;
   height: 1px;
-  background-color: var(--lab-rule-strong);
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--lab-rule-strong) 25%,
+    var(--lab-rule-strong) 75%,
+    transparent
+  );
+  overflow: visible;
+}
+
+.prose-fluent :where(hr):not(:where([class~='not-prose'], [class~='not-prose'] *))::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: var(--lab-accent);
+  transform: translate(-50%, -50%);
 }
 
 .prose-fluent :where(kbd):not(:where([class~='not-prose'], [class~='not-prose'] *)) {

@@ -1,5 +1,12 @@
 export type PostLang = 'en' | 'zh' | 'bilingual';
 
+export interface PostSeriesBadge {
+  id: string;
+  name: string;
+  part: number;
+  total: number;
+}
+
 export interface PostCardItem {
   id: string;
   slug?: string | undefined;
@@ -15,6 +22,7 @@ export interface PostCardItem {
   readingTime: string;
   readingTimeMinutes?: number | undefined;
   coverImage?: string | undefined;
+  series?: PostSeriesBadge | undefined;
 }
 
 export interface TagFilterItem {

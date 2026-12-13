@@ -1,5 +1,6 @@
 import { buttonVariants } from '@/components/ui/button';
 import { getDocumentLocale, getMessages } from '@/i18n';
+import { openLightboxSvg } from '@/scripts/media-lightbox';
 import { cn } from '@/lib/utils';
 
 type MermaidApi = (typeof import('mermaid'))['default'];
@@ -137,13 +138,46 @@ const CHECK_ICON_SVG =
 const ALERT_ICON_SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>';
 
+const EXPAND_ICON_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>';
+
 const REST_COPY_CLASSES = ['text-lab-ink-muted'];
 const COPIED_CLASSES = ['text-lab-accent'];
 const FAILED_CLASSES = ['text-fluent-danger-fg'];
 
 let lastMermaidCopyAnnouncement = '';
 
-function createMermaidHeader(source: string): HTMLDivElement {
+function normalizeMermaidSource(source: string): string {
+  const lines = source.split('\n');
+  const firstMeaningful = lines.find((line) => {
+    const trimmed = line.trim();
+    return trimmed.length > 0 && !trimmed.startsWith('%%');
+  });
+  if (!firstMeaningful || !/^sequenceDiagram\b/i.test(firstMeaningful.trim())) {
+    return source;
+  }
+
+  return lines
+    .map((line) => {
+      // Strip redundant surrounding quotes on sequenceDiagram participant/actor labels
+      const participantStripped = line.replace(
+        /^(\s*(?:participant|actor)\s+\S+\s+as\s+)"([^"\n]+)"(\s*)$/i,
+        '$1$2$3',
+      );
+      if (participantStripped !== line) {
+        return participantStripped;
+      }
+
+      // Strip redundant surrounding quotes on sequenceDiagram message labels
+      return line.replace(
+        /^(\s*[^:\n]+?(?:->>|-->>|->|-->|-x|--x|-\)|--\))[^:\n]+:\s*)"([^"\n]+)"(\s*)$/,
+        '$1$2$3',
+      );
+    })
+    .join('\n');
+}
+
+function createMermaidHeader(source: string, canvasEl?: HTMLDivElement): HTMLDivElement {
   const header = document.createElement('div');
   header.className =
     'mermaid-diagram-header mb-4 flex w-full items-center justify-between gap-3 border-b border-lab-rule pb-2.5';
@@ -155,6 +189,34 @@ function createMermaidHeader(source: string): HTMLDivElement {
   const initialLocale = getDocumentLocale();
   const initialMessages = getMessages(initialLocale);
   const copySourceLabel = initialLocale === 'zh' ? '复制源码' : 'Copy source';
+
+  const actionsGroup = document.createElement('span');
+  actionsGroup.className = 'inline-flex items-center gap-1';
+
+  if (canvasEl) {
+    const expandButton = document.createElement('button');
+    expandButton.type = 'button';
+    expandButton.dataset.slot = 'button';
+    expandButton.setAttribute('aria-label', `${initialMessages.code.expandDiagram} (Mermaid)`);
+    expandButton.className = cn(
+      buttonVariants({ variant: 'ghost', size: 'xs' }),
+      'rounded-full font-sans text-xs font-normal text-lab-ink-muted hover:bg-lab-surface-alt hover:text-lab-ink',
+    );
+    const expandIcon = document.createElement('span');
+    expandIcon.className = 'inline-flex items-center';
+    expandIcon.innerHTML = EXPAND_ICON_SVG;
+    const expandText = document.createElement('span');
+    expandText.textContent = initialMessages.code.expandDiagram;
+    expandButton.append(expandIcon, expandText);
+
+    expandButton.addEventListener('click', () => {
+      const svg = canvasEl.querySelector('svg');
+      if (svg instanceof SVGSVGElement) {
+        openLightboxSvg(svg, 'Mermaid Diagram', expandButton);
+      }
+    });
+    actionsGroup.append(expandButton);
+  }
 
   const copyGroup = document.createElement('span');
   copyGroup.className = 'relative inline-flex items-center';
@@ -236,7 +298,8 @@ function createMermaidHeader(source: string): HTMLDivElement {
     })();
   });
 
-  header.append(label, copyGroup);
+  actionsGroup.append(copyGroup);
+  header.append(label, actionsGroup);
   return header;
 }
 
@@ -321,8 +384,9 @@ async function drainMermaidQueue(): Promise<void> {
     }
 
     container.classList.add('not-prose');
-    const source = decodeMermaidSource(container).trim();
-    if (!source) continue;
+    const rawSource = decodeMermaidSource(container).trim();
+    if (!rawSource) continue;
+    const source = normalizeMermaidSource(rawSource);
 
     const renderStartEpoch = sessionEpoch;
     const diagramId = `fluent-mermaid-${++renderCounter}`;
@@ -342,12 +406,12 @@ async function drainMermaidQueue(): Promise<void> {
         continue;
       }
 
-      container.replaceChildren();
-      container.append(createMermaidHeader(source));
-
       const canvas = document.createElement('div');
       canvas.className = 'mermaid-diagram-canvas flex w-full justify-center overflow-x-auto';
       canvas.innerHTML = svg;
+
+      container.replaceChildren();
+      container.append(createMermaidHeader(rawSource, canvas));
       container.append(canvas);
 
       bindFunctions?.(canvas);

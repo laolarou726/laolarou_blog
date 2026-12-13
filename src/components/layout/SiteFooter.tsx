@@ -1,3 +1,4 @@
+import { BrandMark } from '@/components/layout/BrandMark';
 import { DEFAULT_LOCALE, getMessages, localizePath, type Locale } from '@/i18n';
 import { siteConfig } from '@/theme/theme.config';
 
@@ -29,16 +30,17 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: SiteFooterProps) {
   ] as const;
 
   return (
-    <footer className="defer-offscreen-lg mt-auto w-full border-t border-[var(--lab-rule)] bg-[var(--lab-paper)] text-[var(--lab-ink)]">
+    <footer className="defer-offscreen-lg mt-auto w-full border-t border-[var(--lab-rule)] bg-[var(--lab-surface-alt)]/55 text-[var(--lab-ink)]">
       <div className="mai-container pt-14 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:pt-16">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1.85fr)] lg:gap-12">
           {/* Left: Wordmark & Concise Colophon */}
           <div className="max-w-sm">
             <a
               href={localizePath('/', locale)}
-              className="lab-focus-ring inline-flex min-h-[var(--target-size)] items-center font-serif text-[1.25rem] font-normal tracking-[-0.02em] text-[var(--lab-ink)] transition-opacity duration-200 hover:opacity-75"
+              className="lab-focus-ring inline-flex min-h-[var(--target-size)] items-center gap-2.5 font-serif text-[1.2rem] font-normal tracking-[-0.02em] text-[var(--lab-ink)] transition-opacity duration-200 hover:opacity-75"
             >
-              {locale === 'zh' ? t.site.title : 'LAOLAROU'}
+              <BrandMark className="size-[18px] shrink-0" />
+              <span>{locale === 'zh' ? t.site.title : 'LAOLAROU'}</span>
             </a>
             <p className="mt-2.5 font-sans text-[14px] leading-[1.6] text-[var(--lab-ink-muted)]">
               {t.site.subtitle}

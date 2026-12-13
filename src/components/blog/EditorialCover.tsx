@@ -86,6 +86,7 @@ export function EditorialCover({
       />
       <canvas
         ref={canvasRef}
+        suppressHydrationWarning
         data-editorial-cover="true"
         data-cover-slug={slug}
         data-cover-category={category ?? ''}

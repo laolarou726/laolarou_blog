@@ -63,10 +63,12 @@ export function TableOfContents({
   );
 
   const [activeSlug, setActiveSlug] = useState<string>(() => tocHeadings[0]?.slug ?? '');
+  const [readProgress, setReadProgress] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [desktopCollapsed, setDesktopCollapsed] = useState(false);
 
   const navRef = useRef<HTMLElement | null>(null);
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
   useEffect(() => {
     if (variant !== 'sidebar') return;
@@ -83,25 +85,9 @@ export function TableOfContents({
   useEffect(() => {
     if (tocHeadings.length === 0) return undefined;
 
-    const supportsScrollTargetGroup =
-      typeof CSS !== 'undefined' && CSS.supports('scroll-target-group: auto');
-
-    const syncFromNativeScrollspy = () => {
-      if (!supportsScrollTargetGroup) return;
-      const currentLink = navRef.current?.querySelector<HTMLAnchorElement>(
-        'a.toc-link:target-current',
-      );
-      const href = currentLink?.getAttribute('href');
-      if (href && href.startsWith('#')) {
-        const slug = href.slice(1);
-        if (slug) {
-          setActiveSlug((prev) => (prev === slug ? prev : slug));
-        }
-      }
-    };
-
     let headingOffsets: Array<{ slug: string; top: number }> = [];
     let maxScrollY = 0;
+    let proseEndScrollY = 1;
     let rafId = 0;
     let measureRafId = 0;
     let resizeObserver: ResizeObserver | null = null;
@@ -111,6 +97,17 @@ export function TableOfContents({
       const scrollY = window.scrollY;
       const docHeight = document.documentElement.scrollHeight;
       maxScrollY = Math.max(0, docHeight - window.innerHeight);
+
+      const proseRoot =
+        document.querySelector<HTMLElement>('[data-article-reading-body]') ??
+        document.querySelector<HTMLElement>('.prose-fluent');
+      if (proseRoot) {
+        const proseBottom = proseRoot.getBoundingClientRect().top + scrollY + proseRoot.offsetHeight;
+        const rawEnd = proseBottom - window.innerHeight * 0.85;
+        proseEndScrollY = rawEnd > 80 ? Math.min(maxScrollY, rawEnd) : Math.max(1, maxScrollY);
+      } else {
+        proseEndScrollY = Math.max(1, maxScrollY);
+      }
 
       const nextOffsets: Array<{ slug: string; top: number }> = [];
       for (const heading of tocHeadings) {
@@ -131,9 +128,13 @@ export function TableOfContents({
     };
 
     const computeActiveHeading = () => {
+      const scrollY = window.scrollY;
+      const ratio = maxScrollY <= 0 ? 1 : Math.min(1, Math.max(0, scrollY / proseEndScrollY));
+      const pct = Math.round(ratio * 100);
+      setReadProgress((prev) => (prev === pct ? prev : pct));
+
       if (headingOffsets.length === 0) return;
 
-      const scrollY = window.scrollY;
       if (maxScrollY > 0 && scrollY >= maxScrollY - 24) {
         const lastHeading = headingOffsets.at(-1);
         if (lastHeading) {
@@ -168,7 +169,6 @@ export function TableOfContents({
     const bindObservers = () => {
       resizeObserver?.disconnect();
       measureHeadings();
-      syncFromNativeScrollspy();
 
       const proseRoot = document.querySelector('.prose-fluent');
       if (typeof ResizeObserver !== 'undefined' && proseRoot instanceof HTMLElement) {
@@ -180,14 +180,12 @@ export function TableOfContents({
     bindObservers();
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', scheduleMeasure, { passive: true });
-    document.addEventListener('scrollend', syncFromNativeScrollspy, { passive: true });
     document.addEventListener('astro:page-load', bindObservers);
 
     return () => {
       resizeObserver?.disconnect();
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', scheduleMeasure);
-      document.removeEventListener('scrollend', syncFromNativeScrollspy);
       document.removeEventListener('astro:page-load', bindObservers);
       if (rafId !== 0) {
         window.cancelAnimationFrame(rafId);
@@ -197,6 +195,14 @@ export function TableOfContents({
       }
     };
   }, [tocHeadings]);
+
+  useEffect(() => {
+    if (variant !== 'sidebar' || desktopCollapsed) return;
+    const activeLink = linkRefs.current[resolvedActiveSlug];
+    if (activeLink) {
+      activeLink.scrollIntoView({ block: 'nearest' });
+    }
+  }, [desktopCollapsed, resolvedActiveSlug, variant]);
 
   const handleHeadingClick = useCallback(
     (event: ReactMouseEvent<HTMLAnchorElement>, slug: string, closeMobile = false) => {
@@ -334,44 +340,63 @@ export function TableOfContents({
                   : 'pointer-events-auto visible translate-x-0 opacity-100',
               )}
             >
-              <div className="flex items-center justify-between gap-2 pb-3 pl-4">
-                <span className="truncate font-sans text-[13.5px] font-medium text-[var(--lab-ink-muted)]">
-                  {resolvedTitle}
-                </span>
+              <div className="pb-3 pl-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="truncate font-sans text-[13.5px] font-medium text-[var(--lab-ink-muted)]">
+                    {resolvedTitle}
+                  </span>
 
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <button
-                      type="button"
-                      aria-expanded={!desktopCollapsed}
-                      aria-label={messages.toc.collapseAria}
-                      tabIndex={desktopCollapsed ? -1 : 0}
-                      onClick={() => setDesktopCollapsed(true)}
-                      className="lab-focus-ring inline-flex size-7 cursor-pointer items-center justify-center rounded-full text-[var(--lab-ink-muted)] transition-colors duration-150 hover:bg-[var(--lab-sand)] hover:text-[var(--lab-ink)]"
-                    >
-                      <PanelRightClose className="size-3.5" aria-hidden="true" />
-                    </button>
-                  </TooltipTrigger>
-                  <TooltipContent side="left">{messages.toc.collapse}</TooltipContent>
-                </Tooltip>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[11.5px] text-[var(--lab-ink-muted)] tabular-nums">
+                      {readProgress}%
+                    </span>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <button
+                          type="button"
+                          aria-expanded={!desktopCollapsed}
+                          aria-label={messages.toc.collapseAria}
+                          tabIndex={desktopCollapsed ? -1 : 0}
+                          onClick={() => setDesktopCollapsed(true)}
+                          className="lab-focus-ring inline-flex size-7 cursor-pointer items-center justify-center rounded-full text-[var(--lab-ink-muted)] transition-colors duration-150 hover:bg-[var(--lab-sand)] hover:text-[var(--lab-ink)]"
+                        >
+                          <PanelRightClose className="size-3.5" aria-hidden="true" />
+                        </button>
+                      </TooltipTrigger>
+                      <TooltipContent side="left">{messages.toc.collapse}</TooltipContent>
+                    </Tooltip>
+                  </div>
+                </div>
+                <div
+                  aria-hidden="true"
+                  className="mt-2 h-[2px] w-full overflow-hidden rounded-full bg-[var(--lab-rule)]"
+                >
+                  <div
+                    className="h-full origin-left bg-[var(--lab-accent)] transition-[width] duration-150 ease-out"
+                    style={{ width: `${readProgress}%` }}
+                  />
+                </div>
               </div>
 
               <ul className="toc-scrollspy scroll-shadow-y scrollbar-stable relative max-h-[calc(100vh-12rem)] space-y-0.5 border-l border-[var(--lab-rule)] pr-1">
                 {tocHeadings.map((heading) => {
                   const isActive = heading.slug === resolvedActiveSlug;
                   return (
-                    <li key={heading.slug} className="relative pl-4">
+                    <li key={heading.slug} className="relative pl-3">
                       <a
+                        ref={(el) => {
+                          linkRefs.current[heading.slug] = el;
+                        }}
                         href={`#${heading.slug}`}
                         aria-current={isActive ? 'location' : undefined}
                         data-active={isActive ? 'true' : 'false'}
                         tabIndex={desktopCollapsed ? -1 : undefined}
                         onClick={(event) => handleHeadingClick(event, heading.slug, false)}
                         className={cn(
-                          'toc-link lab-focus-ring block py-1.5 pl-2.5 font-sans leading-snug transition-colors duration-150',
+                          'toc-link lab-focus-ring block py-1.5 pr-2.5 pl-3 font-sans leading-snug transition-colors duration-150',
                           heading.depth === 3 ? 'ml-2 text-[12.5px]' : 'text-[13.5px]',
                           isActive
-                            ? 'font-medium text-[var(--lab-ink)]'
+                            ? 'font-medium text-[var(--lab-accent-ink)]'
                             : 'text-[var(--lab-ink-muted)] hover:text-[var(--lab-ink)]',
                         )}
                       >

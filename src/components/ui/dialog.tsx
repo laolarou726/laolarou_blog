@@ -18,7 +18,7 @@ function DialogOverlay({
     <DialogPrimitive.Overlay
       ref={ref}
       data-slot="dialog-overlay"
-      className={cn('shadcn-overlay fixed inset-0 z-50 bg-black/50', className)}
+      className={cn('shadcn-overlay fixed inset-0 z-50 bg-black/42 backdrop-blur-[6px]', className)}
       {...props}
     />
   );

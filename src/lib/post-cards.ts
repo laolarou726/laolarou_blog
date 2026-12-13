@@ -8,6 +8,7 @@ import {
   type Locale,
 } from '@/i18n';
 import { getPostSlug, type BlogPost } from '@/lib/posts';
+import { parsePostSeriesInfo } from '@/lib/series';
 
 const LATIN_WPM = 220;
 const CJK_CPM = 380;
@@ -91,9 +92,23 @@ export function extractFrontmatterMeta(
 export function toPostCardItem(
   post: BlogPost,
   locale: Locale = DEFAULT_LOCALE,
+  seriesTotalsById?: ReadonlyMap<string, number>,
 ): Promise<PostCardItem> {
   const { readingTime, readingTimeMinutes } = computeBodyReadingMeta(post.body, locale);
   const slug = getPostSlug(post);
+  const parsedSeries = parsePostSeriesInfo(post, locale);
+  const resolvedTotal = parsedSeries
+    ? (parsedSeries.totalFromTitle ?? seriesTotalsById?.get(parsedSeries.id) ?? 1)
+    : 0;
+  const series =
+    parsedSeries && resolvedTotal >= 2
+      ? {
+          id: parsedSeries.id,
+          name: parsedSeries.name,
+          part: parsedSeries.part,
+          total: resolvedTotal,
+        }
+      : undefined;
 
   return Promise.resolve({
     id: post.id,
@@ -109,6 +124,7 @@ export function toPostCardItem(
     featured: post.data.featured,
     readingTime,
     readingTimeMinutes,
+    ...(series ? { series } : {}),
   });
 }
 
@@ -116,5 +132,11 @@ export async function toPostCardItems(
   posts: BlogPost[],
   locale: Locale = DEFAULT_LOCALE,
 ): Promise<PostCardItem[]> {
-  return Promise.all(posts.map((post) => toPostCardItem(post, locale)));
+  const seriesCounts = new Map<string, number>();
+  for (const post of posts) {
+    const info = parsePostSeriesInfo(post, locale);
+    if (!info) continue;
+    seriesCounts.set(info.id, Math.max(seriesCounts.get(info.id) ?? 0, info.totalFromTitle ?? 0, info.part));
+  }
+  return Promise.all(posts.map((post) => toPostCardItem(post, locale, seriesCounts)));
 }

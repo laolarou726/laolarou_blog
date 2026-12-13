@@ -246,8 +246,46 @@ const validPalettes = FLUENT_PALETTE_IDS;
         }
       }
 
+      function initScrollReveals() {
+        const targets = document.querySelectorAll<HTMLElement>('.editorial-reveal');
+        if (targets.length === 0) return;
+
+        if (isMotionReduced() || typeof IntersectionObserver === 'undefined') {
+          targets.forEach((el) => {
+            el.dataset.revealed = 'true';
+          });
+          return;
+        }
+
+        document.documentElement.dataset.revealReady = 'true';
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              if (entry.target instanceof HTMLElement) {
+                entry.target.dataset.revealed = 'true';
+              }
+              obs.unobserve(entry.target);
+            }
+          },
+          { rootMargin: '0px 0px -36px 0px', threshold: 0.04 },
+        );
+
+        for (const el of targets) {
+          if (el.dataset.revealed === 'true') continue;
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= vh * 0.92) {
+            el.dataset.revealed = 'true';
+          } else {
+            observer.observe(el);
+          }
+        }
+      }
+
       function runEnhancers() {
         clearNavigatingState();
+        initScrollReveals();
 
         if (deferredMermaidTimer) {
           window.clearTimeout(deferredMermaidTimer);
@@ -257,14 +295,31 @@ const validPalettes = FLUENT_PALETTE_IDS;
         const hasCodeOrTables = Boolean(
           document.querySelector('.prose-fluent pre.astro-code, .prose-fluent table'),
         );
+        const hasHeadings = Boolean(
+          document.querySelector('.prose-fluent h2[id], .prose-fluent h3[id]'),
+        );
+        const hasLightboxImages = Boolean(
+          document.querySelector('.prose-fluent img:not([data-no-lightbox])'),
+        );
         const hasMermaid = Boolean(document.querySelector('.mermaid-diagram[data-mermaid]'));
         const deferForTransition = isClientNavigation && !isMotionReduced();
         isClientNavigation = false;
 
-        if (hasCodeOrTables) {
+        if (hasCodeOrTables || hasHeadings) {
           void import('@/scripts/code-enhance').then((mod) => {
-            mod.enhanceCodeBlocks();
-            mod.enhanceProseTables();
+            if (hasCodeOrTables) {
+              mod.enhanceCodeBlocks();
+              mod.enhanceProseTables();
+            }
+            if (hasHeadings) {
+              mod.enhanceHeadingAnchors();
+            }
+          });
+        }
+
+        if (hasLightboxImages) {
+          void import('@/scripts/media-lightbox').then((mod) => {
+            mod.initMediaLightbox();
           });
         }
 

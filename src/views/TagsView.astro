@@ -22,6 +22,10 @@ const tagEntries = allTags.map((tag) => {
   };
 });
 
+const featuredTags = tagEntries.filter((tag) => tag.count >= 2);
+const directoryTags = tagEntries.filter((tag) => tag.count < 2);
+const maxFeaturedCount = Math.max(1, ...featuredTags.map((tag) => tag.count));
+
 const topicsLabel = interpolate(t.posts.topicsCount, { count: allTags.length });
 const articlesLabel =
   posts.length === 1 && locale === 'en'
@@ -67,49 +71,100 @@ const articlesLabel =
     <div class="pt-10 sm:pt-12">
       {
         tagEntries.length > 0 ? (
-          <section aria-label={t.tags.heading}>
-            <ul role="list" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {tagEntries.map((tag) => {
-                const countLabel =
-                  tag.count === 1
-                    ? t.tags.postCountSingular
-                    : interpolate(t.tags.postCount, { count: tag.count });
+          <div class="space-y-12">
+            {featuredTags.length > 0 && (
+              <section aria-labelledby="featured-topics-heading">
+                <h2
+                  id="featured-topics-heading"
+                  class="mb-5 font-sans text-[13.5px] font-medium text-[var(--lab-ink-muted)]"
+                >
+                  {t.tags.featuredTopics}
+                </h2>
+                <ul role="list" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {featuredTags.map((tag) => {
+                    const countLabel =
+                      tag.count === 1
+                        ? t.tags.postCountSingular
+                        : interpolate(t.tags.postCount, { count: tag.count });
+                    const pct = Math.max(16, Math.round((tag.count / maxFeaturedCount) * 100));
 
-                return (
-                  <li>
-                    <article class="mai-card editorial-card group flex h-full flex-col justify-between p-6 transition-colors duration-200 hover:border-[var(--lab-rule-strong)]">
-                      <div>
-                        <div class="flex items-center justify-between gap-2">
-                          <span class="font-sans text-[13.5px] text-[var(--lab-ink-muted)] tabular-nums">
-                            {countLabel}
-                          </span>
-                          <ChevronRight
-                            aria-hidden="true"
-                            className="size-4 text-[var(--lab-ink-muted)] opacity-50 transition-[transform,opacity,color] duration-200 group-hover:translate-x-0.5 group-hover:text-[var(--lab-ink)] group-hover:opacity-100"
-                          />
-                        </div>
+                    return (
+                      <li>
+                        <article class="mai-card mai-card-interactive editorial-card group flex h-full flex-col justify-between p-6">
+                          <div>
+                            <div class="flex items-center justify-between gap-2">
+                              <span class="rounded-full border border-[var(--lab-accent-border)] bg-[var(--lab-accent-soft)] px-2.5 py-0.5 font-sans text-[12px] font-medium text-[var(--lab-accent-ink)] tabular-nums">
+                                {countLabel}
+                              </span>
+                              <ChevronRight
+                                aria-hidden="true"
+                                className="size-4 text-[var(--lab-ink-muted)] opacity-50 transition-[transform,opacity,color] duration-200 group-hover:translate-x-0.5 group-hover:text-[var(--lab-ink)] group-hover:opacity-100"
+                              />
+                            </div>
 
-                        <h2 class="mt-2 font-serif text-[1.375rem] leading-[1.24] font-normal tracking-[-0.025em] text-[var(--lab-ink)] transition-colors duration-200 group-hover:text-[var(--lab-accent-ink)]">
-                          <a href={localizePath(`/tags/${tag.slug}`, locale)} class="card-link">
-                            <span class="mr-0.5 text-[var(--lab-ink-muted)]" aria-hidden="true">
-                              #
-                            </span>
-                            {tag.name}
-                          </a>
-                        </h2>
-                      </div>
+                            <h3 class="mt-3 font-serif text-[1.4rem] leading-[1.24] font-normal tracking-[-0.025em] text-[var(--lab-ink)] transition-colors duration-200 group-hover:text-[var(--lab-accent-ink)]">
+                              <a href={localizePath(`/tags/${tag.slug}`, locale)} class="card-link">
+                                <span class="mr-0.5 text-[var(--lab-ink-muted)]" aria-hidden="true">
+                                  #
+                                </span>
+                                {tag.name}
+                              </a>
+                            </h3>
 
-                      {tag.latestTitle && (
-                        <p class="mt-4 line-clamp-1 border-t border-[var(--lab-rule)] pt-3.5 font-sans text-[13.5px] text-[var(--lab-ink-muted)]">
-                          {tag.latestTitle}
-                        </p>
-                      )}
-                    </article>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
+                            <div
+                              aria-hidden="true"
+                              class="mt-3.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--lab-surface-alt)]"
+                            >
+                              <div
+                                class="h-full rounded-full bg-gradient-to-r from-[var(--lab-accent-fill)] to-[var(--lab-accent)] opacity-85 transition-opacity duration-200 group-hover:opacity-100"
+                                style={`width: ${pct}%`}
+                              />
+                            </div>
+                          </div>
+
+                          {tag.latestTitle && (
+                            <p class="mt-4 line-clamp-1 border-t border-[var(--lab-rule)] pt-3.5 font-sans text-[13.5px] text-[var(--lab-ink-muted)]">
+                              {tag.latestTitle}
+                            </p>
+                          )}
+                        </article>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            )}
+
+            {directoryTags.length > 0 && (
+              <section aria-labelledby="directory-topics-heading" class="mai-card p-6 sm:p-8">
+                <div class="flex items-center justify-between gap-3">
+                  <h2
+                    id="directory-topics-heading"
+                    class="font-sans text-[13.5px] font-medium text-[var(--lab-ink-muted)]"
+                  >
+                    {t.tags.allTopicsDirectory}
+                  </h2>
+                  <span class="font-sans text-[12.5px] text-[var(--lab-ink-muted)] tabular-nums">
+                    {directoryTags.length}
+                  </span>
+                </div>
+
+                <ul role="list" class="mt-4 flex flex-wrap gap-2">
+                  {directoryTags.map((tag) => (
+                    <li>
+                      <a
+                        href={localizePath(`/tags/${tag.slug}`, locale)}
+                        class="lab-focus-ring inline-flex min-h-[var(--target-size)] items-center gap-1.5 rounded-full border border-[var(--lab-rule)] bg-[var(--lab-surface-alt)]/75 px-3.5 py-1 font-sans text-[13.5px] text-[var(--lab-ink-secondary)] transition-colors duration-150 hover:border-[var(--lab-pill-border)] hover:bg-[var(--lab-sand)] hover:text-[var(--lab-ink)]"
+                      >
+                        <span class="opacity-65">#</span>
+                        <span>{tag.name}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </div>
         ) : (
           <div class="mai-card flex flex-col items-center justify-center px-6 py-16 text-center">
             <span class="inline-flex size-12 items-center justify-center rounded-full bg-[var(--lab-surface-alt)] text-[var(--lab-ink-muted)]">

@@ -6,15 +6,17 @@ import type { Locale } from '@/i18n';
 import PostLayout from '@/layouts/PostLayout.astro';
 import { extractFrontmatterMeta } from '@/lib/post-cards';
 import type { BlogPost } from '@/lib/posts';
+import type { PostSeriesContext } from '@/lib/series';
 
 interface Props {
   locale: Locale;
   post: BlogPost;
   prevPost: BlogPost | null;
   nextPost: BlogPost | null;
+  seriesContext?: PostSeriesContext | null;
 }
 
-const { locale, post, prevPost, nextPost } = Astro.props;
+const { locale, post, prevPost, nextPost, seriesContext = null } = Astro.props;
 const { Content, headings, remarkPluginFrontmatter } = await render(post);
 const { readingTime, wordCount } = extractFrontmatterMeta(remarkPluginFrontmatter, locale);
 ---
@@ -26,6 +28,7 @@ const { readingTime, wordCount } = extractFrontmatterMeta(remarkPluginFrontmatte
   wordCount={wordCount}
   prevPost={prevPost}
   nextPost={nextPost}
+  seriesContext={seriesContext}
   locale={locale}
 >
   <TableOfContents

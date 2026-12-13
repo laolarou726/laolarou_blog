@@ -1,12 +1,13 @@
 ---
 import '@/styles/prose.css';
-import { ArrowLeft, ArrowRight, Globe } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, Globe, Link2 } from 'lucide-react';
 import { EditorialCover } from '../components/blog/EditorialCover';
 import {
   formatDate,
   formatReadingTime,
   getLocaleFromPath,
   getMessages,
+  interpolate,
   localizePath,
   parseReadingTimeMinutes,
   switchLocalePath,
@@ -14,6 +15,7 @@ import {
 } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getPostSlug, slugifyTag, type BlogPost } from '@/lib/posts';
+import type { PostSeriesContext } from '@/lib/series';
 
 export interface PostHeading {
   depth: number;
@@ -28,6 +30,7 @@ export interface Props {
   wordCount?: number;
   prevPost?: BlogPost | null;
   nextPost?: BlogPost | null;
+  seriesContext?: PostSeriesContext | null;
   locale?: Locale;
 }
 
@@ -35,8 +38,10 @@ const {
   post,
   headings = [],
   readingTime,
+  wordCount,
   prevPost = null,
   nextPost = null,
+  seriesContext = null,
   locale,
 } = Astro.props;
 
@@ -66,9 +71,19 @@ const quietLangLabel =
 const hasTocSlot = Astro.slots.has('toc');
 const hasMobileTocSlot = Astro.slots.has('toc-mobile');
 const showToc = Boolean(toc && headings.length > 0 && hasTocSlot);
-const hasBothNeighbors = Boolean(prevPost && nextPost);
-const soloNeighbor = !hasBothNeighbors ? (prevPost ?? nextPost) : null;
-const soloDirection = prevPost && !nextPost ? 'prev' : 'next';
+const resolvedPrevPost = seriesContext?.prevInSeries ?? prevPost;
+const resolvedNextPost = seriesContext?.nextInSeries ?? nextPost;
+const prevLabel = seriesContext?.prevInSeries ? messages.post.seriesPrev : messages.post.previous;
+const nextLabel = seriesContext?.nextInSeries ? messages.post.seriesNext : messages.post.next;
+const hasBothNeighbors = Boolean(resolvedPrevPost && resolvedNextPost);
+const soloNeighbor = !hasBothNeighbors ? (resolvedPrevPost ?? resolvedNextPost) : null;
+const soloDirection = resolvedPrevPost && !resolvedNextPost ? 'prev' : 'next';
+const formattedWordCount =
+  typeof wordCount === 'number' && wordCount > 0
+    ? interpolate(messages.post.wordCount, {
+        count: wordCount.toLocaleString(resolvedLocale === 'zh' ? 'zh-CN' : 'en-US'),
+      })
+    : null;
 ---
 
 <BaseLayout
@@ -135,6 +150,28 @@ const soloDirection = prevPost && !nextPost ? 'prev' : 'next';
               )
             }
 
+            <button
+              type="button"
+              data-copy-page-link
+              data-label-default={messages.post.copyLink}
+              data-label-copied={messages.post.linkCopied}
+              class="lab-focus-ring inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full border border-[var(--lab-rule-strong)] bg-[var(--lab-surface)]/75 px-3 font-sans text-[12px] font-medium text-[var(--lab-ink-secondary)] backdrop-blur-sm transition-colors duration-200 hover:border-[var(--lab-pill-border)] hover:bg-[var(--lab-sand)] hover:text-[var(--lab-ink)]"
+            >
+              <Link2
+                data-copy-icon="default"
+                className="size-3.5 text-[var(--lab-ink-muted)]"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <Check
+                data-copy-icon="copied"
+                className="hidden size-3.5 text-[var(--lab-accent)]"
+                strokeWidth={2}
+                aria-hidden="true"
+              />
+              <span data-copy-label>{messages.post.copyLink}</span>
+            </button>
+
             <a
               href={alternateLocaleHref}
               aria-label={messages.controls.languageSwitchAria}
@@ -155,6 +192,17 @@ const soloDirection = prevPost && !nextPost ? 'prev' : 'next';
           <div
             class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 font-sans text-[14px] font-normal text-[var(--lab-ink-secondary)]"
           >
+            {
+              seriesContext && (
+                <span class="rounded-full border border-[var(--lab-accent-border)] bg-[var(--lab-accent-soft)] px-2.5 py-0.5 text-[12px] font-medium text-[var(--lab-accent-ink)] tabular-nums">
+                  {interpolate(messages.post.seriesBadge, {
+                    name: seriesContext.series.name,
+                    part: seriesContext.currentPart,
+                    total: seriesContext.series.totalParts,
+                  })}
+                </span>
+              )
+            }
             <time datetime={pubDate.toISOString()} class="tabular-nums">{formattedPubDate}</time>
             {
               category && (
@@ -173,6 +221,16 @@ const soloDirection = prevPost && !nextPost ? 'prev' : 'next';
                     ·
                   </span>
                   <span class="tabular-nums">{localizedReadingTime}</span>
+                </>
+              )
+            }
+            {
+              formattedWordCount && (
+                <>
+                  <span aria-hidden="true" class="hidden opacity-45 sm:inline">
+                    ·
+                  </span>
+                  <span class="hidden tabular-nums sm:inline">{formattedWordCount}</span>
                 </>
               )
             }
@@ -251,6 +309,73 @@ const soloDirection = prevPost && !nextPost ? 'prev' : 'next';
         )
       }
 
+      <!-- Collapsible Series Chapter Navigator -->
+      {
+        seriesContext && (
+          <details
+            data-print-hide
+            class="mai-card group/series mb-9 max-w-[46rem] overflow-hidden"
+          >
+            <summary class="lab-focus-ring flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-3.5 transition-colors duration-150 hover:bg-[var(--lab-surface-alt)]/70 [&::-webkit-details-marker]:hidden">
+              <span class="flex min-w-0 items-center gap-2.5">
+                <BookOpen
+                  className="size-4 shrink-0 text-[var(--lab-accent)]"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span class="truncate font-sans text-[13.5px] font-medium text-[var(--lab-ink)]">
+                  {seriesContext.series.name}
+                </span>
+                <span class="shrink-0 rounded-full border border-[var(--lab-rule)] bg-[var(--lab-surface-alt)] px-2 py-0.5 font-mono text-[11.5px] text-[var(--lab-ink-muted)] tabular-nums">
+                  {seriesContext.currentPart}/{seriesContext.series.totalParts}
+                </span>
+              </span>
+
+              <span class="inline-flex shrink-0 items-center gap-1.5 font-sans text-[12.5px] text-[var(--lab-ink-muted)]">
+                <span class="hidden sm:inline">{messages.post.seriesChaptersTitle}</span>
+                <ChevronDown
+                  className="size-4 transition-transform duration-200 group-open/series:rotate-180"
+                  aria-hidden="true"
+                />
+              </span>
+            </summary>
+
+            <ol
+              role="list"
+              class="divide-y divide-[var(--lab-rule)] border-t border-[var(--lab-rule)] bg-[var(--lab-surface)]"
+            >
+              {seriesContext.series.chapters.map((chapter) => {
+                const isCurrent = chapter.part === seriesContext.currentPart;
+                return (
+                  <li>
+                    <a
+                      href={chapter.url}
+                      aria-current={isCurrent ? 'page' : undefined}
+                      class:list={[
+                        'lab-focus-ring flex items-center justify-between gap-3 px-5 py-2.5 font-sans text-[13.5px] transition-colors duration-150',
+                        isCurrent
+                          ? 'bg-[var(--lab-accent-soft)]/70 font-medium text-[var(--lab-accent-ink)]'
+                          : 'text-[var(--lab-ink-secondary)] hover:bg-[var(--lab-surface-alt)] hover:text-[var(--lab-ink)]',
+                      ]}
+                    >
+                      <span class="flex min-w-0 items-baseline gap-2.5">
+                        <span class="shrink-0 font-mono text-[11.5px] opacity-75 tabular-nums">
+                          {String(chapter.part).padStart(2, '0')}
+                        </span>
+                        <span class="truncate">{chapter.shortTitle}</span>
+                      </span>
+                      <span class="shrink-0 font-sans text-[12px] opacity-70 tabular-nums">
+                        {formatReadingTime(chapter.readingTimeMinutes, resolvedLocale)}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ol>
+          </details>
+        )
+      }
+
       <!-- 2-Column Editorial Reading Canvas (68ch Prose) + Collapsible Sticky Right TOC Rail -->
       <div
         data-post-layout-grid
@@ -283,46 +408,46 @@ const soloDirection = prevPost && !nextPost ? 'prev' : 'next';
 
       <!-- Previous / Next Navigation Cards (.mai-card) -->
       {
-        hasBothNeighbors && prevPost && nextPost && (
+        hasBothNeighbors && resolvedPrevPost && resolvedNextPost && (
           <nav
             data-print-hide
             aria-label={messages.post.adjacentPosts}
             class="mt-8 grid gap-4 sm:grid-cols-2"
           >
-            <article class="mai-card editorial-card group flex flex-col justify-between gap-2.5 p-5 transition-colors duration-200 hover:border-[var(--lab-rule-strong)] hover:bg-[var(--lab-sand)]/35 sm:p-6">
+            <article class="mai-card mai-card-interactive editorial-card group flex flex-col justify-between gap-2.5 p-5 sm:p-6">
               <span class="inline-flex items-center gap-2 font-sans text-[13px] font-normal text-[var(--lab-ink-muted)]">
                 <ArrowLeft
                   className="size-3.5 transition-transform duration-200 group-hover:-translate-x-0.5 motion-reduce:transition-none"
                   strokeWidth={1.75}
                   aria-hidden="true"
                 />
-                <span>{messages.post.previous}</span>
+                <span>{prevLabel}</span>
                 <span aria-hidden="true" class="opacity-40">
                   ·
                 </span>
                 <span class="tabular-nums">
-                  {formatDate(prevPost.data.pubDate, resolvedLocale)}
+                  {formatDate(resolvedPrevPost.data.pubDate, resolvedLocale)}
                 </span>
               </span>
               <h2 class="font-serif text-[1.25rem] leading-[1.3] font-normal tracking-[-0.025em] text-[var(--lab-ink)]">
                 <a
-                  href={localizePath(`/posts/${getPostSlug(prevPost)}`, resolvedLocale)}
+                  href={localizePath(`/posts/${getPostSlug(resolvedPrevPost)}`, resolvedLocale)}
                   class="card-link mai-link-underline"
                 >
-                  {prevPost.data.title}
+                  {resolvedPrevPost.data.title}
                 </a>
               </h2>
             </article>
 
-            <article class="mai-card editorial-card group flex flex-col justify-between gap-2.5 p-5 transition-colors duration-200 hover:border-[var(--lab-rule-strong)] hover:bg-[var(--lab-sand)]/35 sm:p-6 sm:text-right">
+            <article class="mai-card mai-card-interactive editorial-card group flex flex-col justify-between gap-2.5 p-5 sm:p-6 sm:text-right">
               <span class="inline-flex items-center gap-2 font-sans text-[13px] font-normal text-[var(--lab-ink-muted)] sm:justify-end">
                 <span class="tabular-nums">
-                  {formatDate(nextPost.data.pubDate, resolvedLocale)}
+                  {formatDate(resolvedNextPost.data.pubDate, resolvedLocale)}
                 </span>
                 <span aria-hidden="true" class="opacity-40">
                   ·
                 </span>
-                <span>{messages.post.next}</span>
+                <span>{nextLabel}</span>
                 <ArrowRight
                   className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
                   strokeWidth={1.75}
@@ -331,10 +456,10 @@ const soloDirection = prevPost && !nextPost ? 'prev' : 'next';
               </span>
               <h2 class="font-serif text-[1.25rem] leading-[1.3] font-normal tracking-[-0.025em] text-[var(--lab-ink)]">
                 <a
-                  href={localizePath(`/posts/${getPostSlug(nextPost)}`, resolvedLocale)}
+                  href={localizePath(`/posts/${getPostSlug(resolvedNextPost)}`, resolvedLocale)}
                   class="card-link mai-link-underline"
                 >
-                  {nextPost.data.title}
+                  {resolvedNextPost.data.title}
                 </a>
               </h2>
             </article>
@@ -345,12 +470,10 @@ const soloDirection = prevPost && !nextPost ? 'prev' : 'next';
       {
         soloNeighbor && (
           <nav data-print-hide aria-label={messages.post.adjacentPosts} class="mt-8">
-            <article class="mai-card editorial-card group flex items-center justify-between gap-6 p-5 transition-colors duration-200 hover:border-[var(--lab-rule-strong)] hover:bg-[var(--lab-sand)]/35 sm:p-6">
+            <article class="mai-card mai-card-interactive editorial-card group flex items-center justify-between gap-6 p-5 sm:p-6">
               <div class="min-w-0 space-y-2">
                 <span class="inline-flex items-center gap-2 font-sans text-[13px] font-normal text-[var(--lab-ink-muted)]">
-                  <span>
-                    {soloDirection === 'prev' ? messages.post.previous : messages.post.next}
-                  </span>
+                  <span>{soloDirection === 'prev' ? prevLabel : nextLabel}</span>
                   <span aria-hidden="true" class="opacity-40">
                     ·
                   </span>
@@ -391,6 +514,44 @@ const soloDirection = prevPost && !nextPost ? 'prev' : 'next';
       }
     </div>
   </article>
+
+  <script>
+    function bindCopyPageLinkButtons() {
+      document.querySelectorAll<HTMLButtonElement>('[data-copy-page-link]').forEach((btn) => {
+        if (btn.dataset.copyBound === 'true') return;
+        btn.dataset.copyBound = 'true';
+
+        let timer = 0;
+        btn.addEventListener('click', () => {
+          const defaultLabel = btn.dataset.labelDefault ?? 'Copy link';
+          const copiedLabel = btn.dataset.labelCopied ?? 'Link copied';
+          const labelEl = btn.querySelector<HTMLElement>('[data-copy-label]');
+          const iconDefault = btn.querySelector<HTMLElement>('[data-copy-icon="default"]');
+          const iconCopied = btn.querySelector<HTMLElement>('[data-copy-icon="copied"]');
+
+          void navigator.clipboard
+            .writeText(window.location.href)
+            .then(() => {
+              if (timer) window.clearTimeout(timer);
+              if (labelEl) labelEl.textContent = copiedLabel;
+              iconDefault?.classList.add('hidden');
+              iconCopied?.classList.remove('hidden');
+
+              timer = window.setTimeout(() => {
+                if (labelEl) labelEl.textContent = defaultLabel;
+                iconCopied?.classList.add('hidden');
+                iconDefault?.classList.remove('hidden');
+                timer = 0;
+              }, 1800);
+            })
+            .catch(() => {});
+        });
+      });
+    }
+
+    bindCopyPageLinkButtons();
+    document.addEventListener('astro:page-load', bindCopyPageLinkButtons);
+  </script>
 </BaseLayout>
 
 <style>

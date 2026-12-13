@@ -1,8 +1,10 @@
 ---
+import { Compass, GitBranch, Tv } from 'lucide-react';
 import { EditorialCover } from '@/components/blog/EditorialCover';
 import { getMessages, localizePath, type Locale } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getAllTags, getPublishedPosts } from '@/lib/posts';
+import { extractAllSeries } from '@/lib/series';
 import { siteConfig } from '@/theme/theme.config';
 
 interface Props {
@@ -14,6 +16,7 @@ const t = getMessages(locale);
 
 const posts = await getPublishedPosts({ locale });
 const allTags = getAllTags(posts);
+const seriesCount = extractAllSeries(posts, [], locale).length;
 
 const colophonIndexLabel = locale === 'zh' ? '站点概况' : 'Site profile';
 ---
@@ -136,6 +139,10 @@ const colophonIndexLabel = locale === 'zh' ? '站点概况' : 'Site profile';
                 <dd class="text-[var(--lab-ink)] tabular-nums">{posts.length}</dd>
               </div>
               <div class="flex items-baseline justify-between gap-4 py-2.5">
+                <dt class="text-[var(--lab-ink-muted)]">{t.about.colophonSeries}</dt>
+                <dd class="text-[var(--lab-ink)] tabular-nums">{seriesCount}</dd>
+              </div>
+              <div class="flex items-baseline justify-between gap-4 py-2.5">
                 <dt class="text-[var(--lab-ink-muted)]">
                   {locale === 'zh' ? '主题' : 'Topics'}
                 </dt>
@@ -188,11 +195,22 @@ const colophonIndexLabel = locale === 'zh' ? '站点概况' : 'Site profile';
 
             return (
               <li>
-                <article class="mai-card editorial-card group flex h-full flex-col justify-between p-6 transition-colors duration-200 hover:border-[var(--lab-rule-strong)]">
+                <article class="mai-card mai-card-interactive editorial-card group flex h-full flex-col justify-between p-6">
                   <div>
                     <div class="flex items-center justify-between gap-2">
-                      <span class="font-sans text-[13.5px] text-[var(--lab-ink-muted)]">
-                        {kicker}
+                      <span class="inline-flex items-center gap-2.5">
+                        <span class="inline-flex size-8 items-center justify-center rounded-full border border-[var(--lab-accent-border)] bg-[var(--lab-accent-soft)] text-[var(--lab-accent-ink)]">
+                          {link.id === 'github' ? (
+                            <GitBranch className="size-4" aria-hidden="true" />
+                          ) : link.id === 'bilibili' ? (
+                            <Tv className="size-4" aria-hidden="true" />
+                          ) : (
+                            <Compass className="size-4" aria-hidden="true" />
+                          )}
+                        </span>
+                        <span class="font-sans text-[13.5px] text-[var(--lab-ink-muted)]">
+                          {kicker}
+                        </span>
                       </span>
                       <span
                         aria-hidden="true"
@@ -202,7 +220,7 @@ const colophonIndexLabel = locale === 'zh' ? '站点概况' : 'Site profile';
                       </span>
                     </div>
 
-                    <h3 class="mt-2 font-serif text-[1.4rem] leading-[1.24] font-normal tracking-[-0.025em] text-[var(--lab-ink)] transition-colors duration-200 group-hover:text-[var(--lab-accent-ink)]">
+                    <h3 class="mt-3 font-serif text-[1.4rem] leading-[1.24] font-normal tracking-[-0.025em] text-[var(--lab-ink)] transition-colors duration-200 group-hover:text-[var(--lab-accent-ink)]">
                       <a
                         href={link.href}
                         target="_blank"

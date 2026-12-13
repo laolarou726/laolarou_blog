@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Globe, Menu, Search } from 'lucide-react';
+import { BrandMark } from '@/components/layout/BrandMark';
 import { ThemeControls } from '@/components/theme/ThemeControls';
 import {
   Sheet,
@@ -66,12 +67,25 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
   );
   const [activePath, setActivePath] = useState(() => normalizePath(stripLocalePrefix(currentPath)));
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   const t = getMessages(activeLocale);
   const activeNavIndex = siteConfig.nav.findIndex((item) => isNavItemActive(activePath, item.href));
   const homeHref = localizePath('/', activeLocale);
 
   useEffect(() => {
+    let rafId = 0;
+    const syncScroll = () => {
+      rafId = 0;
+      const next = window.scrollY > 24;
+      setIsScrolled((prev) => (prev === next ? prev : next));
+    };
+
+    const handleScroll = () => {
+      if (rafId !== 0) return;
+      rafId = window.requestAnimationFrame(syncScroll);
+    };
+
     const handleBeforePreparation = (event: Event) => {
       const targetUrl = (event as Event & { to?: URL }).to;
       if (targetUrl?.pathname) {
@@ -86,13 +100,20 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
       setActivePath(normalizePath(stripLocalePrefix(pathname)));
       setActiveLocale(getLocaleFromPath(pathname));
       setMobileOpen(false);
+      syncScroll();
     };
 
+    syncScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     document.addEventListener('astro:before-preparation', handleBeforePreparation);
     document.addEventListener('astro:after-swap', syncLocation);
     document.addEventListener('astro:page-load', syncLocation);
     window.addEventListener('popstate', syncLocation);
     return () => {
+      if (rafId !== 0) {
+        window.cancelAnimationFrame(rafId);
+      }
+      window.removeEventListener('scroll', handleScroll);
       document.removeEventListener('astro:before-preparation', handleBeforePreparation);
       document.removeEventListener('astro:after-swap', syncLocation);
       document.removeEventListener('astro:page-load', syncLocation);
@@ -130,16 +151,23 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
           viewTransitionName: 'lab-header',
           backdropFilter: 'blur(24px) saturate(165%)',
           WebkitBackdropFilter: 'blur(24px) saturate(165%)',
+          boxShadow: isScrolled
+            ? 'inset 0 1px 0 var(--lab-glass-specular), var(--lab-shadow-header-scrolled)'
+            : 'inset 0 1px 0 var(--lab-glass-specular), var(--lab-shadow-header)',
         }}
-        className="pointer-events-auto mx-auto flex h-[56px] max-w-[1178px] items-center justify-between gap-3 rounded-[12px] border border-[var(--lab-rule)] bg-[var(--lab-nav-bg)] px-4 shadow-[0_8px_30px_-12px_rgba(25,25,25,0.16)] backdrop-blur-xl backdrop-saturate-150 sm:px-5 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] dark:shadow-[0_10px_32px_-12px_rgba(0,0,0,0.45)]"
+        className={cn(
+          'pointer-events-auto mx-auto flex h-[56px] max-w-[1178px] items-center justify-between gap-2 rounded-2xl border bg-[var(--lab-nav-bg)] px-3 backdrop-blur-xl backdrop-saturate-150 transition-[border-color,box-shadow,background-color] duration-200 sm:gap-3 sm:px-5 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]',
+          isScrolled ? 'border-[var(--lab-rule-strong)]' : 'border-[var(--lab-rule)]',
+        )}
       >
-        {/* Left: Clean Minimal Wordmark */}
+        {/* Left: Brand Monogram & Clean Minimal Wordmark */}
         <div className="flex h-full min-w-0 items-center lg:justify-self-start">
           <a
             href={homeHref}
             onClick={() => setActivePath('/')}
-            className="lab-focus-ring inline-flex h-full shrink-0 items-center rounded-full px-1 transition-opacity duration-200 hover:opacity-75"
+            className="lab-focus-ring inline-flex h-full shrink-0 items-center gap-1.5 rounded-full px-1 transition-opacity duration-200 hover:opacity-78 sm:gap-2.5"
           >
+            <BrandMark className="size-4 shrink-0 sm:size-[18px]" />
             <span
               style={
                 activeLocale === 'zh'
@@ -147,10 +175,10 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
                   : undefined
               }
               className={cn(
-                'inline-block font-serif text-[1.0625rem] leading-none font-normal text-[var(--lab-ink)]',
+                'inline-block font-serif leading-none font-normal text-[var(--lab-ink)]',
                 activeLocale === 'zh'
-                  ? 'tracking-[0.01em] [text-box-edge:text] [text-box-trim:trim-both]'
-                  : 'text-box-trim tracking-[0.08em]',
+                  ? 'text-[0.975rem] tracking-[0.01em] [text-box-edge:text] [text-box-trim:trim-both] sm:text-[1.0625rem]'
+                  : 'text-box-trim text-[0.925rem] tracking-[0.04em] sm:text-[1.0625rem] sm:tracking-[0.08em]',
               )}
             >
               {activeLocale === 'zh' ? t.site.title : 'LAOLAROU'}
@@ -182,7 +210,7 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
                 className={cn(
                   'lab-focus-ring inline-flex h-8 items-center justify-center rounded-full px-3.5 font-sans text-[14px] leading-none transition-colors duration-200',
                   active
-                    ? 'bg-[var(--lab-sand)] font-medium text-[var(--lab-ink)]'
+                    ? 'bg-[var(--lab-sand)]/90 font-medium text-[var(--lab-ink)] ring-1 ring-inset ring-[var(--lab-rule-strong)]/60'
                     : 'font-normal text-[var(--lab-ink-muted)] hover:bg-[var(--lab-surface-alt)] hover:text-[var(--lab-ink)]',
                 )}
               >
@@ -201,7 +229,7 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
 
         {/* Right: Pill Utilities & Mobile Drawer */}
         <TooltipProvider>
-          <div className="flex h-full shrink-0 items-center gap-1.5 sm:gap-2 lg:justify-self-end">
+          <div className="flex h-full shrink-0 items-center gap-1 sm:gap-2 lg:justify-self-end">
             <Tooltip>
               <TooltipTrigger asChild>
                 <button
@@ -234,6 +262,11 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
               </TooltipContent>
             </Tooltip>
 
+            <span
+              aria-hidden="true"
+              className="hidden h-4 w-px bg-[var(--lab-rule-strong)]/70 sm:inline-block"
+            />
+
             <Tooltip>
               <TooltipTrigger asChild>
                 <button
@@ -241,7 +274,7 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
                   onClick={handleSwitchLocale}
                   data-locale-switcher="desktop"
                   aria-label={t.controls.languageSwitchAria}
-                  className="lab-focus-ring inline-flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-full border border-[var(--lab-rule-strong)] bg-transparent px-2.5 font-sans text-[12px] leading-none font-medium text-[var(--lab-ink-secondary)] transition-colors duration-200 hover:border-[var(--lab-pill-border)] hover:bg-[var(--lab-sand)] hover:text-[var(--lab-ink)]"
+                  className="lab-focus-ring inline-flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-full border border-[var(--lab-rule-strong)] bg-[var(--lab-surface)]/70 px-2.5 font-sans text-[12px] leading-none font-medium text-[var(--lab-ink-secondary)] transition-colors duration-200 hover:border-[var(--lab-pill-border)] hover:bg-[var(--lab-sand)] hover:text-[var(--lab-ink)]"
                 >
                   <span
                     style={
@@ -291,11 +324,12 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
                 <SheetHeader className="border-b border-[var(--lab-rule)] px-5 py-4 pr-12">
                   <SheetTitle
                     className={cn(
-                      'font-serif text-[1.0625rem] font-normal text-[var(--lab-ink)]',
+                      'inline-flex items-center gap-2.5 font-serif text-[1.0625rem] font-normal text-[var(--lab-ink)]',
                       activeLocale === 'zh' ? 'tracking-[0.01em]' : 'tracking-[0.08em]',
                     )}
                   >
-                    {activeLocale === 'zh' ? t.site.title : 'LAOLAROU'}
+                    <BrandMark className="size-[18px] shrink-0" />
+                    <span>{activeLocale === 'zh' ? t.site.title : 'LAOLAROU'}</span>
                   </SheetTitle>
                   <SheetDescription className="sr-only">
                     {t.nav.mobileMenuDescription}

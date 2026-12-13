@@ -1,5 +1,5 @@
 import { buttonVariants } from '@/components/ui/button';
-import { getDocumentLocale, getMessages } from '@/i18n';
+import { getDocumentLocale, getMessages, interpolate } from '@/i18n';
 import { cn } from '@/lib/utils';
 
 const COPY_ICON_SVG =
@@ -10,6 +10,12 @@ const CHECK_ICON_SVG =
 
 const ALERT_ICON_SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>';
+
+const WRAP_ICON_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M3 12h15a3 3 0 1 1 0 6h-4"/><path d="m16 16-2 2 2 2"/><path d="M3 18h7"/></svg>';
+
+const HASH_ICON_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></svg>';
 
 const REST_COPY_CLASSES = ['text-lab-ink-muted'];
 const COPIED_CLASSES = ['text-lab-accent'];
@@ -42,7 +48,24 @@ const LANGUAGE_LABELS: Record<string, string> = {
   rs: 'Rust',
   go: 'Go',
   cpp: 'C++',
+  'c++': 'C++',
   c: 'C',
+  csharp: 'C#',
+  cs: 'C#',
+  hlsl: 'HLSL',
+  glsl: 'GLSL',
+  wgsl: 'WGSL',
+  usd: 'OpenUSD',
+  toml: 'TOML',
+  ini: 'INI',
+  cmake: 'CMake',
+  diff: 'Diff',
+  powershell: 'PowerShell',
+  ps1: 'PowerShell',
+  xml: 'XML',
+  swift: 'Swift',
+  java: 'Java',
+  kotlin: 'Kotlin',
   tex: 'LaTeX',
   latex: 'LaTeX',
   plaintext: 'Text',
@@ -95,15 +118,64 @@ export function enhanceCodeBlocks(): void {
     const wrapper = document.createElement('div');
     wrapper.className = 'code-block-wrapper';
     wrapper.dataset.codeEnhanced = 'true';
+    wrapper.dataset.wrapped = 'false';
 
     const header = document.createElement('div');
     header.className = 'code-block-header';
+
+    const metaLeft = document.createElement('span');
+    metaLeft.className = 'inline-flex items-center gap-2';
 
     const langLabel = document.createElement('span');
     langLabel.className = 'font-sans text-xs font-medium text-lab-ink-muted';
     langLabel.textContent = detectLanguage(pre);
 
+    const rawText = (pre.querySelector('code')?.textContent ?? pre.textContent ?? '').replace(/\n$/, '');
+    const lineCount = rawText.length > 0 ? rawText.split('\n').length : 0;
     const messages = getMessages(getDocumentLocale());
+
+    metaLeft.append(langLabel);
+    if (lineCount > 1) {
+      const lineBadge = document.createElement('span');
+      lineBadge.className =
+        'rounded-full border border-lab-rule bg-lab-surface px-2 py-0.5 font-mono text-[10.5px] leading-none text-lab-ink-muted tabular-nums';
+      lineBadge.textContent = interpolate(messages.code.linesCount, { count: lineCount });
+      metaLeft.append(lineBadge);
+    }
+
+    const actionsGroup = document.createElement('span');
+    actionsGroup.className = 'inline-flex items-center gap-1';
+
+    const wrapButton = document.createElement('button');
+    wrapButton.type = 'button';
+    wrapButton.dataset.slot = 'button';
+    wrapButton.setAttribute('aria-pressed', 'false');
+    wrapButton.className = cn(
+      buttonVariants({ variant: 'ghost', size: 'xs' }),
+      'rounded-full font-sans text-xs font-normal text-lab-ink-muted hover:bg-lab-surface hover:text-lab-ink',
+    );
+    const wrapIconSpan = document.createElement('span');
+    wrapIconSpan.className = 'inline-flex items-center';
+    wrapIconSpan.innerHTML = WRAP_ICON_SVG;
+    const wrapTextSpan = document.createElement('span');
+    wrapTextSpan.textContent = messages.code.wrapLines;
+    wrapButton.append(wrapIconSpan, wrapTextSpan);
+
+    wrapButton.addEventListener('click', () => {
+      const activeMessages = getMessages(getDocumentLocale());
+      const nextWrapped = wrapper.dataset.wrapped !== 'true';
+      wrapper.dataset.wrapped = nextWrapped ? 'true' : 'false';
+      wrapButton.setAttribute('aria-pressed', nextWrapped ? 'true' : 'false');
+      wrapTextSpan.textContent = nextWrapped
+        ? activeMessages.code.unwrapLines
+        : activeMessages.code.wrapLines;
+      if (nextWrapped) {
+        wrapButton.classList.add('bg-lab-surface', 'text-lab-ink');
+      } else {
+        wrapButton.classList.remove('bg-lab-surface', 'text-lab-ink');
+      }
+      syncOverflow();
+    });
 
     const copyGroup = document.createElement('span');
     copyGroup.className = 'relative inline-flex items-center';
@@ -130,6 +202,7 @@ export function enhanceCodeBlocks(): void {
 
     copyButton.append(iconSpan, textSpan);
     copyGroup.append(copyButton, statusRegion);
+    actionsGroup.append(wrapButton, copyGroup);
 
     let resetTimer: number | null = null;
     copyButton.addEventListener('click', () => {
@@ -184,9 +257,80 @@ export function enhanceCodeBlocks(): void {
       })();
     });
 
-    header.append(langLabel, copyGroup);
+    const scrollFrame = document.createElement('div');
+    scrollFrame.className = 'code-block-scroll-frame';
+
+    const syncOverflow = () => {
+      if (wrapper.dataset.wrapped === 'true') {
+        scrollFrame.dataset.overflowRight = 'false';
+        return;
+      }
+      const hasRightOverflow = pre.scrollWidth - pre.clientWidth - pre.scrollLeft > 4;
+      scrollFrame.dataset.overflowRight = hasRightOverflow ? 'true' : 'false';
+    };
+
+    header.append(metaLeft, actionsGroup);
     parent.insertBefore(wrapper, pre);
-    wrapper.append(header, pre);
+    scrollFrame.append(pre);
+    wrapper.append(header, scrollFrame);
+
+    pre.addEventListener('scroll', syncOverflow, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(syncOverflow);
+      ro.observe(pre);
+    }
+    window.requestAnimationFrame(syncOverflow);
+  }
+}
+
+export function enhanceHeadingAnchors(): void {
+  if (typeof document === 'undefined') return;
+  const messages = getMessages(getDocumentLocale());
+  const headings = document.querySelectorAll<HTMLHeadingElement>('.prose-fluent h2[id], .prose-fluent h3[id]');
+
+  for (const heading of headings) {
+    if (heading.dataset.anchorEnhanced === 'true' || heading.closest('.not-prose')) {
+      continue;
+    }
+    const id = heading.id;
+    if (!id) continue;
+
+    heading.dataset.anchorEnhanced = 'true';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'heading-anchor-btn lab-focus-ring';
+    btn.setAttribute('aria-label', `${messages.post.copySectionLink}: ${heading.textContent?.trim() ?? id}`);
+    btn.innerHTML = HASH_ICON_SVG;
+
+    const status = document.createElement('span');
+    status.className = 'sr-only';
+    status.setAttribute('role', 'status');
+
+    let resetTimer = 0;
+    btn.addEventListener('click', (event) => {
+      event.preventDefault();
+      const targetUrl = `${window.location.origin}${window.location.pathname}#${id}`;
+      window.history.replaceState(window.history.state, '', `#${id}`);
+
+      void navigator.clipboard
+        .writeText(targetUrl)
+        .then(() => {
+          if (resetTimer) window.clearTimeout(resetTimer);
+          btn.dataset.copied = 'true';
+          btn.innerHTML = CHECK_ICON_SVG;
+          status.textContent = getMessages(getDocumentLocale()).post.linkCopied;
+          resetTimer = window.setTimeout(() => {
+            delete btn.dataset.copied;
+            btn.innerHTML = HASH_ICON_SVG;
+            status.textContent = '';
+            resetTimer = 0;
+          }, 1600);
+        })
+        .catch(() => {});
+    });
+
+    heading.append(btn, status);
   }
 }
 

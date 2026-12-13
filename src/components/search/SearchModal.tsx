@@ -168,6 +168,13 @@ function getLangLabel(lang: PostLang, t: Messages): string {
   }
 }
 
+function resolveSearchDocUrl(doc: SearchDocument, activeLocale: Locale): string {
+  if (doc.lang === 'bilingual') {
+    return localizePath(doc.url, activeLocale);
+  }
+  return doc.url;
+}
+
 function HighlightedText({ text, terms }: { text: string; terms: readonly string[] }) {
   const segments = useMemo(() => splitHighlightSegments(text, terms), [text, terms]);
 
@@ -220,6 +227,7 @@ export function SearchModal({
   );
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [langFilter, setLangFilter] = useState<'all' | 'en' | 'zh'>('all');
 
   const inputRef = useRef<HTMLInputElement>(null);
   const optionRefs = useRef<Array<HTMLAnchorElement | null>>([]);
@@ -260,6 +268,7 @@ export function SearchModal({
       if (!nextOpen) {
         setQuery('');
         setActiveIndex(0);
+        setLangFilter('all');
       }
       setOpen(nextOpen);
     },
@@ -328,10 +337,20 @@ export function SearchModal({
   const trimmedQuery = query.trim();
   const hasQuery = trimmedQuery.length > 0;
 
+  const scopedDocuments = useMemo(() => {
+    if (langFilter === 'en') {
+      return documents.filter((doc) => doc.lang === 'en' || doc.lang === 'bilingual');
+    }
+    if (langFilter === 'zh') {
+      return documents.filter((doc) => doc.lang === 'zh' || doc.lang === 'bilingual');
+    }
+    return documents;
+  }, [documents, langFilter]);
+
   const searchMatches: SearchMatch[] = useMemo(() => {
     if (!hasQuery) return [];
-    return searchDocuments(documents, trimmedQuery);
-  }, [documents, hasQuery, trimmedQuery]);
+    return searchDocuments(scopedDocuments, trimmedQuery);
+  }, [scopedDocuments, hasQuery, trimmedQuery]);
 
   const popularTags = useMemo(() => getPopularTags(documents, 8), [documents]);
 
@@ -344,11 +363,15 @@ export function SearchModal({
         ...(match.matchedExcerpt ? { matchedExcerpt: match.matchedExcerpt } : {}),
       }));
     }
-    return documents.slice(0, RECENT_POSTS_LIMIT).map((doc) => ({
+    const baseDocs =
+      langFilter === 'all'
+        ? documents.filter((doc) => doc.lang === activeLocale || doc.lang === 'bilingual')
+        : scopedDocuments;
+    return baseDocs.slice(0, RECENT_POSTS_LIMIT).map((doc) => ({
       doc,
       matchedTerms: [],
     }));
-  }, [documents, hasQuery, searchMatches]);
+  }, [activeLocale, documents, hasQuery, langFilter, scopedDocuments, searchMatches]);
 
   const clampedActiveIndex =
     displayEntries.length === 0 ? 0 : Math.min(activeIndex, displayEntries.length - 1);
@@ -416,7 +439,7 @@ export function SearchModal({
       if (!selected) return;
       event.preventDefault();
       setOpen(false);
-      navigateWithViewTransitions(localizePath(selected.doc.url, activeLocale));
+      navigateWithViewTransitions(resolveSearchDocUrl(selected.doc, activeLocale));
     }
   };
 
@@ -562,15 +585,47 @@ export function SearchModal({
                   </section>
                 ) : null}
 
-                {displayEntries.length > 0 ? (
-                  <div className="mb-2.5 flex items-center justify-between border-b border-[var(--lab-rule)] pb-2">
-                    <span className="font-sans text-[13px] font-normal text-[var(--lab-ink-muted)]">
-                      {hasQuery
-                        ? interpolate(t.search.resultsCount, { count: displayEntries.length })
-                        : t.home.latest}
-                    </span>
-                  </div>
-                ) : null}
+                <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--lab-rule)] pb-2">
+                  <span className="font-sans text-[13px] font-normal text-[var(--lab-ink-muted)]">
+                    {hasQuery
+                      ? interpolate(t.search.resultsCount, { count: displayEntries.length })
+                      : t.home.latest}
+                  </span>
+
+                  <fieldset
+                    aria-label={t.controls.languageLabel}
+                    className="m-0 inline-flex items-center rounded-full border border-[var(--lab-rule)] bg-[var(--lab-surface-alt)] p-0.5"
+                  >
+                    {(
+                      [
+                        { id: 'all', label: t.search.scopeAll },
+                        { id: 'en', label: t.search.scopeEn },
+                        { id: 'zh', label: t.search.scopeZh },
+                      ] as const
+                    ).map((scope) => {
+                      const activeScope = langFilter === scope.id;
+                      return (
+                        <button
+                          key={scope.id}
+                          type="button"
+                          aria-pressed={activeScope}
+                          onClick={() => {
+                            setLangFilter(scope.id);
+                            setActiveIndex(0);
+                          }}
+                          className={cn(
+                            'lab-focus-ring cursor-pointer rounded-full px-2.5 py-0.5 font-sans text-[11.5px] transition-colors duration-150',
+                            activeScope
+                              ? 'bg-[var(--lab-surface)] font-medium text-[var(--lab-ink)] shadow-xs'
+                              : 'text-[var(--lab-ink-muted)] hover:text-[var(--lab-ink)]',
+                          )}
+                        >
+                          {scope.label}
+                        </button>
+                      );
+                    })}
+                  </fieldset>
+                </div>
 
                 {displayEntries.length > 0 ? (
                   <ul
@@ -581,7 +636,7 @@ export function SearchModal({
                     {displayEntries.map((entry, index) => {
                       const { doc, matchedTerms, matchedHeading, matchedExcerpt } = entry;
                       const isActive = index === clampedActiveIndex;
-                      const localizedUrl = localizePath(doc.url, activeLocale);
+                      const localizedUrl = resolveSearchDocUrl(doc, activeLocale);
                       const formattedDate = formatDate(doc.pubDate, activeLocale);
                       const formattedReadTime = formatReadingTime(
                         parseReadingTimeMinutes(doc.readingTime),
@@ -601,10 +656,10 @@ export function SearchModal({
                             onMouseEnter={() => setActiveIndex(index)}
                             onClick={(event) => handleResultClick(event, localizedUrl)}
                             className={cn(
-                              'lab-focus-ring group relative flex flex-col gap-1.5 rounded-[12px] border px-4 py-3 transition-colors duration-150',
+                              'lab-focus-ring group relative flex flex-col gap-1.5 rounded-[12px] border px-4 py-3 transition-colors duration-150 before:absolute before:inset-y-2.5 before:left-1.5 before:w-[2.5px] before:rounded-full before:bg-[var(--lab-accent)] before:transition-opacity before:duration-150',
                               isActive
-                                ? 'border-[var(--lab-rule-strong)] bg-[var(--lab-surface)]'
-                                : 'border-transparent hover:bg-[var(--lab-surface)]/70',
+                                ? 'border-[var(--lab-rule-strong)] bg-[var(--lab-surface)] pl-5 before:opacity-100'
+                                : 'border-transparent before:opacity-0 hover:bg-[var(--lab-surface)]/70',
                             )}
                           >
                             <div className="flex items-start justify-between gap-3">

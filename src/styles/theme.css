@@ -142,10 +142,10 @@
   --lab-accent-border: #c3d2dc;
 
   /* Default Hero Atmosphere: Slate & Amber (Light) */
-  --lab-hero-base: #738b9c;
-  --lab-hero-beam-1: #dfb584;
-  --lab-hero-beam-2: #c99d7a;
-  --lab-hero-depth: #566f82;
+  --lab-hero-base: #4e677a;
+  --lab-hero-beam-1: #dfb17b;
+  --lab-hero-beam-2: #b98968;
+  --lab-hero-depth: #33485a;
   --lab-hero-ink: #faf8f3;
 
   /* ── Semantic Status Colors (Light) ────────────────────────────────────── */
@@ -172,6 +172,17 @@
   --fluent-fg-disabled: #9e968c;
   --fluent-smoke: rgb(25 25 25 / 0.42);
 
+  /* ── Tactile Elevation & Materiality Tokens (Light) ─────────────────────── */
+  --lab-shadow-card:
+    0 1px 2px rgb(25 25 25 / 0.035), 0 4px 16px -8px rgb(93 82 75 / 0.08);
+  --lab-shadow-card-hover:
+    0 2px 6px rgb(25 25 25 / 0.05), 0 14px 34px -16px rgb(93 82 75 / 0.16);
+  --lab-shadow-header: 0 2px 10px -4px rgb(25 25 25 / 0.08);
+  --lab-shadow-header-scrolled:
+    0 10px 32px -12px rgb(25 25 25 / 0.18), 0 2px 6px -2px rgb(25 25 25 / 0.06);
+  --lab-glass-specular: rgba(255, 255, 255, 0.65);
+  --lab-cover-ring: rgba(25, 25, 25, 0.085);
+
   --scrollbar-thumb: rgba(25, 25, 25, 0.28);
   --scrollbar-track: #faf8f3;
 
@@ -196,12 +207,12 @@ html[data-color-mode='dark'] {
   --fluent-shadow-64: 0 28px 72px rgb(0 0 0 / 0.74);
 
   /* ── Dark Mode: Warm Obsidian Canvas & Editorial Ivory Ink ─────────────── */
-  --lab-paper: #141210;
-  --lab-canvas: #141210;
-  --lab-surface: #1e1b18;
-  --lab-surface-alt: #282420;
-  --lab-oat: #282420;
-  --lab-sand: #302820;
+  --lab-paper: #131110;
+  --lab-canvas: #131110;
+  --lab-surface: #1c1916;
+  --lab-surface-alt: #25211d;
+  --lab-oat: #25211d;
+  --lab-sand: #2e261f;
   --lab-mist: #212832;
 
   --lab-ink: #faf8f3;
@@ -279,8 +290,19 @@ html[data-color-mode='dark'] {
   --fluent-fg-disabled: #656058;
   --fluent-smoke: rgb(0 0 0 / 0.66);
 
+  /* ── Tactile Elevation & Materiality Tokens (Dark) ──────────────────────── */
+  --lab-shadow-card:
+    0 1px 2px rgb(0 0 0 / 0.28), 0 8px 22px -12px rgb(0 0 0 / 0.42);
+  --lab-shadow-card-hover:
+    0 4px 12px rgb(0 0 0 / 0.36), 0 18px 42px -16px rgb(0 0 0 / 0.62);
+  --lab-shadow-header: 0 2px 12px -4px rgb(0 0 0 / 0.32);
+  --lab-shadow-header-scrolled:
+    0 14px 36px -12px rgb(0 0 0 / 0.62), 0 2px 8px -2px rgb(0 0 0 / 0.35);
+  --lab-glass-specular: rgba(250, 248, 243, 0.085);
+  --lab-cover-ring: rgba(250, 248, 243, 0.11);
+
   --scrollbar-thumb: rgba(250, 248, 243, 0.28);
-  --scrollbar-track: #141210;
+  --scrollbar-track: #131110;
 
   color-scheme: dark;
 }
@@ -326,10 +348,10 @@ html[data-color-mode='dark'] {
   --lab-on-accent: #fffbf3;
   --lab-accent-border: #c3d2dc;
 
-  --lab-hero-base: #738b9c;
-  --lab-hero-beam-1: #dfb584;
-  --lab-hero-beam-2: #c99d7a;
-  --lab-hero-depth: #566f82;
+  --lab-hero-base: #4e677a;
+  --lab-hero-beam-1: #dfb17b;
+  --lab-hero-beam-2: #b98968;
+  --lab-hero-depth: #33485a;
   --lab-hero-ink: #faf8f3;
 }
 
@@ -367,10 +389,10 @@ html[data-color-mode='dark'] {
   --lab-on-accent: #fffbf3;
   --lab-accent-border: #bfcee4;
 
-  --lab-hero-base: #627fa1;
-  --lab-hero-beam-1: #e5c39c;
-  --lab-hero-beam-2: #a8b7d4;
-  --lab-hero-depth: #456080;
+  --lab-hero-base: #446285;
+  --lab-hero-beam-1: #e0b98c;
+  --lab-hero-beam-2: #8a9ec2;
+  --lab-hero-depth: #2c4361;
   --lab-hero-ink: #faf8f3;
 }
 
@@ -408,10 +430,10 @@ html[data-color-mode='dark'] {
   --lab-on-accent: #fffbf3;
   --lab-accent-border: #bfd4c7;
 
-  --lab-hero-base: #607f76;
-  --lab-hero-beam-1: #dfd09e;
-  --lab-hero-beam-2: #8fb4a3;
-  --lab-hero-depth: #436158;
+  --lab-hero-base: #436259;
+  --lab-hero-beam-1: #d9c68e;
+  --lab-hero-beam-2: #769c8b;
+  --lab-hero-depth: #2b453e;
   --lab-hero-ink: #faf8f3;
 }
 
@@ -449,10 +471,10 @@ html[data-color-mode='dark'] {
   --lab-on-accent: #fffbf3;
   --lab-accent-border: #d1c4da;
 
-  --lab-hero-base: #766a85;
-  --lab-hero-beam-1: #e0b996;
-  --lab-hero-beam-2: #b494b8;
-  --lab-hero-depth: #554b66;
+  --lab-hero-base: #594d6b;
+  --lab-hero-beam-1: #dcb088;
+  --lab-hero-beam-2: #9b7ca3;
+  --lab-hero-depth: #3b324c;
   --lab-hero-ink: #faf8f3;
 }
 
@@ -490,10 +512,10 @@ html[data-color-mode='dark'] {
   --lab-on-accent: #fffbf3;
   --lab-accent-border: #dfc3b5;
 
-  --lab-hero-base: #8a6d62;
-  --lab-hero-beam-1: #e5be8a;
-  --lab-hero-beam-2: #c98f73;
-  --lab-hero-depth: #664d44;
+  --lab-hero-base: #6e5249;
+  --lab-hero-beam-1: #e0b278;
+  --lab-hero-beam-2: #b87c60;
+  --lab-hero-depth: #4d362f;
   --lab-hero-ink: #faf8f3;
 }
 

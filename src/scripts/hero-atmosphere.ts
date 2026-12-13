@@ -79,10 +79,10 @@ const COLOR_LERP_RATE = 4.8;
 const POINTER_LERP_RATE = 2.4;
 
 const LIGHT_FALLBACKS = {
-  base: [115, 139, 156] as Rgb,
-  beam1: [223, 181, 132] as Rgb,
-  beam2: [201, 157, 122] as Rgb,
-  depth: [86, 111, 130] as Rgb,
+  base: [78, 103, 122] as Rgb,
+  beam1: [223, 177, 123] as Rgb,
+  beam2: [185, 137, 104] as Rgb,
+  depth: [51, 72, 90] as Rgb,
   paper: [250, 248, 243] as Rgb,
   ink: [250, 248, 243] as Rgb,
 } as const;
@@ -252,7 +252,7 @@ void main() {
 
   col = mix(col, uDepth, depthUpperLeft * mix(0.42, 0.58, uDarkMix));
   col = mix(col, uDepth, depthLowerRight * mix(0.56, 0.72, uDarkMix));
-  col = mix(col, uDepth, textCushion * mix(0.32, 0.28, uDarkMix));
+  col = mix(col, uDepth, textCushion * mix(0.42, 0.30, uDarkMix));
 
   // 3. Broad golden-hour sun-canopy & cloud-diffused atmospheric light
   vec2 sunCenter = vec2(

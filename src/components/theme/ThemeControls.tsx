@@ -89,7 +89,6 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
 
   const handleSelectPalette = (id: FluentPaletteId) => {
     setPalette(id);
-    setMenuOpen(false);
   };
 
   const getModeOptionLabel = (value: ColorMode): string => {
@@ -111,8 +110,8 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
                   size="icon-sm"
                   aria-label={`${t.controls.appearance}: ${activePaletteLabel}, ${modeStatusLabel}`}
                   className={cn(
-                    'rounded-full text-[var(--lab-ink-secondary)] hover:bg-[var(--lab-surface-alt)] hover:text-[var(--lab-ink)] active:bg-[var(--lab-sand)]',
-                    menuOpen && 'bg-[var(--lab-surface-alt)] text-[var(--lab-ink)]',
+                    'size-8 rounded-full border border-[var(--lab-rule)] bg-[var(--lab-surface)]/70 p-0 text-[var(--lab-ink-secondary)] hover:border-[var(--lab-pill-border)] hover:bg-[var(--lab-sand)] hover:text-[var(--lab-ink)] active:bg-[var(--lab-sand)]',
+                    menuOpen && 'border-[var(--lab-pill-border)] bg-[var(--lab-sand)] text-[var(--lab-ink)]',
                   )}
                 >
                   <span
@@ -203,6 +202,12 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
                 const primaryName = isZh ? item.labelZh : item.name;
                 const activeHex = isDark ? item.darkAccentHex : item.seedHex;
                 const secondaryMeta = isZh ? item.name : activeHex;
+                const stops = item.heroStops?.[isDark ? 'dark' : 'light'] ?? [
+                  item.seedHex,
+                  item.darkAccentHex,
+                  item.seedHex,
+                  item.darkAccentHex,
+                ];
 
                 return (
                   <ToggleGroupItem
@@ -218,17 +223,11 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
                     <div className="flex min-w-0 items-center gap-2.5">
                       <span
                         aria-hidden="true"
-                        className="preserve-swatch-color inline-flex size-5 shrink-0 overflow-hidden rounded-full border border-[var(--lab-rule-strong)]"
-                      >
-                        <span
-                          className="block h-full w-1/2"
-                          style={{ backgroundColor: item.seedHex }}
-                        />
-                        <span
-                          className="block h-full w-1/2"
-                          style={{ backgroundColor: item.darkAccentHex }}
-                        />
-                      </span>
+                        className="preserve-swatch-color block h-5 w-9 shrink-0 rounded-full ring-1 ring-inset ring-black/15 dark:ring-white/15"
+                        style={{
+                          background: `linear-gradient(135deg, ${stops[3]} 0%, ${stops[0]} 52%, ${stops[1]} 100%)`,
+                        }}
+                      />
                       <div className="min-w-0">
                         <div className="truncate font-sans text-sm leading-tight font-medium text-[var(--lab-ink)]">
                           {primaryName}
@@ -303,7 +302,7 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
               size="icon-sm"
               onClick={cycleColorMode}
               aria-label={modeSummaryLabel}
-              className="rounded-full text-[var(--lab-ink-secondary)] hover:bg-[var(--lab-surface-alt)] hover:text-[var(--lab-ink)] active:bg-[var(--lab-sand)]"
+              className="size-8 rounded-full border border-[var(--lab-rule)] bg-[var(--lab-surface)]/70 p-0 text-[var(--lab-ink-secondary)] hover:border-[var(--lab-pill-border)] hover:bg-[var(--lab-sand)] hover:text-[var(--lab-ink)] active:bg-[var(--lab-sand)]"
             >
               {!mounted || mode === 'system' ? (
                 <Monitor className="size-4" aria-hidden="true" />
