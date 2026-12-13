@@ -165,9 +165,9 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
           <a
             href={homeHref}
             onClick={() => setActivePath('/')}
-            className="lab-focus-ring inline-flex h-full shrink-0 items-center gap-1.5 rounded-full px-1 transition-opacity duration-200 hover:opacity-78 sm:gap-2.5"
+            className="lab-focus-ring -ml-1.5 inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-2 transition-opacity duration-200 hover:opacity-78 sm:gap-2.5"
           >
-            <BrandMark className="size-4 shrink-0 sm:size-[18px]" />
+            <BrandMark className="size-[19px] shrink-0 sm:size-[21px]" />
             <span
               style={
                 activeLocale === 'zh'
@@ -328,7 +328,7 @@ export function SiteHeader({ currentPath, locale }: SiteHeaderProps) {
                       activeLocale === 'zh' ? 'tracking-[0.01em]' : 'tracking-[0.08em]',
                     )}
                   >
-                    <BrandMark className="size-[18px] shrink-0" />
+                    <BrandMark className="size-[19px] shrink-0 sm:size-[21px]" />
                     <span>{activeLocale === 'zh' ? t.site.title : 'LAOLAROU'}</span>
                   </SheetTitle>
                   <SheetDescription className="sr-only">

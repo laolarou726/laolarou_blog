@@ -1008,6 +1008,14 @@
     }
   }
 
+  .brand-mark-dot {
+    fill: var(--lab-hero-beam-1);
+  }
+
+  .dark .brand-mark-dot {
+    fill: color-mix(in srgb, var(--lab-accent) 42%, #191919);
+  }
+
   /* Native Editorial Media Lightbox (<dialog>) */
   dialog.media-lightbox {
     margin: auto;

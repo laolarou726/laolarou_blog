@@ -39,7 +39,7 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: SiteFooterProps) {
               href={localizePath('/', locale)}
               className="lab-focus-ring inline-flex min-h-[var(--target-size)] items-center gap-2.5 font-serif text-[1.2rem] font-normal tracking-[-0.02em] text-[var(--lab-ink)] transition-opacity duration-200 hover:opacity-75"
             >
-              <BrandMark className="size-[18px] shrink-0" />
+              <BrandMark className="size-[21px] shrink-0" />
               <span>{locale === 'zh' ? t.site.title : 'LAOLAROU'}</span>
             </a>
             <p className="mt-2.5 font-sans text-[14px] leading-[1.6] text-[var(--lab-ink-muted)]">
