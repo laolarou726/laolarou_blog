@@ -56,6 +56,7 @@ const motionStorageKey = MOTION_STORAGE_KEY;
 const defaultMode = themeConfig.defaultMode;
 const defaultPalette = themeConfig.defaultPalette;
 const validPalettes = FLUENT_PALETTE_IDS;
+const currentYear = new Date().getUTCFullYear();
 ---
 
 <!doctype html>
@@ -195,7 +196,7 @@ const validPalettes = FLUENT_PALETTE_IDS;
       <slot />
     </main>
 
-    <SiteFooter locale={resolvedLocale} />
+    <SiteFooter locale={resolvedLocale} year={currentYear} />
 
     <div
       data-print-hide

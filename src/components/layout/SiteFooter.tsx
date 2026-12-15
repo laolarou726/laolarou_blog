@@ -4,11 +4,10 @@ import { siteConfig } from '@/theme/theme.config';
 
 export interface SiteFooterProps {
   locale?: Locale;
+  year: number;
 }
 
-const CURRENT_YEAR = new Date().getFullYear();
-
-export function SiteFooter({ locale = DEFAULT_LOCALE }: SiteFooterProps) {
+export function SiteFooter({ locale = DEFAULT_LOCALE, year }: SiteFooterProps) {
   const t = getMessages(locale);
   const oppositeLocale: Locale = locale === 'en' ? 'zh' : 'en';
 
@@ -127,7 +126,7 @@ export function SiteFooter({ locale = DEFAULT_LOCALE }: SiteFooterProps) {
         {/* Slim 13px Bottom Meta Row */}
         <div className="mt-12 flex flex-col gap-3 border-t border-[var(--lab-rule)] pt-6 font-sans text-[13px] text-[var(--lab-ink-muted)] sm:flex-row sm:items-center sm:justify-between">
           <p className="tabular-nums">
-            © {CURRENT_YEAR} {siteConfig.author.handle} · {t.site.title}
+            © {year} {siteConfig.author.handle} · {t.site.title}
           </p>
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
