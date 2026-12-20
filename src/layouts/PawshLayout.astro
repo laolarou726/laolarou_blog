@@ -1,0 +1,102 @@
+---
+import '@/styles/global.css';
+import '@/styles/pawsh.css';
+import { PAWSH_BACKDROP_MODES, PAWSH_THEME_IDS } from '@/data/pawsh';
+import { getHtmlLang, switchLocalePath, type Locale } from '@/i18n';
+
+export interface Props {
+  title: string;
+  description: string;
+  locale: Locale;
+  skipToContent: string;
+}
+
+const { title, description, locale, skipToContent } = Astro.props;
+const lang = getHtmlLang(locale);
+const baseOrigin = Astro.site ?? new URL('https://larou.io');
+const canonicalUrl = new URL(locale === 'zh' ? '/zh/pawsh' : '/pawsh', baseOrigin).toString();
+const enAlternateUrl = new URL(switchLocalePath('/pawsh', 'en'), baseOrigin).toString();
+const zhAlternateUrl = new URL(switchLocalePath('/pawsh', 'zh'), baseOrigin).toString();
+const ogImageUrl = new URL('/images/pawsh/pawsh-dark-1024.png', baseOrigin).toString();
+
+const validThemeIds = PAWSH_THEME_IDS;
+const validBackdrops = PAWSH_BACKDROP_MODES;
+---
+
+<!doctype html>
+<html
+  lang={lang}
+  data-locale={locale}
+  data-pawsh-page="true"
+  data-pawsh-theme="pawsh-obsidian"
+  data-pawsh-backdrop="acrylic"
+  data-pawsh-is-light="false"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={enAlternateUrl} />
+    <link rel="alternate" hreflang="zh-CN" href={zhAlternateUrl} />
+    <link rel="alternate" hreflang="x-default" href={enAlternateUrl} />
+
+    <script is:inline define:vars={{ validThemeIds, validBackdrops }}>
+      (() => {
+        try {
+          const root = document.documentElement;
+          const savedTheme = localStorage.getItem('pawsh-page-theme');
+          const theme =
+            savedTheme && validThemeIds.includes(savedTheme) ? savedTheme : 'pawsh-obsidian';
+          root.dataset.pawshTheme = theme;
+          root.dataset.pawshIsLight = theme === 'catppuccin-latte' ? 'true' : 'false';
+
+          const savedBackdrop = localStorage.getItem('pawsh-page-backdrop');
+          const backdrop =
+            savedBackdrop && validBackdrops.includes(savedBackdrop) ? savedBackdrop : 'acrylic';
+          root.dataset.pawshBackdrop = backdrop;
+
+          const savedPaused = localStorage.getItem('pawsh-ascii-paused');
+          if (savedPaused === 'true') {
+            root.dataset.pawshAsciiPaused = 'true';
+          }
+        } catch {
+          // Keep SSR defaults when storage is unavailable
+        }
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap"
+    />
+    <link rel="icon" type="image/svg+xml" href="/images/pawsh/pawsh-glyph.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pawsh" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+  </head>
+
+  <body class="relative min-h-dvh antialiased">
+    <a
+      href="#pawsh-main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[80] focus:rounded-lg focus:bg-[var(--pw-accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--pw-cursor-text)]"
+    >
+      {skipToContent}
+    </a>
+
+    <slot />
+  </body>
+</html>

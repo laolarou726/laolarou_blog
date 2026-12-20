@@ -20,6 +20,7 @@ export function SiteFooter({ locale = DEFAULT_LOCALE, year }: SiteFooterProps) {
 
   const resourceLinks = [
     { label: t.nav.about, href: localizePath('/about', locale), reload: false },
+    { label: 'Pawsh', href: localizePath('/pawsh', locale), reload: true },
     { label: t.about.rssFeed, href: '/rss.xml', reload: true },
     { label: t.footer.sitemap, href: '/sitemap-index.xml', reload: true },
     {
