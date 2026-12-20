@@ -111,7 +111,8 @@ export function ThemeControls({ className, locale }: ThemeControlsProps) {
                   aria-label={`${t.controls.appearance}: ${activePaletteLabel}, ${modeStatusLabel}`}
                   className={cn(
                     'size-8 rounded-full border border-[var(--lab-rule)] bg-[var(--lab-surface)]/70 p-0 text-[var(--lab-ink-secondary)] hover:border-[var(--lab-pill-border)] hover:bg-[var(--lab-sand)] hover:text-[var(--lab-ink)] active:bg-[var(--lab-sand)]',
-                    menuOpen && 'border-[var(--lab-pill-border)] bg-[var(--lab-sand)] text-[var(--lab-ink)]',
+                    menuOpen &&
+                      'border-[var(--lab-pill-border)] bg-[var(--lab-sand)] text-[var(--lab-ink)]',
                   )}
                 >
                   <span

@@ -10,12 +10,7 @@ export interface BrandMarkProps {
  */
 export function BrandMark({ className }: BrandMarkProps) {
   return (
-    <svg
-      viewBox="0 0 64 64"
-      fill="none"
-      aria-hidden="true"
-      className={cn('shrink-0', className)}
-    >
+    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" className={cn('shrink-0', className)}>
       <rect x="2" y="2" width="60" height="60" rx="15" fill="var(--lab-ink)" />
       <rect
         x="2.5"

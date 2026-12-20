@@ -102,7 +102,8 @@ export function TableOfContents({
         document.querySelector<HTMLElement>('[data-article-reading-body]') ??
         document.querySelector<HTMLElement>('.prose-fluent');
       if (proseRoot) {
-        const proseBottom = proseRoot.getBoundingClientRect().top + scrollY + proseRoot.offsetHeight;
+        const proseBottom =
+          proseRoot.getBoundingClientRect().top + scrollY + proseRoot.offsetHeight;
         const rawEnd = proseBottom - window.innerHeight * 0.85;
         proseEndScrollY = rawEnd > 80 ? Math.min(maxScrollY, rawEnd) : Math.max(1, maxScrollY);
       } else {

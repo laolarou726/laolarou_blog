@@ -136,7 +136,10 @@ export async function toPostCardItems(
   for (const post of posts) {
     const info = parsePostSeriesInfo(post, locale);
     if (!info) continue;
-    seriesCounts.set(info.id, Math.max(seriesCounts.get(info.id) ?? 0, info.totalFromTitle ?? 0, info.part));
+    seriesCounts.set(
+      info.id,
+      Math.max(seriesCounts.get(info.id) ?? 0, info.totalFromTitle ?? 0, info.part),
+    );
   }
   return Promise.all(posts.map((post) => toPostCardItem(post, locale, seriesCounts)));
 }

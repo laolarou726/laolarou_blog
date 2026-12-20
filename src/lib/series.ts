@@ -177,10 +177,7 @@ export function extractAllSeries(
     if (entry.chapters.length < 2) continue;
 
     const sortedChapters = entry.chapters.toSorted((a, b) => a.part - b.part);
-    const totalParts = Math.max(
-      sortedChapters.length,
-      ...sortedChapters.map((c) => c.total),
-    );
+    const totalParts = Math.max(sortedChapters.length, ...sortedChapters.map((c) => c.total));
 
     const normalizedChapters = sortedChapters.map((chapter) => ({
       ...chapter,

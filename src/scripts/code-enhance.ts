@@ -130,7 +130,10 @@ export function enhanceCodeBlocks(): void {
     langLabel.className = 'font-sans text-xs font-medium text-lab-ink-muted';
     langLabel.textContent = detectLanguage(pre);
 
-    const rawText = (pre.querySelector('code')?.textContent ?? pre.textContent ?? '').replace(/\n$/, '');
+    const rawText = (pre.querySelector('code')?.textContent ?? pre.textContent ?? '').replace(
+      /\n$/,
+      '',
+    );
     const lineCount = rawText.length > 0 ? rawText.split('\n').length : 0;
     const messages = getMessages(getDocumentLocale());
 
@@ -286,7 +289,9 @@ export function enhanceCodeBlocks(): void {
 export function enhanceHeadingAnchors(): void {
   if (typeof document === 'undefined') return;
   const messages = getMessages(getDocumentLocale());
-  const headings = document.querySelectorAll<HTMLHeadingElement>('.prose-fluent h2[id], .prose-fluent h3[id]');
+  const headings = document.querySelectorAll<HTMLHeadingElement>(
+    '.prose-fluent h2[id], .prose-fluent h3[id]',
+  );
 
   for (const heading of headings) {
     if (heading.dataset.anchorEnhanced === 'true' || heading.closest('.not-prose')) {
@@ -300,7 +305,10 @@ export function enhanceHeadingAnchors(): void {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'heading-anchor-btn lab-focus-ring';
-    btn.setAttribute('aria-label', `${messages.post.copySectionLink}: ${heading.textContent?.trim() ?? id}`);
+    btn.setAttribute(
+      'aria-label',
+      `${messages.post.copySectionLink}: ${heading.textContent?.trim() ?? id}`,
+    );
     btn.innerHTML = HASH_ICON_SVG;
 
     const status = document.createElement('span');

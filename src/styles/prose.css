@@ -709,7 +709,9 @@ html.dark
 }
 
 .prose-fluent
-  :where(img[data-lightbox-bound='true']):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  :where(img[data-lightbox-bound='true']):not(
+    :where([class~='not-prose'], [class~='not-prose'] *)
+  ) {
   cursor: zoom-in;
   transition:
     border-color 200ms var(--mai-ease-out-cubic),
@@ -717,7 +719,9 @@ html.dark
 }
 
 .prose-fluent
-  :where(img[data-lightbox-bound='true']):hover:not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  :where(img[data-lightbox-bound='true']):hover:not(
+    :where([class~='not-prose'], [class~='not-prose'] *)
+  ) {
   border-color: var(--lab-rule-strong);
   box-shadow: var(--lab-shadow-card);
 }

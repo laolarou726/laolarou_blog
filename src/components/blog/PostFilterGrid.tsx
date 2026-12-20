@@ -59,10 +59,7 @@ export function PostFilterGrid({
       return allTags;
     }
     const baseSlice = allTags.slice(0, DEFAULT_VISIBLE_TAG_COUNT);
-    if (
-      selectedTagSlug &&
-      !baseSlice.some((tag) => tag.slug === selectedTagSlug)
-    ) {
+    if (selectedTagSlug && !baseSlice.some((tag) => tag.slug === selectedTagSlug)) {
       const selectedTag = allTags.find((tag) => tag.slug === selectedTagSlug);
       if (selectedTag) {
         return [...baseSlice, selectedTag];
@@ -116,7 +113,10 @@ export function PostFilterGrid({
                 {messages.posts.filterLabel}
               </label>
               <div className="relative flex items-center rounded-full border border-[var(--lab-rule)] bg-[var(--lab-surface-alt)] px-3.5 transition-colors duration-200 focus-within:border-[var(--lab-pill-border)] focus-within:bg-[var(--lab-surface)]">
-                <Search className="size-4 shrink-0 text-[var(--lab-ink-muted)]" aria-hidden="true" />
+                <Search
+                  className="size-4 shrink-0 text-[var(--lab-ink-muted)]"
+                  aria-hidden="true"
+                />
                 <input
                   id={filterInputId}
                   type="text"
@@ -292,7 +292,10 @@ export function PostFilterGrid({
       {filteredPosts.length > 0 ? (
         viewMode === 'grid' ? (
           // oxlint-disable-next-line jsx-a11y/no-redundant-roles -- Restore Safari list semantics with list-style: none
-          <ul role="list" className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+          <ul
+            role="list"
+            className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3"
+          >
             {filteredPosts.map((post, index) => (
               <li key={post.id} className={index >= 6 ? 'defer-offscreen' : undefined}>
                 <PostCard post={post} variant="default" locale={locale} />

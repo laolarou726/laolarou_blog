@@ -46,8 +46,7 @@ function ensureLightboxDialog(): {
   topBar.append(caption, closeBtn);
 
   const stage = document.createElement('div');
-  stage.className =
-    'flex min-h-0 flex-1 items-center justify-center overflow-auto p-3 sm:p-5';
+  stage.className = 'flex min-h-0 flex-1 items-center justify-center overflow-auto p-3 sm:p-5';
 
   card.append(topBar, stage);
   dialog.append(card);
@@ -199,10 +198,7 @@ export function initMediaLightbox(): void {
     img.setAttribute('aria-label', `${messages.post.zoomImage}${img.alt ? `: ${img.alt}` : ''}`);
 
     const open = () => {
-      const figureCaption = img
-        .closest('figure')
-        ?.querySelector('figcaption')
-        ?.textContent?.trim();
+      const figureCaption = img.closest('figure')?.querySelector('figcaption')?.textContent?.trim();
       openLightboxImage(img.currentSrc || img.src, img.alt, figureCaption || img.alt, img);
     };
 
