@@ -458,3 +458,54 @@ html[data-pawsh-page]:not([data-pawsh-is-light='true']) .pw-icon-light {
   position: relative;
   z-index: 1;
 }
+
+/* Native <details> disclosure styling with rotated chevron & progressive animation */
+.pw-disclosure > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+}
+
+.pw-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.pw-disclosure > summary::before {
+  content: '';
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  flex-shrink: 0;
+  border-inline-end: 1.75px solid currentColor;
+  border-block-end: 1.75px solid currentColor;
+  opacity: 0.72;
+  transform: rotate(-45deg);
+}
+
+.pw-disclosure[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.pw-disclosure::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.pw-disclosure:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pw-disclosure > summary::before {
+    transition: transform 180ms ease-out;
+  }
+
+  .pw-disclosure::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 240ms;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}

@@ -1,6 +1,7 @@
 ---
 import { PawshAsciiCanvas } from '@/components/pawsh/PawshAsciiCanvas';
 import { PawshDownloadHub } from '@/components/pawsh/PawshDownloadHub';
+import { PawshHeroDownloadCta } from '@/components/pawsh/PawshHeroDownloadCta';
 import { PawshHeroTerminal } from '@/components/pawsh/PawshHeroTerminal';
 import { GithubIcon, PawPrintIcon, PawshGlyph } from '@/components/pawsh/PawshIcons';
 import { PawshNavbar } from '@/components/pawsh/PawshNavbar';
@@ -103,15 +104,8 @@ const zhHref = switchLocalePath('/pawsh', 'zh');
                 {copy.hero.summary}
               </p>
 
-              <div class="mt-7 flex flex-wrap items-center gap-3">
-                <a
-                  href="#download"
-                  class="inline-flex h-11 items-center gap-2 rounded-xl px-5 text-[14px] font-semibold transition-transform hover:-translate-y-0.5"
-                  style="background-color: var(--pw-accent); color: var(--pw-cursor-text)"
-                >
-                  <PawPrintIcon className="size-4" />
-                  <span>{copy.hero.primaryCta}</span>
-                </a>
+              <div class="mt-7 flex flex-wrap items-start gap-3">
+                <PawshHeroDownloadCta client:load locale={locale} />
                 <a
                   href={PAWSH_RELEASE.repoUrl}
                   target="_blank"

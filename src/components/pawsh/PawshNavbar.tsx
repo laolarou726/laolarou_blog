@@ -9,6 +9,7 @@ import {
 } from '@/data/pawsh';
 import { localizePath, switchLocalePath, type Locale } from '@/i18n';
 import { GithubIcon, PawshGlyph } from './PawshIcons';
+import { usePawshRelease } from './pawsh-release-store';
 import {
   setPawshAsciiPaused,
   setPawshBackdrop,
@@ -22,6 +23,7 @@ export interface PawshNavbarProps {
 
 export function PawshNavbar({ locale }: PawshNavbarProps) {
   const copy = getPawshCopy(locale);
+  const { release } = usePawshRelease();
   const { themeId, backdrop, asciiPaused } = usePawshThemeState();
   const activeTheme = getPawshTheme(themeId);
 
@@ -79,7 +81,7 @@ export function PawshNavbar({ locale }: PawshNavbarProps) {
             <PawshGlyph className="size-5 text-[var(--pw-accent)]" />
             <span className="text-[15px] font-semibold tracking-tight">Pawsh</span>
             <span className="hidden rounded-md border border-[var(--pw-border)] bg-[var(--pw-elevated)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--pw-muted)] sm:inline-block">
-              v{PAWSH_RELEASE.version}
+              {release.tag}
             </span>
           </a>
 

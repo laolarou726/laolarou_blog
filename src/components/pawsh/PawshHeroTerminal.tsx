@@ -19,6 +19,7 @@ import {
 } from '@/data/pawsh';
 import type { Locale } from '@/i18n';
 import { PawshGlyph } from './PawshIcons';
+import { usePawshRelease } from './pawsh-release-store';
 import { cyclePawshBackdrop, cyclePawshTheme, usePawshThemeState } from './pawsh-theme-store';
 
 export interface PawshHeroTerminalProps {
@@ -34,6 +35,7 @@ const COMMANDS: readonly { id: PawshTerminalCommand; label: string }[] = [
 
 export function PawshHeroTerminal({ locale }: PawshHeroTerminalProps) {
   const copy = getPawshCopy(locale);
+  const { release } = usePawshRelease();
   const { themeId, backdrop } = usePawshThemeState();
   const activeTheme = getPawshTheme(themeId);
 
@@ -308,7 +310,7 @@ export function PawshHeroTerminal({ locale }: PawshHeroTerminalProps) {
                     <div className="flex gap-2">
                       <dt style={{ color: 'var(--pw-accent)' }}>app</dt>
                       <dd className="text-[var(--pw-text)]">
-                        {PAWSH_RELEASE.name} v{PAWSH_RELEASE.version}
+                        {PAWSH_RELEASE.name} {release.tag}
                       </dd>
                     </div>
                     <div className="flex gap-2">

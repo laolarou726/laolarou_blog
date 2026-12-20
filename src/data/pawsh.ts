@@ -128,6 +128,8 @@ export const PAWSH_RELEASE = {
   repoName: 'Pawsh',
   repoUrl: 'https://github.com/laolarou726/Pawsh',
   releasesUrl: 'https://github.com/laolarou726/Pawsh/releases',
+  latestReleaseUrl: 'https://github.com/laolarou726/Pawsh/releases/latest',
+  releaseApiPath: '/api/pawsh/release.json',
   canonicalSubdomain: 'https://pawsh.larou.io',
   docs: {
     architecture: 'https://github.com/laolarou726/Pawsh/blob/main/docs/architecture.md',
@@ -969,10 +971,11 @@ export function getPawshCopy(locale: Locale) {
         : 'Every non-core feature — pure-Rust SSH, recursive split panes, status bar, 8-theme Color Studio, native acrylic/vibrancy, command palette, and smooth motion — is an independently toggleable plugin. Disable them all for a lean, opaque, zero-overhead GPU terminal core.',
       primaryCta: isZh ? '获取 Pawsh' : 'Get Pawsh',
       primaryCtaFor: {
-        macos: isZh ? '下载 macOS 版' : 'Get for macOS',
-        windows: isZh ? '下载 Windows 版' : 'Get for Windows',
-        linux: isZh ? '下载 Linux 版' : 'Get for Linux',
+        macos: isZh ? '下载 macOS 版' : 'Download for macOS',
+        windows: isZh ? '下载 Windows 版' : 'Download for Windows',
+        linux: isZh ? '下载 Linux 版' : 'Download for Linux',
       },
+      allFormatsLink: isZh ? '全部 6 个平台与格式' : 'All 6 platforms & formats',
       secondaryCta: isZh ? '查看源代码' : 'View on GitHub',
       metaLicense: 'MIT License',
       metaPlatforms: 'macOS · Windows · Linux',
@@ -1139,22 +1142,100 @@ export function getPawshCopy(locale: Locale) {
         : '16B Copy CompactCell · 512-row LRU · 1,024-grapheme LRU',
     },
     download: {
-      eyebrow: isZh ? '获取 PAWSH v0.1.0' : 'GET PAWSH v0.1.0',
+      eyebrow: isZh ? '获取 PAWSH' : 'GET PAWSH',
       heading: isZh ? '准备好迎接你的下一只终端猫了吗？' : 'Ready when your shell is.',
       summary: isZh
-        ? '当前仓库为早期预览（v0.1.0），你可以从源码零 OpenSSL 快速构建 macOS / Windows / Linux 原生应用，或关注 GitHub Releases 获取后续预编译包。'
-        : 'Currently in early preview (v0.1.0). Build native binaries cleanly from source with zero OpenSSL/CMake pain, or watch GitHub Releases for upcoming prebuilt installers.',
-      autoDetectNote: isZh ? '已自动匹配当前操作系统' : 'AUTO-DETECTED FOR YOUR OS',
-      privateNote: isZh
-        ? '注意：GitHub 仓库当前为私有预览状态，公开后此处将自动同步最新 Release 安装包。'
-        : 'Note: The repository is currently a private preview; once public, this card auto-hydrates the latest GitHub Release assets.',
+        ? '提供 macOS（.dmg）、Windows（.exe / .zip）与 Linux（.AppImage / .deb / .rpm / .tar.gz）的 x86_64 与 ARM64 原生构建，也支持随时从源码零 OpenSSL 编译。'
+        : 'Native x86_64 and ARM64 builds for macOS (.dmg), Windows (.exe / .zip), and Linux (.AppImage / .deb / .rpm / .tar.gz) — or build cleanly from source with zero OpenSSL/CMake pain.',
+      autoDetectNote: isZh ? '已自动匹配当前平台' : 'AUTO-DETECTED',
+      archLabel: isZh ? 'CPU 架构' : 'Architecture',
+      latestReleaseBadge: isZh ? '最新正式版' : 'Latest Release',
+      prereleaseBadge: isZh ? '预发布版本' : 'Pre-release',
+      recommendedBadge: isZh ? '推荐' : 'Recommended',
+      publishedLabel: isZh ? '发布于' : 'Published',
+      downloadButton: isZh ? '立即下载' : 'Download',
+      verifyShaLabel: isZh ? 'SHA-256' : 'SHA-256',
+      copyShaAria: isZh ? '复制 SHA-256 校验和' : 'Copy SHA-256 checksum',
+      checksumsLabel: isZh ? 'SHA256SUMS.txt' : 'SHA256SUMS.txt',
+      releaseNotesLabel: isZh ? '发行说明' : 'Release Notes',
+      allReleasesLabel: isZh ? '全部版本' : 'All Releases',
+      buildFromSourceToggle: isZh
+        ? '从源码构建与运行（高级）'
+        : 'Build & run from source (advanced)',
+      upcomingTitle: isZh
+        ? '预编译安装包由 GitHub Actions 自动构建发布'
+        : 'Prebuilt releases are published automatically via GitHub Actions',
+      upcomingDesc: isZh
+        ? '当前尚未检测到已发布的预编译包。推送首个版本标签（如 v0.1.0）后，此处将自动同步全部 6 个目标平台的 14 个安装包与 SHA-256 校验和。在此之前可直接使用下方命令从源码构建。'
+        : 'No published binary release was detected yet. Once a version tag (e.g. v0.1.0) is pushed, all 14 installers across 6 targets and their SHA-256 checksums appear here automatically. In the meantime, build directly from source below.',
+      macosUnsignedTip: isZh
+        ? '提示：预览版 DMG 采用 ad-hoc 签名，首次打开若被 Gatekeeper 拦截，可执行 xattr -cr /Applications/Pawsh.app。'
+        : 'Tip: Early preview DMGs are ad-hoc signed. If macOS Gatekeeper blocks first launch, run xattr -cr /Applications/Pawsh.app.',
+      archLabels: {
+        macos: {
+          arm64: isZh ? 'Apple Silicon (arm64)' : 'Apple Silicon (arm64)',
+          x86_64: isZh ? 'Intel (x86_64)' : 'Intel (x86_64)',
+        },
+        windows: {
+          x86_64: isZh ? 'x64 (x86_64)' : 'x64 (x86_64)',
+          arm64: isZh ? 'ARM64' : 'ARM64',
+        },
+        linux: {
+          x86_64: isZh ? 'x86_64' : 'x86_64',
+          arm64: isZh ? 'ARM64 (aarch64)' : 'ARM64 (aarch64)',
+        },
+      },
+      formats: {
+        dmg: {
+          title: isZh ? 'macOS 磁盘映像 (.dmg)' : 'Disk Image (.dmg)',
+          subtitle: isZh
+            ? '拖拽 Pawsh.app 至 Applications 即可完成安装，内含自适应明暗 Liquid Glass 图标。'
+            : 'Drag Pawsh.app to Applications. Includes adaptive Light/Dark Liquid Glass icon.',
+        },
+        exe: {
+          title: isZh ? 'Windows 安装程序 (.exe)' : 'Windows Installer (.exe)',
+          subtitle: isZh
+            ? 'Inno Setup 安装向导，支持无管理员权限按用户安装、开始菜单快捷方式与 PATH 注册。'
+            : 'Inno Setup wizard with per-user or all-users install, Start Menu shortcut, and PATH integration.',
+        },
+        zip: {
+          title: isZh ? '便携压缩包 (.zip)' : 'Portable Archive (.zip)',
+          subtitle: isZh
+            ? '解压即用，无需安装，适合便携环境或自定义目录部署。'
+            : 'Extract and run anywhere with zero installation footprint.',
+        },
+        appimage: {
+          title: isZh ? '通用 AppImage (.AppImage)' : 'AppImage (.AppImage)',
+          subtitle: isZh
+            ? '适用于几乎所有主流 Linux 发行版，赋权即跑，无需包管理器。'
+            : 'Runs across most Linux distributions — just chmod +x and launch.',
+        },
+        deb: {
+          title: isZh ? 'Debian / Ubuntu (.deb)' : 'Debian / Ubuntu (.deb)',
+          subtitle: isZh
+            ? '适用于 Ubuntu、Debian、Linux Mint、Pop!_OS 等 apt 系发行版。'
+            : 'Native package for Ubuntu, Debian, Linux Mint, and Pop!_OS.',
+        },
+        rpm: {
+          title: isZh ? 'Fedora / RHEL / openSUSE (.rpm)' : 'Fedora / RHEL (.rpm)',
+          subtitle: isZh
+            ? '适用于 Fedora、RHEL、CentOS Stream、Rocky Linux 与 openSUSE。'
+            : 'Native package for Fedora, RHEL, Rocky Linux, and openSUSE.',
+        },
+        'tar.gz': {
+          title: isZh ? '便携归档包 (.tar.gz)' : 'Portable Tarball (.tar.gz)',
+          subtitle: isZh
+            ? '内含 pawsh 二进制、hicolor 多尺寸图标、.desktop 入口与一键 install.sh。'
+            : 'Includes binary, hicolor icons, .desktop entry, and self-contained install.sh.',
+        },
+      },
       tabs: {
         macos: 'macOS',
         windows: 'Windows',
         linux: 'Linux',
       },
       prereqLabel: isZh ? '前置要求' : 'Prerequisites',
-      buildLabel: isZh ? '从源码构建与运行' : 'Build & run from source',
+      buildLabel: isZh ? '下载与安装 Pawsh' : 'Download & install Pawsh',
       copy: isZh ? '复制' : 'Copy',
       copied: isZh ? '已复制' : 'Copied',
       copyFailed: isZh ? '复制失败' : 'Copy failed',
@@ -1168,12 +1249,12 @@ export function getPawshCopy(locale: Locale) {
             : 'Rust 1.100.1+ and Xcode Command Line Tools (xcode-select --install). Ships with native Light/Dark Liquid Glass Assets.car plus .icns fallback.',
           cards: [
             {
-              label: isZh ? '一键运行（全功能插件版）' : 'Run (all 7 built-in plugins)',
+              label: isZh ? '一键运行（全功能插件版）' : 'Run (all built-in plugins)',
               command: 'cargo run --release -p pawsh-app --bin pawsh',
             },
             {
-              label: isZh ? '打包原生 Pawsh.app 应用' : 'Bundle native Pawsh.app',
-              command: './scripts/bundle-macos.sh',
+              label: isZh ? '打包原生 Pawsh.app 与 DMG' : 'Bundle native Pawsh.app & DMG',
+              command: './scripts/bundle-macos.sh --dmg dist/Pawsh-macos.dmg',
             },
             {
               label: isZh ? '纯核心编译（零 SSH 与插件）' : 'Pure Core build (zero plugins)',
@@ -1182,14 +1263,14 @@ export function getPawshCopy(locale: Locale) {
           ],
         },
         windows: {
-          title: isZh ? 'Windows · x64 (MSVC)' : 'Windows · x64 (MSVC)',
+          title: isZh ? 'Windows · x64 & ARM64 (MSVC)' : 'Windows · x64 & ARM64 (MSVC)',
           badge: isZh ? 'DWM 亚克力 · 自动内嵌图标' : 'DWM Acrylic · Embedded ICO',
           prereqs: isZh
             ? 'Rust 1.100.1+ 与 Visual Studio Build Tools（MSVC C++ 工作负载）。无需 OpenSSL、libssh2 或 CMake。build.rs 会自动内嵌多分辨率 pawsh.ico。'
             : 'Rust 1.100.1+ and Visual Studio Build Tools (MSVC C++ workload). Zero OpenSSL, libssh2, or CMake required. build.rs auto-embeds multi-res pawsh.ico.',
           cards: [
             {
-              label: isZh ? '构建并运行（全功能插件版）' : 'Build & run (all 7 plugins)',
+              label: isZh ? '构建并运行（全功能插件版）' : 'Build & run (all built-in plugins)',
               command: 'cargo run --release -p pawsh-app --bin pawsh',
             },
             {
@@ -1204,7 +1285,9 @@ export function getPawshCopy(locale: Locale) {
           ],
         },
         linux: {
-          title: isZh ? 'Linux · Wayland / X11' : 'Linux · Wayland / X11',
+          title: isZh
+            ? 'Linux · x86_64 & ARM64 (Wayland / X11)'
+            : 'Linux · x86_64 & ARM64 (Wayland / X11)',
           badge: isZh ? 'Vulkan + Freedesktop 图标' : 'Vulkan + Freedesktop',
           prereqs: isZh
             ? 'Rust 1.100.1+ 及开发头文件：libxkbcommon-dev、libwayland-dev、libxcb1-dev、libfontconfig1-dev、libvulkan-dev。'
