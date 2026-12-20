@@ -64,10 +64,11 @@ async function hydrateRelease(): Promise<void> {
   try {
     const res = await fetch(PAWSH_RELEASE.releaseApiPath, {
       headers: { Accept: 'application/json' },
+      cache: 'no-cache',
     });
     if (res.ok) {
       const data: unknown = await res.json();
-      if (isValidReleasePayload(data)) {
+      if (isValidReleasePayload(data) && data.status === 'published') {
         setSnapshot({ release: data, loading: false });
         return;
       }
