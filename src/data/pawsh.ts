@@ -123,7 +123,7 @@ export const PAWSH_RELEASE = {
   rustToolchain: '1.100.1+',
   rustEdition: '2024',
   gpuiVersion: '0.3',
-  license: 'MIT OR Apache-2.0',
+  license: 'MIT',
   repoOwner: 'laolarou726',
   repoName: 'Pawsh',
   repoUrl: 'https://github.com/laolarou726/Pawsh',
@@ -974,7 +974,7 @@ export function getPawshCopy(locale: Locale) {
         linux: isZh ? '下载 Linux 版' : 'Get for Linux',
       },
       secondaryCta: isZh ? '查看源代码' : 'View on GitHub',
-      metaLicense: 'MIT OR Apache-2.0',
+      metaLicense: 'MIT License',
       metaPlatforms: 'macOS · Windows · Linux',
       metaEdition: 'Rust 2024',
       calloutTopTitle: isZh ? '7 个可热开关插件' : '7 toggleable plugins',
@@ -1241,9 +1241,7 @@ export function getPawshCopy(locale: Locale) {
       backToBlog: isZh ? '返回博客首页' : 'Back to Blog',
       postsLink: isZh ? '工程文章' : 'Engineering Posts',
       githubProfile: 'GitHub',
-      licenseNote: isZh
-        ? '基于 MIT OR Apache-2.0 双重许可开源'
-        : 'Dual-licensed under MIT OR Apache-2.0',
+      licenseNote: isZh ? '基于 MIT 协议开源' : 'Licensed under the MIT License',
       subdomainNote: 'pawsh.larou.io',
     },
   };
