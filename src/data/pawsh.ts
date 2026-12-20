@@ -982,7 +982,10 @@ export function getPawshCopy(locale: Locale) {
       calloutBottomEyebrow: isZh ? '4 窗格快照克隆' : '4-PANE SNAPSHOT CLONE',
       calloutBottomValue: '15.81 ns',
       calloutBottomSub: isZh ? '0 字节堆分配 · M3 Pro' : '0 B alloc · M3 Pro',
-      tryCommandsLabel: isZh ? '试试命令：' : 'Try:',
+      tryCommandsLabel: isZh ? '试试:' : 'Try:',
+      meowTip: isZh
+        ? '提示：点击底部状态栏的主题胶囊，实时切换 8 款内置主题！'
+        : 'Tip: click the theme pill in the status bar below to try all 8 built-in themes live!',
       liveThemeHint: isZh ? '点击切换 8 款主题' : 'Click to cycle 8 themes',
       liveBackdropHint: isZh ? '点击切换背景材质' : 'Click to cycle backdrop',
     },

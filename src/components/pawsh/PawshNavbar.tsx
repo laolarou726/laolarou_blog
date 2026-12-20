@@ -83,24 +83,24 @@ export function PawshNavbar({ locale }: PawshNavbarProps) {
             </span>
           </a>
 
-          <span aria-hidden="true" className="hidden h-4 w-px bg-[var(--pw-border)] lg:block" />
+          <span aria-hidden="true" className="hidden h-4 w-px bg-[var(--pw-border)] xl:block" />
 
           <a
             href={blogHomePath}
-            className="hidden items-center gap-1 rounded-md px-1.5 py-1 font-mono text-[11px] text-[var(--pw-muted)] transition-colors hover:text-[var(--pw-text)] lg:inline-flex"
+            className="hidden items-center gap-1 rounded-md px-1.5 py-1 font-mono text-[11px] whitespace-nowrap text-[var(--pw-muted)] transition-colors hover:text-[var(--pw-text)] xl:inline-flex"
           >
-            <ArrowLeft className="size-3" aria-hidden="true" />
+            <ArrowLeft className="size-3 shrink-0" aria-hidden="true" />
             <span>{copy.nav.backBlog}</span>
           </a>
         </div>
 
         {/* Center: Section Anchor Nav */}
-        <nav aria-label="Pawsh" className="hidden items-center gap-0.5 md:flex">
+        <nav aria-label="Pawsh" className="hidden shrink-0 items-center gap-0.5 md:flex">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[var(--pw-muted)] transition-colors hover:bg-[var(--pw-elevated)] hover:text-[var(--pw-text)]"
+              className="rounded-lg px-2.5 py-1.5 text-[13px] font-medium whitespace-nowrap text-[var(--pw-muted)] transition-colors hover:bg-[var(--pw-elevated)] hover:text-[var(--pw-text)]"
             >
               {link.label}
             </a>

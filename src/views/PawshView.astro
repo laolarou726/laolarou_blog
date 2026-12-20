@@ -246,17 +246,17 @@ const zhHref = switchLocalePath('/pawsh', 'zh');
               PAWSH_PLUGINS.map((plugin) => (
                 <article class="pw-z2 flex flex-col justify-between rounded-xl p-5 transition-colors hover:border-[var(--pw-accent)]">
                   <div>
-                    <div class="flex items-start justify-between gap-2">
-                      <div>
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                      <div class="min-w-0">
                         <h3 class="text-[16px] font-semibold text-[var(--pw-text)]">
                           {isZh ? plugin.nameZh : plugin.nameEn}
                         </h3>
-                        <p class="mt-0.5 font-mono text-[11px]" style="color: var(--pw-accent)">
+                        <p class="mt-0.5 truncate font-mono text-[11px]" style="color: var(--pw-accent)">
                           {plugin.id}
                         </p>
                       </div>
                       <span
-                        class="shrink-0 rounded-md border px-2 py-0.5 font-mono text-[10px] text-[var(--pw-muted)]"
+                        class="max-w-full shrink-0 truncate rounded-md border px-2 py-0.5 font-mono text-[10px] text-[var(--pw-muted)]"
                         style="background-color: var(--pw-elevated); border-color: var(--pw-border)"
                       >
                         {plugin.feature}

@@ -285,7 +285,7 @@ export function PawshHeroTerminal({ locale }: PawshHeroTerminalProps) {
           >
             {/* Focused Pane: Interactive ASCII Cat Shell */}
             <div
-              className={`pw-focus-pane flex min-w-0 flex-col p-3.5 sm:p-4 ${splitOpen ? 'lg:col-span-7' : ''}`}
+              className={`pw-focus-pane flex min-w-0 flex-col overflow-hidden p-3.5 sm:p-4 ${splitOpen ? 'lg:col-span-7' : ''}`}
             >
               <div className="flex items-center gap-1.5 font-mono text-[11px] sm:text-[12px]">
                 <span style={{ color: 'var(--pw-success)' }}>~/Pawsh</span>
@@ -329,9 +329,7 @@ export function PawshHeroTerminal({ locale }: PawshHeroTerminalProps) {
                     </div>
                     <div className="flex gap-2">
                       <dt style={{ color: 'var(--pw-accent)' }}>plugins</dt>
-                      <dd className="whitespace-nowrap text-[var(--pw-text)]">
-                        7 plugins · 0 overhead
-                      </dd>
+                      <dd className="min-w-0 text-[var(--pw-text)]">7 plugins · 0 overhead</dd>
                     </div>
                     <div className="mt-2 flex items-center gap-1.5 pt-1" aria-hidden="true">
                       {activeTheme.ansi.slice(1, 7).map((hex) => (
@@ -390,16 +388,13 @@ export function PawshHeroTerminal({ locale }: PawshHeroTerminalProps) {
                     <p style={{ color: 'var(--pw-warning)' }}>
                       purr.rs: terminal happiness = 100% (0.00 ns latency)
                     </p>
-                    <p className="text-[var(--pw-muted)]">
-                      Tip: click the theme pill in the status bar below to try all 8 built-in themes
-                      live!
-                    </p>
+                    <p className="text-[var(--pw-muted)]">{copy.hero.meowTip}</p>
                   </div>
                 )}
               </div>
 
               {/* Interactive Prompt Switcher */}
-              <div className="mt-3 flex flex-wrap items-center gap-1 border-t border-[var(--pw-border)] pt-2.5 sm:flex-nowrap">
+              <div className="mt-3 flex flex-wrap items-center gap-1 border-t border-[var(--pw-border)] pt-2.5">
                 <span className="shrink-0 font-mono text-[9.5px] text-[var(--pw-muted)]">
                   {copy.hero.tryCommandsLabel}
                 </span>
@@ -427,21 +422,21 @@ export function PawshHeroTerminal({ locale }: PawshHeroTerminalProps) {
             {/* Unfocused Pane: Simulated SSH Remote Monitor */}
             {splitOpen && (
               <div
-                className="hidden min-w-0 flex-col border-l p-3.5 opacity-80 lg:col-span-5 lg:flex"
+                className="hidden min-w-0 flex-col overflow-hidden border-l p-3.5 opacity-80 lg:col-span-5 lg:flex"
                 style={{
                   borderColor: 'color-mix(in srgb, var(--pw-border) 75%, transparent)',
                   backgroundColor: 'color-mix(in srgb, var(--pw-bg) 18%, transparent)',
                 }}
               >
-                <div className="mb-2 flex items-center justify-between border-b border-[var(--pw-border)] pb-1.5 font-mono text-[10px] text-[var(--pw-muted)]">
-                  <span className="flex items-center gap-1.5">
+                <div className="mb-2 flex items-center justify-between gap-2 border-b border-[var(--pw-border)] pb-1.5 font-mono text-[10px] text-[var(--pw-muted)]">
+                  <span className="flex min-w-0 items-center gap-1.5">
                     <span
-                      className="size-1.5 rounded-full"
+                      className="size-1.5 shrink-0 rounded-full"
                       style={{ backgroundColor: 'var(--pw-success)' }}
                     />
-                    <span>ubuntu@prod-api-01</span>
+                    <span className="truncate">ubuntu@prod-api-01</span>
                   </span>
-                  <span>ed25519</span>
+                  <span className="shrink-0">ed25519</span>
                 </div>
 
                 <div className="space-y-2.5 font-mono text-[10.5px] leading-relaxed">
