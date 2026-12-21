@@ -8,15 +8,17 @@ import {
   ShieldAlert,
   Sparkles,
   Terminal,
+  TriangleAlert,
   Zap,
 } from 'lucide-react';
 import {
   PAWSH_BACKDROP_MODES,
-  PAWSH_PLUGINS,
+  PAWSH_CLI_COMMANDS,
   PAWSH_SHORTCUTS,
   PAWSH_THEMES,
   getPawshCopy,
   getPawshTheme,
+  getReadableTextOnHex,
 } from '@/data/pawsh';
 import type { Locale } from '@/i18n';
 import { setPawshBackdrop, setPawshTheme, usePawshThemeState } from './pawsh-theme-store';
@@ -27,6 +29,22 @@ export interface PawshWorkflowShowcaseProps {
 
 const SAMPLE_FINGERPRINT = 'SHA256:47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU';
 
+const PREVIEW_TOGGLE_IDS = [
+  { id: 'pawsh.ssh', labelEn: 'SSH Client', labelZh: 'SSH 客户端', defaultOn: true },
+  { id: 'pawsh.split_panes', labelEn: 'Split Panes', labelZh: '空间分屏', defaultOn: true },
+  { id: 'pawsh.minimap', labelEn: 'Color Minimap', labelZh: '彩色小地图', defaultOn: true },
+  { id: 'pawsh.env_isolation', labelEn: 'Env Isolation', labelZh: '环境隔离', defaultOn: true },
+  { id: 'pawsh.telemetry', labelEn: 'Telemetry Bar', labelZh: '系统监控条', defaultOn: true },
+  { id: 'pawsh.window_effects', labelEn: 'Window Effects', labelZh: '亚克力特效', defaultOn: true },
+  { id: 'pawsh.status_bar', labelEn: 'Status Bar', labelZh: '状态栏', defaultOn: true },
+  {
+    id: 'pawsh.ai',
+    labelEn: 'AI Assistant (Opt-in)',
+    labelZh: 'AI 助手（可选）',
+    defaultOn: false,
+  },
+] as const;
+
 export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
   const copy = getPawshCopy(locale);
   const { themeId, backdrop } = usePawshThemeState();
@@ -35,27 +53,37 @@ export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
 
   const [activeStep, setActiveStep] = useState(0);
 
-  // Step 01: Interactive plugin microkernel toggles
+  // Step 01: Representative SettingsGroup plugin toggle lab (8 switches incl. opt-in AI off)
   const [pluginMap, setPluginMap] = useState<Record<string, boolean>>(() =>
-    Object.fromEntries(PAWSH_PLUGINS.map((p) => [p.id, p.defaultEnabled])),
+    Object.fromEntries(PREVIEW_TOGGLE_IDS.map((p) => [p.id, p.defaultOn])),
   );
 
-  // Step 02: Z5 unknown host-key verification modal preview
-  const [showHostModal, setShowHostModal] = useState(false);
+  // Step 02: Z5 security guard preview switcher
+  const [guardMode, setGuardMode] = useState<'host' | 'prod'>('host');
   const [copiedFp, setCopiedFp] = useState(false);
 
-  // Step 04: Interactive Command Palette + OS keymap toggle
+  // Step 03: Theme filter chips
+  const [themeFilter, setThemeFilter] = useState<'all' | 'dark' | 'light'>('all');
+
+  // Step 04: Interactive Command Palette + keymaps vs IPC tab
   const [paletteQuery, setPaletteQuery] = useState('');
+  const [bottomTab, setBottomTab] = useState<'keybindings' | 'cli'>('keybindings');
   const [shortcutOs, setShortcutOs] = useState<'mac' | 'win'>('mac');
 
-  const enabledCount = PAWSH_PLUGINS.filter((p) => pluginMap[p.id]).length;
+  const enabledCount = PREVIEW_TOGGLE_IDS.filter((p) => pluginMap[p.id]).length;
 
   const togglePlugin = (id: string) => {
     setPluginMap((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const setAllPlugins = (enabled: boolean) => {
-    setPluginMap(Object.fromEntries(PAWSH_PLUGINS.map((p) => [p.id, enabled])));
+  const applyPreset = (mode: 'core' | 'default' | 'all') => {
+    if (mode === 'core') {
+      setPluginMap(Object.fromEntries(PREVIEW_TOGGLE_IDS.map((p) => [p.id, false])));
+    } else if (mode === 'all') {
+      setPluginMap(Object.fromEntries(PREVIEW_TOGGLE_IDS.map((p) => [p.id, true])));
+    } else {
+      setPluginMap(Object.fromEntries(PREVIEW_TOGGLE_IDS.map((p) => [p.id, p.defaultOn])));
+    }
   };
 
   const handleCopyFingerprint = async () => {
@@ -68,24 +96,30 @@ export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
     }
   };
 
+  const visibleThemes = PAWSH_THEMES.filter((theme) => {
+    if (themeFilter === 'dark') return !theme.isLight;
+    if (themeFilter === 'light') return theme.isLight;
+    return true;
+  });
+
   const paletteItems = [
     {
       kind: 'host',
       label: 'prod-api-01',
       sub: 'ubuntu@10.0.1.42:22',
-      badge: 'Favorite',
+      badge: 'SSH',
     },
     {
       kind: 'host',
-      label: 'homelab-nas',
-      sub: 'paul@nas.local:22',
-      badge: 'ssh_config',
+      label: 'k8s://prod/gateway',
+      sub: 'via SSH exec (zero re-auth)',
+      badge: 'Containers',
     },
     {
-      kind: 'cmd',
-      label: isZh ? '> 新建本地 Shell 标签' : '> New Local Shell',
-      sub: 'Core',
-      badge: shortcutOs === 'mac' ? 'Cmd+T' : 'Ctrl+Shift+T',
+      kind: 'snippet',
+      label: isZh ? '尾随网关错误日志' : 'Tail Gateway Error Logs',
+      sub: 'kubectl logs -f {{pod|Pod|gw}}',
+      badge: 'Snippet',
     },
     {
       kind: 'cmd',
@@ -95,23 +129,26 @@ export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
     },
     {
       kind: 'cmd',
-      label: isZh ? '> 切换主题' : '> Switch Theme',
-      sub: 'pawsh.themes',
-      badge: shortcutOs === 'mac' ? 'Cmd+Alt+T' : 'Ctrl+Alt+T',
+      label: isZh ? '> 切换容器侧边栏' : '> Toggle Containers Sidebar',
+      sub: 'pawsh.containers',
+      badge: shortcutOs === 'mac' ? 'Cmd+Alt+D' : 'Ctrl+Alt+D',
     },
     {
       kind: 'cmd',
-      label: isZh ? '> 切换背景材质模式' : '> Cycle Backdrop Mode',
-      sub: 'pawsh.window_effects',
-      badge: shortcutOs === 'mac' ? 'Cmd+Alt+U' : 'Ctrl+Alt+U',
+      label: isZh ? '> 切换主题' : '> Switch Theme',
+      sub: 'pawsh.themes',
+      badge: shortcutOs === 'mac' ? 'Cmd+Alt+T' : 'Ctrl+Alt+T',
     },
   ];
 
   const trimmed = paletteQuery.trim().toLowerCase();
   const isCommandOnly = trimmed.startsWith('>');
-  const looksLikeSsh =
+  const looksLikeTransport =
     !isCommandOnly &&
-    (trimmed.includes('@') || trimmed.includes('.') || trimmed.startsWith('ssh '));
+    (trimmed.includes('://') ||
+      trimmed.includes('@') ||
+      trimmed.includes('.') ||
+      trimmed.startsWith('ssh '));
 
   const filteredItems = paletteItems.filter((item) => {
     if (!trimmed) return true;
@@ -171,13 +208,13 @@ export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
                     >
                       {step.eyebrow}
                     </span>
-                    <span className="text-[var(--pw-muted)]">
+                    <span className="shrink-0 text-[var(--pw-muted)]">
                       {step.num} / {step.total}
                     </span>
                   </div>
 
                   <h3
-                    className="mt-1.5 text-[18px] leading-snug font-semibold"
+                    className="mt-1.5 text-[17px] leading-snug font-semibold"
                     style={{
                       color: isActive ? 'var(--pw-text)' : 'var(--pw-muted)',
                     }}
@@ -226,23 +263,23 @@ export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
                 color: 'var(--pw-muted)',
               }}
             >
-              <span className="flex items-center gap-2">
+              <span className="flex min-w-0 items-center gap-2">
                 <span
-                  className="size-2 rounded-full"
+                  className="size-2 shrink-0 rounded-full"
                   style={{ backgroundColor: 'var(--pw-accent)' }}
                   aria-hidden="true"
                 />
-                <span className="font-semibold text-[var(--pw-text)]">
+                <span className="truncate font-semibold text-[var(--pw-text)]">
                   PAWSH / {currentStep.eyebrow}
                 </span>
               </span>
-              <span>
+              <span className="shrink-0">
                 {currentStep.num} / {currentStep.total}
               </span>
             </div>
 
             {/* Dynamic Panel Body */}
-            <div className="min-h-[410px] p-4 sm:p-5">
+            <div className="min-h-[428px] p-4 sm:p-5">
               {/* STEP 01: Live Microkernel Plugin Toggle Lab */}
               {activeStep === 0 && (
                 <div className="space-y-4">
@@ -253,36 +290,50 @@ export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
                       backgroundColor: pluginMap['pawsh.window_effects']
                         ? 'color-mix(in srgb, var(--pw-term-bg) 82%, transparent)'
                         : 'var(--pw-term-bg)',
-                      borderColor: 'var(--pw-border)',
+                      borderColor: pluginMap['pawsh.env_isolation']
+                        ? 'color-mix(in srgb, var(--pw-danger) 55%, var(--pw-border))'
+                        : 'var(--pw-border)',
                     }}
                   >
                     <div
                       className="flex h-7 items-center justify-between border-b px-2.5 font-mono text-[10px]"
                       style={{
                         borderColor: 'var(--pw-border)',
-                        backgroundColor: 'var(--pw-surface)',
+                        backgroundColor: pluginMap['pawsh.env_isolation']
+                          ? 'color-mix(in srgb, var(--pw-danger) 12%, var(--pw-surface))'
+                          : 'var(--pw-surface)',
                       }}
                     >
                       <span className="flex items-center gap-1.5 text-[var(--pw-text)]">
                         <Terminal className="size-3 text-[var(--pw-accent)]" aria-hidden="true" />
                         <span>{enabledCount === 0 ? 'pawsh (Core Only)' : 'pawsh'}</span>
-                      </span>
-                      <div className="flex items-center gap-1.5 text-[var(--pw-muted)]">
-                        {pluginMap['pawsh.command_palette'] && (
+                        {pluginMap['pawsh.env_isolation'] && (
                           <span
-                            className="rounded border px-1 text-[9px]"
-                            style={{ borderColor: 'var(--pw-border)' }}
+                            className="rounded px-1 text-[8.5px] font-semibold"
+                            style={{
+                              backgroundColor:
+                                'color-mix(in srgb, var(--pw-danger) 20%, transparent)',
+                              color: 'var(--pw-danger)',
+                            }}
                           >
-                            ⌘K
+                            PROD
                           </span>
                         )}
-                        {pluginMap['pawsh.window_effects'] ? (
-                          <span style={{ color: 'var(--pw-accent)' }}>Acrylic</span>
-                        ) : (
-                          <span>Opaque</span>
-                        )}
-                      </div>
+                      </span>
+                      <span style={{ color: 'var(--pw-accent)' }}>
+                        {pluginMap['pawsh.window_effects'] ? 'Acrylic' : 'Opaque'}
+                      </span>
                     </div>
+
+                    {pluginMap['pawsh.telemetry'] && (
+                      <div
+                        className="flex h-5 items-center justify-between border-b px-2.5 font-mono text-[9px] text-[var(--pw-muted)]"
+                        style={{ borderColor: 'var(--pw-border)' }}
+                      >
+                        <span>CPU 9% · MEM 0.15 MiB</span>
+                        <span style={{ color: 'var(--pw-success)' }}>↓3.0K ↑621B</span>
+                      </div>
+                    )}
 
                     <div className="flex h-24">
                       {pluginMap['pawsh.ssh'] && (
@@ -293,27 +344,70 @@ export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
                             backgroundColor: 'var(--pw-surface)',
                           }}
                         >
-                          <div className="text-[var(--pw-text)]">★ prod-api</div>
-                          <div className="opacity-70">nas.local</div>
+                          <div className="text-[var(--pw-text)]">★ api-01</div>
+                          <div className="opacity-70">k8s-01</div>
                         </div>
                       )}
-                      <div className="grid flex-1 grid-cols-2">
-                        <div className="p-2.5 font-mono text-[10px] text-[var(--pw-text)]">
-                          <span style={{ color: 'var(--pw-success)' }}>~ $</span> ls
-                          <div className="text-[var(--pw-muted)]">
-                            {pluginMap['pawsh.motion'] ? '30fps breathe' : '530ms blink'}
-                          </div>
-                        </div>
-                        {pluginMap['pawsh.split_panes'] && (
-                          <div
-                            className="border-l p-2.5 font-mono text-[10px] text-[var(--pw-muted)]"
-                            style={{ borderColor: 'var(--pw-border)' }}
-                          >
-                            <div className="flex items-center gap-1">
-                              <Columns2 className="size-3" aria-hidden="true" />
-                              <span>pane #2</span>
+                      <div className="flex min-w-0 flex-1">
+                        <div className="grid flex-1 grid-cols-2">
+                          <div className="min-w-0 p-2.5 font-mono text-[9.5px] text-[var(--pw-text)]">
+                            <div>
+                              <span style={{ color: 'var(--pw-danger)' }}>✗ 127</span> cargo buld
                             </div>
-                            <div className="opacity-75">promoted if off</div>
+                            {pluginMap['pawsh.ai'] ? (
+                              <span
+                                className="mt-1.5 inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[8.5px]"
+                                style={{
+                                  borderColor: 'var(--pw-accent)',
+                                  color: 'var(--pw-accent)',
+                                }}
+                              >
+                                <Sparkles className="size-2.5" aria-hidden="true" />
+                                Explain & Fix
+                              </span>
+                            ) : (
+                              <div className="mt-1 text-[var(--pw-muted)]">AI dormant (0 B)</div>
+                            )}
+                          </div>
+                          {pluginMap['pawsh.split_panes'] && (
+                            <div
+                              className="min-w-0 border-l p-2.5 font-mono text-[9.5px] text-[var(--pw-muted)]"
+                              style={{ borderColor: 'var(--pw-border)' }}
+                            >
+                              <div className="flex items-center gap-1">
+                                <Columns2 className="size-3 shrink-0" aria-hidden="true" />
+                                <span className="truncate">pane #2</span>
+                              </div>
+                              <div className="opacity-75">tab if off</div>
+                            </div>
+                          )}
+                        </div>
+                        {pluginMap['pawsh.minimap'] && (
+                          <div
+                            className="flex w-5 shrink-0 flex-col gap-1 border-l px-1 py-2"
+                            style={{ borderColor: 'var(--pw-border)' }}
+                            aria-hidden="true"
+                          >
+                            <span
+                              className="h-1 w-full rounded-sm"
+                              style={{ backgroundColor: 'var(--pw-accent)' }}
+                            />
+                            <span
+                              className="h-1 w-3/4 rounded-sm"
+                              style={{ backgroundColor: 'var(--pw-success)' }}
+                            />
+                            <span
+                              className="h-1 w-full rounded-sm"
+                              style={{ backgroundColor: 'var(--pw-warning)' }}
+                            />
+                            <span
+                              className="h-1 w-2/3 rounded-sm"
+                              style={{ backgroundColor: 'var(--pw-danger)' }}
+                            />
+                            <span
+                              className="h-1 w-full rounded-sm"
+                              style={{ backgroundColor: 'var(--pw-muted)' }}
+                            />
                           </div>
                         )}
                       </div>
@@ -328,9 +422,7 @@ export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
                         }}
                       >
                         <span>● LOCAL zsh</span>
-                        <span>
-                          {pluginMap['pawsh.themes'] ? activeTheme.name : 'Core Default'} · 120×38
-                        </span>
+                        <span>{activeTheme.name} · 120×38</span>
                       </div>
                     )}
                   </div>
@@ -338,19 +430,26 @@ export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
                   {/* Quick toggles toolbar */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-[11px] text-[var(--pw-muted)]">
-                      {copy.workflow.ui.enabledCount(enabledCount, PAWSH_PLUGINS.length)}
+                      {copy.workflow.ui.enabledCount(enabledCount, PREVIEW_TOGGLE_IDS.length)}
                     </span>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       <button
                         type="button"
-                        onClick={() => setAllPlugins(false)}
+                        onClick={() => applyPreset('core')}
                         className="pw-z3 cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-medium text-[var(--pw-muted)] hover:text-[var(--pw-text)]"
                       >
                         {copy.workflow.ui.disableAll}
                       </button>
                       <button
                         type="button"
-                        onClick={() => setAllPlugins(true)}
+                        onClick={() => applyPreset('default')}
+                        className="pw-z3 cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-medium text-[var(--pw-text)] hover:border-[var(--pw-accent)]"
+                      >
+                        {copy.workflow.ui.defaultMode}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => applyPreset('all')}
                         className="cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-medium"
                         style={{
                           backgroundColor: 'var(--pw-accent)',
@@ -362,9 +461,9 @@ export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
                     </div>
                   </div>
 
-                  {/* 7 Plugin Switches */}
+                  {/* 8 Representative SettingsGroup Switches */}
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    {PAWSH_PLUGINS.map((plugin) => {
+                    {PREVIEW_TOGGLE_IDS.map((plugin) => {
                       const on = pluginMap[plugin.id] ?? false;
                       return (
                         <button
@@ -372,7 +471,7 @@ export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
                           type="button"
                           role="switch"
                           aria-checked={on}
-                          aria-label={isZh ? plugin.nameZh : plugin.nameEn}
+                          aria-label={isZh ? plugin.labelZh : plugin.labelEn}
                           onClick={() => togglePlugin(plugin.id)}
                           className="flex cursor-pointer items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left transition-colors"
                           style={{
@@ -382,7 +481,7 @@ export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
                         >
                           <div className="min-w-0">
                             <div className="truncate text-[12px] font-medium text-[var(--pw-text)]">
-                              {isZh ? plugin.nameZh : plugin.nameEn}
+                              {isZh ? plugin.labelZh : plugin.labelEn}
                             </div>
                             <div className="truncate font-mono text-[10px] text-[var(--pw-muted)]">
                               {plugin.id}
@@ -409,138 +508,243 @@ export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
                 </div>
               )}
 
-              {/* STEP 02: Pure-Rust SSH & Z5 Host Key Verification Modal */}
+              {/* STEP 02: SSH, Remote Containers & Z5 Security Guards */}
               {activeStep === 1 && (
-                <div className="relative flex min-h-[360px] flex-col justify-between gap-4">
+                <div className="flex min-h-[376px] flex-col justify-between gap-4">
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div className="pw-z3 rounded-lg p-3.5">
                       <div className="font-mono text-[10px] font-semibold tracking-wider text-[var(--pw-accent)] uppercase">
-                        Transport
+                        v1.1 · SshExecTransport
                       </div>
-                      <div className="mt-1 text-[15px] font-semibold text-[var(--pw-text)]">
-                        russh 0.66 + ring
+                      <div className="mt-1 text-[14.5px] font-semibold text-[var(--pw-text)]">
+                        {isZh ? '远程 SSH 容器与 K8s' : 'Remote SSH Docker & K8s'}
                       </div>
                       <p className="mt-1.5 text-[12px] leading-relaxed text-[var(--pw-muted)]">
                         {isZh
-                          ? '纯 Rust 异步 SSH 实现，完全摆脱 OpenSSL、libssh2 与 CMake 编译依赖。'
-                          : 'Pure-Rust async SSH with zero OpenSSL, libssh2, or CMake build dependencies.'}
+                          ? '直接复用已认证 SSH 会话发现并执行 Docker、Podman 与 kubectl exec/logs，零二次认证。'
+                          : 'Discover and run interactive exec or streaming logs on remote Docker, Podman & kubectl over active SSH with zero re-auth.'}
                       </p>
                     </div>
                     <div className="pw-z3 rounded-lg p-3.5">
                       <div className="font-mono text-[10px] font-semibold tracking-wider text-[var(--pw-success)] uppercase">
-                        Compatibility
+                        Vault v2 · Zero-Knowledge
                       </div>
-                      <div className="mt-1 text-[15px] font-semibold text-[var(--pw-text)]">
-                        ~/.ssh/config
+                      <div className="mt-1 text-[14.5px] font-semibold text-[var(--pw-text)]">
+                        Argon2id + HKDF + AEAD
                       </div>
                       <p className="mt-1.5 text-[12px] leading-relaxed text-[var(--pw-muted)]">
                         {isZh
-                          ? '自动同步 OpenSSH 配置与 known_hosts，支持 Agent、Ed25519 私钥与 2FA 交互认证。'
-                          : 'Auto-imports OpenSSH hosts and known_hosts; supports Agent, keys, and keyboard-interactive 2FA.'}
+                          ? '端到端加密同步凭据、密钥、命令片段与触发器，支持字段级冲突合并、版本回滚与团队保险库。'
+                          : 'Client-side encrypted sync for credentials, SSH keys, snippets & triggers with conflict diff, rollback & Team Vaults.'}
                       </p>
                     </div>
                   </div>
 
-                  {/* Z5 Modal Preview Card */}
-                  <div className={showHostModal ? 'pw-z5 rounded-xl p-4' : 'pw-z3 rounded-xl p-4'}>
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-start gap-3">
-                        <span
-                          className="inline-flex size-8 shrink-0 items-center justify-center rounded-full"
-                          style={{
-                            backgroundColor:
-                              'color-mix(in srgb, var(--pw-warning) 18%, transparent)',
-                            color: 'var(--pw-warning)',
-                          }}
-                        >
-                          <ShieldAlert className="size-4" aria-hidden="true" />
-                        </span>
-                        <div>
-                          <h4 className="text-[14px] font-semibold text-[var(--pw-text)]">
-                            {copy.workflow.ui.hostModalTitle}
-                          </h4>
-                          <p className="mt-0.5 text-[12px] text-[var(--pw-muted)]">
-                            {copy.workflow.ui.hostModalSub}
-                          </p>
-                        </div>
-                      </div>
-
+                  {/* Interactive Z5 Security Guard Preview */}
+                  <div className="space-y-2.5">
+                    <div className="inline-flex rounded-lg border border-[var(--pw-border)] bg-[var(--pw-elevated)] p-0.5 text-[11px]">
                       <button
                         type="button"
-                        onClick={() => setShowHostModal((prev) => !prev)}
-                        className="shrink-0 cursor-pointer rounded-md border px-2 py-1 font-mono text-[10px] text-[var(--pw-muted)] hover:text-[var(--pw-text)]"
-                        style={{ borderColor: 'var(--pw-border)' }}
+                        onClick={() => setGuardMode('host')}
+                        className="cursor-pointer rounded-md px-2.5 py-1 font-medium transition-colors"
+                        style={{
+                          backgroundColor:
+                            guardMode === 'host' ? 'var(--pw-accent)' : 'transparent',
+                          color: guardMode === 'host' ? 'var(--pw-cursor-text)' : 'var(--pw-muted)',
+                        }}
                       >
-                        {showHostModal ? 'Z5 Active' : copy.workflow.ui.previewHostModal}
+                        {copy.workflow.ui.guardHostTab}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setGuardMode('prod')}
+                        className="cursor-pointer rounded-md px-2.5 py-1 font-medium transition-colors"
+                        style={{
+                          backgroundColor:
+                            guardMode === 'prod' ? 'var(--pw-danger)' : 'transparent',
+                          color: guardMode === 'prod' ? '#ffffff' : 'var(--pw-muted)',
+                        }}
+                      >
+                        {copy.workflow.ui.guardProdTab}
                       </button>
                     </div>
 
-                    <div
-                      className="mt-3 rounded-lg border p-3 font-mono text-[11px]"
-                      style={{
-                        backgroundColor: 'var(--pw-elevated)',
-                        borderColor: 'var(--pw-border)',
-                      }}
-                    >
-                      <div className="flex items-center justify-between gap-2 text-[var(--pw-muted)]">
-                        <span>Algorithm</span>
-                        <span className="text-[var(--pw-text)]">ssh-ed25519</span>
-                      </div>
-                      <div className="mt-1.5 flex items-center justify-between gap-2">
-                        <span className="min-w-0 truncate text-[var(--pw-text)]">
-                          {SAMPLE_FINGERPRINT}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => void handleCopyFingerprint()}
-                          className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded border px-1.5 py-0.5 text-[10px] text-[var(--pw-muted)] hover:text-[var(--pw-text)]"
-                          style={{ borderColor: 'var(--pw-border)' }}
-                        >
-                          {copiedFp ? (
-                            <Check className="size-3 text-[var(--pw-success)]" aria-hidden="true" />
-                          ) : (
-                            <Copy className="size-3" aria-hidden="true" />
-                          )}
-                          <span>{copiedFp ? copy.download.copied : copy.download.copy}</span>
-                        </button>
-                      </div>
-                    </div>
+                    {guardMode === 'host' ? (
+                      <div className="pw-z5 rounded-xl p-4">
+                        <div className="flex items-start gap-3">
+                          <span
+                            className="inline-flex size-8 shrink-0 items-center justify-center rounded-full"
+                            style={{
+                              backgroundColor:
+                                'color-mix(in srgb, var(--pw-warning) 18%, transparent)',
+                              color: 'var(--pw-warning)',
+                            }}
+                          >
+                            <ShieldAlert className="size-4" aria-hidden="true" />
+                          </span>
+                          <div>
+                            <h4 className="text-[14px] font-semibold text-[var(--pw-text)]">
+                              {copy.workflow.ui.hostModalTitle}
+                            </h4>
+                            <p className="mt-0.5 text-[12px] text-[var(--pw-muted)]">
+                              {copy.workflow.ui.hostModalSub}
+                            </p>
+                          </div>
+                        </div>
 
-                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[11.5px] text-[var(--pw-muted)]">
-                        ☑ {copy.workflow.ui.hostModalSave}
-                      </span>
-                      <span
-                        className="rounded-md px-3 py-1 text-[11.5px] font-semibold"
+                        <div
+                          className="mt-3 rounded-lg border p-3 font-mono text-[11px]"
+                          style={{
+                            backgroundColor: 'var(--pw-elevated)',
+                            borderColor: 'var(--pw-border)',
+                          }}
+                        >
+                          <div className="flex items-center justify-between gap-2 text-[var(--pw-muted)]">
+                            <span>Algorithm</span>
+                            <span className="text-[var(--pw-text)]">
+                              ssh-ed25519 · @cert-authority
+                            </span>
+                          </div>
+                          <div className="mt-1.5 flex items-center justify-between gap-2">
+                            <span className="min-w-0 truncate text-[var(--pw-text)]">
+                              {SAMPLE_FINGERPRINT}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => void handleCopyFingerprint()}
+                              className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded border px-1.5 py-0.5 text-[10px] text-[var(--pw-muted)] hover:text-[var(--pw-text)]"
+                              style={{ borderColor: 'var(--pw-border)' }}
+                            >
+                              {copiedFp ? (
+                                <Check
+                                  className="size-3 text-[var(--pw-success)]"
+                                  aria-hidden="true"
+                                />
+                              ) : (
+                                <Copy className="size-3" aria-hidden="true" />
+                              )}
+                              <span>{copiedFp ? copy.download.copied : copy.download.copy}</span>
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-[11.5px] text-[var(--pw-muted)]">
+                            ☑ {copy.workflow.ui.hostModalSave}
+                          </span>
+                          <span
+                            className="rounded-md px-3 py-1 text-[11.5px] font-semibold"
+                            style={{
+                              backgroundColor: 'var(--pw-accent)',
+                              color: 'var(--pw-cursor-text)',
+                            }}
+                          >
+                            {copy.workflow.ui.hostModalTrust}
+                          </span>
+                        </div>
+                      </div>
+                    ) : (
+                      <div
+                        className="rounded-xl border p-4"
                         style={{
-                          backgroundColor: 'var(--pw-accent)',
-                          color: 'var(--pw-cursor-text)',
+                          backgroundColor:
+                            'color-mix(in srgb, var(--pw-danger) 8%, var(--pw-surface))',
+                          borderColor: 'color-mix(in srgb, var(--pw-danger) 55%, var(--pw-border))',
                         }}
                       >
-                        {copy.workflow.ui.hostModalTrust}
-                      </span>
-                    </div>
+                        <div className="flex items-start gap-3">
+                          <span
+                            className="inline-flex size-8 shrink-0 items-center justify-center rounded-full"
+                            style={{
+                              backgroundColor:
+                                'color-mix(in srgb, var(--pw-danger) 20%, transparent)',
+                              color: 'var(--pw-danger)',
+                            }}
+                          >
+                            <TriangleAlert className="size-4" aria-hidden="true" />
+                          </span>
+                          <div>
+                            <h4 className="text-[14px] font-semibold text-[var(--pw-text)]">
+                              {copy.workflow.ui.prodModalTitle}
+                            </h4>
+                            <p className="mt-0.5 text-[12px] text-[var(--pw-muted)]">
+                              {copy.workflow.ui.prodModalSub}
+                            </p>
+                          </div>
+                        </div>
+
+                        <pre
+                          className="mt-3 overflow-x-auto rounded-lg border px-3 py-2 font-mono text-[11px]"
+                          style={{
+                            backgroundColor: 'var(--pw-term-bg)',
+                            borderColor: 'var(--pw-border)',
+                            color: 'var(--pw-danger)',
+                          }}
+                        >
+                          <code>kubectl delete namespace prod-payments --force</code>
+                        </pre>
+
+                        <div className="mt-3 flex flex-wrap items-center justify-end gap-2">
+                          <span
+                            className="rounded-md border px-3 py-1 text-[11.5px] font-medium text-[var(--pw-text)]"
+                            style={{
+                              borderColor: 'var(--pw-border)',
+                              backgroundColor: 'var(--pw-elevated)',
+                            }}
+                          >
+                            {copy.workflow.ui.prodModalCancel}
+                          </span>
+                          <span
+                            className="rounded-md px-3 py-1 text-[11.5px] font-semibold text-white"
+                            style={{ backgroundColor: 'var(--pw-danger)' }}
+                          >
+                            {copy.workflow.ui.prodModalConfirm}
+                          </span>
+                        </div>
+                      </div>
+                    )}
                   </div>
 
-                  <p className="font-mono text-[11px] text-[var(--pw-muted)]">
+                  <p className="font-mono text-[10.5px] text-[var(--pw-muted)]">
                     {isZh
-                      ? '提示：握手弹窗仅作用域于单个请求会话，不会阻塞其他分屏与标签。'
-                      : 'Scoped per-session handshake: never freezes sibling tabs or split panes.'}
+                      ? '支持 6 款竞品主机导入：Termius · Tabby · MobaXterm · Xshell · PuTTY · FinalShell'
+                      : '6 competitor importers: Termius · Tabby · MobaXterm · Xshell · PuTTY · FinalShell'}
                   </p>
                 </div>
               )}
 
-              {/* STEP 03: Live 8-Theme Preset Grid + ANSI Matrix + Backdrop Modes */}
+              {/* STEP 03: Live 10-Theme Preset Grid + ANSI Matrix + Backdrop Modes */}
               {activeStep === 2 && (
                 <div className="space-y-4">
-                  {/* Backdrop Selector */}
+                  {/* Filter Chips + Backdrop Selector */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--pw-muted)]">
-                      <Sparkles className="size-3.5 text-[var(--pw-accent)]" aria-hidden="true" />
-                      <span>
-                        {activeTheme.name} · {activeTheme.contrastRatio}
-                      </span>
-                    </span>
+                    <div className="flex flex-wrap items-center gap-1">
+                      {(
+                        [
+                          ['all', copy.workflow.ui.themeFilterAll],
+                          ['dark', copy.workflow.ui.themeFilterDark],
+                          ['light', copy.workflow.ui.themeFilterLight],
+                        ] as const
+                      ).map(([filterKey, label]) => {
+                        const selected = themeFilter === filterKey;
+                        return (
+                          <button
+                            key={filterKey}
+                            type="button"
+                            onClick={() => setThemeFilter(filterKey)}
+                            className="cursor-pointer rounded-md border px-2 py-1 font-mono text-[10px] font-medium transition-colors"
+                            style={{
+                              backgroundColor: selected ? 'var(--pw-elevated)' : 'transparent',
+                              borderColor: selected ? 'var(--pw-accent)' : 'var(--pw-border)',
+                              color: selected ? 'var(--pw-text)' : 'var(--pw-muted)',
+                            }}
+                          >
+                            {label}
+                          </button>
+                        );
+                      })}
+                    </div>
+
                     <div
                       className="inline-flex rounded-lg border p-0.5"
                       style={{
@@ -555,7 +759,7 @@ export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
                             key={mode}
                             type="button"
                             onClick={() => setPawshBackdrop(mode)}
-                            className="cursor-pointer rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors"
+                            className="cursor-pointer rounded-md px-2 py-1 text-[10.5px] font-medium transition-colors"
                             style={{
                               backgroundColor: selected ? 'var(--pw-accent)' : 'transparent',
                               color: selected ? 'var(--pw-cursor-text)' : 'var(--pw-muted)',
@@ -568,9 +772,9 @@ export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
                     </div>
                   </div>
 
-                  {/* 2×4 Authentic Theme Cards (`docs/design-spec.md` §3.2) */}
-                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                    {PAWSH_THEMES.map((theme) => {
+                  {/* 10 Authentic Theme Cards */}
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+                    {visibleThemes.map((theme) => {
                       const selected = theme.id === themeId;
                       return (
                         <button
@@ -585,12 +789,11 @@ export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
                             backgroundColor: theme.colors.surface,
                           }}
                         >
-                          {/* Mini Titlebar */}
                           <div
-                            className="flex h-4 items-center justify-between px-1.5"
+                            className="flex h-3.5 items-center justify-between px-1.5"
                             style={{ backgroundColor: theme.colors.surface }}
                           >
-                            <span className="inline-flex gap-1" aria-hidden="true">
+                            <span className="inline-flex gap-0.5" aria-hidden="true">
                               <span
                                 className="size-1.5 rounded-full"
                                 style={{ backgroundColor: theme.colors.danger }}
@@ -611,9 +814,8 @@ export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
                               {theme.isLight ? 'L' : 'D'}
                             </span>
                           </div>
-                          {/* Mini Terminal Body */}
                           <div
-                            className="px-2 py-2 font-mono text-[9px] leading-tight"
+                            className="px-1.5 py-1.5 font-mono text-[8.5px] leading-tight"
                             style={{
                               backgroundColor: theme.colors.termBg,
                               color: theme.colors.termFg,
@@ -623,14 +825,7 @@ export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
                               <span style={{ color: theme.colors.success }}>~</span>{' '}
                               <span style={{ color: theme.colors.accent }}>$</span> ls
                             </div>
-                            <div
-                              className="mt-1 inline-block rounded px-1"
-                              style={{ backgroundColor: theme.colors.selectionBg }}
-                            >
-                              pawsh
-                            </div>
                           </div>
-                          {/* Mini 8-color strip */}
                           <div className="grid h-1.5 grid-cols-8" aria-hidden="true">
                             {theme.ansi.slice(1, 7).map((c) => (
                               <span key={c} style={{ backgroundColor: c }} />
@@ -639,13 +834,13 @@ export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
                             <span style={{ backgroundColor: theme.colors.termFg }} />
                           </div>
                           <div
-                            className="flex items-center justify-between px-2 py-1 text-[10.5px] font-medium"
+                            className="flex items-center justify-between gap-1 px-1.5 py-1 text-[9.5px] font-medium"
                             style={{ color: theme.colors.text }}
                           >
                             <span className="truncate">{theme.name}</span>
                             {selected && (
                               <Check
-                                className="size-3 shrink-0"
+                                className="size-2.5 shrink-0"
                                 style={{ color: theme.colors.accent }}
                                 aria-hidden="true"
                               />
@@ -656,10 +851,13 @@ export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
                     })}
                   </div>
 
-                  {/* Live 16-Color ANSI Palette */}
+                  {/* Live 16-Color ANSI Palette with dynamic WCAG text color */}
                   <div>
-                    <div className="mb-1.5 font-mono text-[10px] font-semibold tracking-wider text-[var(--pw-muted)] uppercase">
-                      {copy.workflow.ui.ansiLabel}
+                    <div className="mb-1.5 flex items-center justify-between gap-2 font-mono text-[10px] font-semibold tracking-wider text-[var(--pw-muted)] uppercase">
+                      <span>{copy.workflow.ui.ansiLabel}</span>
+                      <span>
+                        {activeTheme.name} · {activeTheme.contrastRatio}
+                      </span>
                     </div>
                     <div className="grid grid-cols-8 gap-1.5">
                       {activeTheme.ansi.map((hex, i) => (
@@ -670,7 +868,7 @@ export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
                           style={{
                             backgroundColor: hex,
                             borderColor: 'rgba(128,128,128,0.28)',
-                            color: i === 0 || i === 8 ? '#e6edf7' : '#0b0e14',
+                            color: getReadableTextOnHex(hex),
                           }}
                         >
                           {i}
@@ -678,10 +876,39 @@ export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
                       ))}
                     </div>
                   </div>
+
+                  {/* Importers & Shaders Badges */}
+                  <div className="flex flex-wrap items-center gap-1.5 border-t border-[var(--pw-border)] pt-3 font-mono text-[10px] text-[var(--pw-muted)]">
+                    <span className="inline-flex items-center gap-1 text-[var(--pw-accent)]">
+                      <Sparkles className="size-3" aria-hidden="true" />
+                      {isZh ? '导入与着色器：' : 'Importers & FX:'}
+                    </span>
+                    {[
+                      '.itermcolors',
+                      'Alacritty TOML',
+                      'Kitty .conf',
+                      'Base16 YAML',
+                      'Win Terminal',
+                      'Subtle CRT',
+                      'Soft Bloom',
+                      'Cursor Trail',
+                    ].map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded border px-1.5 py-0.5"
+                        style={{
+                          borderColor: 'var(--pw-border)',
+                          backgroundColor: 'var(--pw-elevated)',
+                        }}
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               )}
 
-              {/* STEP 04: Interactive Command Palette + OS Shortcuts */}
+              {/* STEP 04: Interactive Command Palette + Keybindings / pawsh cli IPC */}
               {activeStep === 3 && (
                 <div className="space-y-4">
                   {/* Mock 560px Command Palette */}
@@ -690,7 +917,7 @@ export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
                       className="flex h-11 items-center gap-2.5 border-b px-3.5"
                       style={{ borderColor: 'var(--pw-border)' }}
                     >
-                      {looksLikeSsh ? (
+                      {looksLikeTransport ? (
                         <Zap className="size-4 text-[var(--pw-accent)]" aria-hidden="true" />
                       ) : (
                         <Search className="size-4 text-[var(--pw-muted)]" aria-hidden="true" />
@@ -705,32 +932,35 @@ export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
                       />
                     </div>
                     <div className="max-h-44 space-y-1 overflow-y-auto p-2">
-                      {looksLikeSsh && (
+                      {looksLikeTransport && (
                         <div
-                          className="flex items-center justify-between rounded-lg px-3 py-2 text-[12px]"
+                          className="flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-[12px]"
                           style={{
                             backgroundColor: 'var(--pw-selection-bg)',
                             color: 'var(--pw-text)',
                           }}
                         >
-                          <span>Connect via SSH → {paletteQuery.trim()}</span>
+                          <span className="truncate">
+                            {isZh ? '快速连接 → ' : 'Quick Connect → '}
+                            {paletteQuery.trim()}
+                          </span>
                           <span
-                            className="rounded px-1.5 py-0.5 font-mono text-[10px]"
+                            className="shrink-0 rounded px-1.5 py-0.5 font-mono text-[10px]"
                             style={{
                               backgroundColor: 'var(--pw-accent)',
                               color: 'var(--pw-cursor-text)',
                             }}
                           >
-                            Quick SSH
+                            Connect
                           </span>
                         </div>
                       )}
                       {filteredItems.map((item) => (
                         <div
                           key={item.label}
-                          className="flex items-center justify-between rounded-lg px-3 py-1.5 text-[12px] hover:bg-[var(--pw-surface)]"
+                          className="flex items-center justify-between gap-2 rounded-lg px-3 py-1.5 text-[12px] hover:bg-[var(--pw-surface)]"
                         >
-                          <div className="min-w-0">
+                          <div className="min-w-0 truncate">
                             <span className="font-medium text-[var(--pw-text)]">{item.label}</span>
                             <span className="ml-2 font-mono text-[10px] text-[var(--pw-muted)]">
                               {item.sub}
@@ -744,7 +974,7 @@ export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
                           </kbd>
                         </div>
                       ))}
-                      {!looksLikeSsh && filteredItems.length === 0 && (
+                      {!looksLikeTransport && filteredItems.length === 0 && (
                         <p className="px-3 py-4 text-center text-[12px] text-[var(--pw-muted)]">
                           {copy.workflow.ui.paletteEmpty}
                         </p>
@@ -752,12 +982,9 @@ export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
                     </div>
                   </div>
 
-                  {/* OS Keymap Switcher */}
+                  {/* Bottom Toggle: Keybindings vs pawsh cli IPC */}
                   <div>
-                    <div className="mb-2 flex items-center justify-between">
-                      <span className="font-mono text-[10px] font-semibold tracking-wider text-[var(--pw-muted)] uppercase">
-                        {isZh ? '核心与插件快捷键' : 'Keybindings'}
-                      </span>
+                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                       <div
                         className="inline-flex rounded-md border p-0.5 text-[11px]"
                         style={{
@@ -767,54 +994,110 @@ export function PawshWorkflowShowcase({ locale }: PawshWorkflowShowcaseProps) {
                       >
                         <button
                           type="button"
-                          onClick={() => setShortcutOs('mac')}
-                          className="cursor-pointer rounded px-2 py-0.5 font-medium"
+                          onClick={() => setBottomTab('keybindings')}
+                          className="cursor-pointer rounded px-2.5 py-0.5 font-medium"
                           style={{
                             backgroundColor:
-                              shortcutOs === 'mac' ? 'var(--pw-accent)' : 'transparent',
+                              bottomTab === 'keybindings' ? 'var(--pw-accent)' : 'transparent',
                             color:
-                              shortcutOs === 'mac' ? 'var(--pw-cursor-text)' : 'var(--pw-muted)',
+                              bottomTab === 'keybindings'
+                                ? 'var(--pw-cursor-text)'
+                                : 'var(--pw-muted)',
                           }}
                         >
-                          macOS
+                          {copy.workflow.ui.keybindingsTab}
                         </button>
                         <button
                           type="button"
-                          onClick={() => setShortcutOs('win')}
-                          className="cursor-pointer rounded px-2 py-0.5 font-medium"
+                          onClick={() => setBottomTab('cli')}
+                          className="cursor-pointer rounded px-2.5 py-0.5 font-medium"
                           style={{
                             backgroundColor:
-                              shortcutOs === 'win' ? 'var(--pw-accent)' : 'transparent',
+                              bottomTab === 'cli' ? 'var(--pw-accent)' : 'transparent',
                             color:
-                              shortcutOs === 'win' ? 'var(--pw-cursor-text)' : 'var(--pw-muted)',
+                              bottomTab === 'cli' ? 'var(--pw-cursor-text)' : 'var(--pw-muted)',
                           }}
                         >
-                          Win / Linux
+                          {copy.workflow.ui.ipcCliTab}
                         </button>
                       </div>
-                    </div>
 
-                    <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-                      {PAWSH_SHORTCUTS.slice(0, 6).map((sc) => (
+                      {bottomTab === 'keybindings' && (
                         <div
-                          key={sc.actionEn}
-                          className="flex items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-[11.5px]"
+                          className="inline-flex rounded-md border p-0.5 text-[10.5px]"
                           style={{
-                            borderColor: 'color-mix(in srgb, var(--pw-border) 75%, transparent)',
+                            backgroundColor: 'var(--pw-elevated)',
+                            borderColor: 'var(--pw-border)',
                           }}
                         >
-                          <span className="truncate text-[var(--pw-text)]">
-                            {isZh ? sc.actionZh : sc.actionEn}
-                          </span>
-                          <kbd
-                            className="shrink-0 rounded px-1.5 py-0.5 font-mono text-[10px] text-[var(--pw-muted)]"
-                            style={{ backgroundColor: 'var(--pw-elevated)' }}
+                          <button
+                            type="button"
+                            onClick={() => setShortcutOs('mac')}
+                            className="cursor-pointer rounded px-2 py-0.5 font-medium"
+                            style={{
+                              backgroundColor:
+                                shortcutOs === 'mac' ? 'var(--pw-accent)' : 'transparent',
+                              color:
+                                shortcutOs === 'mac' ? 'var(--pw-cursor-text)' : 'var(--pw-muted)',
+                            }}
                           >
-                            {shortcutOs === 'mac' ? sc.mac : sc.winLinux}
-                          </kbd>
+                            macOS
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setShortcutOs('win')}
+                            className="cursor-pointer rounded px-2 py-0.5 font-medium"
+                            style={{
+                              backgroundColor:
+                                shortcutOs === 'win' ? 'var(--pw-accent)' : 'transparent',
+                              color:
+                                shortcutOs === 'win' ? 'var(--pw-cursor-text)' : 'var(--pw-muted)',
+                            }}
+                          >
+                            Win / Linux
+                          </button>
                         </div>
-                      ))}
+                      )}
                     </div>
+
+                    {bottomTab === 'keybindings' ? (
+                      <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                        {PAWSH_SHORTCUTS.slice(0, 6).map((sc) => (
+                          <div
+                            key={sc.actionEn}
+                            className="flex items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-[11px]"
+                            style={{
+                              borderColor: 'color-mix(in srgb, var(--pw-border) 75%, transparent)',
+                            }}
+                          >
+                            <span className="truncate text-[var(--pw-text)]">
+                              {isZh ? sc.actionZh : sc.actionEn}
+                            </span>
+                            <kbd
+                              className="shrink-0 rounded px-1.5 py-0.5 font-mono text-[9.5px] text-[var(--pw-muted)]"
+                              style={{ backgroundColor: 'var(--pw-elevated)' }}
+                            >
+                              {shortcutOs === 'mac' ? sc.mac : sc.winLinux}
+                            </kbd>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div
+                        className="space-y-1.5 rounded-xl border p-3 font-mono text-[10.5px]"
+                        style={{
+                          backgroundColor: 'var(--pw-term-bg)',
+                          borderColor: 'var(--pw-border)',
+                        }}
+                      >
+                        {PAWSH_CLI_COMMANDS.slice(0, 4).map((cmd) => (
+                          <div key={cmd.command} className="truncate">
+                            <span style={{ color: 'var(--pw-success)' }}>$</span>{' '}
+                            <span className="text-[var(--pw-term-fg)]">{cmd.command}</span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               )}

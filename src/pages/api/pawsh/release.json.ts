@@ -19,7 +19,7 @@ const FETCH_TIMEOUT_MS = 8000;
 const EDGE_CACHE_HEADER = 'public, max-age=300, s-maxage=300';
 const CLIENT_PUBLISHED_CACHE_HEADER = 'no-cache';
 const CLIENT_UNRELEASED_CACHE_HEADER = 'no-store';
-const EDGE_CACHE_KEY_PATH = '/api/pawsh/release.json?cache_v=2';
+const EDGE_CACHE_KEY_PATH = '/api/pawsh/release.json?cache_v=3';
 
 type CacheState = 'HIT' | 'MISS' | 'BYPASS';
 
@@ -142,7 +142,13 @@ async function fetchGitHubApiFallback(): Promise<FetchAttemptResult> {
             if (parsedManifest && parsedManifest.tag === payload.tag) {
               payload = {
                 ...parsedManifest,
-                notes: payload.notes,
+                notes: parsedManifest.notes ?? payload.notes,
+                releaseNotes: parsedManifest.releaseNotes ?? payload.releaseNotes,
+                releaseNotesI18n: parsedManifest.releaseNotesI18n ?? payload.releaseNotesI18n,
+                summary: parsedManifest.summary ?? payload.summary,
+                summaryI18n: parsedManifest.summaryI18n ?? payload.summaryI18n,
+                compareUrl: parsedManifest.compareUrl ?? payload.compareUrl,
+                releaseNotesUrl: parsedManifest.releaseNotesUrl ?? payload.releaseNotesUrl,
                 checksumsUrl: parsedManifest.checksumsUrl ?? payload.checksumsUrl,
               };
             }

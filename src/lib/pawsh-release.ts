@@ -17,6 +17,11 @@ export interface PawshReleaseAsset {
   primary: boolean;
 }
 
+export interface PawshLocalizedReleaseText {
+  en?: string;
+  'zh-CN'?: string;
+}
+
 export interface PawshReleasePayload {
   schemaVersion: 1;
   status: 'published' | 'unreleased';
@@ -28,7 +33,13 @@ export interface PawshReleasePayload {
   publishedAt: string | null;
   releaseUrl: string;
   checksumsUrl: string | null;
+  releaseNotesUrl: string | null;
+  compareUrl: string | null;
   notes: string | null;
+  releaseNotes: string | null;
+  releaseNotesI18n: PawshLocalizedReleaseText | null;
+  summary: string | null;
+  summaryI18n: PawshLocalizedReleaseText | null;
   assets: PawshReleaseAsset[];
 }
 
@@ -121,6 +132,38 @@ const TARGET_MAP: Record<PawshOsId, Record<PawshArchId, string>> = {
     x86_64: 'x86_64-unknown-linux-gnu',
   },
 };
+
+function parseLocalizedText(value: unknown): PawshLocalizedReleaseText | null {
+  if (!isRecord(value)) return null;
+  const en = typeof value.en === 'string' && value.en.trim() ? value.en.trim() : undefined;
+  const zhRaw = value['zh-CN'];
+  const zh = typeof zhRaw === 'string' && zhRaw.trim() ? zhRaw.trim() : undefined;
+  if (!en && !zh) return null;
+  const out: PawshLocalizedReleaseText = {};
+  if (en) out.en = en;
+  if (zh) out['zh-CN'] = zh;
+  return out;
+}
+
+/**
+ * Extracts localized release notes from GitHub Release markdown markers defined in
+ * `docs/release-manifest.md`.
+ */
+function extractMarkedNotes(body: string): PawshLocalizedReleaseText | null {
+  const enMatch = body.match(
+    /<!--\s*pawsh:notes:en:start\s*-->([\s\S]*?)<!--\s*pawsh:notes:en:end\s*-->/,
+  );
+  const zhMatch = body.match(
+    /<!--\s*pawsh:notes:zh-CN:start\s*-->([\s\S]*?)<!--\s*pawsh:notes:zh-CN:end\s*-->/,
+  );
+  const en = enMatch?.[1]?.trim() || undefined;
+  const zh = zhMatch?.[1]?.trim() || undefined;
+  if (!en && !zh) return null;
+  const out: PawshLocalizedReleaseText = {};
+  if (en) out.en = en;
+  if (zh) out['zh-CN'] = zh;
+  return out;
+}
 
 function normalizeSha256(raw: unknown): string | null {
   if (typeof raw !== 'string') return null;
@@ -282,6 +325,17 @@ export function parseReleaseManifest(input: unknown): PawshReleasePayload | null
     });
   }
 
+  const releaseNotes =
+    typeof input.releaseNotes === 'string' && input.releaseNotes.trim()
+      ? input.releaseNotes.trim()
+      : null;
+  const notes =
+    typeof input.notes === 'string' && input.notes.trim() ? input.notes.trim() : releaseNotes;
+  const releaseNotesI18n = parseLocalizedText(input.releaseNotesI18n);
+  const summary =
+    typeof input.summary === 'string' && input.summary.trim() ? input.summary.trim() : null;
+  const summaryI18n = parseLocalizedText(input.summaryI18n);
+
   return {
     schemaVersion: 1,
     status: assets.length > 0 ? 'published' : 'unreleased',
@@ -294,7 +348,13 @@ export function parseReleaseManifest(input: unknown): PawshReleasePayload | null
     publishedAt: typeof input.publishedAt === 'string' ? input.publishedAt : null,
     releaseUrl,
     checksumsUrl: typeof input.checksumsUrl === 'string' ? input.checksumsUrl : null,
-    notes: typeof input.notes === 'string' ? input.notes : null,
+    releaseNotesUrl: typeof input.releaseNotesUrl === 'string' ? input.releaseNotesUrl : null,
+    compareUrl: typeof input.compareUrl === 'string' ? input.compareUrl : null,
+    notes,
+    releaseNotes,
+    releaseNotesI18n,
+    summary,
+    summaryI18n,
     assets,
   };
 }
@@ -353,6 +413,8 @@ export function parseGitHubRelease(
     });
   }
 
+  const markedNotes = notes ? extractMarkedNotes(notes) : null;
+
   return {
     schemaVersion: 1,
     status: assets.length > 0 ? 'published' : 'unreleased',
@@ -364,7 +426,13 @@ export function parseGitHubRelease(
     publishedAt,
     releaseUrl,
     checksumsUrl,
+    releaseNotesUrl: null,
+    compareUrl: null,
     notes,
+    releaseNotes: markedNotes?.en ?? notes,
+    releaseNotesI18n: markedNotes,
+    summary: null,
+    summaryI18n: null,
     assets,
   };
 }
@@ -381,9 +449,39 @@ export function getFallbackRelease(): PawshReleasePayload {
     publishedAt: null,
     releaseUrl: PAWSH_RELEASE.releasesUrl,
     checksumsUrl: null,
+    releaseNotesUrl: null,
+    compareUrl: null,
     notes: null,
+    releaseNotes: null,
+    releaseNotesI18n: null,
+    summary: null,
+    summaryI18n: null,
     assets: [],
   };
+}
+
+export function getLocalizedReleaseSummary(
+  release: PawshReleasePayload,
+  locale: Locale,
+): string | null {
+  const key = locale === 'zh' ? 'zh-CN' : 'en';
+  const candidate =
+    release.summaryI18n?.[key] ?? release.summaryI18n?.en ?? release.summary ?? null;
+  return candidate?.trim() || null;
+}
+
+export function getLocalizedReleaseNotes(
+  release: PawshReleasePayload,
+  locale: Locale,
+): string | null {
+  const key = locale === 'zh' ? 'zh-CN' : 'en';
+  const candidate =
+    release.releaseNotesI18n?.[key] ??
+    release.releaseNotesI18n?.en ??
+    release.releaseNotes ??
+    release.notes ??
+    null;
+  return candidate?.trim() || null;
 }
 
 export function getAssetsForPlatform(

@@ -11,13 +11,21 @@ import {
   Terminal,
 } from 'lucide-react';
 
-import { PAWSH_ASCII_CATS, PAWSH_RELEASE, getPawshCopy, type PawshOsId } from '@/data/pawsh';
+import {
+  PAWSH_ASCII_CATS,
+  PAWSH_PACKAGING_CHANNELS,
+  PAWSH_RELEASE,
+  getPawshCopy,
+  type PawshOsId,
+} from '@/data/pawsh';
 import type { Locale } from '@/i18n';
 import {
   formatFileSize,
   formatReleaseDate,
   getAssetsForPlatform,
   getInstallCommands,
+  getLocalizedReleaseNotes,
+  getLocalizedReleaseSummary,
   type PawshArchId,
   type PawshPackageFormat,
   type PawshReleaseAsset,
@@ -153,6 +161,94 @@ function CopyCommandButton({
       <output ref={tipRef} className="pw-copy-tip sr-only" />
     </span>
   );
+}
+
+function renderInlineMarkdown(text: string): React.ReactNode[] {
+  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <strong key={idx} className="font-semibold text-[var(--pw-text)]">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+      return (
+        <code
+          key={idx}
+          className="rounded border px-1 py-0.5 font-mono text-[10.5px] text-[var(--pw-text)]"
+          style={{
+            backgroundColor: 'var(--pw-elevated)',
+            borderColor: 'var(--pw-border)',
+          }}
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return part;
+  });
+}
+
+function ReleaseNotesBody({ markdown }: { markdown: string }) {
+  const blocks: React.ReactNode[] = [];
+  const lines = markdown.split(/\r?\n/);
+  let listItems: string[] = [];
+
+  const flushList = (keyBase: number) => {
+    if (listItems.length === 0) return;
+    blocks.push(
+      <ul
+        key={`ul-${keyBase}`}
+        className="list-disc space-y-1.5 pl-5 text-[12.5px] leading-relaxed text-[var(--pw-muted)]"
+      >
+        {listItems.map((item, idx) => (
+          <li key={idx}>{renderInlineMarkdown(item)}</li>
+        ))}
+      </ul>,
+    );
+    listItems = [];
+  };
+
+  lines.forEach((rawLine, idx) => {
+    const line = rawLine.trim();
+    if (!line) {
+      flushList(idx);
+      return;
+    }
+    if (line.startsWith('### ')) {
+      flushList(idx);
+      blocks.push(
+        <h5 key={`h-${idx}`} className="pt-2 text-[12.5px] font-semibold text-[var(--pw-text)]">
+          {line.slice(4)}
+        </h5>,
+      );
+      return;
+    }
+    if (line.startsWith('## ')) {
+      flushList(idx);
+      blocks.push(
+        <h4 key={`h2-${idx}`} className="pt-2 text-[13.5px] font-semibold text-[var(--pw-text)]">
+          {line.slice(3)}
+        </h4>,
+      );
+      return;
+    }
+    if (line.startsWith('- ') || line.startsWith('* ')) {
+      listItems.push(line.slice(2));
+      return;
+    }
+    flushList(idx);
+    blocks.push(
+      <p key={`p-${idx}`} className="text-[12.5px] leading-relaxed text-[var(--pw-muted)]">
+        {renderInlineMarkdown(line)}
+      </p>,
+    );
+  });
+  flushList(lines.length);
+
+  return <div className="space-y-2">{blocks}</div>;
 }
 
 function FormatIcon({ format }: { format: PawshPackageFormat }) {
@@ -372,6 +468,8 @@ export function PawshDownloadHub({ locale }: PawshDownloadHubProps) {
 
   const isPublished = release.status === 'published';
   const publishedDate = formatReleaseDate(release.publishedAt, locale);
+  const releaseSummary = getLocalizedReleaseSummary(release, locale);
+  const releaseNotes = getLocalizedReleaseNotes(release, locale);
 
   return (
     <div className="relative">
@@ -557,6 +655,76 @@ export function PawshDownloadHub({ locale }: PawshDownloadHubProps) {
                           {copy.download.macosUnsignedTip}
                         </p>
                       )}
+
+                      {/* Live Bilingual What's New Card (from release-manifest.json) */}
+                      {(releaseSummary || releaseNotes) && (
+                        <div className="rounded-xl border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <h4 className="text-[13.5px] font-semibold text-[var(--pw-text)]">
+                              {copy.download.whatsNewHeading(release.tag)}
+                            </h4>
+                            {release.compareUrl && (
+                              <a
+                                href={release.compareUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--pw-accent)] hover:underline"
+                              >
+                                <span>{copy.download.compareChangesLabel}</span>
+                                <ExternalLink className="size-3" aria-hidden="true" />
+                              </a>
+                            )}
+                          </div>
+                          {releaseSummary && (
+                            <p className="mt-1.5 text-[12.5px] leading-relaxed text-[var(--pw-muted)]">
+                              {releaseSummary}
+                            </p>
+                          )}
+                          {releaseNotes && (
+                            <details className="pw-disclosure mt-3 border-t border-[var(--pw-border)] pt-2.5">
+                              <summary className="text-[12px] font-medium text-[var(--pw-text)] select-none">
+                                {copy.download.whatsNewToggle}
+                              </summary>
+                              <div className="pt-3">
+                                <ReleaseNotesBody markdown={releaseNotes} />
+                              </div>
+                            </details>
+                          )}
+                        </div>
+                      )}
+
+                      {/* Package Managers & OS Context Menus */}
+                      <details className="pw-disclosure rounded-xl border border-[var(--pw-border)] bg-[var(--pw-surface)]">
+                        <summary className="px-4 py-3 text-[13px] font-medium text-[var(--pw-text)] select-none">
+                          {copy.download.packagingToggle}
+                        </summary>
+                        <div className="space-y-3 border-t border-[var(--pw-border)] px-4 pt-3.5 pb-4">
+                          <p className="max-w-[70ch] text-[12.5px] leading-relaxed text-[var(--pw-muted)]">
+                            {copy.download.packagingNote}
+                          </p>
+                          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
+                            {PAWSH_PACKAGING_CHANNELS.map((pkg) => (
+                              <a
+                                key={pkg.id}
+                                href={pkg.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="rounded-lg border border-[var(--pw-border)] bg-[var(--pw-term-bg)] px-3 py-2 transition-colors hover:border-[var(--pw-accent)]"
+                              >
+                                <div className="font-mono text-[9.5px] text-[var(--pw-muted)]">
+                                  {pkg.os}
+                                </div>
+                                <div className="mt-0.5 text-[12.5px] font-semibold text-[var(--pw-text)]">
+                                  {pkg.channel} ↗
+                                </div>
+                                <div className="mt-0.5 truncate font-mono text-[10px] text-[var(--pw-accent)]">
+                                  {pkg.identifier}
+                                </div>
+                              </a>
+                            ))}
+                          </div>
+                        </div>
+                      </details>
 
                       {/* Build from Source collapsible disclosure (native details/summary) */}
                       <details className="pw-disclosure rounded-xl border border-[var(--pw-border)] bg-[var(--pw-surface)]">

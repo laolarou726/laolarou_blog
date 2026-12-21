@@ -1,7 +1,7 @@
 ---
 import '@/styles/global.css';
 import '@/styles/pawsh.css';
-import { PAWSH_BACKDROP_MODES, PAWSH_THEME_IDS } from '@/data/pawsh';
+import { PAWSH_BACKDROP_MODES, PAWSH_THEMES, PAWSH_THEME_IDS } from '@/data/pawsh';
 import { getHtmlLang, switchLocalePath, type Locale } from '@/i18n';
 
 export interface Props {
@@ -20,6 +20,7 @@ const zhAlternateUrl = new URL(switchLocalePath('/pawsh', 'zh'), baseOrigin).toS
 const ogImageUrl = new URL('/images/pawsh/pawsh-dark-1024.png', baseOrigin).toString();
 
 const validThemeIds = PAWSH_THEME_IDS;
+const lightThemeIds = PAWSH_THEMES.filter((t) => t.isLight).map((t) => t.id);
 const validBackdrops = PAWSH_BACKDROP_MODES;
 ---
 
@@ -44,7 +45,7 @@ const validBackdrops = PAWSH_BACKDROP_MODES;
     <link rel="alternate" hreflang="zh-CN" href={zhAlternateUrl} />
     <link rel="alternate" hreflang="x-default" href={enAlternateUrl} />
 
-    <script is:inline define:vars={{ validThemeIds, validBackdrops }}>
+    <script is:inline define:vars={{ validThemeIds, lightThemeIds, validBackdrops }}>
       (() => {
         try {
           const root = document.documentElement;
@@ -52,7 +53,7 @@ const validBackdrops = PAWSH_BACKDROP_MODES;
           const theme =
             savedTheme && validThemeIds.includes(savedTheme) ? savedTheme : 'pawsh-obsidian';
           root.dataset.pawshTheme = theme;
-          root.dataset.pawshIsLight = theme === 'catppuccin-latte' ? 'true' : 'false';
+          root.dataset.pawshIsLight = lightThemeIds.includes(theme) ? 'true' : 'false';
 
           const savedBackdrop = localStorage.getItem('pawsh-page-backdrop');
           const backdrop =

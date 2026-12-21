@@ -5,15 +5,16 @@ import { PawshHeroDownloadCta } from '@/components/pawsh/PawshHeroDownloadCta';
 import { PawshHeroTerminal } from '@/components/pawsh/PawshHeroTerminal';
 import { GithubIcon, PawPrintIcon, PawshGlyph } from '@/components/pawsh/PawshIcons';
 import { PawshNavbar } from '@/components/pawsh/PawshNavbar';
+import { PawshPluginExplorer } from '@/components/pawsh/PawshPluginExplorer';
 import { PawshWorkflowShowcase } from '@/components/pawsh/PawshWorkflowShowcase';
 import {
   PAWSH_ASCII_CATS,
   PAWSH_BENCHMARKS,
   PAWSH_CLI_FLAGS,
   PAWSH_CONFIG_PATHS,
+  PAWSH_CORE_HIGHLIGHTS,
   PAWSH_LAYERS,
   PAWSH_PIPELINE_ASCII,
-  PAWSH_PLUGINS,
   PAWSH_RELEASE,
   getPawshCopy,
 } from '@/data/pawsh';
@@ -161,9 +162,9 @@ const zhHref = switchLocalePath('/pawsh', 'zh');
             </div>
           </div>
 
-          <!-- 3-Column Core Philosophy Strip -->
+          <!-- 4-Column Core Philosophy Strip -->
           <div
-            class="mt-16 grid grid-cols-1 gap-4 border-t pt-10 md:grid-cols-3 lg:mt-20"
+            class="mt-16 grid grid-cols-1 gap-4 border-t pt-10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4"
             style="border-color: color-mix(in srgb, var(--pw-border) 75%, transparent)"
           >
             {
@@ -235,64 +236,7 @@ const zhHref = switchLocalePath('/pawsh', 'zh');
             </p>
           </div>
 
-          <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {
-              PAWSH_PLUGINS.map((plugin) => (
-                <article class="pw-z2 flex flex-col justify-between rounded-xl p-5 transition-colors hover:border-[var(--pw-accent)]">
-                  <div>
-                    <div class="flex flex-wrap items-start justify-between gap-2">
-                      <div class="min-w-0">
-                        <h3 class="text-[16px] font-semibold text-[var(--pw-text)]">
-                          {isZh ? plugin.nameZh : plugin.nameEn}
-                        </h3>
-                        <p class="mt-0.5 truncate font-mono text-[11px]" style="color: var(--pw-accent)">
-                          {plugin.id}
-                        </p>
-                      </div>
-                      <span
-                        class="max-w-full shrink-0 truncate rounded-md border px-2 py-0.5 font-mono text-[10px] text-[var(--pw-muted)]"
-                        style="background-color: var(--pw-elevated); border-color: var(--pw-border)"
-                      >
-                        {plugin.feature}
-                      </span>
-                    </div>
-                    <p class="mt-3 text-[13px] leading-relaxed text-[var(--pw-muted)]">
-                      {isZh ? plugin.descriptionZh : plugin.descriptionEn}
-                    </p>
-                  </div>
-
-                  <div class="mt-4 border-t border-[var(--pw-border)] pt-3 text-[11.5px] text-[var(--pw-muted)]">
-                    <span class="font-mono text-[10px] uppercase opacity-75">
-                      {isZh ? '关闭后：' : 'When off:'}
-                    </span>{' '}
-                    {isZh ? plugin.disableBehaviorZh : plugin.disableBehaviorEn}
-                  </div>
-                </article>
-              ))
-            }
-
-            <!-- Safe Mode & Compile-time Strip Card -->
-            <article
-              class="pw-z3 flex flex-col justify-between rounded-xl p-5 md:col-span-2 lg:col-span-2 lg:flex-row lg:items-center lg:gap-8"
-              style="border-style: dashed; border-color: var(--pw-accent)"
-            >
-              <div class="max-w-xs lg:shrink">
-                <div class="font-mono text-[11px] font-semibold" style="color: var(--pw-accent)">
-                  CORE BASELINE
-                </div>
-                <h3 class="mt-1.5 text-[16px] font-semibold text-[var(--pw-text)]">
-                  {isZh ? '纯核心零插件模式' : 'Zero-Plugin Core Mode'}
-                </h3>
-                <p class="mt-2 text-[13px] leading-relaxed text-[var(--pw-muted)]">
-                  {copy.pluginsSection.safeModeHint}
-                </p>
-              </div>
-              <pre
-                class="mt-4 overflow-x-auto rounded-lg border p-3.5 font-mono text-[11px] leading-relaxed text-[var(--pw-term-fg)] lg:mt-0 lg:shrink-0"
-                style="background-color: var(--pw-term-bg); border-color: var(--pw-border)"><code>pawsh --no-plugins
-cargo run -p pawsh-app --no-default-features</code></pre>
-            </article>
-          </div>
+          <PawshPluginExplorer client:visible locale={locale} />
         </div>
       </section>
 
@@ -327,6 +271,33 @@ cargo run -p pawsh-app --no-default-features</code></pre>
               <span>{copy.benchmarksSection.viewReport}</span>
               <span aria-hidden="true">↗</span>
             </a>
+          </div>
+
+          {/* Always-On Core GPU Engine Strip */}
+          <div class="mb-8">
+            <h3 class="mb-3 font-mono text-[11px] font-semibold tracking-wider text-[var(--pw-muted)] uppercase">
+              {copy.benchmarksSection.coreHeading}
+            </h3>
+            <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+              {
+                PAWSH_CORE_HIGHLIGHTS.map((item) => (
+                  <article class="pw-z2 rounded-xl p-4">
+                    <span
+                      class="rounded px-1.5 py-0.5 font-mono text-[9.5px] font-semibold"
+                      style="background-color: color-mix(in srgb, var(--pw-accent) 16%, transparent); color: var(--pw-accent)"
+                    >
+                      {item.badge}
+                    </span>
+                    <h4 class="mt-2 text-[14.5px] font-semibold text-[var(--pw-text)]">
+                      {isZh ? item.titleZh : item.titleEn}
+                    </h4>
+                    <p class="mt-1.5 text-[12px] leading-relaxed text-[var(--pw-muted)]">
+                      {isZh ? item.descZh : item.descEn}
+                    </p>
+                  </article>
+                ))
+              }
+            </div>
           </div>
 
           <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
@@ -665,6 +636,16 @@ cargo run -p pawsh-app --no-default-features</code></pre>
                     class="transition-colors hover:text-[var(--pw-text)]"
                   >
                     Design Spec ↗
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={isZh ? PAWSH_RELEASE.docs.changelogZh : PAWSH_RELEASE.docs.changelogEn}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="transition-colors hover:text-[var(--pw-text)]"
+                  >
+                    {copy.footer.changelogLabel} ↗
                   </a>
                 </li>
               </ul>

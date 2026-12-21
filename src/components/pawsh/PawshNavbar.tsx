@@ -117,7 +117,7 @@ export function PawshNavbar({ locale }: PawshNavbarProps) {
               type="button"
               onClick={() => setPopoverOpen((prev) => !prev)}
               aria-expanded={popoverOpen}
-              aria-haspopup="dialog"
+              aria-label={copy.nav.themeButton}
               className="pw-z3 inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg px-2.5 text-[12px] font-medium text-[var(--pw-text)] transition-colors hover:border-[var(--pw-accent)]"
             >
               <span className="inline-flex -space-x-1" aria-hidden="true">
@@ -138,15 +138,14 @@ export function PawshNavbar({ locale }: PawshNavbarProps) {
             </button>
 
             {popoverOpen && (
-              <dialog
-                open
+              <section
                 aria-label={copy.nav.themeButton}
-                className="pw-z4 absolute right-0 left-auto m-0 mt-2 w-64 rounded-xl p-3 text-left"
+                className="pw-z4 absolute right-0 left-auto m-0 mt-2 w-[316px] max-w-[calc(100vw-2rem)] rounded-xl p-3 text-left"
               >
                 <p className="mb-2 font-mono text-[10px] font-semibold tracking-wider text-[var(--pw-muted)] uppercase">
-                  {copy.nav.themeButton} (8)
+                  {copy.nav.themeButton} ({PAWSH_THEMES.length})
                 </p>
-                <div className="space-y-1">
+                <div className="grid grid-cols-2 gap-1">
                   {PAWSH_THEMES.map((theme) => {
                     const selected = theme.id === themeId;
                     return (
@@ -154,15 +153,15 @@ export function PawshNavbar({ locale }: PawshNavbarProps) {
                         key={theme.id}
                         type="button"
                         onClick={() => setPawshTheme(theme.id)}
-                        className="flex w-full cursor-pointer items-center justify-between rounded-lg px-2 py-1.5 text-left text-[12px] font-medium transition-colors"
+                        className="flex w-full min-w-0 cursor-pointer items-center justify-between gap-1 rounded-lg px-2 py-1.5 text-left text-[11.5px] font-medium transition-colors"
                         style={{
                           backgroundColor: selected ? 'var(--pw-elevated)' : 'transparent',
                           color: selected ? 'var(--pw-text)' : 'var(--pw-muted)',
                           border: selected ? '1px solid var(--pw-accent)' : '1px solid transparent',
                         }}
                       >
-                        <span className="inline-flex items-center gap-2">
-                          <span className="inline-flex -space-x-0.5" aria-hidden="true">
+                        <span className="inline-flex min-w-0 items-center gap-1.5">
+                          <span className="inline-flex shrink-0 -space-x-0.5" aria-hidden="true">
                             <span
                               className="size-2.5 rounded-full border border-black/20"
                               style={{ backgroundColor: theme.colors.termBg }}
@@ -172,10 +171,10 @@ export function PawshNavbar({ locale }: PawshNavbarProps) {
                               style={{ backgroundColor: theme.colors.accent }}
                             />
                           </span>
-                          <span>{theme.name}</span>
+                          <span className="truncate">{theme.name}</span>
                         </span>
-                        <span className="font-mono text-[10px] opacity-75">
-                          {theme.isLight ? 'Light' : 'Dark'}
+                        <span className="shrink-0 font-mono text-[9px] opacity-70">
+                          {theme.isLight ? 'L' : 'D'}
                         </span>
                       </button>
                     );
@@ -206,7 +205,7 @@ export function PawshNavbar({ locale }: PawshNavbarProps) {
                     })}
                   </div>
                 </div>
-              </dialog>
+              </section>
             )}
           </div>
 

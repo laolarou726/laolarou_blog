@@ -67,7 +67,32 @@ html[data-pawsh-page] {
   scroll-padding-top: 5rem;
 }
 
-/* Explicit overrides for all 8 built-in themes from builtins.rs */
+/* Explicit overrides for all 10 built-in themes from builtins.rs */
+html[data-pawsh-page][data-pawsh-theme='pawsh-porcelain'] {
+  color-scheme: light;
+  --pw-bg: #f6f8fb;
+  --pw-surface: #edf1f7;
+  --pw-elevated: #ffffff;
+  --pw-border: #cbd5e1;
+  --pw-text: #111827;
+  --pw-muted: #4b5563;
+  --pw-accent: #2563eb;
+  --pw-success: #059669;
+  --pw-warning: #d97706;
+  --pw-danger: #dc2626;
+  --pw-term-bg: #f6f8fb;
+  --pw-term-fg: #111827;
+  --pw-cursor: #2563eb;
+  --pw-cursor-text: #ffffff;
+  --pw-selection-bg: #bfdbfe;
+  --pw-selection-fg: #111827;
+  --pw-specular: rgba(255, 255, 255, 0.8);
+  --pw-shadow-z3: 0 1px 2px rgba(17, 24, 39, 0.07);
+  --pw-shadow-z4: 0 16px 40px rgba(17, 24, 39, 0.12), 0 2px 8px rgba(17, 24, 39, 0.06);
+  --pw-shadow-z5: 0 24px 60px rgba(17, 24, 39, 0.2);
+  --pw-scrim: rgba(17, 24, 39, 0.28);
+}
+
 html[data-pawsh-page][data-pawsh-theme='tokyo-night'] {
   color-scheme: dark;
   --pw-bg: #1a1b26;
@@ -86,6 +111,31 @@ html[data-pawsh-page][data-pawsh-theme='tokyo-night'] {
   --pw-cursor-text: #1a1b26;
   --pw-selection-bg: #283457;
   --pw-selection-fg: #c0caf5;
+}
+
+html[data-pawsh-page][data-pawsh-theme='tokyo-night-day'] {
+  color-scheme: light;
+  --pw-bg: #e1e2e7;
+  --pw-surface: #d5d6db;
+  --pw-elevated: #eceef4;
+  --pw-border: #b4b5b9;
+  --pw-text: #22263a;
+  --pw-muted: #555a75;
+  --pw-accent: #2e7de9;
+  --pw-success: #387068;
+  --pw-warning: #8c6c3e;
+  --pw-danger: #c64343;
+  --pw-term-bg: #e1e2e7;
+  --pw-term-fg: #22263a;
+  --pw-cursor: #2e7de9;
+  --pw-cursor-text: #ffffff;
+  --pw-selection-bg: #b7c1e3;
+  --pw-selection-fg: #22263a;
+  --pw-specular: rgba(255, 255, 255, 0.8);
+  --pw-shadow-z3: 0 1px 2px rgba(17, 24, 39, 0.07);
+  --pw-shadow-z4: 0 16px 40px rgba(17, 24, 39, 0.12), 0 2px 8px rgba(17, 24, 39, 0.06);
+  --pw-shadow-z5: 0 24px 60px rgba(17, 24, 39, 0.2);
+  --pw-scrim: rgba(17, 24, 39, 0.28);
 }
 
 html[data-pawsh-page][data-pawsh-theme='catppuccin-mocha'] {
@@ -368,6 +418,21 @@ html[data-pawsh-page]:not([data-pawsh-is-light='true']) .pw-icon-light {
   .pw-container {
     padding-inline: 2rem;
   }
+}
+
+/* Single-row horizontally scrollable tablist utility */
+.pw-tablist-scroll {
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: inline proximity;
+}
+
+.pw-tablist-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.pw-tablist-scroll > [role='tab'] {
+  scroll-snap-align: start;
 }
 
 /* Accessible tab underline indicator (WCAG 1.4.1 shape cue, survives Forced Colors) */
