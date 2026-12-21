@@ -59,11 +59,6 @@ const validBackdrops = PAWSH_BACKDROP_MODES;
           const backdrop =
             savedBackdrop && validBackdrops.includes(savedBackdrop) ? savedBackdrop : 'acrylic';
           root.dataset.pawshBackdrop = backdrop;
-
-          const savedPaused = localStorage.getItem('pawsh-ascii-paused');
-          if (savedPaused === 'true') {
-            root.dataset.pawshAsciiPaused = 'true';
-          }
         } catch {
           // Keep SSR defaults when storage is unavailable
         }
@@ -99,5 +94,41 @@ const validBackdrops = PAWSH_BACKDROP_MODES;
     </a>
 
     <slot />
+
+    <script is:inline>
+      (() => {
+        if (
+          typeof CSS !== 'undefined' &&
+          CSS.supports('(animation-timeline: view()) and (animation-range: entry)')
+        ) {
+          return;
+        }
+        if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+          return;
+        }
+        const root = document.documentElement;
+        root.classList.add('pw-js-reveal');
+        const nodes = document.querySelectorAll('[data-pw-reveal]');
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.setAttribute('data-pw-visible', 'true');
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -24px 0px' },
+        );
+        for (const el of nodes) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.96) {
+            el.setAttribute('data-pw-visible', 'true');
+          } else {
+            observer.observe(el);
+          }
+        }
+      })();
+    </script>
   </body>
 </html>

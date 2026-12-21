@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Pawsh Standalone App Release Page — Luminous Acrylic × Terminal Instrument
+   Pawsh Flagship Product Launch Page — Luminous Studio × Native Glass
    Strictly scoped to `html[data-pawsh-page]` so the blog's editorial system
    remains completely untouched.
    ========================================================================== */
@@ -46,15 +46,18 @@ html[data-pawsh-page] {
   --pw-ansi-15: #f8fafc;
 
   /* Default backdrop values (Acrylic) */
-  --pw-blur: 18px;
-  --pw-win-alpha: 84%;
-  --pw-chrome-alpha: 78%;
-  --pw-elevated-alpha: 88%;
+  --pw-blur: 22px;
+  --pw-win-alpha: 86%;
+  --pw-chrome-alpha: 74%;
+  --pw-elevated-alpha: 84%;
   --pw-overlay-alpha: 92%;
-  --pw-specular: rgba(255, 255, 255, 0.08);
-  --pw-shadow-z3: 0 1px 2px rgba(0, 0, 0, 0.24);
-  --pw-shadow-z4: 0 16px 40px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.28);
-  --pw-shadow-z5: 0 24px 60px rgba(0, 0, 0, 0.58);
+  --pw-specular: rgba(255, 255, 255, 0.09);
+  --pw-spot-alpha: 11%;
+  --pw-shadow-z3: 0 2px 6px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --pw-shadow-z4:
+    0 24px 70px -16px rgba(0, 0, 0, 0.58), 0 6px 20px -6px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --pw-shadow-z5: 0 28px 64px -12px rgba(0, 0, 0, 0.62);
   --pw-scrim: rgba(0, 0, 0, 0.52);
 
   /* Override blog root defaults */
@@ -64,7 +67,7 @@ html[data-pawsh-page] {
   font-family: var(--pw-font-sans);
   accent-color: var(--pw-accent);
   scrollbar-color: color-mix(in srgb, var(--pw-muted) 42%, transparent) var(--pw-bg);
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 5.5rem;
 }
 
 /* Explicit overrides for all 10 built-in themes from builtins.rs */
@@ -86,10 +89,13 @@ html[data-pawsh-page][data-pawsh-theme='pawsh-porcelain'] {
   --pw-cursor-text: #ffffff;
   --pw-selection-bg: #bfdbfe;
   --pw-selection-fg: #111827;
-  --pw-specular: rgba(255, 255, 255, 0.8);
-  --pw-shadow-z3: 0 1px 2px rgba(17, 24, 39, 0.07);
-  --pw-shadow-z4: 0 16px 40px rgba(17, 24, 39, 0.12), 0 2px 8px rgba(17, 24, 39, 0.06);
-  --pw-shadow-z5: 0 24px 60px rgba(17, 24, 39, 0.2);
+  --pw-specular: rgba(255, 255, 255, 0.88);
+  --pw-spot-alpha: 8%;
+  --pw-shadow-z3: 0 1px 3px rgba(17, 24, 39, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --pw-shadow-z4:
+    0 24px 64px -18px rgba(17, 24, 39, 0.16), 0 6px 18px -6px rgba(17, 24, 39, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --pw-shadow-z5: 0 28px 64px -14px rgba(17, 24, 39, 0.24);
   --pw-scrim: rgba(17, 24, 39, 0.28);
 }
 
@@ -131,10 +137,13 @@ html[data-pawsh-page][data-pawsh-theme='tokyo-night-day'] {
   --pw-cursor-text: #ffffff;
   --pw-selection-bg: #b7c1e3;
   --pw-selection-fg: #22263a;
-  --pw-specular: rgba(255, 255, 255, 0.8);
-  --pw-shadow-z3: 0 1px 2px rgba(17, 24, 39, 0.07);
-  --pw-shadow-z4: 0 16px 40px rgba(17, 24, 39, 0.12), 0 2px 8px rgba(17, 24, 39, 0.06);
-  --pw-shadow-z5: 0 24px 60px rgba(17, 24, 39, 0.2);
+  --pw-specular: rgba(255, 255, 255, 0.85);
+  --pw-spot-alpha: 8%;
+  --pw-shadow-z3: 0 1px 3px rgba(17, 24, 39, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --pw-shadow-z4:
+    0 24px 64px -18px rgba(17, 24, 39, 0.16), 0 6px 18px -6px rgba(17, 24, 39, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --pw-shadow-z5: 0 28px 64px -14px rgba(17, 24, 39, 0.24);
   --pw-scrim: rgba(17, 24, 39, 0.28);
 }
 
@@ -176,10 +185,13 @@ html[data-pawsh-page][data-pawsh-theme='catppuccin-latte'] {
   --pw-cursor-text: #eff1f5;
   --pw-selection-bg: #ccd0da;
   --pw-selection-fg: #4c4f69;
-  --pw-specular: rgba(255, 255, 255, 0.72);
-  --pw-shadow-z3: 0 1px 2px rgba(30, 36, 56, 0.08);
-  --pw-shadow-z4: 0 16px 40px rgba(30, 36, 56, 0.14), 0 2px 8px rgba(30, 36, 56, 0.06);
-  --pw-shadow-z5: 0 24px 60px rgba(30, 36, 56, 0.22);
+  --pw-specular: rgba(255, 255, 255, 0.85);
+  --pw-spot-alpha: 8%;
+  --pw-shadow-z3: 0 1px 3px rgba(30, 36, 56, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --pw-shadow-z4:
+    0 24px 64px -18px rgba(30, 36, 56, 0.16), 0 6px 18px -6px rgba(30, 36, 56, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --pw-shadow-z5: 0 28px 64px -14px rgba(30, 36, 56, 0.24);
   --pw-scrim: rgba(28, 32, 48, 0.28);
 }
 
@@ -263,21 +275,21 @@ html[data-pawsh-page][data-pawsh-theme='gruvbox-dark'] {
   --pw-selection-fg: #ebdbb2;
 }
 
-/* Backdrop modes (`BackdropMode` in docs/design-spec.md §1.2) */
+/* Backdrop modes */
 html[data-pawsh-page][data-pawsh-backdrop='acrylic'] {
-  --pw-blur: 18px;
-  --pw-win-alpha: 84%;
-  --pw-chrome-alpha: 78%;
-  --pw-elevated-alpha: 88%;
+  --pw-blur: 22px;
+  --pw-win-alpha: 86%;
+  --pw-chrome-alpha: 74%;
+  --pw-elevated-alpha: 84%;
   --pw-overlay-alpha: 92%;
 }
 
 html[data-pawsh-page][data-pawsh-backdrop='transparent'] {
-  --pw-blur: 0px;
+  --pw-blur: 4px;
   --pw-win-alpha: 72%;
-  --pw-chrome-alpha: 74%;
-  --pw-elevated-alpha: 82%;
-  --pw-overlay-alpha: 90%;
+  --pw-chrome-alpha: 68%;
+  --pw-elevated-alpha: 78%;
+  --pw-overlay-alpha: 88%;
 }
 
 html[data-pawsh-page][data-pawsh-backdrop='opaque'] {
@@ -288,7 +300,7 @@ html[data-pawsh-page][data-pawsh-backdrop='opaque'] {
   --pw-overlay-alpha: 100%;
 }
 
-/* Neutralize blog typography & paper background cleanly */
+/* Clean base overrides */
 html[data-pawsh-page] body {
   background-color: var(--pw-bg);
   color: var(--pw-text);
@@ -296,14 +308,14 @@ html[data-pawsh-page] body {
   min-height: 100dvh;
   overflow-x: clip;
   transition:
-    background-color 140ms ease-out,
-    color 140ms ease-out;
+    background-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html[data-pawsh-page] :is(h1, h2, h3, h4, h5, h6) {
   font-family: var(--pw-font-sans);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
@@ -318,7 +330,7 @@ html[data-pawsh-page] ::selection {
 
 html[data-pawsh-page] :focus-visible {
   outline: 2px solid var(--pw-accent);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 /* Adaptive app icon switching (zero-FOUC from data-pawsh-is-light) */
@@ -330,86 +342,242 @@ html[data-pawsh-page]:not([data-pawsh-is-light='true']) .pw-icon-light {
   display: none;
 }
 
-/* Subtle terminal cell grid texture */
-.pw-grid-bg {
-  background-image:
-    linear-gradient(
-      to right,
-      color-mix(in srgb, var(--pw-border) 28%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--pw-border) 28%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 40px 40px;
-}
-
-/* Soft ambient atmospheric wash behind hero & download bands */
-.pw-hero-glow {
+/* Serene Studio Backdrop — layered aurora glow + barely-there fading dots */
+.pw-studio-backdrop {
   background:
     radial-gradient(
-      ellipse 56% 48% at 72% 28%,
-      color-mix(in srgb, var(--pw-accent) 18%, transparent) 0%,
+      ellipse 72% 48% at 50% -6%,
+      color-mix(in srgb, var(--pw-accent) 22%, transparent) 0%,
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 52% 42% at 84% 18%,
+      color-mix(in srgb, var(--pw-success) 13%, transparent) 0%,
       transparent 72%
     ),
     radial-gradient(
-      ellipse 44% 40% at 22% 18%,
-      color-mix(in srgb, var(--pw-success) 10%, transparent) 0%,
+      ellipse 48% 36% at 14% 26%,
+      color-mix(in srgb, var(--pw-accent) 10%, transparent) 0%,
       transparent 74%
+    ),
+    radial-gradient(
+      ellipse 60% 45% at 50% 94%,
+      color-mix(in srgb, var(--pw-accent) 11%, transparent) 0%,
+      transparent 70%
     );
+  transition: background 320ms ease-out;
 }
 
-/* Z-order Acrylic surface primitives (docs/design-spec.md §1.1) */
+.pw-studio-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--pw-text) 11%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+  opacity: 0.34;
+  mask-image: radial-gradient(ellipse 75% 58% at 50% 24%, black 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 58% at 50% 24%, black 0%, transparent 78%);
+}
+
+html[data-pawsh-page][data-pawsh-is-light='true'] .pw-studio-backdrop::after {
+  opacity: 0.24;
+}
+
+/* Top Scroll Progress Hairline (native CSS Scroll-Driven Animation) */
+.pw-scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 2px;
+  transform-origin: 0% 50%;
+  scale: 0 1;
+  background: linear-gradient(90deg, var(--pw-accent), var(--pw-success));
+  pointer-events: none;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .pw-scroll-progress {
+      opacity: 0.9;
+      animation: pw-scroll-bar linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@keyframes pw-scroll-bar {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+/* Display Heading Gradient Accent */
+.pw-display-gradient {
+  color: var(--pw-accent);
+  background: linear-gradient(
+    112deg,
+    var(--pw-accent) 0%,
+    color-mix(in srgb, var(--pw-accent) 52%, var(--pw-success)) 55%,
+    var(--pw-text) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html[data-pawsh-page][data-pawsh-is-light='true'] .pw-display-gradient {
+  background: linear-gradient(
+    112deg,
+    var(--pw-accent) 0%,
+    color-mix(in srgb, var(--pw-accent) 68%, var(--pw-text)) 62%,
+    var(--pw-text) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Soft Studio Aura behind the Hero Desktop App Stage */
+.pw-stage-glow {
+  position: relative;
+}
+
+.pw-stage-glow::before {
+  content: '';
+  position: absolute;
+  inset: -14px 4% 12px;
+  border-radius: 36px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--pw-accent) 26%, transparent),
+    color-mix(in srgb, var(--pw-success) 16%, transparent) 58%,
+    color-mix(in srgb, var(--pw-accent) 18%, transparent)
+  );
+  filter: blur(42px);
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 280ms ease-out;
+}
+
+html[data-pawsh-page][data-pawsh-is-light='true'] .pw-stage-glow::before {
+  opacity: 0.36;
+  filter: blur(48px);
+}
+
+.pw-stage-glow > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Refined Luminous Glass Surface Primitives */
 .pw-z1 {
   background-color: color-mix(in srgb, var(--pw-term-bg) var(--pw-win-alpha), transparent);
 }
 
 .pw-z2 {
   background-color: color-mix(in srgb, var(--pw-surface) var(--pw-chrome-alpha), transparent);
-  border: 1px solid color-mix(in srgb, var(--pw-border) 78%, transparent);
+  border: 1px solid color-mix(in srgb, var(--pw-border) 62%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--pw-specular) 80%, transparent);
   backdrop-filter: blur(var(--pw-blur)) saturate(145%);
   -webkit-backdrop-filter: blur(var(--pw-blur)) saturate(145%);
 }
 
 .pw-z3 {
   background-color: color-mix(in srgb, var(--pw-elevated) var(--pw-elevated-alpha), transparent);
-  border: 1px solid color-mix(in srgb, var(--pw-border) 86%, transparent);
-  box-shadow:
-    inset 0 1px 0 var(--pw-specular),
-    var(--pw-shadow-z3);
+  border: 1px solid color-mix(in srgb, var(--pw-border) 74%, transparent);
+  box-shadow: var(--pw-shadow-z3);
   backdrop-filter: blur(var(--pw-blur)) saturate(145%);
   -webkit-backdrop-filter: blur(var(--pw-blur)) saturate(145%);
 }
 
 .pw-z4 {
   background-color: color-mix(in srgb, var(--pw-surface) var(--pw-overlay-alpha), transparent);
-  border: 1px solid color-mix(in srgb, var(--pw-border) 95%, transparent);
-  box-shadow:
-    inset 0 1px 0 var(--pw-specular),
-    var(--pw-shadow-z4);
-  backdrop-filter: blur(calc(var(--pw-blur) + 4px)) saturate(155%);
-  -webkit-backdrop-filter: blur(calc(var(--pw-blur) + 4px)) saturate(155%);
+  border: 1px solid color-mix(in srgb, var(--pw-border) 78%, transparent);
+  box-shadow: var(--pw-shadow-z4);
+  backdrop-filter: blur(calc(var(--pw-blur) + 6px)) saturate(155%);
+  -webkit-backdrop-filter: blur(calc(var(--pw-blur) + 6px)) saturate(155%);
 }
 
 .pw-z5 {
-  background-color: color-mix(in srgb, var(--pw-surface) 96%, transparent);
-  border: 1px solid color-mix(in srgb, var(--pw-warning) 62%, var(--pw-border));
-  box-shadow:
-    inset 0 1px 0 var(--pw-specular),
-    var(--pw-shadow-z5);
+  background-color: color-mix(in srgb, var(--pw-surface) 97%, transparent);
+  border: 1px solid color-mix(in srgb, var(--pw-warning) 56%, var(--pw-border));
+  box-shadow: var(--pw-shadow-z5);
 }
 
 .pw-focus-pane {
   box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--pw-accent) 78%, transparent),
-    0 0 12px color-mix(in srgb, var(--pw-accent) 18%, transparent);
+    inset 0 0 0 1px color-mix(in srgb, var(--pw-accent) 44%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--pw-accent) 18%, transparent);
 }
 
+/* Interactive Spotlight Card with inline linear() spring physics */
+.pw-card-interactive {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 240ms ease-out,
+    border-color 220ms ease-out,
+    box-shadow 260ms ease-out;
+  transition-timing-function:
+    linear(0, 0.42 18%, 0.96 46%, 1.04 64%, 0.99 82%, 1), ease-out, ease-out;
+}
+
+.pw-card-interactive::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--pw-mx, 50%) var(--pw-my, 0%),
+    color-mix(in srgb, var(--pw-accent) var(--pw-spot-alpha), transparent),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 280ms ease-out;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pw-card-interactive > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) {
+  .pw-card-interactive:hover {
+    border-color: color-mix(in srgb, var(--pw-accent) 48%, var(--pw-border));
+    box-shadow:
+      var(--pw-shadow-z4),
+      0 0 0 1px color-mix(in srgb, var(--pw-accent) 12%, transparent);
+  }
+
+  .pw-card-interactive:hover::before {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .pw-card-interactive:hover {
+    transform: translateY(-3px);
+  }
+
+  .pw-card-interactive:active {
+    transform: translateY(-1px) scale(0.992);
+  }
+}
+
+/* Spacious product-launch container */
 .pw-container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1180px;
   margin-inline: auto;
   padding-inline: 1.25rem;
 }
@@ -418,6 +586,60 @@ html[data-pawsh-page]:not([data-pawsh-is-light='true']) .pw-icon-light {
   .pw-container {
     padding-inline: 2rem;
   }
+}
+
+/* Native CSS Scroll-Driven Entry Reveals (with safe IO fallback) */
+@media (prefers-reduced-motion: no-preference) {
+  .pw-hero-in {
+    animation: pw-hero-rise 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: var(--pw-delay, 0ms);
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    [data-pw-reveal] {
+      animation: pw-reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 34%;
+    }
+  }
+}
+
+@keyframes pw-hero-rise {
+  from {
+    opacity: 0.01;
+    translate: 0 20px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes pw-reveal-in {
+  from {
+    opacity: 0.01;
+    translate: 0 28px;
+    scale: 0.985;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+/* Fallback reveal styles — ONLY activated by inline script when view() timelines lack support */
+html[data-pawsh-page].pw-js-reveal [data-pw-reveal] {
+  opacity: 0;
+  translate: 0 22px;
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    translate 680ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[data-pawsh-page].pw-js-reveal [data-pw-reveal][data-pw-visible='true'] {
+  opacity: 1;
+  translate: 0 0;
 }
 
 /* Single-row horizontally scrollable tablist utility */
@@ -447,33 +669,33 @@ html[data-pawsh-page]:not([data-pawsh-is-light='true']) .pw-icon-light {
   border-block-end: 2px solid var(--pw-accent);
 }
 
-/* Terminal breathing cursor — opt-in only under no-preference & unpaused */
+/* Subtle terminal breathing cursor */
 .pw-cursor-block {
   display: inline-block;
-  width: 0.56em;
-  height: 1.15em;
+  width: 0.52em;
+  height: 1.12em;
   vertical-align: -0.18em;
   background-color: var(--pw-cursor);
-  opacity: 0.92;
+  opacity: 0.9;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html[data-pawsh-page]:not([data-pawsh-ascii-paused='true']) .pw-cursor-block {
+  .pw-cursor-block {
     animation: pw-cursor-breathe 1.6s ease-in-out infinite;
   }
 
-  html[data-pawsh-page]:not([data-pawsh-ascii-paused='true']) .pw-pulse-dot {
-    animation: pw-dot-pulse 1.8s ease-in-out infinite;
+  .pw-pulse-dot {
+    animation: pw-dot-pulse 2s ease-in-out infinite;
   }
 }
 
 @keyframes pw-cursor-breathe {
   0%,
   100% {
-    opacity: 0.95;
+    opacity: 0.92;
   }
   50% {
-    opacity: 0.28;
+    opacity: 0.24;
   }
 }
 
@@ -483,7 +705,7 @@ html[data-pawsh-page]:not([data-pawsh-is-light='true']) .pw-icon-light {
     opacity: 1;
   }
   50% {
-    opacity: 0.45;
+    opacity: 0.42;
   }
 }
 
@@ -499,29 +721,16 @@ html[data-pawsh-page]:not([data-pawsh-is-light='true']) .pw-icon-light {
   opacity: 1;
 }
 
-/* Subtle offset accent frame inspired by technical instrument prints */
-.pw-window-frame {
-  position: relative;
+/* Tactile button press polish */
+html[data-pawsh-page] button:not(:disabled):active {
+  scale: 0.985;
 }
 
-.pw-window-frame::before {
-  content: '';
-  position: absolute;
-  inset: 10px -8px -10px 8px;
-  border-radius: 14px;
-  border: 1px solid color-mix(in srgb, var(--pw-accent) 34%, transparent);
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--pw-accent) 14%, transparent),
-    color-mix(in srgb, var(--pw-success) 10%, transparent)
-  );
-  pointer-events: none;
-  z-index: 0;
-}
-
-.pw-window-frame > * {
-  position: relative;
-  z-index: 1;
+/* Suppress duplicate native clear button on styled search inputs */
+html[data-pawsh-page] input[type='search']::-webkit-search-cancel-button,
+html[data-pawsh-page] input[type='search']::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 /* Native <details> disclosure styling with rotated chevron & progressive animation */
@@ -529,7 +738,7 @@ html[data-pawsh-page]:not([data-pawsh-is-light='true']) .pw-icon-light {
   list-style: none;
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.6rem;
   cursor: pointer;
 }
 
@@ -539,8 +748,8 @@ html[data-pawsh-page]:not([data-pawsh-is-light='true']) .pw-icon-light {
 
 .pw-disclosure > summary::before {
   content: '';
-  inline-size: 0.45rem;
-  block-size: 0.45rem;
+  inline-size: 0.42rem;
+  block-size: 0.42rem;
   flex-shrink: 0;
   border-inline-end: 1.75px solid currentColor;
   border-block-end: 1.75px solid currentColor;
@@ -564,13 +773,13 @@ html[data-pawsh-page]:not([data-pawsh-is-light='true']) .pw-icon-light {
 
 @media (prefers-reduced-motion: no-preference) {
   .pw-disclosure > summary::before {
-    transition: transform 180ms ease-out;
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .pw-disclosure::details-content {
     transition: block-size, content-visibility, display;
-    transition-duration: 240ms;
-    transition-timing-function: ease-in-out;
+    transition-duration: 280ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
     transition-behavior: allow-discrete;
   }
 }

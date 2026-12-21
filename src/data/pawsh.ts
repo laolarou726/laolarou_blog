@@ -16,7 +16,7 @@ export type PawshBackdropMode = 'acrylic' | 'transparent' | 'opaque';
 
 export type PawshOsId = 'macos' | 'windows' | 'linux';
 
-export type PawshTerminalCommand = 'fetch' | 'bench' | 'plugins' | 'cli' | 'meow';
+export type PawshHeroScene = 'workspace' | 'containers' | 'speed' | 'cli';
 
 export type PawshPluginCategory = 'transports' | 'navigation' | 'productivity' | 'appearance';
 
@@ -82,6 +82,7 @@ export interface PawshPluginInfo {
   shortcutMac?: string;
   shortcutWin?: string;
   defaultEnabled: boolean;
+  featured?: boolean;
   highlightTag?: string;
 }
 
@@ -673,6 +674,7 @@ export const PAWSH_PLUGINS: readonly PawshPluginInfo[] = [
     shortcutMac: 'Cmd+B',
     shortcutWin: 'Ctrl+Shift+B',
     defaultEnabled: true,
+    featured: true,
   },
   {
     id: 'pawsh.sftp',
@@ -683,14 +685,15 @@ export const PAWSH_PLUGINS: readonly PawshPluginInfo[] = [
     shortEn: 'Dual-pane SFTP v3',
     shortZh: '双栏 SFTP v3 队列',
     descriptionEn:
-      'Pipelined SFTP v3 dual-pane file manager & transfer queue (drawer, tab, or standalone window) with Follow Terminal CWD, remote preview/edit auto-upload, resumable transfers, conflict modal, drag-out download, recursive search & host bookmarks.',
+      'Dual-pane file manager that follows your terminal folder automatically, with live preview, edit-and-upload, resumable transfers, and host bookmarks.',
     descriptionZh:
-      '流水线式 SFTP v3 双栏文件管理器与传输队列（抽屉、标签页或独立窗口），支持跟随终端工作目录、远程预览与编辑自动回传、断点续传、冲突弹窗、拖出下载、递归搜索与主机书签。',
+      '自动跟随终端目录的双栏文件管理器，支持远程预览、外部编辑自动回传、断点续传、冲突处理与主机书签。',
     disableBehaviorEn: 'Unmounts SFTP drawers/windows and removes transfer bindings.',
     disableBehaviorZh: '卸载 SFTP 抽屉与独立窗口并注销传输快捷键。',
     shortcutMac: 'Cmd+Shift+E',
     shortcutWin: 'Ctrl+Alt+E',
     defaultEnabled: true,
+    featured: true,
   },
   {
     id: 'pawsh.scp',
@@ -757,6 +760,7 @@ export const PAWSH_PLUGINS: readonly PawshPluginInfo[] = [
     shortcutMac: 'Cmd+Alt+D',
     shortcutWin: 'Ctrl+Alt+D',
     defaultEnabled: true,
+    featured: true,
     highlightTag: 'v1.1',
   },
   {
@@ -904,6 +908,7 @@ export const PAWSH_PLUGINS: readonly PawshPluginInfo[] = [
     shortcutMac: 'Cmd+Shift+S',
     shortcutWin: 'Ctrl+Shift+S',
     defaultEnabled: true,
+    featured: true,
   },
   {
     id: 'pawsh.triggers',
@@ -1050,12 +1055,13 @@ export const PAWSH_PLUGINS: readonly PawshPluginInfo[] = [
     shortEn: 'Argon2id + AEAD Vault v2',
     shortZh: 'Argon2id + AEAD v2',
     descriptionEn:
-      'Zero-knowledge Argon2id + HKDF-SHA256 + AES-256-GCM / ChaCha20-Poly1305 Vault v2 sync (GitHub Gist, WebDAV, S3, local folder) for settings, SSH credentials, key pairs, snippets & triggers with conflict diff, revision rollback & Team Vaults.',
+      'Zero-knowledge encrypted sync across GitHub Gist, WebDAV, S3, or local folders for settings, credentials, snippets, and shared team vaults.',
     descriptionZh:
-      '零知识 Argon2id + HKDF-SHA256 + AES-256-GCM / ChaCha20-Poly1305 Vault v2 同步（GitHub Gist、WebDAV、S3、本地目录），支持配置/凭据/密钥/片段/触发器、字段级冲突合并、版本回滚与共享团队保险库。',
+      '零知识端到端加密同步（支持 GitHub Gist、WebDAV、S3 与本地目录），覆盖设置、凭据、片段与共享团队保险库。',
     disableBehaviorEn: 'Stops background sync; all local configs & keys stay intact.',
     disableBehaviorZh: '停止后台同步，本地配置与凭据完整保留。',
     defaultEnabled: true,
+    featured: true,
   },
   {
     id: 'pawsh.ai',
@@ -1066,14 +1072,15 @@ export const PAWSH_PLUGINS: readonly PawshPluginInfo[] = [
     shortEn: 'BYOK · Off by default',
     shortZh: 'BYOK · 默认关闭',
     descriptionEn:
-      'Ships disabled by default with zero network or runtime overhead. Supports OpenAI, Anthropic, Gemini, custom OpenAI-compatible endpoints & Ollama, OS Keychain-only keys, and strict never-auto-execute preview cards with PROD/STAGING confirmations.',
+      'Off by default with zero overhead. Bring your own key for OpenAI, Anthropic, Gemini, or local Ollama — every suggestion previews safely and never auto-executes.',
     descriptionZh:
-      '默认处于关闭状态（零网络与运行时开销）。支持 OpenAI、Anthropic、Gemini、兼容端点与本地 Ollama；密钥仅存于系统凭据库，严格遵循永不自动执行预览与 PROD/STAGING 二次确认护栏。',
+      '默认关闭、零后台开销。自带密钥接入 OpenAI、Anthropic、Gemini 或本地 Ollama，所有建议均预览确认，绝不自动执行。',
     disableBehaviorEn: 'Completely dormant — zero background tasks, observers, or network I/O.',
     disableBehaviorZh: '彻底休眠：零后台任务、零观察器、零网络请求。',
     shortcutMac: 'Cmd+Alt+I',
     shortcutWin: 'Ctrl+Alt+I',
     defaultEnabled: false,
+    featured: true,
     highlightTag: 'Opt-in',
   },
 
@@ -1087,14 +1094,15 @@ export const PAWSH_PLUGINS: readonly PawshPluginInfo[] = [
     shortEn: '10 themes + 5 importers',
     shortZh: '10 款主题 + 5 款导入器',
     descriptionEn:
-      '10 curated Light/Dark themes, 5 community importers (.itermcolors, Alacritty, Kitty, Base16, Windows Terminal), Follow System appearance, hot-reloaded themes/*.toml, Quick Switcher & 32-slot WCAG editor.',
+      '10 curated Light and Dark themes with automatic system switching, 5 community importers, and a live 32-slot WCAG color editor.',
     descriptionZh:
-      '内置 10 款精选深/浅色主题、5 款社区导入器（.itermcolors、Alacritty、Kitty、Base16、Windows Terminal）、跟随系统切换、themes/*.toml 热重载、快速切换器与 32 槽位 WCAG 调色器。',
+      '内置 10 款精选深/浅主题、跟随系统自动切换、5 款社区格式导入器与带实时 WCAG 评级的 32 槽位调色器。',
     disableBehaviorEn: 'Falls back to ResolvedTheme::core_default() static opaque palette.',
     disableBehaviorZh: '回退至轻量的 ResolvedTheme::core_default() 静态不透明配色。',
     shortcutMac: 'Cmd+Alt+T',
     shortcutWin: 'Ctrl+Alt+T',
     defaultEnabled: true,
+    featured: true,
   },
   {
     id: 'pawsh.window_effects',
@@ -1105,14 +1113,15 @@ export const PAWSH_PLUGINS: readonly PawshPluginInfo[] = [
     shortEn: 'Acrylic, wallpaper & CRT',
     shortZh: '亚克力、壁纸与着色器',
     descriptionEn:
-      'Linear-light dual-scale vibrant Acrylic/Vibrancy, Transparent & Opaque backdrop modes, custom wallpapers (fit/opacity/blur/tint), GPU shader presets (Subtle CRT, Soft Bloom, Cursor Trail), focus glow & dim unfocused panes.',
+      'Native Acrylic and Vibrancy blur, custom background wallpapers, subtle GPU shaders (CRT, Soft Bloom, Cursor Trail), and unfocused pane dimming.',
     descriptionZh:
-      '线性光照双尺度生动亚克力/毛玻璃、透明与纯色背景模式、自定义壁纸（铺放/透明度/模糊/染色）、GPU 着色器预设（Subtle CRT、Soft Bloom、Cursor Trail）、焦点光晕与非焦点窗格暗化。',
+      '原生亚克力/毛玻璃模糊、自定义背景壁纸、克制的 GPU 着色器预设（CRT、柔光、光标拖尾）与非焦点窗格暗化。',
     disableBehaviorEn: 'Restores solid WindowBackgroundAppearance::Opaque (100% fills).',
     disableBehaviorZh: '即时恢复 100% 不透明的原生纯色窗口合成模式。',
     shortcutMac: 'Cmd+Alt+U',
     shortcutWin: 'Ctrl+Alt+U',
     defaultEnabled: true,
+    featured: true,
   },
   {
     id: 'pawsh.env_isolation',
@@ -1155,12 +1164,13 @@ export const PAWSH_PLUGINS: readonly PawshPluginInfo[] = [
     shortEn: 'Multi-run colored GPU',
     shortZh: '多段彩色 GPU 小地图',
     descriptionEn:
-      'Theme-resolved multi-run colored GPU scrollback minimap with compact 8-byte MinimapRun segments (up to 12 runs/bucket), bold_as_bright support, RowHighlighter integration & live search match markers.',
+      'Syntax-colored GPU scrollback minimap with theme-resolved color runs, live search match markers, and bold/dim visual cues.',
     descriptionZh:
-      '主题配色的多段彩色 GPU 滚屏小地图，采用紧凑 8 字节 MinimapRun 色段（每行最多 12 段），支持 bold_as_bright、RowHighlighter 联动采样与搜索匹配标记。',
+      '主题配色的多段彩色 GPU 滚屏小地图，支持语法高亮色段联动、粗体/暗淡层次以及实时搜索匹配标记。',
     disableBehaviorEn: 'Hides the minimap track so text runs cleanly to the pane edge.',
     disableBehaviorZh: '隐藏小地图轨道，让终端文本延展至窗格边缘。',
     defaultEnabled: true,
+    featured: true,
     highlightTag: 'v1.1',
   },
   {
@@ -1573,46 +1583,6 @@ export const PAWSH_CONFIG_PATHS = [
   { os: 'Windows', path: '%APPDATA%\\pawsh\\' },
 ] as const;
 
-export const PAWSH_ASCII_CATS = {
-  /** Compact peeking cat used near the download card edge */
-  peek: ['  /\\_/\\  ', ' ( o.o ) ', '  > ^ <  '].join('\n'),
-  /** Calm standing terminal mascot */
-  fetch: [
-    '   /\\_____/\\',
-    '  /  o   o  \\',
-    ' ( ==  ^  == )',
-    '  )         (',
-    ' (           )',
-    '( (  )   (  ) )',
-    '(__(__)___(__)_)',
-  ].join('\n'),
-  /** Alert bench-checking cat */
-  bench: ['    /\\_/\\     > zzz', '   ( ^.^ )  [15.81ns]', '  /(  _  )\\', '    "   "'].join('\n'),
-  /** Modular boxes / plugins cat */
-  plugins: [
-    '   /\\_/\\',
-    '  ( =.= )  [31 + WASM/Lua]',
-    '  /|___|\\  [0 overhead off]',
-    '   d   b',
-  ].join('\n'),
-  /** IPC remote control cat */
-  cli: [
-    '   /\\_/\\   > ipc',
-    '  ( o.o )  [256-bit auth]',
-    '  /|___|\\  pawsh cli',
-    '   "   "',
-  ].join('\n'),
-  /** Playful meow pose */
-  meow: ['      /\\_/\\   ~ meow!', '     ( >ω< )', '   o-(  _  )-o', '      "   "'].join('\n'),
-  /** Sleeping footer cat */
-  nap: [
-    '      |\\      _,,,---,,_',
-    'ZZZzz /,`.-’`’    -.  ;-;;,_',
-    '     |,4-  ) )-,_. ,\\ (  `’-’',
-    '    ‘---’‘(_/--’  `-’\\_)  pawsh',
-  ].join('\n'),
-} as const;
-
 export const PAWSH_PIPELINE_ASCII = [
   'OS PTY / SSH / K8s / Serial / Mux',
   '  ├─ 64 KiB slab reader + SshExecTransport',
@@ -1638,24 +1608,23 @@ export function getPawshCopy(locale: Locale) {
   return {
     meta: {
       title: isZh
-        ? 'Pawsh · 跨平台 GPU 终端与纯 Rust 多协议 SSH 工作台'
-        : 'Pawsh · GPU Terminal & Pure-Rust Multi-Protocol SSH Workstation',
+        ? 'Pawsh · 跨平台 GPU 终端与 SSH 工作台'
+        : 'Pawsh · The Terminal, Thoughtfully Reimagined',
       description: isZh
-        ? '基于 Rust + GPUI 0.3 打造的高性能模块化跨平台终端与纯 Rust 多协议 SSH 工作台：31 个可热开关内置插件 + 沙箱化 WASM/Lua 运行时、10 款深浅主题、远程 SSH Docker/K8s、多段彩色 GPU 小地图与零知识加密保险库同步。'
-        : 'A high-performance, modular, cross-platform GPU terminal emulator & pure-Rust multi-protocol SSH workstation built with Rust + GPUI 0.3: 31 toggleable plugins + sandboxed WASM/Lua runtime, 10 Light/Dark themes, remote SSH Docker/K8s, multi-run colored minimap & encrypted Vault v2 sync.',
+        ? '原生 GPU 加速的跨平台终端与 SSH 工作台：远程 SSH Docker 与 Kubernetes、多段彩色小地图、10 款精选主题、31 款可零开销启停的扩展与零知识加密同步。'
+        : 'A fast, modular desktop terminal for macOS, Windows, and Linux — with native SSH, remote Docker & Kubernetes, a colored GPU minimap, 10 curated themes, and 31 toggleable extensions.',
       skipToContent: isZh ? '跳至正文' : 'Skip to content',
     },
     nav: {
       backBlog: 'larou.io',
       overview: isZh ? '概览' : 'Overview',
-      workflow: isZh ? '体验' : 'Workflow',
-      plugins: isZh ? '插件' : 'Plugins',
-      benchmarks: isZh ? '基准' : 'Benchmarks',
+      features: isZh ? '特性' : 'Features',
+      showcase: isZh ? '交互体验' : 'Showcase',
+      plugins: isZh ? '扩展' : 'Extensions',
+      performance: isZh ? '性能' : 'Speed',
       download: isZh ? '下载' : 'Download',
       themeButton: isZh ? '主题' : 'Theme',
       backdropLabel: isZh ? '背景材质' : 'Backdrop',
-      pauseAscii: isZh ? '暂停背景 ASCII 动画' : 'Pause ambient ASCII',
-      playAscii: isZh ? '播放背景 ASCII 动画' : 'Play ambient ASCII',
       switchLang: isZh ? 'EN' : '中文',
       switchLangAria: isZh ? '切换到英文版' : 'Switch to Simplified Chinese',
       github: 'GitHub',
@@ -1664,129 +1633,163 @@ export function getPawshCopy(locale: Locale) {
     },
     hero: {
       eyebrow: isZh
-        ? `开源发布 · RUST + GPUI 0.3 · v${PAWSH_RELEASE.version}`
-        : `OPEN SOURCE · RUST + GPUI 0.3 · v${PAWSH_RELEASE.version}`,
-      headlineLead: isZh ? '轻盈如猫，' : 'A GPU terminal built for',
-      headlineAccent: isZh ? '全协议直达' : 'multi-protocol speed',
-      headlineTail: isZh ? '的模块化工作台。' : '& calm precision.',
+        ? `Pawsh ${PAWSH_RELEASE.version} 现已发布 · 远程 SSH 容器与彩色小地图`
+        : `Pawsh ${PAWSH_RELEASE.version} · Remote SSH Containers & Color Minimap`,
+      headlineLead: isZh ? '重新想象你的' : 'The terminal,',
+      headlineAccent: isZh ? '原生终端工作台。' : 'thoughtfully reimagined.',
+      headlineTail: '',
       summary: isZh
-        ? 'Pawsh 将纯 Rust 多协议传输（SSH、SFTP、远程 Docker/Podman/K8s、串口、Mosh、Telnet、tmux -CC）、31 个可独立启停的内置插件与沙箱化 WASM/Lua 外部插件运行时融为一体。一键全部关闭，即可退化为零插件开销的纯粹原生 GPU 终端。'
-        : 'Pawsh unites a zero-stall GPU terminal microkernel with 31 independently toggleable built-in plugins and a pure-Rust sandboxed WASM/Lua runtime — covering SSH, SFTP, remote SSH Docker/Podman/K8s, Serial, Mosh, Telnet, and tmux -CC. Disable them all for a lean, zero-overhead native core.',
-      primaryCta: isZh ? '获取 Pawsh' : 'Get Pawsh',
+        ? '原生 GPU 加速的丝滑体验、开箱即用的 SSH 与 Kubernetes 工作流，以及 31 款随时零开销启停的模块化能力——为 macOS、Windows 与 Linux 精心雕琢。'
+        : 'GPU-accelerated speed, native SSH & Kubernetes workflows, and 31 modular extensions you can turn off in a click — crafted natively for macOS, Windows, and Linux.',
+      primaryCta: isZh ? '免费下载 Pawsh' : 'Download Pawsh',
       primaryCtaFor: {
         macos: isZh ? '下载 macOS 版' : 'Download for macOS',
         windows: isZh ? '下载 Windows 版' : 'Download for Windows',
         linux: isZh ? '下载 Linux 版' : 'Download for Linux',
       },
-      allFormatsLink: isZh ? '全部 6 个平台与 14 种包' : 'All 6 platforms & 14 packages',
-      secondaryCta: isZh ? '查看源代码' : 'View on GitHub',
-      metaLicense: 'MIT License',
+      allFormatsLink: isZh ? '全部平台与安装方式' : 'All platforms & formats',
+      secondaryCta: isZh ? 'GitHub 开源仓库' : 'View on GitHub',
+      metaLicense: isZh ? 'MIT 免费开源' : 'Free & Open Source (MIT)',
       metaPlatforms: 'macOS · Windows · Linux',
-      metaEdition: isZh ? '41 个纯 Rust Crate · Rust 2024' : '41 Pure-Rust Crates · Rust 2024',
-      calloutTopTitle: isZh ? '31 个内置插件 + WASM/Lua' : '31 plugins + WASM/Lua',
-      calloutTopSub: isZh
-        ? 'v1.1 远程 SSH 容器与彩色小地图'
-        : 'v1.1 remote SSH K8s & color minimap',
-      calloutBottomEyebrow: isZh ? '4 窗格快照克隆' : '4-PANE SNAPSHOT CLONE',
-      calloutBottomValue: '15.81 ns',
-      calloutBottomSub: isZh ? '0 字节堆分配 · M3 Pro' : '0 B alloc · M3 Pro',
-      tryCommandsLabel: isZh ? '试试:' : 'Try:',
-      meowTip: isZh
-        ? '提示：点击底部状态栏的主题胶囊，实时切换 10 款深浅主题！'
-        : 'Tip: click the theme pill in the status bar to cycle all 10 Light/Dark themes live!',
+      metaEdition: isZh ? '原生 Rust + GPUI' : 'Native Rust + GPUI',
+      sceneLabels: {
+        workspace: isZh ? '工作台' : 'Workspace',
+        containers: isZh ? '远程 K8s' : 'Remote K8s',
+        speed: isZh ? '120Hz 性能' : '120Hz Speed',
+        cli: isZh ? 'CLI 自动化' : 'CLI & IPC',
+      },
       liveThemeHint: isZh ? '点击切换 10 款主题' : 'Click to cycle 10 themes',
       liveBackdropHint: isZh ? '点击切换背景材质' : 'Click to cycle backdrop',
     },
-    pillars: [
-      {
-        index: '01',
-        title: isZh ? '零开销微内核架构' : 'Zero-Overhead Microkernel',
-        body: isZh
-          ? '31 个内置插件与沙箱化 WASM/Lua 运行时均独立解耦；支持运行期热开关与 --no-default-features 编译期零耦合裁剪。'
-          : '31 built-in plugins plus sandboxed WASM/Lua external runtime. Toggle live or strip completely via --no-default-features.',
-      },
-      {
-        index: '02',
-        title: isZh ? '100% 纯 Rust 多协议栈' : '100% Pure-Rust Protocols',
-        body: isZh
-          ? '零 OpenSSL/libssh2/CMake：SSH、SFTP v3、远程 SSH Docker/K8s、串口、Mosh、Telnet/TCP 与 tmux -CC 开箱即用。'
-          : 'Zero OpenSSL, libssh2, or CMake: SSH, SFTP v3, remote SSH Docker/K8s, Serial, Mosh, Telnet/TCP & tmux -CC built natively.',
-      },
-      {
-        index: '03',
-        title: isZh ? '现代协议与双层 GPU' : 'Modern Protocols & GPU',
-        body: isZh
-          ? 'Kitty/Sixel/iTerm2 内联图像、多段彩色小地图、矢量盒绘图、编程连字、CSI u 键盘协议与原生平台无障碍树。'
-          : 'Kitty/Sixel/iTerm2 graphics, multi-run colored minimap, vector box drawing, ligatures, CSI u keyboard & OS accessibility trees.',
-      },
-      {
-        index: '04',
-        title: isZh ? '可脚本化与零信任安全' : 'Scriptable & Zero-Trust Safe',
-        body: isZh
-          ? '单实例 pawsh cli IPC、零冲突自定义快捷键、多行粘贴与 PROD 命令护栏、以及 Argon2id+AEAD 加密凭据保险库。'
-          : 'Authenticated pawsh cli IPC, zero-conflict keybindings, paste & PROD guards, plus Argon2id+AEAD encrypted Vault v2 sync.',
-      },
-    ],
-    workflow: {
-      eyebrow: isZh ? '交互式架构体验' : 'INTERACTIVE WORKFLOW',
+    bento: {
+      eyebrow: isZh ? '核心产品体验' : 'BUILT FOR FLOW',
       heading: isZh
-        ? '每项能力，皆可触达与拆解。'
-        : 'Everything your shell needs, nothing it doesn’t.',
+        ? '把复杂留给引擎，把宁静还给屏幕。'
+        : 'Quiet craftsmanship, serious capability.',
       subheading: isZh
-        ? '点击左侧步骤或在右侧工作台内直接操作，实时体验微内核开关、远程安全护栏、10 款主题与命令面板。'
-        : 'Click any step — or interact directly with the frosted Pawsh v1.1 workbench on the right.',
+        ? '从日常本地 Shell 到跨云生产集群，每一处细节都围绕低延迟、清晰层次与安全感打磨。'
+        : 'Everything from your daily local shell to multi-cluster production debugging feels crisp, calm, and unmistakably native.',
+      items: [
+        {
+          id: 'remote',
+          span: 'wide' as const,
+          eyebrow: isZh ? 'SSH · SFTP · 容器' : 'REMOTE WORKFLOWS',
+          title: isZh
+            ? '一次登录，直达远程文件与容器'
+            : 'SSH, SFTP & remote Kubernetes in one window',
+          body: isZh
+            ? '复用已认证的 SSH 会话直接浏览远程文件、转发端口，并在 Docker、Podman 与 Kubernetes Pod 中运行交互式 exec 与实时日志——全程无需二次认证。'
+            : 'Manage hosts, browse files side-by-side, forward ports, and jump straight into remote Docker, Podman, and Kubernetes pods over active SSH sessions with zero re-authentication.',
+        },
+        {
+          id: 'visuals',
+          span: 'wide' as const,
+          eyebrow: isZh ? '彩色小地图与内联图形' : 'VISUAL FIDELITY',
+          title: isZh
+            ? '一眼看穿万行日志的彩色 GPU 小地图'
+            : 'Syntax-colored minimap & inline graphics',
+          body: isZh
+            ? '全新的多段彩色滚屏小地图让错误、警告与代码块一目了然；同时原生渲染 Kitty、Sixel、iTerm2 图像、编程连字与像素对齐的盒绘图符号。'
+            : 'Scan thousands of lines instantly with a theme-aware, multi-run colored minimap — paired with native Kitty, Sixel, and iTerm2 images, ligatures, and razor-sharp box drawing.',
+        },
+        {
+          id: 'speed',
+          span: 'normal' as const,
+          eyebrow: isZh ? '120Hz 原生渲染' : 'ZERO-STALL SPEED',
+          title: isZh ? '日志洪峰下依然跟手' : 'Silk-smooth under heavy output',
+          body: isZh
+            ? '独立后台解析与双层 GPU 画布彻底隔离渲染压力，即便刷屏数十兆日志，打字、滚动与切换标签依旧零卡顿。'
+            : 'Off-thread parsing and a two-tier GPU canvas keep typing, scrolling, and window chrome silky even during massive log floods.',
+        },
+        {
+          id: 'safety',
+          span: 'normal' as const,
+          eyebrow: isZh ? '生产安全护栏' : 'BUILT-IN SAFETY',
+          title: isZh ? '防误操作，先于回车发生' : 'Guardrails before you hit Enter',
+          body: isZh
+            ? '用环境色彩一眼区分 PROD 与 STAGING，提供多行粘贴确认、落盘前日志敏感信息自动脱敏与高危命令拦截。'
+            : 'Visual environment washes, multi-line paste review, automatic secret redaction in logs, and dangerous-command interception protect production.',
+        },
+        {
+          id: 'sync',
+          span: 'normal' as const,
+          eyebrow: isZh ? '零知识同步' : 'PRIVATE SYNC',
+          title: isZh ? '多设备与团队保险库加密同步' : 'Encrypted sync for you & your team',
+          body: isZh
+            ? '主题、命令片段与可选 SSH 凭据在离开本机前即完成端到端加密，支持冲突合并、历史回滚与共享团队库。'
+            : 'Client-side Argon2id + AEAD encryption keeps themes, snippets, and opt-in SSH vaults in sync across machines with revision rollback.',
+        },
+        {
+          id: 'native',
+          span: 'normal' as const,
+          eyebrow: isZh ? '原生双语与无障碍' : 'NATIVE & ACCESSIBLE',
+          title: isZh ? '双语热切换、Vi 模式与 CLI' : 'Bilingual, scriptable & accessible',
+          body: isZh
+            ? '支持中英即时切换、原生中文输入法、Vi 复制模式、pawsh cli 远程控制，以及全平台原生无障碍树。'
+            : 'Instant English / 中文 switching, native CJK IME, Vi copy mode, pawsh cli scripting, and native Windows, macOS & Linux accessibility.',
+        },
+      ],
+    },
+    workflow: {
+      eyebrow: isZh ? '交互式产品体验' : 'INTERACTIVE STUDIO',
+      heading: isZh ? '亲手试一试，无需下载安装。' : 'Try the experience right here.',
+      subheading: isZh
+        ? '点击切换场景：实时开关模块化扩展、用 10 款内置主题重绘整个页面、预览安全护栏或体验全局命令面板。'
+        : 'Toggle modular extensions, repaint this entire page with 10 real themes, inspect safety guards, and search the command palette.',
       steps: [
         {
           num: '01',
           total: '04',
-          eyebrow: isZh ? '微内核与沙箱插件' : 'MICROKERNEL & PLUGINS',
-          title: isZh ? '31 个内置插件 + WASM/Lua' : '31 built-in plugins + WASM/Lua',
+          eyebrow: isZh ? '模块化扩展' : 'Modularity',
+          title: isZh ? '只开启你真正需要的功能' : 'Only what you need, zero overhead when off',
           subtitle: isZh
-            ? '热开关、零耦合 · AI 默认关闭'
-            : 'Live toggle · Opt-in AI off by default',
+            ? '31 个内置扩展随时热开关 · AI 助手默认关闭'
+            : '31 built-in extensions toggle live · Opt-in AI sleeps by default',
           body: isZh
-            ? '在统一的 SettingsGroup 偏好设置中按需启停。关闭分屏无损提升为标签页；关闭特效恢复纯色不透明；pawsh.ai 默认休眠且绝不自动执行命令。'
-            : 'Toggle plugins cleanly inside SettingsGroup preferences. Disabling Split Panes promotes splits to tabs losslessly; pawsh.ai ships dormant with zero overhead until you turn it on.',
+            ? '在统一的偏好设置中按需启停：关闭分屏无损提升为标签页；关闭特效恢复纯色不透明；pawsh.ai 默认休眠且绝不自动执行命令。'
+            : 'Disable Split Panes and panes promote to tabs losslessly; disable Window Effects for crisp opaque surfaces; leave AI off with zero overhead.',
           actionLabel: isZh ? '阅读插件 API 文档' : 'Explore plugin API',
           actionHref: PAWSH_RELEASE.docs.pluginApi,
         },
         {
           num: '02',
           total: '04',
-          eyebrow: isZh ? '多协议与零信任安全' : 'SSH, CONTAINERS & SAFETY',
-          title: isZh ? '复用 SSH 的容器与安全护栏' : 'Remote SSH containers & Z5 guards',
+          eyebrow: isZh ? '主题与材质' : 'Live Themes',
+          title: isZh ? '10 款深浅配色，整页即时联动' : '10 Light & Dark themes, live preview',
           subtitle: isZh
-            ? 'SshExecTransport · Vault v2 · 命令拦截'
-            : 'SshExecTransport · Vault v2 · PROD guard',
+            ? '支持跟随系统外观 · 5 款社区主题格式导入'
+            : 'Follow system appearance · 5 community importers & 32-slot WCAG editor',
           body: isZh
-            ? 'v1.1 新增多路复用 SshExecTransport，无需二次认证即可在远程 SSH 主机发现并进入 Docker、Podman 与 K8s 容器；配合 Ed25519 指纹校验与 PROD 高危命令拦截。'
-            : 'v1.1 adds multiplexed SshExecTransport to discover and exec/logs inside remote Docker, Podman, and K8s targets over active SSH sessions with zero re-auth — backed by scoped Z5 host-key & PROD command guards.',
-          actionLabel: isZh ? '查看架构总览' : 'Read architecture overview',
-          actionHref: PAWSH_RELEASE.docs.architecture,
-        },
-        {
-          num: '03',
-          total: '04',
-          eyebrow: isZh ? '主题、壁纸与着色器' : 'THEMES & VISUAL STUDIO',
-          title: isZh ? '10 款深浅预设，整页实时联动' : '10 Light/Dark themes, live repaint',
-          subtitle: isZh
-            ? '5 款社区导入器 · 32 槽位 WCAG 调色'
-            : '5 community importers · 32-slot WCAG',
-          body: isZh
-            ? '新增 Pawsh Porcelain 与 Tokyo Night Day 浅色配对主题，支持跟随系统外观自动切换。点击任意主题或材质模式，整页即刻使用 builtins.rs 同源色值重绘。'
-            : 'Now featuring Pawsh Porcelain and Tokyo Night Day light pairs for Follow System switching. Click any card below to repaint this entire page with exact hex values from builtins.rs.',
+            ? '点击任意主题卡片或亚克力/透明/不透明材质模式，当前整个页面会立即使用 Pawsh 内置同源色值重绘。'
+            : 'Click any theme card or backdrop mode to repaint this entire launch page with the exact hex palettes shipped inside Pawsh.',
           actionLabel: isZh ? '查看视觉设计规范' : 'Inspect design spec',
           actionHref: PAWSH_RELEASE.docs.designSpec,
         },
         {
+          num: '03',
+          total: '04',
+          eyebrow: isZh ? '安全与远程' : 'Security & SSH',
+          title: isZh ? '为生产环境打造的安心护栏' : 'Peace of mind for production hosts',
+          subtitle: isZh
+            ? '远程 SSH 容器 · 未知指纹校验 · 高危命令拦截'
+            : 'Remote SSH containers · Scoped Z5 host-key modal · Dangerous-command guard',
+          body: isZh
+            ? '复用已认证 SSH 会话直接进入远程容器；遇到未知主机指纹或高危 PROD 命令时，精准弹出当前会话作用域的确认弹窗。'
+            : 'Jump into remote containers with zero re-auth, and rely on scoped confirmation modals for unknown host keys and destructive PROD commands.',
+          actionLabel: isZh ? '查看架构总览' : 'Read architecture overview',
+          actionHref: PAWSH_RELEASE.docs.architecture,
+        },
+        {
           num: '04',
           total: '04',
-          eyebrow: isZh ? '全协议检索与 IPC 控制' : 'PALETTE, CLI & KEYMAPS',
-          title: isZh ? '命令面板、pawsh cli 与零冲突按键' : 'Omni-search, pawsh cli & keymaps',
-          subtitle: isZh ? 'Quick Connect · 单实例鉴权 IPC' : 'Quick Connect · Authenticated IPC',
+          eyebrow: isZh ? '命令与脚本' : 'Palette & CLI',
+          title: isZh ? '键盘直达与脚本远程控制' : 'Command Palette & scriptable IPC',
+          subtitle: isZh
+            ? '搜索主机、命令片段与 k8s:// 目标 · pawsh cli'
+            : 'Omni-search hosts, snippets & k8s:// URLs · authenticated pawsh cli',
           body: isZh
-            ? '一个 ⌘K 面板同时搜索命令、命令片段与 SSH/K8s/Docker/Mosh/Serial 快速连接目标；并通过带 256 位令牌鉴权的 pawsh cli 在脚本中操控窗格与主题。'
-            : 'One ⌘K palette searches commands, {{var}} snippets, and Quick Connect URLs across SSH/K8s/Docker/Mosh/Serial — paired with zero-conflict keymaps and authenticated pawsh cli automation.',
+            ? '一个 ⌘K 面板连接所有工作流，同时支持通过鉴权单实例 pawsh cli 从脚本或编辑器中创建窗格与切换主题。'
+            : 'One ⌘K palette unifies every command, snippet, and transport — paired with zero-conflict keybindings and pawsh cli automation.',
           actionLabel: isZh ? '跳转至下载区' : 'Jump to downloads',
           actionHref: '#download',
         },
@@ -1808,8 +1811,8 @@ export function getPawshCopy(locale: Locale) {
         hostModalTrust: isZh ? '信任并连接' : 'Trust & Connect',
         prodModalTitle: isZh ? '已拦截高危 PROD 命令' : 'Blocked Dangerous PROD Command',
         prodModalSub: isZh
-          ? '在受保护的生产环境执行回车前触发 ON_COMMAND_INTERCEPT。'
-          : 'ON_COMMAND_INTERCEPT paused execution before Enter reached the shell.',
+          ? '在受保护的生产环境执行回车前触发安全拦截。'
+          : 'Safety interception paused execution before Enter reached the shell.',
         prodModalCancel: isZh ? '取消执行' : 'Cancel',
         prodModalConfirm: isZh ? '二次确认运行' : 'Confirm & Run',
         palettePlaceholder: isZh
@@ -1832,53 +1835,53 @@ export function getPawshCopy(locale: Locale) {
       },
     },
     pluginsSection: {
-      eyebrow: isZh ? '31 个内置插件 + 外部运行时' : 'BUILT-IN PLUGINS & RUNTIME',
-      heading: isZh ? '按需装配的三十一块积木。' : '31 modular crates. Zero bloat.',
+      eyebrow: isZh ? '模块化扩展生态' : 'EXTENSIONS',
+      heading: isZh ? '默认清爽，随需扩展。' : 'Lean by default. Limitless when needed.',
       summary: isZh
-        ? '除默认关闭的 pawsh.ai 外，每个内置插件均可在偏好设置中实时热开关，或通过 Cargo feature 在编译期单独排除。'
-        : 'Every built-in plugin toggles live in Preferences → Plugins or compiles out cleanly via Cargo features — with pawsh.ai shipping opt-in and completely dormant.',
-      searchPlaceholder: isZh
-        ? '筛选插件名称、ID、Cargo feature 或功能…'
-        : 'Filter by name, plugin ID, Cargo feature, or capability…',
+        ? '先从精选的 9 款核心扩展开始，或展开全部 31 款内置模块与沙箱化 WASM/Lua 外部插件运行时。'
+        : 'Start with 9 flagship capabilities, or explore all 31 toggleable built-in extensions plus the sandboxed WASM & Lua runtime.',
+      searchPlaceholder: isZh ? '搜索全部 31 款扩展…' : 'Search all 31 extensions…',
       clearSearch: isZh ? '清除' : 'Clear',
-      emptySearch: isZh ? '没有找到匹配的插件。' : 'No plugins match your filter.',
+      emptySearch: isZh ? '没有找到匹配的扩展。' : 'No extensions match your search.',
       matchCount: (shown: number, total: number) =>
-        isZh ? `显示 ${shown} / ${total}` : `${shown} of ${total}`,
-      whenOffLabel: isZh ? '关闭后：' : 'When off:',
+        isZh ? `${shown} / ${total}` : `${shown} of ${total}`,
+      searchingAllHint: isZh ? '已在全部 31 款扩展中检索' : 'Searching across all 31 extensions',
+      exploreAllCta: isZh ? '浏览全部 31 款内置扩展' : 'Explore all 31 built-in extensions',
       categories: {
+        featured: isZh ? '精选' : 'Featured',
         all: isZh ? '全部' : 'All',
-        transports: isZh ? '传输协议' : 'Transports',
-        navigation: isZh ? '布局与导航' : 'Layout & Nav',
-        productivity: isZh ? '效率与安全' : 'Productivity & AI',
-        appearance: isZh ? '外观与外框' : 'Appearance',
+        transports: isZh ? '连接协议' : 'Transports',
+        navigation: isZh ? '布局导航' : 'Workspace',
+        productivity: isZh ? '效率与安全' : 'Productivity',
+        appearance: isZh ? '外观视觉' : 'Appearance',
       },
-      externalTitle: isZh ? '沙箱化 WASM & Lua 外部插件' : 'Sandboxed WASM & Lua Runtime',
+      externalTitle: isZh ? '支持 WASM & Lua 第三方扩展' : 'Sandboxed WASM & Lua Runtime',
       externalDesc: isZh
-        ? '基于纯 Rust 燃料计量虚拟机运行 <config_dir>/plugins/external/ 中的第三方 .wasm / .lua 插件，支持权限隔离、内存上限与热重载。'
-        : 'Pure-Rust fuel-metered WASM 1.0 MVP & Lua AST runtime loading <config_dir>/plugins/external/ with capability checks and mtime+SHA-256 hot-reload.',
-      safeModeTitle: isZh ? '纯核心零插件模式' : 'Zero-Plugin Core Mode',
+        ? '将第三方 .wasm 或 .lua 插件放入插件目录即可在纯 Rust 沙箱内安全运行，并支持热重载。'
+        : 'Drop third-party .wasm or .lua plugins into your config folder for sandboxed execution with automatic hot-reload.',
+      safeModeTitle: isZh ? '一键回归纯核心模式' : 'Zero-Plugin Core Mode',
       safeModeHint: isZh
-        ? '运行期一键禁用或编译期彻底剔除全部 31 个插件与外部运行时：'
-        : 'Disable all 31 plugins & external runtime live, or omit at compile time:',
+        ? '无需重启即可关闭全部插件，或通过启动参数进入纯净终端：'
+        : 'Toggle everything off live, or launch straight into a pure GPU terminal:',
     },
     benchmarksSection: {
-      eyebrow: isZh ? '核心引擎、性能与架构' : 'CORE ENGINE, PERFORMANCE & ARCHITECTURE',
-      heading: isZh ? '数据不说谎，帧率稳如喵。' : 'Engineered for 120Hz silence.',
+      eyebrow: isZh ? '极致速度' : 'ENGINEERED FOR SPEED',
+      heading: isZh ? '快到让你忘记延迟的存在。' : 'Built to feel instantaneous.',
       subheading: isZh
-        ? 'Apple M3 Pro（Criterion + TrackingAlloc）优化前后实测对比，完整 41 项基准报告见 GitHub docs/benchmarks.md。'
-        : 'Measured before vs. after on Apple M3 Pro via Criterion and TrackingAlloc. Full 41-benchmark report lives in docs/benchmarks.md.',
-      coreHeading: isZh
-        ? '纯核心始终可用（即使禁用全部 31 个插件）'
-        : 'Always-On Core GPU Engine (Even Under --no-plugins)',
+        ? 'Apple M3 Pro 实测前后对比：零分配快照、极低尾延迟与高吞吐 PTY 流控。'
+        : 'Measured on Apple M3 Pro: zero-allocation snapshots, microsecond tail latency, and effortless throughput under flood loads.',
       viewReport: isZh ? '完整基准报告' : 'Full benchmark report',
       kpis: [
-        { value: '9,719×', label: isZh ? '快照克隆加速' : 'Snapshot clone' },
-        { value: '665×', label: isZh ? '空闲光标准备' : 'Idle blink prep' },
-        { value: '655×', label: isZh ? '120Hz 尾延迟下降' : '120Hz p99 drop' },
-        { value: '47.92', label: isZh ? 'MiB/s PTY 洪峰' : 'MiB/s PTY flood' },
+        { value: '9,719×', label: isZh ? '快照克隆加速' : 'Faster snapshot clone' },
+        { value: '665×', label: isZh ? '空闲渲染准备加速' : 'Faster idle blink prep' },
+        { value: '1.08 µs', label: isZh ? '120Hz 竞争读取 p99' : '120Hz contended p99' },
+        { value: '47.9 MiB/s', label: isZh ? '真实 PTY 洪峰吞吐' : 'Real PTY flood speed' },
       ],
       beforeLabel: isZh ? '优化前' : 'Before',
       afterLabel: isZh ? '优化后' : 'After',
+      underHoodToggle: isZh
+        ? '深入了解 · 5 层架构（41 Crates）、渲染管线与 CLI 参考'
+        : 'Under the hood · 5-Layer Architecture (41 Crates), Pipeline & CLI Reference',
       pipelineTitle: isZh ? '双层 GPU 与多协议渲染管线' : 'Two-Tier GPU & Multi-Protocol Pipeline',
       dagTitle: isZh ? '5 层无环工作区架构（41 Crates）' : '5-Layer Acyclic DAG (41 Crates)',
       dagProofLabel: isZh
@@ -1889,11 +1892,11 @@ export function getPawshCopy(locale: Locale) {
         : '10 crates/* + 31 plugins/* · zero OpenSSL / libssh2 / CMake',
     },
     download: {
-      eyebrow: isZh ? '获取 PAWSH' : 'GET PAWSH',
-      heading: isZh ? '准备好迎接你的下一只终端猫了吗？' : 'Ready when your shell is.',
+      eyebrow: isZh ? '立即开始' : 'DOWNLOAD PAWSH',
+      heading: isZh ? '你的下一款主力终端，就在这里。' : 'Ready for your desktop.',
       summary: isZh
-        ? '提供 macOS（.dmg）、Windows（.exe / .zip）与 Linux（.AppImage / .deb / .rpm / .tar.gz）原生双架构构建，同时支持 Homebrew、Winget、Scoop、AUR 与 Flatpak 清单分发。'
-        : 'Native x86_64 and ARM64 builds for macOS (.dmg), Windows (.exe / .zip), and Linux (.AppImage / .deb / .rpm / .tar.gz) — plus Homebrew, Winget, Scoop, AUR & Flatpak manifests.',
+        ? '原生支持 macOS、Windows 与 Linux 的 x86_64 与 ARM64 架构，免费开源、无账户绑定、无遥测追踪。'
+        : 'Native builds for macOS, Windows, and Linux on both Apple Silicon / ARM64 and x86_64. Free, open source, zero telemetry.',
       autoDetectNote: isZh ? '已自动匹配当前平台' : 'AUTO-DETECTED',
       archLabel: isZh ? 'CPU 架构' : 'Architecture',
       latestReleaseBadge: isZh ? '最新正式版' : 'Latest Release',
@@ -1913,7 +1916,7 @@ export function getPawshCopy(locale: Locale) {
         ? '包管理器与系统右键菜单（“在此处打开 Pawsh”）'
         : 'Package managers & OS context menus (“Open Pawsh Here”)',
       packagingNote: isZh
-        ? 'packaging/ 目录包含 5 大渠道自动发布清单与 macOS 访达 / Linux Nautilus·Dolphin·Thunar 集成脚本；Windows 资源管理器右键菜单已内置于 Inno Setup 双语安装向导。'
+        ? 'packaging/ 目录包含 5 大渠道自动发布清单与 macOS 访达 / Linux 文件管理器集成脚本；Windows 资源管理器右键菜单已内置于 Inno Setup 双语安装向导。'
         : 'Automated manifests live under packaging/, alongside macOS Finder Quick Action and Linux Nautilus/Dolphin/Thunar installers. Windows Explorer integration is built directly into the Inno Setup wizard.',
       buildFromSourceToggle: isZh
         ? '从源码构建与运行（高级）'
@@ -1951,7 +1954,7 @@ export function getPawshCopy(locale: Locale) {
         exe: {
           title: isZh ? 'Windows 安装程序 (.exe)' : 'Windows Installer (.exe)',
           subtitle: isZh
-            ? 'Inno Setup 双语安装向导，支持无管理员权限按用户安装、开始菜单、PATH 与资源管理器右键菜单。'
+            ? 'Inno Setup 双语安装向导，支持按用户安装、开始菜单、PATH 与资源管理器右键菜单。'
             : 'Bilingual Inno Setup wizard with per-user install, Start Menu, PATH & Explorer “Open Pawsh Here” menu.',
         },
         zip: {
@@ -2075,8 +2078,8 @@ export function getPawshCopy(locale: Locale) {
     },
     footer: {
       tagline: isZh
-        ? '基于 Rust + GPUI 0.3 构建的高性能模块化 GPU 终端模拟器与纯 Rust 多协议 SSH 工作台。'
-        : 'A high-performance, modular GPU terminal emulator & pure-Rust multi-protocol SSH workstation built with Rust + GPUI 0.3.',
+        ? '原生 GPU 加速的跨平台终端模拟器与纯 Rust 多协议 SSH 工作台。'
+        : 'A thoughtfully crafted GPU terminal emulator and pure-Rust SSH workstation for macOS, Windows, and Linux.',
       colProject: 'PAWSH',
       colDocs: isZh ? '文档' : 'DOCUMENTATION',
       colMore: 'LAOLAROU',

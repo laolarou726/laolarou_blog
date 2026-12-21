@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   Check,
   Copy,
@@ -10,9 +10,9 @@ import {
   ShieldCheck,
   Terminal,
 } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 
 import {
-  PAWSH_ASCII_CATS,
   PAWSH_PACKAGING_CHANNELS,
   PAWSH_RELEASE,
   getPawshCopy,
@@ -31,6 +31,7 @@ import {
   type PawshReleaseAsset,
 } from '@/lib/pawsh-release';
 import { AppleIcon, LinuxIcon, WindowsIcon } from './PawshIcons';
+import { PAWSH_EASE, PAWSH_SPRING } from './PawshMotion';
 import { detectClientPlatform, usePawshRelease } from './pawsh-release-store';
 
 export interface PawshDownloadHubProps {
@@ -143,7 +144,7 @@ function CopyCommandButton({
         type="button"
         onClick={() => void handleCopy()}
         aria-label={ariaLabel}
-        className="pw-copy-btn inline-flex min-h-[28px] min-w-[28px] cursor-pointer items-center gap-1 rounded-md border px-2 py-1 font-mono text-[10.5px] font-medium text-[var(--pw-muted)] transition-colors hover:border-[var(--pw-accent)] hover:text-[var(--pw-text)]"
+        className="pw-copy-btn inline-flex min-h-[28px] min-w-[28px] cursor-pointer items-center gap-1 rounded-full border px-2.5 py-1 font-mono text-[10.5px] font-medium text-[var(--pw-muted)] transition-colors hover:border-[var(--pw-accent)] hover:text-[var(--pw-text)]"
         style={{
           backgroundColor: 'var(--pw-surface)',
           borderColor: 'var(--pw-border)',
@@ -163,7 +164,7 @@ function CopyCommandButton({
   );
 }
 
-function renderInlineMarkdown(text: string): React.ReactNode[] {
+function renderInlineMarkdown(text: string): ReactNode[] {
   const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
   return parts.map((part, idx) => {
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
@@ -192,7 +193,7 @@ function renderInlineMarkdown(text: string): React.ReactNode[] {
 }
 
 function ReleaseNotesBody({ markdown }: { markdown: string }) {
-  const blocks: React.ReactNode[] = [];
+  const blocks: ReactNode[] = [];
   const lines = markdown.split(/\r?\n/);
   let listItems: string[] = [];
 
@@ -276,21 +277,21 @@ function AssetDownloadCard({ asset, os, locale, highlightPrimary }: AssetDownloa
 
   return (
     <article
-      className="flex flex-col justify-between gap-3.5 rounded-xl border p-4 transition-colors hover:border-[var(--pw-accent)]"
+      className="pw-card-interactive flex flex-col justify-between gap-4 rounded-2xl border p-5"
       style={{
         backgroundColor: highlightPrimary
-          ? 'color-mix(in srgb, var(--pw-accent) 7%, var(--pw-term-bg))'
+          ? 'color-mix(in srgb, var(--pw-accent) 8%, var(--pw-term-bg))'
           : 'var(--pw-term-bg)',
         borderColor: highlightPrimary
-          ? 'color-mix(in srgb, var(--pw-accent) 55%, var(--pw-border))'
+          ? 'color-mix(in srgb, var(--pw-accent) 52%, var(--pw-border))'
           : 'var(--pw-border)',
       }}
     >
-      <div className="space-y-2.5">
+      <div className="space-y-3">
         <div className="flex flex-wrap items-start justify-between gap-2">
-          <div className="flex min-w-0 items-center gap-2">
+          <div className="flex min-w-0 items-center gap-3">
             <span
-              className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border"
+              className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl border"
               style={{
                 backgroundColor: 'var(--pw-elevated)',
                 borderColor: 'var(--pw-border)',
@@ -301,10 +302,10 @@ function AssetDownloadCard({ asset, os, locale, highlightPrimary }: AssetDownloa
             </span>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h4 className="text-[14.5px] font-semibold text-[var(--pw-text)]">{meta.title}</h4>
+                <h4 className="text-[15px] font-semibold text-[var(--pw-text)]">{meta.title}</h4>
                 {highlightPrimary && (
                   <span
-                    className="rounded px-1.5 py-0.5 font-mono text-[9.5px] font-semibold uppercase"
+                    className="rounded-full px-2 py-0.5 font-mono text-[9.5px] font-semibold uppercase"
                     style={{
                       backgroundColor: 'color-mix(in srgb, var(--pw-accent) 20%, transparent)',
                       color: 'var(--pw-accent)',
@@ -314,7 +315,7 @@ function AssetDownloadCard({ asset, os, locale, highlightPrimary }: AssetDownloa
                   </span>
                 )}
               </div>
-              <p className="mt-0.5 text-[12px] leading-relaxed text-[var(--pw-muted)]">
+              <p className="mt-0.5 text-[12.5px] leading-relaxed text-[var(--pw-muted)]">
                 {meta.subtitle}
               </p>
             </div>
@@ -325,11 +326,11 @@ function AssetDownloadCard({ asset, os, locale, highlightPrimary }: AssetDownloa
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2.5">
           <a
             href={asset.url}
             rel="noopener noreferrer"
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-[12.5px] font-semibold transition-opacity hover:opacity-90"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold transition-opacity hover:opacity-90"
             style={
               highlightPrimary
                 ? { backgroundColor: 'var(--pw-accent)', color: 'var(--pw-cursor-text)' }
@@ -353,8 +354,11 @@ function AssetDownloadCard({ asset, os, locale, highlightPrimary }: AssetDownloa
       {(firstInstallCmd || (asset.sha256 && shaShort)) && (
         <div className="space-y-2 border-t border-[var(--pw-border)] pt-3">
           {firstInstallCmd && (
-            <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--pw-border)] bg-[var(--pw-surface)] px-2.5 py-1.5">
-              <pre className="min-w-0 flex-1 overflow-x-auto font-mono text-[10.5px] text-[var(--pw-term-fg)]">
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--pw-border)] bg-[var(--pw-surface)] px-3 py-1.5">
+              <pre
+                className="min-w-0 flex-1 overflow-x-auto font-mono text-[10.5px] whitespace-nowrap text-[var(--pw-term-fg)] [&::-webkit-scrollbar]:hidden"
+                style={{ scrollbarWidth: 'none' }}
+              >
                 <code>{firstInstallCmd.command}</code>
               </pre>
               <CopyCommandButton
@@ -395,6 +399,7 @@ function AssetDownloadCard({ asset, os, locale, highlightPrimary }: AssetDownloa
 export function PawshDownloadHub({ locale }: PawshDownloadHubProps) {
   const copy = getPawshCopy(locale);
   const { release } = usePawshRelease();
+  const reduced = useReducedMotion();
   const [selectedOs, setSelectedOs] = useState<PawshOsId>('macos');
   const [selectedArchByOs, setSelectedArchByOs] = useState<Record<PawshOsId, PawshArchId>>({
     macos: 'arm64',
@@ -406,7 +411,6 @@ export function PawshDownloadHub({ locale }: PawshDownloadHubProps) {
   const tabRefs = useRef<Partial<Record<PawshOsId, HTMLButtonElement | null>>>({});
   const panelRefs = useRef<Partial<Record<PawshOsId, HTMLDivElement | null>>>({});
 
-  // Auto-detect visitor OS and architecture cleanly once on mount
   useEffect(() => {
     let active = true;
     void detectClientPlatform().then((info) => {
@@ -423,7 +427,6 @@ export function PawshDownloadHub({ locale }: PawshDownloadHubProps) {
     };
   }, []);
 
-  // Upgrade inactive panels to hidden="until-found" and listen for find-in-page beforematch
   useEffect(() => {
     const cleanups: Array<() => void> = [];
 
@@ -472,20 +475,11 @@ export function PawshDownloadHub({ locale }: PawshDownloadHubProps) {
   const releaseNotes = getLocalizedReleaseNotes(release, locale);
 
   return (
-    <div className="relative">
-      {/* Peeking ASCII cat perched cleanly on top-right of the download card */}
-      <pre
-        aria-hidden="true"
-        className="pointer-events-none mr-6 mb-[-5px] hidden text-right font-mono text-[11px] leading-[1.15] whitespace-pre select-none sm:block"
-        style={{ color: 'var(--pw-accent)' }}
-      >
-        {PAWSH_ASCII_CATS.peek}
-      </pre>
-
-      <div className="pw-z4 overflow-hidden rounded-2xl">
+    <div className="pw-stage-glow mx-auto max-w-[1000px]">
+      <div className="pw-z4 overflow-hidden rounded-[24px]">
         {/* OS Tablist Bar */}
         <div
-          className="flex flex-wrap items-center justify-between gap-2 border-b px-3 pt-2 sm:px-5"
+          className="flex flex-wrap items-center justify-between gap-2 border-b px-4 pt-2.5 sm:px-7"
           style={{
             backgroundColor: 'color-mix(in srgb, var(--pw-surface) 90%, transparent)',
             borderColor: 'var(--pw-border)',
@@ -494,7 +488,7 @@ export function PawshDownloadHub({ locale }: PawshDownloadHubProps) {
           <div
             role="tablist"
             aria-label={copy.download.buildLabel}
-            className="flex items-center gap-1 overflow-x-auto"
+            className="pw-tablist-scroll flex items-center gap-1"
           >
             {OS_LIST.map((os, idx) => {
               const selected = os === selectedOs;
@@ -511,15 +505,22 @@ export function PawshDownloadHub({ locale }: PawshDownloadHubProps) {
                   tabIndex={selected ? 0 : -1}
                   onClick={() => setSelectedOs(os)}
                   onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                  className="pw-tab inline-flex shrink-0 cursor-pointer items-center gap-2 px-3.5 py-2.5 text-[13.5px] font-medium transition-colors"
-                  style={{
-                    color: selected ? 'var(--pw-text)' : 'var(--pw-muted)',
-                  }}
+                  className="relative inline-flex shrink-0 cursor-pointer items-center gap-2 px-4 py-3 text-[13.5px] font-medium transition-colors"
+                  style={{ color: selected ? 'var(--pw-text)' : 'var(--pw-muted)' }}
                 >
                   {os === 'macos' && <AppleIcon className="size-4" />}
                   {os === 'windows' && <WindowsIcon className="size-4" />}
                   {os === 'linux' && <LinuxIcon className="size-4" />}
                   <span>{copy.download.tabs[os]}</span>
+                  {selected && (
+                    <motion.span
+                      layoutId="pawsh-os-tab"
+                      transition={reduced ? { duration: 0 } : PAWSH_SPRING}
+                      className="absolute inset-x-1 bottom-0 h-[2px] rounded-full"
+                      style={{ backgroundColor: 'var(--pw-accent)' }}
+                      aria-hidden="true"
+                    />
+                  )}
                 </button>
               );
             })}
@@ -564,16 +565,22 @@ export function PawshDownloadHub({ locale }: PawshDownloadHubProps) {
                 aria-labelledby={`pawsh-tab-${os}`}
                 hidden={!selected}
               >
-                <div className="p-5 sm:p-7">
+                <motion.div
+                  key={`${os}-${activeArch}`}
+                  initial={reduced ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={reduced ? { duration: 0 } : { duration: 0.24, ease: PAWSH_EASE }}
+                  className="p-6 sm:p-8"
+                >
                   {/* Platform Header + Architecture Switcher */}
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
                       <div className="flex flex-wrap items-center gap-2.5">
-                        <h3 className="text-[19px] font-semibold text-[var(--pw-text)]">
+                        <h3 className="text-[20px] font-semibold tracking-tight text-[var(--pw-text)]">
                           {info.title}
                         </h3>
                         <span
-                          className="inline-flex shrink-0 items-center rounded-md border px-2 py-0.5 font-mono text-[10px] font-medium"
+                          className="inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium"
                           style={{
                             backgroundColor: 'var(--pw-elevated)',
                             borderColor: 'var(--pw-border)',
@@ -594,10 +601,9 @@ export function PawshDownloadHub({ locale }: PawshDownloadHubProps) {
                       )}
                     </div>
 
-                    {/* Architecture Toggle */}
                     <fieldset
                       aria-label={copy.download.archLabel}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-xl border p-1"
+                      className="inline-flex shrink-0 items-center gap-1 rounded-full border p-1"
                       style={{
                         backgroundColor: 'var(--pw-term-bg)',
                         borderColor: 'var(--pw-border)',
@@ -616,13 +622,23 @@ export function PawshDownloadHub({ locale }: PawshDownloadHubProps) {
                                 [os]: arch,
                               }))
                             }
-                            className="cursor-pointer rounded-lg px-2.5 py-1.5 font-mono text-[11px] font-medium transition-colors"
+                            className="relative cursor-pointer rounded-full px-3 py-1.5 font-mono text-[11px] font-medium transition-colors"
                             style={{
-                              backgroundColor: isArchActive ? 'var(--pw-accent)' : 'transparent',
                               color: isArchActive ? 'var(--pw-cursor-text)' : 'var(--pw-muted)',
                             }}
                           >
-                            {copy.download.archLabels[os][arch]}
+                            {isArchActive && (
+                              <motion.span
+                                layoutId={`pawsh-arch-${os}`}
+                                transition={reduced ? { duration: 0 } : PAWSH_SPRING}
+                                className="absolute inset-0 rounded-full"
+                                style={{ backgroundColor: 'var(--pw-accent)' }}
+                                aria-hidden="true"
+                              />
+                            )}
+                            <span className="relative z-10">
+                              {copy.download.archLabels[os][arch]}
+                            </span>
                           </button>
                         );
                       })}
@@ -631,12 +647,12 @@ export function PawshDownloadHub({ locale }: PawshDownloadHubProps) {
 
                   {/* Published Prebuilt Binary Downloads */}
                   {isPublished && archAssets.length > 0 ? (
-                    <div className="mt-5 space-y-4">
+                    <div className="mt-6 space-y-4">
                       <div
                         className={
                           os === 'macos'
-                            ? 'grid grid-cols-1 gap-3'
-                            : 'grid grid-cols-1 gap-3 md:grid-cols-2'
+                            ? 'grid grid-cols-1 gap-3.5'
+                            : 'grid grid-cols-1 gap-3.5 md:grid-cols-2'
                         }
                       >
                         {archAssets.map((asset) => (
@@ -651,16 +667,16 @@ export function PawshDownloadHub({ locale }: PawshDownloadHubProps) {
                       </div>
 
                       {os === 'macos' && (
-                        <p className="rounded-lg border border-[var(--pw-border)] bg-[var(--pw-elevated)] px-3.5 py-2.5 font-mono text-[11px] leading-relaxed text-[var(--pw-muted)]">
+                        <p className="rounded-xl border border-[var(--pw-border)] bg-[var(--pw-elevated)] px-4 py-3 font-mono text-[11px] leading-relaxed text-[var(--pw-muted)]">
                           {copy.download.macosUnsignedTip}
                         </p>
                       )}
 
-                      {/* Live Bilingual What's New Card (from release-manifest.json) */}
+                      {/* Live Bilingual What's New Card */}
                       {(releaseSummary || releaseNotes) && (
-                        <div className="rounded-xl border border-[var(--pw-border)] bg-[var(--pw-surface)] p-4">
+                        <div className="rounded-2xl border border-[var(--pw-border)] bg-[var(--pw-surface)] p-5">
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <h4 className="text-[13.5px] font-semibold text-[var(--pw-text)]">
+                            <h4 className="text-[14px] font-semibold text-[var(--pw-text)]">
                               {copy.download.whatsNewHeading(release.tag)}
                             </h4>
                             {release.compareUrl && (
@@ -676,13 +692,13 @@ export function PawshDownloadHub({ locale }: PawshDownloadHubProps) {
                             )}
                           </div>
                           {releaseSummary && (
-                            <p className="mt-1.5 text-[12.5px] leading-relaxed text-[var(--pw-muted)]">
+                            <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--pw-muted)]">
                               {releaseSummary}
                             </p>
                           )}
                           {releaseNotes && (
-                            <details className="pw-disclosure mt-3 border-t border-[var(--pw-border)] pt-2.5">
-                              <summary className="text-[12px] font-medium text-[var(--pw-text)] select-none">
+                            <details className="pw-disclosure mt-3 border-t border-[var(--pw-border)] pt-3">
+                              <summary className="text-[12.5px] font-medium text-[var(--pw-text)] select-none">
                                 {copy.download.whatsNewToggle}
                               </summary>
                               <div className="pt-3">
@@ -694,22 +710,22 @@ export function PawshDownloadHub({ locale }: PawshDownloadHubProps) {
                       )}
 
                       {/* Package Managers & OS Context Menus */}
-                      <details className="pw-disclosure rounded-xl border border-[var(--pw-border)] bg-[var(--pw-surface)]">
-                        <summary className="px-4 py-3 text-[13px] font-medium text-[var(--pw-text)] select-none">
+                      <details className="pw-disclosure rounded-2xl border border-[var(--pw-border)] bg-[var(--pw-surface)]">
+                        <summary className="px-5 py-3.5 text-[13px] font-medium text-[var(--pw-text)] select-none">
                           {copy.download.packagingToggle}
                         </summary>
-                        <div className="space-y-3 border-t border-[var(--pw-border)] px-4 pt-3.5 pb-4">
+                        <div className="space-y-3 border-t border-[var(--pw-border)] px-5 pt-3.5 pb-5">
                           <p className="max-w-[70ch] text-[12.5px] leading-relaxed text-[var(--pw-muted)]">
                             {copy.download.packagingNote}
                           </p>
-                          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
+                          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
                             {PAWSH_PACKAGING_CHANNELS.map((pkg) => (
                               <a
                                 key={pkg.id}
                                 href={pkg.href}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="rounded-lg border border-[var(--pw-border)] bg-[var(--pw-term-bg)] px-3 py-2 transition-colors hover:border-[var(--pw-accent)]"
+                                className="rounded-xl border border-[var(--pw-border)] bg-[var(--pw-term-bg)] px-3.5 py-2.5 transition-colors hover:border-[var(--pw-accent)]"
                               >
                                 <div className="font-mono text-[9.5px] text-[var(--pw-muted)]">
                                   {pkg.os}
@@ -726,12 +742,12 @@ export function PawshDownloadHub({ locale }: PawshDownloadHubProps) {
                         </div>
                       </details>
 
-                      {/* Build from Source collapsible disclosure (native details/summary) */}
-                      <details className="pw-disclosure rounded-xl border border-[var(--pw-border)] bg-[var(--pw-surface)]">
-                        <summary className="px-4 py-3 text-[13px] font-medium text-[var(--pw-text)] select-none">
+                      {/* Build from Source */}
+                      <details className="pw-disclosure rounded-2xl border border-[var(--pw-border)] bg-[var(--pw-surface)]">
+                        <summary className="px-5 py-3.5 text-[13px] font-medium text-[var(--pw-text)] select-none">
                           {copy.download.buildFromSourceToggle}
                         </summary>
-                        <div className="space-y-3 border-t border-[var(--pw-border)] px-4 pt-3.5 pb-4">
+                        <div className="space-y-3 border-t border-[var(--pw-border)] px-5 pt-3.5 pb-5">
                           <p className="max-w-[68ch] text-[12.5px] leading-relaxed text-[var(--pw-muted)]">
                             <strong className="font-medium text-[var(--pw-text)]">
                               {copy.download.prereqLabel}:
@@ -742,7 +758,7 @@ export function PawshDownloadHub({ locale }: PawshDownloadHubProps) {
                             {info.cards.map((card) => (
                               <div
                                 key={card.command}
-                                className="flex flex-col justify-between gap-2 rounded-xl border p-3 sm:flex-row sm:items-center sm:px-3.5"
+                                className="flex flex-col justify-between gap-2 rounded-xl border p-3 sm:flex-row sm:items-center sm:px-4"
                                 style={{
                                   backgroundColor: 'var(--pw-term-bg)',
                                   borderColor: 'var(--pw-border)',
@@ -770,27 +786,27 @@ export function PawshDownloadHub({ locale }: PawshDownloadHubProps) {
                       </details>
                     </div>
                   ) : (
-                    /* Unreleased fallback: Upcoming 6-target matrix + Build from Source expanded */
-                    <div className="mt-5 space-y-5">
+                    /* Unreleased fallback */
+                    <div className="mt-6 space-y-5">
                       <div
-                        className="rounded-xl border p-4"
+                        className="rounded-2xl border p-5"
                         style={{
                           backgroundColor:
                             'color-mix(in srgb, var(--pw-accent) 7%, var(--pw-elevated))',
                           borderColor: 'color-mix(in srgb, var(--pw-accent) 36%, var(--pw-border))',
                         }}
                       >
-                        <h4 className="text-[13.5px] font-semibold text-[var(--pw-text)]">
+                        <h4 className="text-[14px] font-semibold text-[var(--pw-text)]">
                           {copy.download.upcomingTitle}
                         </h4>
-                        <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--pw-muted)]">
+                        <p className="mt-1 text-[13px] leading-relaxed text-[var(--pw-muted)]">
                           {copy.download.upcomingDesc}
                         </p>
                         <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
                           {UPCOMING_MATRIX.map((row) => (
                             <div
                               key={row.os}
-                              className="rounded-lg border border-[var(--pw-border)] bg-[var(--pw-term-bg)] px-3 py-2 font-mono text-[10.5px]"
+                              className="rounded-xl border border-[var(--pw-border)] bg-[var(--pw-term-bg)] px-3 py-2 font-mono text-[10.5px]"
                             >
                               <div className="font-semibold text-[var(--pw-text)]">
                                 {copy.download.tabs[row.os]} · {row.arches}
@@ -801,55 +817,46 @@ export function PawshDownloadHub({ locale }: PawshDownloadHubProps) {
                         </div>
                       </div>
 
-                      <div>
-                        <p className="max-w-[66ch] text-[13.5px] leading-relaxed text-[var(--pw-muted)]">
-                          <strong className="font-medium text-[var(--pw-text)]">
-                            {copy.download.prereqLabel}:
-                          </strong>{' '}
-                          {info.prereqs}
-                        </p>
-
-                        <div className="mt-4 grid grid-cols-1 gap-3">
-                          {info.cards.map((card) => (
-                            <div
-                              key={card.command}
-                              className="flex flex-col justify-between gap-2.5 rounded-xl border p-3.5 sm:flex-row sm:items-center sm:px-4"
-                              style={{
-                                backgroundColor: 'var(--pw-term-bg)',
-                                borderColor: 'var(--pw-border)',
-                              }}
-                            >
-                              <div className="min-w-0 flex-1">
-                                <div className="mb-1 text-[11px] font-medium text-[var(--pw-muted)]">
-                                  {card.label}
-                                </div>
-                                <pre className="overflow-x-auto font-mono text-[12px] text-[var(--pw-term-fg)]">
-                                  <code>{card.command}</code>
-                                </pre>
+                      <div className="grid grid-cols-1 gap-3">
+                        {info.cards.map((card) => (
+                          <div
+                            key={card.command}
+                            className="flex flex-col justify-between gap-2.5 rounded-xl border p-3.5 sm:flex-row sm:items-center sm:px-4"
+                            style={{
+                              backgroundColor: 'var(--pw-term-bg)',
+                              borderColor: 'var(--pw-border)',
+                            }}
+                          >
+                            <div className="min-w-0 flex-1">
+                              <div className="mb-1 text-[11px] font-medium text-[var(--pw-muted)]">
+                                {card.label}
                               </div>
-                              <CopyCommandButton
-                                command={card.command}
-                                labelCopy={copy.download.copy}
-                                labelCopied={copy.download.copied}
-                                labelFailed={copy.download.copyFailed}
-                                ariaLabel={`${copy.download.copy}: ${card.label}`}
-                              />
+                              <pre className="overflow-x-auto font-mono text-[12px] text-[var(--pw-term-fg)]">
+                                <code>{card.command}</code>
+                              </pre>
                             </div>
-                          ))}
-                        </div>
+                            <CopyCommandButton
+                              command={card.command}
+                              labelCopy={copy.download.copy}
+                              labelCopied={copy.download.copied}
+                              labelFailed={copy.download.copyFailed}
+                              ariaLabel={`${copy.download.copy}: ${card.label}`}
+                            />
+                          </div>
+                        ))}
                       </div>
                     </div>
                   )}
 
                   {/* Footer Links Bar */}
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--pw-border)] pt-4">
-                    <div className="flex flex-wrap items-center gap-3 font-mono text-[11.5px] text-[var(--pw-muted)]">
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--pw-border)] pt-4">
+                    <div className="flex flex-wrap items-center gap-4 font-mono text-[11.5px] text-[var(--pw-muted)]">
                       {isPublished && release.checksumsUrl && (
                         <a
                           href={release.checksumsUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 transition-colors hover:text-[var(--pw-text)]"
+                          className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--pw-text)]"
                         >
                           <ShieldCheck
                             className="size-3.5 text-[var(--pw-success)]"
@@ -875,7 +882,7 @@ export function PawshDownloadHub({ locale }: PawshDownloadHubProps) {
                       href={PAWSH_RELEASE.releasesUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3.5 py-2 text-[12.5px] font-medium text-[var(--pw-text)] transition-colors hover:border-[var(--pw-accent)]"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-[12.5px] font-medium text-[var(--pw-text)] transition-colors hover:border-[var(--pw-accent)]"
                       style={{
                         backgroundColor: 'var(--pw-elevated)',
                         borderColor: 'var(--pw-border)',
@@ -885,7 +892,7 @@ export function PawshDownloadHub({ locale }: PawshDownloadHubProps) {
                       <ExternalLink className="size-3.5" aria-hidden="true" />
                     </a>
                   </div>
-                </div>
+                </motion.div>
               </div>
             );
           })}

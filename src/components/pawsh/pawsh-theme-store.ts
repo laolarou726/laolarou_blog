@@ -9,20 +9,17 @@ import {
 
 export const PAWSH_THEME_STORAGE_KEY = 'pawsh-page-theme';
 export const PAWSH_BACKDROP_STORAGE_KEY = 'pawsh-page-backdrop';
-export const PAWSH_ASCII_PAUSED_KEY = 'pawsh-ascii-paused';
 
 const CHANGE_EVENT = 'pawsh-theme-change';
 
 export interface PawshThemeState {
   themeId: PawshThemeId;
   backdrop: PawshBackdropMode;
-  asciiPaused: boolean;
 }
 
 const DEFAULT_STATE: PawshThemeState = {
   themeId: 'pawsh-obsidian',
   backdrop: 'acrylic',
-  asciiPaused: false,
 };
 
 function isValidThemeId(value: string | null | undefined): value is PawshThemeId {
@@ -38,24 +35,20 @@ export function getStoredPawshState(): PawshThemeState {
   const root = document.documentElement;
   const domTheme = root.dataset.pawshTheme;
   const domBackdrop = root.dataset.pawshBackdrop;
-  const domPaused = root.dataset.pawshAsciiPaused === 'true';
 
   if (isValidThemeId(domTheme) && isValidBackdrop(domBackdrop)) {
     return {
       themeId: domTheme,
       backdrop: domBackdrop,
-      asciiPaused: domPaused,
     };
   }
 
   try {
     const storedTheme = localStorage.getItem(PAWSH_THEME_STORAGE_KEY);
     const storedBackdrop = localStorage.getItem(PAWSH_BACKDROP_STORAGE_KEY);
-    const storedPaused = localStorage.getItem(PAWSH_ASCII_PAUSED_KEY) === 'true';
     return {
       themeId: isValidThemeId(storedTheme) ? storedTheme : DEFAULT_STATE.themeId,
       backdrop: isValidBackdrop(storedBackdrop) ? storedBackdrop : DEFAULT_STATE.backdrop,
-      asciiPaused: storedPaused,
     };
   } catch {
     return DEFAULT_STATE;
@@ -93,22 +86,6 @@ export function setPawshBackdrop(backdrop: PawshBackdropMode): void {
   emitStateChange(getStoredPawshState());
 }
 
-export function setPawshAsciiPaused(paused: boolean): void {
-  if (typeof document === 'undefined') return;
-  const root = document.documentElement;
-  if (paused) {
-    root.dataset.pawshAsciiPaused = 'true';
-  } else {
-    delete root.dataset.pawshAsciiPaused;
-  }
-  try {
-    localStorage.setItem(PAWSH_ASCII_PAUSED_KEY, paused ? 'true' : 'false');
-  } catch {
-    // Ignore storage errors
-  }
-  emitStateChange(getStoredPawshState());
-}
-
 export function cyclePawshTheme(): PawshThemeId {
   const current = getStoredPawshState().themeId;
   const idx = PAWSH_THEME_IDS.indexOf(current);
@@ -135,11 +112,7 @@ function subscribePawshThemeState(onStoreChange: () => void): () => void {
   };
 
   const handleStorage = (event: StorageEvent) => {
-    if (
-      event.key === PAWSH_THEME_STORAGE_KEY ||
-      event.key === PAWSH_BACKDROP_STORAGE_KEY ||
-      event.key === PAWSH_ASCII_PAUSED_KEY
-    ) {
+    if (event.key === PAWSH_THEME_STORAGE_KEY || event.key === PAWSH_BACKDROP_STORAGE_KEY) {
       onStoreChange();
     }
   };
@@ -156,11 +129,7 @@ let cachedSnapshot: PawshThemeState = DEFAULT_STATE;
 
 function getClientSnapshot(): PawshThemeState {
   const next = getStoredPawshState();
-  if (
-    next.themeId !== cachedSnapshot.themeId ||
-    next.backdrop !== cachedSnapshot.backdrop ||
-    next.asciiPaused !== cachedSnapshot.asciiPaused
-  ) {
+  if (next.themeId !== cachedSnapshot.themeId || next.backdrop !== cachedSnapshot.backdrop) {
     cachedSnapshot = next;
   }
   return cachedSnapshot;
