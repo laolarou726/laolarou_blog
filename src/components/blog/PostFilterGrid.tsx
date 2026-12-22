@@ -291,8 +291,8 @@ export function PostFilterGrid({
       {/* Gallery Grid, Compact Index List, or Calm Empty State */}
       {filteredPosts.length > 0 ? (
         viewMode === 'grid' ? (
-          // oxlint-disable-next-line jsx-a11y/no-redundant-roles -- Restore Safari list semantics with list-style: none
           <ul
+            // oxlint-disable-next-line jsx-a11y/no-redundant-roles -- Restore Safari list semantics with list-style: none
             role="list"
             className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3"
           >

@@ -2083,6 +2083,7 @@ export function getPawshCopy(locale: Locale) {
       colProject: 'PAWSH',
       colDocs: isZh ? '文档' : 'DOCUMENTATION',
       colMore: 'LAOLAROU',
+      guidesLink: isZh ? '使用指南与插件教程' : 'Usage & Plugin Guides',
       changelogLabel: isZh ? '更新日志' : 'Changelog',
       backToBlog: isZh ? '返回博客首页' : 'Back to Blog',
       postsLink: isZh ? '工程文章' : 'Engineering Posts',
