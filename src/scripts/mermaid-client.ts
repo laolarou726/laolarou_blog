@@ -376,7 +376,6 @@ async function drainMermaidQueue(): Promise<void> {
         theme: 'base',
         themeVariables,
         flowchart: {
-          htmlLabels: true,
           padding: 14,
         },
       });
